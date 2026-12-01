@@ -41,6 +41,9 @@
         .jc-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .9rem; display: flex; flex-direction: column; gap: .6rem; background: var(--color-steel-50); }
         .jc-msg { max-width: 88%; padding: .6rem .8rem; border-radius: .9rem; line-height: 1.45; font-size: .95rem; white-space: pre-wrap; word-wrap: break-word; }
         .jc-bot { align-self: flex-start; background: #fff; border: 1px solid var(--color-steel-200); color: var(--color-steel-900); border-bottom-left-radius: .25rem; }
+        .jc-agent { border-color: var(--color-gold-500); }
+        .jc-who { display: block; margin-bottom: .15rem; font-size: .72rem; font-weight: 700; color: var(--color-steel-600); white-space: normal; }
+        #jfl-chat-btn.has-new { box-shadow: 0 0 0 3px var(--color-gold-500), 0 8px 24px rgb(0 0 0 / .22); }
         .jc-me { align-self: flex-end; background: var(--color-steel-900); color: #fff; border-bottom-right-radius: .25rem; }
         .jc-bot a { color: var(--color-steel-950); font-weight: 600; text-decoration: underline; }
         .jc-note { align-self: center; font-size: .8rem; color: var(--color-steel-600); text-align: center; }
@@ -70,7 +73,7 @@
     <section id="jfl-chat-panel" role="dialog" aria-label="Buckny, the JFL Solar chat assistant" hidden>
         <div class="jc-head">
             <img src="/images/buckny.svg" alt="" width="40" height="40" class="jc-face jc-face-head" title="Click me to say hello">
-            <p style="margin-right: auto">Buckny<small>Happy to serve!</small></p>
+            <p style="margin-right: auto"><span data-chat-title>Buckny</span><small data-chat-sub>Happy to serve!</small></p>
             <span class="jc-say jc-say-head" aria-hidden="true">Hello, I’m Buckny. How may I help you today?</span>
             <div>
                 <button type="button" class="jc-icon" data-chat-reset title="Start a new chat"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="sr-only">Start a new chat</span></button>
@@ -95,9 +98,24 @@
             const KEY = 'jfl-chat-v1';
             const greeting = 'Hello, I’m Buckny, the JFL Solar assistant. How may I help you today? Ask me about our solar panels, inverters, batteries, packages, prices, delivery and payment. Puwede rin tayong mag-usap sa Filipino! 😊';
             const starters = ['How much is the 6kW Trio Package?', 'Which battery should I choose?', 'How do I order and pick up?', 'Talk to a person', 'Mag-Filipino tayo'];
-            let messages = [], busy = false;
-            try { const saved = JSON.parse(sessionStorage.getItem(KEY) || '[]'); if (Array.isArray(saved)) messages = saved.filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').slice(-24); } catch (e) {}
-            const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(messages.slice(-24))); } catch (e) {} };
+            // messages: what the visitor sees (user, assistant = Buckny, agent = JFL Solar staff in a live chat, note).
+            let messages = [], busy = false, live = false, agent = '', srv = 0;
+            try { const saved = JSON.parse(sessionStorage.getItem(KEY) || '[]'); if (Array.isArray(saved)) messages = saved.filter((m) => m && ['user', 'assistant', 'agent', 'note'].includes(m.role) && typeof m.content === 'string').slice(-60); } catch (e) {}
+            try { const st = JSON.parse(sessionStorage.getItem(KEY + '-live') || '{}'); live = !!st.live; agent = String(st.agent || ''); srv = Number(st.srv) || 0; } catch (e) {}
+            const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(messages.slice(-60))); sessionStorage.setItem(KEY + '-live', JSON.stringify({ live, agent, srv })); } catch (e) {} };
+            // What Buckny gets: alternating question/answer turns (staff replies count as answers, notes are left out).
+            const history = () => {
+                const out = [];
+                messages.forEach((m) => {
+                    if (m.role === 'note') return;
+                    const role = m.role === 'user' ? 'user' : 'assistant';
+                    if (out.length && out[out.length - 1].role === role) out[out.length - 1].content += '\n\n' + m.content;
+                    else out.push({ role, content: m.content });
+                });
+                let h = out.slice(-24);
+                while (h.length && h[0].role !== 'user') h = h.slice(1);
+                return h.map((m) => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? 1000 : 4000) }));
+            };
             const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
             let cid = ''; try { cid = sessionStorage.getItem(KEY + '-id') || ''; } catch (e) {}
             const setId = (id) => { cid = id; try { sessionStorage.setItem(KEY + '-id', id); } catch (e) {} };
@@ -120,7 +138,11 @@
                 }
                 el.append(document.createTextNode(text.slice(last)));
             };
-            const bubble = (role, text) => { const d = document.createElement('div'); d.className = 'jc-msg ' + (role === 'user' ? 'jc-me' : 'jc-bot'); render(d, text); log.append(d); log.scrollTop = log.scrollHeight; return d; };
+            const bubble = (role, text, name) => {
+                const d = document.createElement('div'); d.className = 'jc-msg ' + (role === 'user' ? 'jc-me' : 'jc-bot' + (role === 'agent' ? ' jc-agent' : ''));
+                if (role === 'agent') { const w = document.createElement('span'); w.className = 'jc-who'; w.textContent = (name || 'JFL Solar') + ' · JFL Solar'; d.append(w); }
+                render(d, text); log.append(d); log.scrollTop = log.scrollHeight; return d;
+            };
             // Scroll so the visitor's question sits at the top, with the start of Buckny's reply below it.
             const showFrom = (el) => { if (el) log.scrollTop += el.getBoundingClientRect().top - log.getBoundingClientRect().top - 8; };
             const note = (text) => { const p = document.createElement('p'); p.className = 'jc-note'; p.textContent = text; log.append(p); log.scrollTop = log.scrollHeight; };
@@ -133,7 +155,7 @@
                     log.append(chips);
                 }
                 let lastQ = null;
-                messages.forEach((m) => { const d = bubble(m.role, m.content); if (m.role === 'user') lastQ = d; });
+                messages.forEach((m) => { if (m.role === 'note') { note(m.content); return; } const d = bubble(m.role, m.content, m.name); if (m.role === 'user') lastQ = d; });
                 showFrom(lastQ);
             };
             // Buckny says hello (speech bubble + talking face) when the chat opens or his face is clicked.
@@ -162,9 +184,41 @@
             };
             root.querySelector('.jc-face-head').addEventListener('click', () => say(true));
             const open = (yes) => {
-                panel.hidden = !yes; btn.hidden = yes; btn.setAttribute('aria-expanded', String(yes));
+                panel.hidden = !yes; btn.hidden = yes; btn.setAttribute('aria-expanded', String(yes)); btn.classList.remove('has-new');
                 if (yes) { draw(); setTimeout(() => input.focus(), 30); let first = true; try { first = !sessionStorage.getItem(KEY + '-hello'); sessionStorage.setItem(KEY + '-hello', '1'); } catch (e) {} say(first); } else { btn.focus(); try { window.speechSynthesis?.cancel(); } catch (e) {} }
             };
+            // Live chat with JFL Solar staff: header and placeholder show who is answering.
+            const title = root.querySelector('[data-chat-title]'), sub = root.querySelector('[data-chat-sub]');
+            const setLive = (on, name) => {
+                live = !!on; agent = on ? String(name || 'JFL Solar') : '';
+                title.textContent = live ? agent + ' · JFL Solar' : 'Buckny';
+                sub.textContent = live ? 'Live chat with our team' : 'Happy to serve!';
+                input.placeholder = live ? 'Message ' + agent + '…' : 'Type your question…';
+                save();
+            };
+            setLive(live, agent);
+            const poll = async () => {
+                if (!cid || (!messages.length && !live)) return;
+                try {
+                    const r = await fetch('/chat/poll?cid=' + encodeURIComponent(cid) + '&since=' + srv, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+                    if (!r.ok) return;
+                    const d = await r.json();
+                    let fresh = false;
+                    (d.messages || []).forEach((m) => {
+                        if (messages.some((x) => x.i === m.i)) return;
+                        const item = { role: m.role, content: m.content, i: m.i }; if (m.name) item.name = m.name;
+                        messages.push(item); fresh = true;
+                        if (!panel.hidden) { if (m.role === 'note') note(m.content); else bubble(m.role, m.content, m.name); }
+                    });
+                    srv = Math.max(srv, Number(d.count) || 0);
+                    if (!!d.live !== live || (d.live && d.agent && d.agent !== agent)) setLive(d.live, d.agent); else save();
+                    if (fresh && panel.hidden) btn.classList.add('has-new');
+                } catch (e) {}
+            };
+            // Every 3.5 s while the chat is open or staff are chatting; every 21 s in the background during a chat,
+            // so a staff member who takes the chat over is noticed (the button gets a gold ring).
+            let tick = 0;
+            setInterval(() => { tick++; if (!document.hidden && !busy && (!panel.hidden || live || (messages.length && tick % 6 === 0))) poll(); }, 3500);
             const ask = async (text) => {
                 text = text.trim();
                 if (!text || busy) return;
@@ -172,13 +226,28 @@
                 root.querySelector('.jc-chips')?.remove();
                 messages.push({ role: 'user', content: text }); save();
                 const question = bubble('user', text);
+                if (live) {
+                    let retry = false;
+                    try {
+                        const r = await fetch('/chat/live', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': root.dataset.csrf }, body: JSON.stringify({ cid, text }) });
+                        const data = await r.json().catch(() => ({}));
+                        if (r.ok && data.live) { srv = Math.max(srv, Number(data.count) || 0); save(); }
+                        else if (r.status === 409) { setLive(false); messages.pop(); save(); question.remove(); retry = true; } // staff handed back: ask Buckny
+                        else { messages.pop(); save(); note(r.status === 419 ? 'This page has been open a while. Please reload the page and send again.' : (data.error || 'Sorry, your message wasn’t sent. Please try again.')); }
+                    } catch (e) { messages.pop(); save(); note('You seem to be offline. Please check your connection and try again.'); }
+                    busy = false; send.disabled = false; panel.classList.remove('is-thinking'); input.focus();
+                    if (retry) ask(text);
+                    return;
+                }
                 const typing = document.createElement('div'); typing.className = 'jc-msg jc-bot'; typing.innerHTML = '<span class="jc-dots" aria-label="Typing"><i></i><i></i><i></i></span>'; log.append(typing); log.scrollTop = log.scrollHeight;
                 try {
-                    const r = await fetch('/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': root.dataset.csrf }, body: JSON.stringify({ messages, cid, page: location.pathname }) });
+                    const r = await fetch('/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': root.dataset.csrf }, body: JSON.stringify({ messages: history(), cid, page: location.pathname }) });
                     typing.remove();
                     if (r.status === 419) { messages.pop(); save(); note('This page has been open a while. Please reload the page and ask again.'); return; }
                     const data = await r.json().catch(() => ({}));
+                    if (r.ok && data.live) { srv = Math.max(srv, Number(data.count) || 0); setLive(true, data.agent); return; }
                     if (!r.ok || !data.reply) { messages.pop(); save(); note(data.error || 'Sorry, something went wrong. Please try again, or call {{ $chatPhone }}.'); return; }
+                    srv = Math.max(srv, Number(data.count) || 0);
                     messages.push({ role: 'assistant', content: data.reply }); save();
                     bubble('assistant', data.reply);
                     showFrom(question);
@@ -189,7 +258,7 @@
             };
             btn.addEventListener('click', () => open(true));
             root.querySelector('[data-chat-close]').addEventListener('click', () => open(false));
-            root.querySelector('[data-chat-reset]').addEventListener('click', () => { messages = []; save(); setId(newId()); draw(); input.focus(); });
+            root.querySelector('[data-chat-reset]').addEventListener('click', () => { messages = []; srv = 0; setId(newId()); setLive(false); draw(); input.focus(); });
             panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
             form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; input.style.height = ''; ask(t); });
             input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
