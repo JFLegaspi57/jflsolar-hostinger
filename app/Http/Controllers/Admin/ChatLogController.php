@@ -141,10 +141,13 @@ class ChatLogController extends Controller
         return redirect('/admin/chats/'.$id.'#reply')->with('status', $status);
     }
 
-    public function destroy(int $id): RedirectResponse
+    public function destroy(Request $request, int $id): RedirectResponse
     {
         ChatLog::query()->where('id', $id)->delete();
+        // From the list: go back to the same page and filter (only addresses of the chat list itself).
+        $back = (string) $request->input('back', '');
+        $back = preg_match('#^/admin/chats(\?[^\s]*)?$#', $back) ? $back : '/admin/chats';
 
-        return redirect('/admin/chats')->with('status', 'Chat deleted.');
+        return redirect($back)->with('status', 'Chat deleted.');
     }
 }

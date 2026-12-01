@@ -180,3 +180,8 @@ Owner request: customers can buy priced products online. Choices:
 - `/chat/live` and `/chat/poll` are rate-limited per chat id plus a generous cap per address
   (many Filipino visitors share an address). Upgrade: two nullable columns (`agent`, `agent_at`)
   are added to `chat_conversations` on first use. The privacy policy mentions staff joining chats.
+- (Later the same day) The visitor's chat is remembered on their device (localStorage, falling back
+  to the tab) so a returning visitor sees and continues the same chat; it is forgotten after
+  `ChatLog::KEEP_DAYS` days without a message or on "Start a new chat". The admin chat page is a
+  chat window (fixed height, newest at the bottom, reply box attached), and each chat in the list
+  has its own Delete button (confirm dialog; returns to the same list page).

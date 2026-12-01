@@ -141,6 +141,25 @@ class ChatLogTest extends TestCase
     public function test_privacy_policy_and_widget_say_chats_are_kept(): void
     {
         $this->get('/privacy')->assertSee('We keep chat conversations for '.ChatLog::KEEP_DAYS.' days');
-        $this->get('/')->assertSee('Chats are saved for 90 days');
+        $this->get('/')->assertSee('Chats are saved for 90 days and remembered on this device')->assertSee('window.localStorage', false);
+        $this->get('/privacy')->assertSee('keeps the chat on your device');
+    }
+
+    public function test_each_chat_can_be_deleted_from_the_list_and_the_chat_page_is_a_chat_window(): void
+    {
+        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => 'Hi there.']], 'stop_reason' => 'end_turn'])]);
+        $this->postJson('/chat', ['cid' => '7b2a9c1e-1111-4222-8333-944455556666', 'messages' => [['role' => 'user', 'content' => 'First chat']]])->assertOk();
+        $this->postJson('/chat', ['cid' => '8b2a9c1e-1111-4222-8333-944455556666', 'messages' => [['role' => 'user', 'content' => 'Second chat']]])->assertOk();
+        $this->actingAs(User::query()->create(['name' => 'JF Legaspi', 'email' => 'jf2@jflsolar.test', 'password' => 'a long test password', 'role' => 'owner', 'active' => true, 'must_change_password' => false]));
+        $first = ChatLog::query()->where('cid', '7b2a9c1e-1111-4222-8333-944455556666')->first();
+
+        $this->get('/admin/chats')->assertSee('/admin/chats/'.$first->id.'/delete', false)->assertSee('Delete permanently');
+        $this->get('/admin/chats/'.$first->id)->assertSee('data-chat-window', false)->assertSee('Buckny is answering this chat');
+        // Deleting from the list returns to the same list page; outside addresses are ignored.
+        $this->post('/admin/chats/'.$first->id.'/delete', ['back' => '/admin/chats?view=all&page=1'])->assertRedirect('/admin/chats?view=all&page=1');
+        $this->assertSame(1, ChatLog::query()->count());
+        $other = ChatLog::query()->first();
+        $this->post('/admin/chats/'.$other->id.'/delete', ['back' => 'https://evil.example/'])->assertRedirect('/admin/chats');
+        $this->assertSame(0, ChatLog::query()->count());
     }
 }
