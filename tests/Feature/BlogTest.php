@@ -247,4 +247,20 @@ class BlogTest extends TestCase
         $alts = \App\Support\Blog::bannerPhotos(collect([$a, $b, $c, $d]))->pluck('alt')->all();
         $this->assertSame(['Doc Vitto with his new solar PV system', 'Dyness showroom', 'Team on the roof'], $alts);
     }
+
+    public function test_blog_list_shows_how_many_views_each_post_has(): void
+    {
+        $post = BlogPost::query()->create(['title' => 'Views test', 'slug' => 'views-test', 'excerpt' => 'x', 'body' => 'Hello', 'status' => 'published', 'published_at' => now()]);
+        \App\Support\Visitors::ensureTables();
+        $day = now('Asia/Manila')->toDateString();
+        \Illuminate\Support\Facades\DB::table('page_views')->insert([
+            ['pv' => str_repeat('1', 24), 'id_hash' => str_repeat('a', 64), 'day' => $day, 'hour' => 9, 'path' => '/blog/views-test', 'created_at' => now()],
+            ['pv' => str_repeat('2', 24), 'id_hash' => str_repeat('b', 64), 'day' => $day, 'hour' => 9, 'path' => '/blog/views-test/tagalog', 'created_at' => now()],
+            ['pv' => str_repeat('3', 24), 'id_hash' => str_repeat('c', 64), 'day' => $day, 'hour' => 9, 'path' => '/blog/views-test', 'created_at' => now()],
+        ]);
+        \Illuminate\Support\Facades\Cache::forget('blog-public-views');
+        \App\Support\PublicContent::flush();
+
+        $this->get('/blog')->assertOk()->assertSee('data-views="3"', false)->assertSee('3 views');
+    }
 }
