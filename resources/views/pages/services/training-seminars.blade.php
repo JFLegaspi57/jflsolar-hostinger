@@ -220,5 +220,5 @@
         })();
     </script>
 
-    @include('partials.service-cta', ['ctaTitle' => 'Invite JF to your seminar', 'ctaHref' => '/contact?type=training#quote', 'ctaText' => 'JF does his trainings and seminars pro bono: no speaker\'s fee. The organizer covers the transportation (plane ticket) and a decent hotel; a good meal is a welcome bonus. Tell us about your audience, the topics you need and the date and venue you have in mind.'])
+    @include('partials.service-cta', ['ctaTitle' => 'Invite JF to your seminar', 'ctaHref' => '/contact?type=training#quote', 'ctaText' => 'JF does his trainings and seminars pro bono: no honorarium or speaker\'s fee. The organizer only covers the transportation (plane ticket) and a decent hotel; a good meal is a welcome bonus. Tell us about your audience, the topics you need and the date and venue you have in mind.'])
 </x-site-layout>
