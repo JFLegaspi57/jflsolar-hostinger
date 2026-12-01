@@ -9,6 +9,7 @@
     $promo = $pkg->promo_state ?? $pkg->promoState();
     $build = \App\Support\PackageBuilder::lines($pkg);
     $custom = $build ? [] : \App\Support\PackageCustomizer::lines($pkg);
+    $datasheets = \App\Support\PackageDatasheets::for($pkg);
 @endphp
 {{-- Shared by the public page and the admin draft preview ($admin = staff-only media URLs). --}}
 <article aria-labelledby="pkg-title">
@@ -86,6 +87,30 @@
                                 @endforeach
                             </tbody>
                         </table>
+                    </div>
+                </section>
+            @endif
+
+            @if ($datasheets)
+                <section aria-labelledby="datasheets-title" data-package-datasheets>
+                    <h2 id="datasheets-title" class="mb-1 text-xl font-bold text-steel-950">Datasheets</h2>
+                    <p class="mb-3 text-steel-600">Technical specifications of the main components, from the manufacturers (PDF).</p>
+                    <div class="divide-y divide-steel-200 rounded-[var(--radius-panel)] border border-steel-200">
+                        @foreach ($datasheets as $group)
+                            <div class="px-4 py-3">
+                                <h3 class="text-xs font-semibold tracking-wide text-steel-600 uppercase">{{ $group['label'] }}</h3>
+                                <ul class="mt-1">
+                                    @foreach ($group['products'] as $p)
+                                        <li>
+                                            <a href="{{ $p->datasheet->url(null, $admin) }}" download class="inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
+                                                <x-icon name="file" class="size-5 shrink-0 text-gold-800" />
+                                                <span>{{ trim(($p->brand ? $p->brand.' ' : '').$p->name) }}@if ($p->model) <span class="font-normal text-steel-600">· {{ $p->model }}</span>@endif <span class="font-normal text-steel-600">(PDF{{ $p->datasheet->bytes ? ', '.number_format(max(1, round($p->datasheet->bytes / 1024))).' KB' : '' }})</span></span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endforeach
                     </div>
                 </section>
             @endif
