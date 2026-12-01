@@ -229,10 +229,7 @@ class PageController extends Controller
         $banner = $photos->isNotEmpty() ? $photos->random() : null;
 
         // The banner photo links to the post it comes from.
-        // Views per post (English + Filipino), counted like Admin → Blog → Views; cached for 5 minutes.
-        $views = \Illuminate\Support\Facades\Cache::remember('blog-public-views', 300, fn () => array_map(fn ($v) => (int) $v['views'], \App\Support\Visitors::blogViews()));
-
-        return view('pages.blog', ['posts' => $posts, 'banner' => $banner, 'bannerPost' => $banner ? $posts->firstWhere('id', $banner->blog_post_id) : null, 'views' => $views]);
+        return view('pages.blog', ['posts' => $posts, 'banner' => $banner, 'bannerPost' => $banner ? $posts->firstWhere('id', $banner->blog_post_id) : null]);
     }
 
     public function blogPost(string $slug): View

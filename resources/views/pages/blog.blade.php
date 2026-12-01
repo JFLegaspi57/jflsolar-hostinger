@@ -26,7 +26,7 @@
                                 </div>
                             @endif
                             <div class="flex flex-1 flex-col p-5">
-                                <p class="flex flex-wrap items-center justify-between gap-x-3 text-xs font-semibold tracking-wide text-steel-600 uppercase"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ Blog::date($post) }}</time>@php $n = $views[$post->slug] ?? 0; @endphp<span data-views="{{ $n }}" class="inline-flex items-center gap-1 normal-case" style="letter-spacing: 0"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>{{ number_format($n) }} {{ $n === 1 ? 'view' : 'views' }}</span></p>
+                                <p class="text-xs font-semibold tracking-wide text-steel-600 uppercase"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ Blog::date($post) }}</time></p>
                                 <h2 class="mt-2 text-lg font-bold text-steel-950">
                                     <a href="/blog/{{ $post->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $post->title }}</a>
                                 </h2>
