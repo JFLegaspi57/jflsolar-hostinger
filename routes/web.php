@@ -297,9 +297,14 @@ Route::prefix('admin')->group(function () {
         Route::post('inquiries/{inquiry}', [Admin\InquiryController::class, 'update'])->whereNumber('inquiry');
         Route::post('inquiries/{inquiry}/delete', [Admin\InquiryController::class, 'destroy'])->whereNumber('inquiry');
 
+        Route::get('templates', [Admin\TemplateController::class, 'index']);
+        Route::post('templates', [Admin\TemplateController::class, 'store']);
+        Route::get('templates/{id}/{n}', [Admin\TemplateController::class, 'download'])->where('id', '[0-9a-f-]{36}')->whereNumber('n');
+
         Route::middleware(EnsureStaff::class.':owner')->group(function () {
             Route::post('inventory/connect', [Admin\InventoryController::class, 'connect']);
             Route::post('inventory/disconnect', [Admin\InventoryController::class, 'disconnect']);
+            Route::post('templates/{id}/delete', [Admin\TemplateController::class, 'destroy'])->where('id', '[0-9a-f-]{36}');
             Route::get('staff', [Admin\StaffController::class, 'index']);
             Route::post('staff', [Admin\StaffController::class, 'store']);
             Route::post('staff/{user}/role', [Admin\StaffController::class, 'role'])->whereNumber('user');

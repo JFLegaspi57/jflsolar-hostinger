@@ -19,6 +19,7 @@
         ['/admin/course', 'Online course', false],
         ['/admin/text', 'Page text', false],
         ['/admin/content', 'Site content', false],
+        ['/admin/templates', 'Templates', false],
         ['/admin/settings', 'Contact & settings', false],
         ['/admin/facebook-reviews', 'Facebook reviews', true],
         ['/admin/staff', 'Staff', true],
