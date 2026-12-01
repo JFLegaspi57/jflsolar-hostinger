@@ -15,8 +15,8 @@
 
     <div class="grid gap-6 lg:grid-cols-[1fr_18rem]">
         {{-- The chat window: header with who is answering, the conversation (newest at the bottom), and the reply box. --}}
-        <section id="reply" aria-label="Chat window" class="flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border-2 {{ $live ? 'border-ok-700' : 'border-steel-200' }} bg-white" style="height: min(44rem, calc(100vh - 9rem)); min-height: 26rem" data-chat-window>
-            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 {{ $live ? 'bg-ok-700 text-white' : 'bg-steel-900 text-white' }}">
+        <section id="reply" aria-label="Chat window" class="flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border-2 bg-white" style="height: min(44rem, calc(100vh - 9rem)); min-height: 26rem; border-color: {{ $live ? 'var(--color-ok-700)' : 'var(--color-steel-200)' }}" data-chat-window>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-white" style="background: {{ $live ? 'var(--color-ok-700)' : 'var(--color-steel-900)' }}">
                 <div class="min-w-0">
                     @if ($live)
                         <p class="font-bold"><span aria-hidden="true" style="display:inline-block;width:.6rem;height:.6rem;border-radius:999px;background:#86efac;margin-right:.4rem"></span>Live chat · you are {{ $chat->agent }} from JFL Solar</p>

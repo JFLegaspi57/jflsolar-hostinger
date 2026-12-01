@@ -34,7 +34,7 @@
                 @php $isNew = ChatLog::isNew($c); @endphp
                 <li class="p-4" @if ($isNew) style="background: #fffbeb" @endif>
                     <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <a href="/admin/chats/{{ $c->id }}" class="line-clamp-2 min-w-0 flex-1 text-lg font-bold text-steel-950 underline-offset-2 hover:underline">@if ($isNew)<span class="mr-1 rounded-full bg-gold-500 px-2 text-xs font-bold text-steel-950 align-middle" style="vertical-align: middle">New</span>@endif @if (ChatLog::isLive($c))<span class="mr-1 rounded-full bg-ok-700 px-2 text-xs font-bold text-white" style="vertical-align: middle">Live</span>@endif{{ $first !== '' ? $first : 'Chat' }}</a>
+                        <a href="/admin/chats/{{ $c->id }}" class="line-clamp-2 min-w-0 flex-1 text-lg font-bold text-steel-950 underline-offset-2 hover:underline">@if ($isNew)<span class="mr-1 rounded-full bg-gold-500 px-2 text-xs font-bold text-steel-950 align-middle" style="vertical-align: middle">New</span>@endif @if (ChatLog::isLive($c))<span class="mr-1 rounded-full px-2 text-xs font-bold text-white" style="vertical-align: middle; background: var(--color-ok-700)">Live</span>@endif{{ $first !== '' ? $first : 'Chat' }}</a>
                         <span class="text-sm text-steel-600 tabular">{{ \Illuminate\Support\Carbon::parse($c->last_at)->timezone('Asia/Manila')->format('j M Y, g:i A') }}</span>
                     </div>
                     <p class="mt-1 text-sm text-steel-700">
