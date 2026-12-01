@@ -19,12 +19,15 @@ final class ChatLog
 {
     public const KEEP_DAYS = 90;
 
+    /** A staff member's takeover lapses after this many minutes without a staff reply, and Buckny answers again. */
+    public const LIVE_MINUTES = 15;
+
     private const TABLE = 'chat_conversations';
 
     /** Created on first use (Hostinger does not run migrations). */
     public static function ensureTable(): void
     {
-        if (\Illuminate\Support\Facades\Cache::get('chat-log-table-v2')) {
+        if (\Illuminate\Support\Facades\Cache::get('chat-log-table-v3')) {
             return;
         }
         if (! Schema::hasTable(self::TABLE)) {
@@ -48,7 +51,14 @@ final class ChatLog
             // Chats from before this was added count as read, except the last 24 hours.
             DB::table(self::TABLE)->where('last_at', '<', now()->subDay())->update(['seen_at' => DB::raw('last_at')]);
         }
-        \Illuminate\Support\Facades\Cache::forever('chat-log-table-v2', true);
+        // Live chat: the staff member who took the chat over, and when they last wrote.
+        if (! Schema::hasColumn(self::TABLE, 'agent')) {
+            Schema::table(self::TABLE, function (Blueprint $t) {
+                $t->string('agent', 80)->nullable();
+                $t->timestamp('agent_at')->nullable();
+            });
+        }
+        \Illuminate\Support\Facades\Cache::forever('chat-log-table-v3', true);
     }
 
     /** Chats staff haven't opened yet, or with new messages since they did. */
@@ -98,12 +108,10 @@ final class ChatLog
             $now = now();
             $page = is_string($page) && str_starts_with($page, '/') ? mb_substr($page, 0, 200) : null;
             $row = DB::table(self::TABLE)->where('cid', $cid)->first();
-            // The browser sends only the latest messages of a long chat: keep the earlier ones.
+            // The saved chat is the full record (the browser sends only the latest messages of a long
+            // chat, and live-chat messages with staff are only on the server): add the new question to it.
             if ($row) {
-                $whole = array_merge(self::messages($row), [end($messages)]);
-                if (count($whole) > count($messages) && array_slice($whole, -count($messages)) == $messages) {
-                    $messages = $whole;
-                }
+                $messages = array_merge(self::messages($row), [end($messages)]);
             }
             $messages[] = ['role' => 'assistant', 'content' => $reply];
             $data = [
@@ -127,6 +135,88 @@ final class ChatLog
         } catch (\Throwable $e) {
             Log::warning('Chat log not saved: '.$e->getMessage());
         }
+    }
+
+    /** The saved chat for a browser chat id, if any. */
+    public static function find(string $cid): ?object
+    {
+        try {
+            return self::query()->where('cid', $cid)->first();
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /** True while a staff member has taken the chat over (and wrote in the last LIVE_MINUTES). */
+    public static function isLive(object $row): bool
+    {
+        return ! empty($row->agent) && $row->agent_at && \Illuminate\Support\Carbon::parse($row->agent_at)->gt(now()->subMinutes(self::LIVE_MINUTES));
+    }
+
+    /** First name shown to the visitor, e.g. "JF" for "JF Legaspi". */
+    public static function agentName(string $staffName): string
+    {
+        $first = trim((string) strtok(trim($staffName), ' '));
+
+        return mb_substr($first !== '' ? $first : 'JFL Solar', 0, 40);
+    }
+
+    /** Live chat: the visitor's message while staff are chatting (no Buckny answer). */
+    public static function addVisitorMessage(object $row, string $text): int
+    {
+        return self::add($row, ['role' => 'user', 'content' => $text], true);
+    }
+
+    public static function takeOver(object $row, string $agent): void
+    {
+        self::add($row, ['role' => 'note', 'content' => $agent.' from JFL Solar joined the chat.'], false, ['agent' => $agent, 'agent_at' => now()]);
+    }
+
+    public static function addAgentMessage(object $row, string $agent, string $text): void
+    {
+        self::add($row, ['role' => 'agent', 'name' => $agent, 'content' => $text], false, ['agent' => $agent, 'agent_at' => now()]);
+    }
+
+    /** Hand the chat back to Buckny (by staff, or automatically when the takeover has lapsed). */
+    public static function release(object $row): void
+    {
+        $who = $row->agent ? $row->agent.' left the chat. ' : '';
+        self::add($row, ['role' => 'note', 'content' => $who.'Buckny is back to help you.'], false, ['agent' => null, 'agent_at' => null]);
+    }
+
+    /**
+     * Messages from position $since on, each with its position, for the live chat to pick up.
+     *
+     * @return list<array{i: int, role: string, content: string, name?: string}>
+     */
+    public static function since(object $row, int $since): array
+    {
+        $out = [];
+        foreach (self::messages($row) as $i => $m) {
+            if ($i >= max(0, $since)) {
+                $out[] = ['i' => $i, 'role' => $m['role'], 'content' => (string) $m['content']] + (isset($m['name']) ? ['name' => (string) $m['name']] : []);
+            }
+        }
+
+        return array_slice($out, 0, 100);
+    }
+
+    /** Append one message to the saved chat and return how many messages it now has. */
+    private static function add(object $row, array $message, bool $fromVisitor, array $extra = []): int
+    {
+        $fresh = self::query()->where('id', $row->id)->first() ?? $row;
+        $messages = self::messages($fresh);
+        $messages[] = $message + ['at' => now()->toIso8601String()];
+        $data = $extra + [
+            'messages' => json_encode(array_values($messages), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+            'questions' => count(array_filter($messages, fn ($m) => $m['role'] === 'user')),
+            'updated_at' => now(),
+        ];
+        // Only the visitor's messages make a chat "new" for staff; staff's own replies count as read.
+        $data[$fromVisitor ? 'last_at' : 'seen_at'] = now();
+        self::query()->where('id', $row->id)->update($data);
+
+        return count($messages);
     }
 
     public static function prune(): int

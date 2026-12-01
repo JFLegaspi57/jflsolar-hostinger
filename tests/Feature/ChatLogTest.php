@@ -84,6 +84,60 @@ class ChatLogTest extends TestCase
         $this->assertSame(1, ChatLog::prune());
     }
 
+    public function test_staff_can_take_over_a_chat_and_chat_live(): void
+    {
+        Http::fakeSequence('api.anthropic.com/*')
+            ->push(['content' => [['type' => 'text', 'text' => 'Hello! How can I help?']], 'stop_reason' => 'end_turn'])
+            ->push(['content' => [['type' => 'text', 'text' => 'Buckny again here.']], 'stop_reason' => 'end_turn']);
+        $cid = '5b2a9c1e-1111-4222-8333-944455556666';
+        $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi']]])->assertOk()->assertJson(['count' => 2]);
+        $row = ChatLog::query()->first();
+
+        // Visitors only see the chat as live once staff take it over.
+        $this->getJson('/chat/poll?cid='.$cid.'&since=2')->assertJson(['live' => false, 'count' => 2, 'messages' => []]);
+        $this->postJson('/chat/live', ['cid' => $cid, 'text' => 'Anyone there?'])->assertStatus(409);
+
+        $this->actingAs(User::query()->create(['name' => 'JF Legaspi', 'email' => 'jf@jflsolar.test', 'password' => 'a long test password', 'role' => 'owner', 'active' => true, 'must_change_password' => false]));
+        $this->get('/admin/chats/'.$row->id)->assertSee('Take over this chat');
+        $this->post('/admin/chats/'.$row->id.'/takeover')->assertRedirect('/admin/chats/'.$row->id.'#reply');
+        $this->post('/admin/chats/'.$row->id.'/reply', ['text' => 'Hi, JF here. What system are you planning?'])->assertRedirect();
+        $this->get('/admin/chats/'.$row->id)->assertSee('Hand back to Buckny')->assertSee('JF · JFL Solar');
+        $this->get('/admin/chats')->assertSee('Live');
+
+        // The visitor's chat picks up the note and the reply; their messages go to staff, not to Buckny.
+        $this->getJson('/chat/poll?cid='.$cid.'&since=2')->assertJson(['live' => true, 'agent' => 'JF', 'count' => 4, 'messages' => [
+            ['i' => 2, 'role' => 'note', 'content' => 'JF from JFL Solar joined the chat.'],
+            ['i' => 3, 'role' => 'agent', 'name' => 'JF', 'content' => 'Hi, JF here. What system are you planning?'],
+        ]]);
+        $this->postJson('/chat/live', ['cid' => $cid, 'text' => 'A 10kW hybrid'])->assertOk()->assertJson(['live' => true, 'count' => 5]);
+        $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi'], ['role' => 'assistant', 'content' => 'Hello! How can I help?\n\nHi, JF here.'], ['role' => 'user', 'content' => 'With 2 batteries']]])
+            ->assertOk()->assertJson(['live' => true, 'count' => 6]);
+        Http::assertSentCount(1);
+        $this->getJson('/admin/chats/'.$row->id.'/poll?since=4')->assertJson(['live' => true, 'count' => 6, 'messages' => [['role' => 'user', 'content' => 'A 10kW hybrid'], ['role' => 'user', 'content' => 'With 2 batteries']]]);
+
+        // Handing back: Buckny answers again and the whole conversation stays in one record.
+        $this->post('/admin/chats/'.$row->id.'/release')->assertRedirect();
+        $this->getJson('/chat/poll?cid='.$cid.'&since=6')->assertJson(['live' => false, 'messages' => [['role' => 'note', 'content' => 'JF left the chat. Buckny is back to help you.']]]);
+        $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi'], ['role' => 'assistant', 'content' => 'Hello!'], ['role' => 'user', 'content' => 'Thanks, and the price?']]])
+            ->assertOk()->assertJson(['reply' => 'Buckny again here.', 'count' => 9]);
+        $roles = array_column(ChatLog::messages(ChatLog::query()->first()), 'role');
+        $this->assertSame(['user', 'assistant', 'note', 'agent', 'user', 'user', 'note', 'user', 'assistant'], $roles);
+    }
+
+    public function test_a_takeover_lapses_when_staff_stop_replying(): void
+    {
+        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => 'Buckny here.']], 'stop_reason' => 'end_turn'])]);
+        $cid = '6b2a9c1e-1111-4222-8333-944455556666';
+        $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi']]])->assertOk();
+        $row = ChatLog::query()->first();
+        ChatLog::takeOver($row, 'JF');
+        ChatLog::query()->update(['agent_at' => now()->subMinutes(ChatLog::LIVE_MINUTES + 1)]);
+
+        $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi'], ['role' => 'assistant', 'content' => 'Buckny here.'], ['role' => 'user', 'content' => 'Hello?']]])
+            ->assertOk()->assertJson(['reply' => 'Buckny here.']);
+        $this->assertNull(ChatLog::query()->first()->agent);
+    }
+
     public function test_privacy_policy_and_widget_say_chats_are_kept(): void
     {
         $this->get('/privacy')->assertSee('We keep chat conversations for '.ChatLog::KEEP_DAYS.' days');

@@ -29,6 +29,20 @@ class AppServiceProvider extends ServiceProvider
             RateLimiter::for($name, fn (Request $r) => Limit::perMinute($perMinute)->by($name.'|'.$r->ip()));
         }
 
+        // Live chat (polling for staff replies every few seconds): counted per chat, not per internet
+        // address, since many visitors in the Philippines share one address (mobile data / CGNAT).
+        foreach (['chat-live' => 30, 'chat-poll' => 40] as $name => $perMinute) {
+            RateLimiter::for($name, function (Request $r) use ($name, $perMinute) {
+                $cid = (string) ($r->input('cid') ?? $r->query('cid', ''));
+
+                // Plus a generous cap per address, so made-up chat ids cannot be used to flood the server.
+                return [
+                    Limit::perMinute($perMinute)->by($name.'|'.(preg_match('/^[A-Za-z0-9-]{8,64}$/', $cid) ? $cid : $r->ip())),
+                    Limit::perMinute($perMinute * 20)->by($name.'-ip|'.$r->ip()),
+                ];
+            });
+        }
+
         // Course answer checks: counted per signed-in member, not per internet address. Many students in the
         // Philippines share one address (mobile data / CGNAT), and a per-address limit blocked them.
         RateLimiter::for('course-check', function (Request $r) {

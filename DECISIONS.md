@@ -165,3 +165,18 @@ Owner request: customers can buy priced products online. Choices:
 - Up to 5 files of 10 MB each per template; PDF, HTML, Word, Excel, PowerPoint, PNG, JPG, TXT, CSV.
   Files are always sent as downloads (`application/octet-stream`, `nosniff`, `private, no-store`),
   so an uploaded HTML template is never rendered on the admin site.
+
+## 2026-12-01 — Live chat: staff can take over a Buckny chat
+
+- In Admin → Buckny chats, staff can "Take over this chat" (or simply send a reply). Buckny then
+  stops answering that chat; the visitor's messages are saved for staff and staff replies appear
+  in the visitor's chat window under the staff member's first name ("JF · JFL Solar").
+- Real time without websockets (Hostinger has none): the visitor's chat asks `GET /chat/poll`
+  every 3.5 s while it is open or live (every 21 s in the background during a chat), and the admin
+  chat page asks `GET /admin/chats/{id}/poll` every 3 s. Both forms still post normally without JavaScript.
+- A takeover lapses after `ChatLog::LIVE_MINUTES` (15) minutes without a staff message, or when
+  staff click "Hand back to Buckny"; a note tells the visitor Buckny is back. The whole chat (Buckny,
+  visitor, staff and notes) stays in one record; the saved record is the source of truth.
+- `/chat/live` and `/chat/poll` are rate-limited per chat id plus a generous cap per address
+  (many Filipino visitors share an address). Upgrade: two nullable columns (`agent`, `agent_at`)
+  are added to `chat_conversations` on first use. The privacy policy mentions staff joining chats.
