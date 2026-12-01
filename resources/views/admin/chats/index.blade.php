@@ -44,6 +44,11 @@
                         @if ($c->page) · from <span class="break-words">{{ $c->page }}</span> @endif
                         @if ($c->callback) · <strong class="text-ok-700">Asked for a callback</strong> @endif
                     </p>
+                    <div class="mt-2">
+                        <x-admin.confirm :action="'/admin/chats/'.$c->id.'/delete'" title="Delete this chat permanently?" confirm-label="Delete permanently" label="Delete" :sr-label="'chat: '.\Illuminate\Support\Str::limit($first !== '' ? $first : 'Chat', 60)" :fields="['back' => request()->getRequestUri()]" class="min-h-9 px-3">
+                            <p>“{{ \Illuminate\Support\Str::limit($first !== '' ? $first : 'Chat', 90) }}” — the whole conversation is removed for good. This can’t be undone.</p>
+                        </x-admin.confirm>
+                    </div>
                 </li>
             @endforeach
         </ul>

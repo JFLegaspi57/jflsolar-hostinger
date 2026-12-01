@@ -14,42 +14,40 @@
         :intro="'Started '.$at($chat->created_at).' · last message '.$at($chat->last_at)" />
 
     <div class="grid gap-6 lg:grid-cols-[1fr_18rem]">
-        <div class="space-y-4">
-        <div id="reply" class="rounded-[var(--radius-panel)] border p-4 {{ $live ? 'border-ok-700 bg-ok-50' : 'border-steel-200 bg-white' }}" data-live-box>
-            @if ($live)
-                <p class="font-bold text-steel-950">Live chat: you are answering as {{ $chat->agent }} from JFL Solar. Buckny is paused.</p>
-                <p class="mt-1 text-sm text-steel-700">The visitor sees your replies within a few seconds while their chat is open. If no one replies for {{ \App\Support\ChatLog::LIVE_MINUTES }} minutes, Buckny takes over again.</p>
-            @else
-                <p class="font-bold text-steel-950">Buckny is answering this chat.</p>
-                <p class="mt-1 text-sm text-steel-700">Take it over to chat with the visitor yourself in real time. They see “{{ \App\Support\ChatLog::agentName((string) auth()->user()->name) }} from JFL Solar joined the chat.”</p>
-            @endif
-            <div class="mt-3 flex flex-wrap gap-2">
+        {{-- The chat window: header with who is answering, the conversation (newest at the bottom), and the reply box. --}}
+        <section id="reply" aria-label="Chat window" class="flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border-2 {{ $live ? 'border-ok-700' : 'border-steel-200' }} bg-white" style="height: min(44rem, calc(100vh - 9rem)); min-height: 26rem" data-chat-window>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 {{ $live ? 'bg-ok-700 text-white' : 'bg-steel-900 text-white' }}">
+                <div class="min-w-0">
+                    @if ($live)
+                        <p class="font-bold"><span aria-hidden="true" style="display:inline-block;width:.6rem;height:.6rem;border-radius:999px;background:#86efac;margin-right:.4rem"></span>Live chat · you are {{ $chat->agent }} from JFL Solar</p>
+                        <p class="text-xs" style="opacity:.9">Buckny is paused. If no one replies for {{ \App\Support\ChatLog::LIVE_MINUTES }} minutes, Buckny takes over again.</p>
+                    @else
+                        <p class="font-bold">Buckny is answering this chat</p>
+                        <p class="text-xs" style="opacity:.9">Take it over to chat with the visitor yourself. They see “{{ \App\Support\ChatLog::agentName((string) auth()->user()->name) }} from JFL Solar joined the chat.”</p>
+                    @endif
+                </div>
                 @if ($live)
                     <form method="post" action="/admin/chats/{{ $chat->id }}/release">@csrf<button type="submit" class="{{ \App\Support\Ui::button('secondary', 'sm') }}">Hand back to Buckny</button></form>
                 @else
                     <form method="post" action="/admin/chats/{{ $chat->id }}/takeover">@csrf<button type="submit" class="{{ \App\Support\Ui::button('primary', 'sm') }}">Take over this chat</button></form>
                 @endif
             </div>
-        </div>
-
-        <section aria-label="Conversation" class="space-y-3 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4 sm:p-6" data-chat-log aria-live="polite">
-            @foreach ($messages as $m)
-                @include('admin.chats.message', ['m' => $m, 'md' => $md])
-            @endforeach
-        </section>
-
-        <form method="post" action="/admin/chats/{{ $chat->id }}/reply" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4" data-reply-form>
-            @csrf
-            <label for="chat-reply" class="block font-semibold text-steel-950">Reply to the visitor</label>
-            <p class="text-sm text-steel-700">@unless ($live) Sending a reply takes the chat over. @endunless Enter sends, Shift+Enter makes a new line.</p>
-            <textarea id="chat-reply" name="text" rows="3" maxlength="2000" required class="mt-2 w-full rounded-md border border-steel-500 p-3">{{ old('text') }}</textarea>
-            @error('text')<p class="mt-1 text-sm text-danger-700">{{ $message }}</p>@enderror
-            <div class="mt-2 flex items-center gap-3">
-                <button type="submit" class="{{ \App\Support\Ui::button('primary', 'sm') }}">Send reply</button>
-                <span class="text-sm text-steel-600" data-reply-status role="status"></span>
+            <div class="flex-1 space-y-3 overflow-y-auto bg-steel-50 p-4" style="overscroll-behavior: contain" data-chat-log role="log" aria-live="polite" tabindex="0" aria-label="Conversation">
+                @foreach ($messages as $m)
+                    @include('admin.chats.message', ['m' => $m, 'md' => $md])
+                @endforeach
             </div>
-        </form>
-        </div>
+            <form method="post" action="/admin/chats/{{ $chat->id }}/reply" class="border-t border-steel-200 bg-white p-3" data-reply-form>
+                @csrf
+                <label for="chat-reply" class="sr-only">Reply to the visitor</label>
+                <div class="flex items-end gap-2">
+                    <textarea id="chat-reply" name="text" rows="2" maxlength="2000" required placeholder="{{ $live ? 'Message the visitor…' : 'Type a reply (this takes the chat over)…' }}" class="min-w-0 flex-1 resize-none rounded-md border border-steel-500 p-2.5" style="max-height: 8rem">{{ old('text') }}</textarea>
+                    <button type="submit" class="{{ \App\Support\Ui::button('primary', 'sm') }}">Send</button>
+                </div>
+                @error('text')<p class="mt-1 text-sm text-danger-700">{{ $message }}</p>@enderror
+                <p class="mt-1 text-xs text-steel-600"><span data-reply-status role="status"></span> Enter sends · Shift+Enter for a new line · New messages appear automatically.</p>
+            </form>
+        </section>
 
         <aside class="space-y-4">
             <div class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4">
@@ -76,6 +74,7 @@
             var log = document.querySelector('[data-chat-log]'), form = document.querySelector('[data-reply-form]');
             if (!log || !window.fetch) return;
             var count = {{ count($messages) }}, live = {{ $live ? 'true' : 'false' }}, busy = false;
+            log.scrollTop = log.scrollHeight;
             var label = { user: 'Visitor', assistant: 'Buckny' };
             function add(m) {
                 if (m.role === 'note') { var p = document.createElement('p'); p.className = 'text-center text-sm text-steel-600'; p.textContent = m.content; log.appendChild(p); return; }
@@ -95,7 +94,7 @@
                     .then(function (d) {
                         if (!d) return;
                         d.messages.forEach(function (m) { if (m.i >= count) add(m); });
-                        if (d.messages.length) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                        if (d.messages.length) log.scrollTop = log.scrollHeight;
                         count = d.count;
                         if (d.live !== live) location.reload();
                     })
@@ -105,6 +104,8 @@
             setInterval(function () { if (!document.hidden) poll(); }, 3000);
             if (!form) return;
             var box = form.querySelector('textarea'), status = form.querySelector('[data-reply-status]');
+            if (live || location.hash === '#reply') box.focus({ preventScroll: true });
+            box.addEventListener('input', function () { box.style.height = 'auto'; box.style.height = Math.min(box.scrollHeight, 128) + 'px'; });
             box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
             form.addEventListener('submit', function (e) {
                 e.preventDefault();

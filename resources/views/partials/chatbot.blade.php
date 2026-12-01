@@ -86,7 +86,7 @@
             <textarea id="jfl-chat-input" rows="1" maxlength="1000" placeholder="Type your question…" autocomplete="off"></textarea>
             <button type="submit" class="jc-send">Send</button>
         </form>
-        <p class="jc-foot">Answers are by AI and may be wrong — Sales confirms prices and stock. Chats are saved for 90 days. Don’t share card numbers or passwords. <a href="/privacy#chat">Privacy</a></p>
+        <p class="jc-foot">Answers are by AI and may be wrong — Sales confirms prices and stock. Chats are saved for {{ \App\Support\ChatLog::KEEP_DAYS }} days and remembered on this device. Don’t share card numbers or passwords. <a href="/privacy#chat">Privacy</a></p>
     </section>
     <script>
         (() => {
@@ -100,9 +100,20 @@
             const starters = ['How much is the 6kW Trio Package?', 'Which battery should I choose?', 'How do I order and pick up?', 'Talk to a person', 'Mag-Filipino tayo'];
             // messages: what the visitor sees (user, assistant = Buckny, agent = JFL Solar staff in a live chat, note).
             let messages = [], busy = false, live = false, agent = '', srv = 0;
-            try { const saved = JSON.parse(sessionStorage.getItem(KEY) || '[]'); if (Array.isArray(saved)) messages = saved.filter((m) => m && ['user', 'assistant', 'agent', 'note'].includes(m.role) && typeof m.content === 'string').slice(-60); } catch (e) {}
-            try { const st = JSON.parse(sessionStorage.getItem(KEY + '-live') || '{}'); live = !!st.live; agent = String(st.agent || ''); srv = Number(st.srv) || 0; } catch (e) {}
-            const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(messages.slice(-60))); sessionStorage.setItem(KEY + '-live', JSON.stringify({ live, agent, srv })); } catch (e) {} };
+            // The chat is remembered on this device (localStorage), so a returning visitor sees their earlier chat
+            // and can carry on. It is forgotten after {{ \App\Support\ChatLog::KEEP_DAYS }} days without a message (the
+            // same as the saved copy on our side) or when the visitor taps "Start a new chat".
+            let store = null; try { store = window.localStorage; store.setItem(KEY + '-t', '1'); store.removeItem(KEY + '-t'); } catch (e) { try { store = window.sessionStorage; } catch (e2) { store = null; } }
+            const KEEP_MS = {{ \App\Support\ChatLog::KEEP_DAYS }} * 864e5;
+            const get = (k) => { try { return store ? store.getItem(k) : null; } catch (e) { return null; } };
+            const put = (k, v) => { try { if (store) store.setItem(k, v); } catch (e) {} };
+            const forget = () => { try { [KEY, KEY + '-live', KEY + '-id', KEY + '-at'].forEach((k) => store && store.removeItem(k)); } catch (e) {} };
+            // Chats from before this change were kept per tab (sessionStorage): carry them over once.
+            try { if (store === window.localStorage && !get(KEY) && sessionStorage.getItem(KEY)) { [KEY, KEY + '-live', KEY + '-id'].forEach((k) => { const v = sessionStorage.getItem(k); if (v) put(k, v); }); put(KEY + '-at', String(Date.now())); } } catch (e) {}
+            if (Number(get(KEY + '-at') || 0) && Date.now() - Number(get(KEY + '-at')) > KEEP_MS) forget();
+            try { const saved = JSON.parse(get(KEY) || '[]'); if (Array.isArray(saved)) messages = saved.filter((m) => m && ['user', 'assistant', 'agent', 'note'].includes(m.role) && typeof m.content === 'string').slice(-60); } catch (e) {}
+            try { const st = JSON.parse(get(KEY + '-live') || '{}'); live = !!st.live; agent = String(st.agent || ''); srv = Number(st.srv) || 0; } catch (e) {}
+            const save = () => { put(KEY, JSON.stringify(messages.slice(-60))); put(KEY + '-live', JSON.stringify({ live, agent, srv })); if (messages.length) put(KEY + '-at', String(Date.now())); };
             // What Buckny gets: alternating question/answer turns (staff replies count as answers, notes are left out).
             const history = () => {
                 const out = [];
@@ -117,8 +128,8 @@
                 return h.map((m) => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? 1000 : 4000) }));
             };
             const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
-            let cid = ''; try { cid = sessionStorage.getItem(KEY + '-id') || ''; } catch (e) {}
-            const setId = (id) => { cid = id; try { sessionStorage.setItem(KEY + '-id', id); } catch (e) {} };
+            let cid = get(KEY + '-id') || '';
+            const setId = (id) => { cid = id; put(KEY + '-id', id); };
             if (!/^[A-Za-z0-9-]{8,64}$/.test(cid) || !messages.length) setId(newId());
 
             // Safe rendering: text nodes only; **bold** and [label](/site-path | tel: | https://jflsolar.ph…) links.
@@ -258,7 +269,7 @@
             };
             btn.addEventListener('click', () => open(true));
             root.querySelector('[data-chat-close]').addEventListener('click', () => open(false));
-            root.querySelector('[data-chat-reset]').addEventListener('click', () => { messages = []; srv = 0; setId(newId()); setLive(false); draw(); input.focus(); });
+            root.querySelector('[data-chat-reset]').addEventListener('click', () => { forget(); messages = []; srv = 0; setId(newId()); setLive(false); draw(); input.focus(); });
             panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
             form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; input.style.height = ''; ask(t); });
             input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
