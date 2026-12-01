@@ -9,7 +9,7 @@
     $join = '/contact?from=seminar&seminar='.$s['slug'].'#quote';
 @endphp
 <x-site-layout :title="$s['title'].' – '.$s['kind'].', '.$s['when']" :path="$s['url']" :reviews-above-footer="false"
-    :description="$s['kind'].': '.$s['title'].', '.$s['when'].' in Surigao City. Guest speaker JF Legaspi of JFL Solar. '.$s['who'].'.'">
+    :description="$s['kind'].': '.$s['title'].', '.$s['when'].' in Surigao City. Resource person JF Legaspi of JFL Solar. '.$s['who'].'.'">
     <style>
         .sem-top { padding-top: 2rem !important; }
         .sem-grid { display: grid; gap: 2.5rem; align-items: start; }
@@ -68,7 +68,7 @@
     </x-section>
 
     <x-section tone="muted" labelledby="sem-speakers">
-        <x-section-heading id="sem-speakers" eyebrow="Speakers" title="Learn from the best" />
+        <x-section-heading id="sem-speakers" eyebrow="Resource person &amp; organizer" title="Learn from the best" />
         <div class="mt-10 grid gap-6 md:grid-cols-2">
             @foreach ($s['speakers'] as [$role, $name, $about])
                 <section class="{{ $card }}">

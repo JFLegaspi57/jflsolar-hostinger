@@ -28,8 +28,8 @@ class Seminars
             'poster' => 'seminar-surigao-2026-poster-v2',
             'blog' => '/blog/solar-pv-seminar-surigao-del-norte-rme-2026', // Write-up after the event.
             'speakers' => [
-                ['Guest Speaker', 'JF Legaspi', 'JFL Solar CEO & Founder of Lithium Power Philippines'],
-                ['Lecturer', 'Engr. Joselito S. Baldapan, PEE', 'Founder of Early Sky Builders Inc. and lecturer at the Early Sky Training and Development Center'],
+                ['Resource Person', 'JF Legaspi', 'JFL Solar CEO & Founder of Lithium Power Philippines'],
+                ['Organizer', 'Engr. Joselito S. Baldapan, PEE', 'Founder of Early Sky Builders Inc. and lecturer at the Early Sky Training and Development Center'],
             ],
             'topics' => [
                 ['Introduction to Solar Energy', 'Basics, benefits and current trends'],
