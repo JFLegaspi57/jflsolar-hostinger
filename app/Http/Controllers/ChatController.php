@@ -81,7 +81,7 @@ class ChatController extends Controller
             return response()->json(['live' => false, 'agent' => null, 'count' => 0, 'messages' => []])->header('Cache-Control', 'no-store');
         }
         $live = ChatLog::isLive($row);
-        $messages = array_values(array_filter(ChatLog::since($row, (int) $request->query('since', 0)), fn ($m) => in_array($m['role'], ['agent', 'note'], true)));
+        $messages = array_values(array_filter(ChatLog::since($row, (int) $request->query('since', 0)), fn ($m) => in_array($m['role'], ['agent', 'note'], true) && empty($m['react'])));
 
         return response()->json([
             'live' => $live,
@@ -89,6 +89,23 @@ class ChatController extends Controller
             'count' => count(ChatLog::messages($row)),
             'messages' => $messages,
         ])->header('Cache-Control', 'no-store');
+    }
+
+    /** POST /chat/react — the visitor put a reaction emoji on (or took it off) a Buckny or staff message. */
+    public function react(Request $request): JsonResponse
+    {
+        abort_unless(Chatbot::available(), 404);
+        $row = ChatLog::find(ChatLog::chatId($request->input('cid')));
+        if (! $row) {
+            return response()->json(['error' => 'Chat not found.'], 404);
+        }
+        $emoji = is_string($request->input('emoji')) ? $request->input('emoji') : '';
+        if ($emoji !== '' && ! in_array($emoji, ChatLog::REACTIONS, true)) {
+            return response()->json(['error' => 'Unknown reaction.'], 422);
+        }
+        $text = is_string($request->input('text')) ? $request->input('text') : '';
+
+        return response()->json(['count' => ChatLog::addReaction($row, $emoji, $text)]);
     }
 
     private function toStaff(Request $request, object $row, mixed $text): JsonResponse

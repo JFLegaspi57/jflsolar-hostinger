@@ -22,6 +22,9 @@ final class ChatLog
     /** A staff member's takeover lapses after this many minutes without a staff reply, and Buckny answers again. */
     public const LIVE_MINUTES = 15;
 
+    /** Reactions a visitor can put on a Buckny or staff message (saved as a note staff can see). */
+    public const REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+
     private const TABLE = 'chat_conversations';
 
     /** Created on first use (Hostinger does not run migrations). */
@@ -167,6 +170,16 @@ final class ChatLog
         return self::add($row, ['role' => 'user', 'content' => $text], true);
     }
 
+    /** The visitor reacted to (or took back a reaction on) one of Buckny's or staff's messages. */
+    public static function addReaction(object $row, string $emoji, string $quote): int
+    {
+        $quote = trim((string) preg_replace('/\s+/u', ' ', mb_scrub($quote, 'UTF-8')));
+        $quote = mb_strlen($quote) > 80 ? rtrim(mb_substr($quote, 0, 80)).'…' : $quote;
+        $content = $emoji !== '' ? 'Visitor reacted '.$emoji.' to “'.$quote.'”' : 'Visitor removed their reaction to “'.$quote.'”';
+
+        return self::add($row, ['role' => 'note', 'react' => true, 'content' => $content], true);
+    }
+
     public static function takeOver(object $row, string $agent): void
     {
         self::add($row, ['role' => 'note', 'content' => $agent.' from JFL Solar joined the chat.'], false, ['agent' => $agent, 'agent_at' => now()]);
@@ -194,7 +207,7 @@ final class ChatLog
         $out = [];
         foreach (self::messages($row) as $i => $m) {
             if ($i >= max(0, $since)) {
-                $out[] = ['i' => $i, 'role' => $m['role'], 'content' => (string) $m['content']] + (isset($m['name']) ? ['name' => (string) $m['name']] : []);
+                $out[] = ['i' => $i, 'role' => $m['role'], 'content' => (string) $m['content']] + (isset($m['name']) ? ['name' => (string) $m['name']] : []) + (empty($m['react']) ? [] : ['react' => true]);
             }
         }
 

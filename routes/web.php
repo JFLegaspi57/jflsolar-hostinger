@@ -136,6 +136,7 @@ Route::post('/account/cart', [Shop\CartController::class, 'update']);
 Route::post('/cart', [Shop\CartController::class, 'update']);   // old address
 Route::post('/chat', [\App\Http\Controllers\ChatController::class, 'send'])->middleware('throttle:chat');
 Route::post('/chat/live', [\App\Http\Controllers\ChatController::class, 'live'])->middleware('throttle:chat-live');
+Route::post('/chat/react', [\App\Http\Controllers\ChatController::class, 'react'])->middleware('throttle:chat-live');
 Route::get('/chat/poll', [\App\Http\Controllers\ChatController::class, 'poll'])->middleware('throttle:chat-poll');
 Route::get('/courses/solar-pv-system-design', [\App\Http\Controllers\CourseController::class, 'show']);
 Route::get('/courses/solar-pv-system-design/{slug}', [\App\Http\Controllers\CourseController::class, 'lesson'])->where('slug', '[a-z0-9-]{1,80}');
