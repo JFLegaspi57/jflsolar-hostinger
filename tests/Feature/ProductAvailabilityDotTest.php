@@ -18,12 +18,15 @@ class ProductAvailabilityDotTest extends TestCase
         $this->assertGreaterThan(1, $products->count());
         Product::query()->update(['availability' => 'available']);
         $products->first()->forceFill(['availability' => 'unavailable'])->save();
+        $products->last()->forceFill(['availability' => 'preorder'])->save();
         PublicContent::flush();
 
         $this->get('/products')->assertOk()
             ->assertSee('data-availability-dot="available"', false)
             ->assertSee('data-availability-dot="unavailable"', false)
             ->assertSee('#16a34a', false)
-            ->assertSee('#dc2626', false);
+            ->assertSee('#dc2626', false)
+            ->assertSee('data-availability-dot="preorder"', false)
+            ->assertSee('#ffaf00', false);
     }
 }
