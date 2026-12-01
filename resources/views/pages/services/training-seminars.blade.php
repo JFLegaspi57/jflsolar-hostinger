@@ -43,7 +43,7 @@
                             @endif
                             <p class="text-sm up-label font-extrabold uppercase text-gold-800">{{ $sem['kind'] }} · {{ $sem['when'] }}</p>
                             <h3 class="mt-1 text-2xl font-bold text-steel-950 group-hover:underline">{{ $sem['title'] }}</h3>
-                            <p class="mt-2 text-steel-700">{{ $sem['where'] }}. {{ $sem['who'] }}. With guest speaker JF Legaspi, in partnership with {{ $sem['partner'] }}</p>
+                            <p class="mt-2 text-steel-700">{{ $sem['where'] }}. {{ $sem['who'] }}. With resource person JF Legaspi, in partnership with {{ $sem['partner'] }}</p>
                             <span class="mt-3 inline-block font-semibold text-steel-900 underline">{{ empty($sem['full']) ? 'See details and reserve a slot →' : 'See details →' }}</span>
                         </div>
                     </a>
@@ -72,7 +72,7 @@
                 <div>
                     <p class="text-sm lt-label font-extrabold uppercase text-gold-800">{{ $latest['kind'] }} · {{ $latest['when'] }}</p>
                     <h3 class="mt-1 text-2xl font-bold text-steel-950">{{ $latest['title'] }}</h3>
-                    <p class="mt-2 text-steel-700">{{ $latest['where'] }}. With guest speaker JF Legaspi, in partnership with {{ $latest['partner'] }}.</p>
+                    <p class="mt-2 text-steel-700">{{ $latest['where'] }}. With resource person JF Legaspi, in partnership with {{ $latest['partner'] }}.</p>
                     <div class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
                         @if (! empty($latest['blog']))
                             <a href="{{ $latest['blog'] }}" class="inline-flex min-h-11 items-center font-semibold text-steel-900 underline">Read about it on our blog →</a>
