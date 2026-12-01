@@ -155,3 +155,13 @@ Owner request: customers can buy priced products online. Choices:
   PV Calculator, with the free technical support line: on the thank-you message straight away,
   and by email (SmallSystemReply) when the customer gave an email and MAIL_* is set up. The
   ₱5,000 – ₱10,000 range straddles 6 kW, so it gets the normal reply (owner's choice).
+
+## 2026-12-01 — Admin → Templates (staff document templates)
+
+- Staff keep company document templates (quotations, statements of account, …) under
+  Admin → Templates for reference. Any staff member can upload and download; only owners delete.
+- Stored as plain files outside the web root (`storage/app/templates/<uuid>/` with a `meta.json`),
+  not in a database table, so the feature needs no upgrade SQL.
+- Up to 5 files of 10 MB each per template; PDF, HTML, Word, Excel, PowerPoint, PNG, JPG, TXT, CSV.
+  Files are always sent as downloads (`application/octet-stream`, `nosniff`, `private, no-store`),
+  so an uploaded HTML template is never rendered on the admin site.
