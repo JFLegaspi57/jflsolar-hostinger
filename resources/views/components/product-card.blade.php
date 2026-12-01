@@ -23,8 +23,8 @@
         <p class="mt-0.5 min-h-[1lh] truncate font-mono text-xs text-steel-600">{{ $product->model ?? '' }}</p>
         <div class="mt-3 flex flex-1 flex-wrap items-end justify-between gap-2">
             <p class="font-semibold {{ $price['hasAmount'] ? 'text-steel-950 tabular' : 'text-steel-700' }} text-sm">{{ $price['hasAmount'] ? $price['headline'] : 'Request price' }}</p>
-            {{-- A small coloured dot before the availability: green = available to order, red = currently unavailable. --}}
-            <p class="inline-flex items-center gap-1.5 text-xs text-steel-600">@if (in_array($product->availability, ['available', 'unavailable'], true))<span aria-hidden="true" data-availability-dot="{{ $product->availability }}" style="display: inline-block; width: .5rem; height: .5rem; border-radius: 999px; flex: none; background: {{ $product->availability === 'available' ? '#16a34a' : '#dc2626' }}"></span>@endif{{ Labels::AVAILABILITY[$product->availability] }}</p>
+            {{-- A small coloured dot before the availability: green = available to order, yellow (the logo's) = available on pre-order, red = currently unavailable. --}}
+            <p class="inline-flex items-center gap-1.5 text-xs text-steel-600">@if (in_array($product->availability, ['available', 'preorder', 'unavailable'], true))<span aria-hidden="true" data-availability-dot="{{ $product->availability }}" style="display: inline-block; width: .5rem; height: .5rem; border-radius: 999px; flex: none; background: {{ ['available' => '#16a34a', 'preorder' => '#ffaf00', 'unavailable' => '#dc2626'][$product->availability] }}"></span>@endif{{ Labels::AVAILABILITY[$product->availability] }}</p>
         </div>
         @if ($product->is_sample && ! Site::isProduction())
             <div class="mt-2"><x-sample-badge label="Sample listing" /></div>
