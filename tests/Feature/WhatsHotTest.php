@@ -12,10 +12,10 @@ class WhatsHotTest extends TestCase
     public function test_home_shows_whats_hot_just_before_the_customer_reviews(): void
     {
         $this->seed();
-        $html = $this->get('/')->assertOk()->assertSee("What's Hot", false)->assertSee('whats-hot-perfect-pair-web-1600.jpg', false)->getContent();
+        $html = $this->get('/')->assertOk()->assertSee("What's Hot", false)->assertSee('whats-hot-perfect-pair-web2-1600.jpg', false)->getContent();
         $hot = strpos($html, 'data-whats-hot');
         $this->assertNotFalse($hot);
-        foreach (['/images/whats-hot-perfect-pair-web-960.webp', '/images/whats-hot-perfect-pair-web-1600.webp', '/images/whats-hot-perfect-pair-web-960.jpg', '/images/whats-hot-perfect-pair-web-1600.jpg'] as $f) {
+        foreach (['/images/whats-hot-perfect-pair-web2-960.webp', '/images/whats-hot-perfect-pair-web2-1600.webp', '/images/whats-hot-perfect-pair-web2-960.jpg', '/images/whats-hot-perfect-pair-web2-1600.jpg'] as $f) {
             $this->assertFileExists(public_path(ltrim($f, '/')));
         }
         $reviews = strpos($html, 'aria-labelledby="reviews-title"', $hot);
