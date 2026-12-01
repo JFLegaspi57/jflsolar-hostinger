@@ -91,8 +91,8 @@
             </div>
             <a href="/packages?type=materials" class="block overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
                 <picture>
-                    <source type="image/webp" srcset="/images/whats-hot-perfect-pair-web-960.webp 960w, /images/whats-hot-perfect-pair-web-1600.webp 1600w" sizes="(min-width: 768px) 46rem, 100vw">
-                    <img src="/images/whats-hot-perfect-pair-web-1600.jpg" srcset="/images/whats-hot-perfect-pair-web-960.jpg 960w, /images/whats-hot-perfect-pair-web-1600.jpg 1600w" sizes="(min-width: 768px) 46rem, 100vw" width="1600" height="1000" loading="lazy" decoding="async" class="h-auto w-full" alt="Perfect Pair! Duo Package Combo: GoodWe ES-C10 hybrid inverter plus GoodWe Lynx A G4 16kWh LiFePO4 battery, with a 10-year replacement warranty on both when installed together. Pickup prices: 6kW Duo ₱162,000, 8kW Duo ₱177,000, 10kW Duo ₱188,000 (inverter + battery). Order online at www.jflsolar.ph or call Sales 0969 471 2098.">
+                    <source type="image/webp" srcset="/images/whats-hot-perfect-pair-web2-960.webp 960w, /images/whats-hot-perfect-pair-web2-1600.webp 1600w" sizes="(min-width: 768px) 46rem, 100vw">
+                    <img src="/images/whats-hot-perfect-pair-web2-1600.jpg" srcset="/images/whats-hot-perfect-pair-web2-960.jpg 960w, /images/whats-hot-perfect-pair-web2-1600.jpg 1600w" sizes="(min-width: 768px) 46rem, 100vw" width="1600" height="1000" loading="lazy" decoding="async" class="h-auto w-full" alt="Perfect Pair! Duo Package Combo: GoodWe ES-C10 hybrid inverter plus GoodWe Lynx A G4 16kWh LiFePO4 battery, with a 10-year replacement warranty on both when installed together. Pickup prices: 6kW Duo ₱162,000, 8kW Duo ₱177,000, 10kW Duo ₱188,000 (inverter + battery). Order online at www.jflsolar.ph or call Sales 0969 471 2098.">
                 </picture>
             </a>
         </x-container>
