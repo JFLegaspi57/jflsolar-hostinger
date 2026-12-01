@@ -162,4 +162,25 @@ class ChatLogTest extends TestCase
         $this->post('/admin/chats/'.$other->id.'/delete', ['back' => 'https://evil.example/'])->assertRedirect('/admin/chats');
         $this->assertSame(0, ChatLog::query()->count());
     }
+
+    public function test_visitors_can_react_and_staff_see_it_but_the_visitor_poll_does_not(): void
+    {
+        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => 'Hello! How can I help?']], 'stop_reason' => 'end_turn'])]);
+        $cid = '7c2a9c1e-1111-4222-8333-944455550000';
+        $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi']]])->assertOk()->assertJson(['count' => 2]);
+
+        $this->postJson('/chat/react', ['cid' => $cid, 'emoji' => '👍', 'text' => 'Hello! How can I help?'])->assertOk()->assertJson(['count' => 3]);
+        $this->postJson('/chat/react', ['cid' => $cid, 'emoji' => '💩', 'text' => 'x'])->assertStatus(422);
+        $this->postJson('/chat/react', ['cid' => 'nochat-0000-1111', 'emoji' => '👍', 'text' => 'x'])->assertStatus(404);
+        $this->postJson('/chat/react', ['cid' => $cid, 'emoji' => '', 'text' => 'Hello! How can I help?'])->assertOk()->assertJson(['count' => 4]);
+
+        $row = ChatLog::query()->first();
+        $notes = array_column(array_slice(ChatLog::messages($row), 2), 'content');
+        $this->assertSame(['Visitor reacted 👍 to “Hello! How can I help?”', 'Visitor removed their reaction to “Hello! How can I help?”'], $notes);
+        // The visitor's own reactions are not sent back to them as notes.
+        $this->getJson('/chat/poll?cid='.$cid.'&since=2')->assertJson(['count' => 4, 'messages' => []]);
+
+        $this->actingAs(User::query()->create(['name' => 'JF Legaspi', 'email' => 'jf2@jflsolar.test', 'password' => 'a long test password', 'role' => 'owner', 'active' => true, 'must_change_password' => false]));
+        $this->get('/admin/chats/'.$row->id)->assertSee('Visitor reacted 👍 to “Hello! How can I help?”');
+    }
 }

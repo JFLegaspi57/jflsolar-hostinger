@@ -63,6 +63,27 @@
             #jfl-chat-btn .jc-label { display: none; } #jfl-chat-btn { padding: 0; width: 3.25rem; justify-content: center; }
             #jfl-chat-panel { right: 0; bottom: 0; width: 100vw; max-width: 100vw; height: 88vh; height: 88dvh; border-radius: 1rem 1rem 0 0; }
         }
+        /* Reactions on Buckny's and staff's messages, and the emoji picker. */
+        .jc-msg { position: relative; }
+        .jc-msg.has-rx { margin-bottom: .55rem; }
+        .jc-rx { position: absolute; left: .5rem; bottom: -.95rem; display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .3rem; border-radius: 999px; border: 1px solid var(--color-steel-200); background: #fff; color: var(--color-steel-600); font-size: 1rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .12s ease; box-shadow: 0 1px 3px rgb(15 23 42 / .12); white-space: nowrap; }
+        .jc-rx svg { width: 1.05rem; height: 1.05rem; }
+        .jc-msg:hover .jc-rx, .jc-msg:focus-within .jc-rx, .jc-rx.is-set, .jc-rx[aria-expanded="true"] { opacity: 1; }
+        .jc-rx.is-set { font-size: 1.05rem; border-color: var(--color-gold-500); }
+        @media (hover: none) { .jc-rx { opacity: .8; } }
+        .jc-rbar { position: absolute; left: .2rem; top: calc(100% + 1.05rem); z-index: 3; display: flex; gap: .1rem; padding: .25rem; border-radius: 999px; background: #fff; box-shadow: 0 6px 20px rgb(15 23 42 / .2), 0 0 0 1px rgb(15 23 42 / .08); white-space: nowrap; }
+        .jc-rbar button { width: 2.4rem; height: 2.4rem; border: 0; border-radius: 999px; background: transparent; font-size: 1.35rem; line-height: 1; cursor: pointer; transition: transform .1s ease; }
+        .jc-rbar button:hover, .jc-rbar button:focus-visible { background: var(--color-steel-100); transform: scale(1.15); }
+        .jc-rbar button[aria-pressed="true"] { background: var(--color-gold-100); }
+        .jc-form { position: relative; }
+        .jc-emo { flex: none; width: 2.75rem; height: 2.75rem; border: 0; border-radius: .6rem; background: transparent; color: var(--color-steel-600); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .jc-emo:hover, .jc-emo[aria-expanded="true"] { background: var(--color-steel-100); color: var(--color-steel-900); }
+        .jc-emo svg { width: 1.5rem; height: 1.5rem; }
+        .jc-emopanel { position: absolute; left: .5rem; right: .5rem; bottom: calc(100% + .35rem); z-index: 4; display: grid; grid-template-columns: repeat(8, 1fr); gap: .1rem; max-height: 12.5rem; overflow-y: auto; padding: .4rem; border-radius: .8rem; background: #fff; box-shadow: 0 10px 30px rgb(15 23 42 / .22), 0 0 0 1px rgb(15 23 42 / .08); }
+        .jc-emopanel[hidden] { display: none; }
+        .jc-emopanel button { height: 2.5rem; border: 0; border-radius: .5rem; background: transparent; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+        .jc-emopanel button:hover, .jc-emopanel button:focus-visible { background: var(--color-steel-100); }
+        .jc-emopanel p { grid-column: 1 / -1; margin: .1rem .2rem .2rem; font-size: .72rem; color: var(--color-steel-600); }
         @media print { #jfl-chat { display: none !important; } }
     </style>
     <button type="button" id="jfl-chat-btn" aria-expanded="false" aria-controls="jfl-chat-panel">
@@ -82,6 +103,8 @@
         </div>
         <div class="jc-log" data-chat-log role="log" aria-live="polite"></div>
         <form class="jc-form" data-chat-form>
+            <div class="jc-emopanel" id="jfl-chat-emo" data-chat-emopanel role="group" aria-label="Emojis" hidden></div>
+            <button type="button" class="jc-emo" data-chat-emo aria-expanded="false" aria-controls="jfl-chat-emo" title="Emojis"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg><span class="sr-only">Add an emoji</span></button>
             <label for="jfl-chat-input" class="sr-only">Your message</label>
             <textarea id="jfl-chat-input" rows="1" maxlength="1000" placeholder="Type your question…" autocomplete="off"></textarea>
             <button type="submit" class="jc-send">Send</button>
@@ -97,6 +120,12 @@
             const form = root.querySelector('[data-chat-form]'), input = root.querySelector('#jfl-chat-input'), send = root.querySelector('.jc-send');
             const KEY = 'jfl-chat-v1';
             const greeting = 'Hello, I’m Buckny, the JFL Solar assistant. How may I help you today? Ask me about our solar panels, inverters, batteries, packages, prices, delivery and payment. Puwede rin tayong mag-usap sa Filipino! 😊';
+            const REACTIONS = @json(\App\Support\ChatLog::REACTIONS);
+            const EMOJIS = ['😊', '😀', '😂', '🤣', '😍', '🥰', '😉', '😎', '🤔', '😅', '🙂', '😢', '😭', '😮', '😡', '😴', '🙏', '👍', '👎', '👌', '👏', '🙌', '💪', '🤝', '❤️', '💯', '🔥', '🎉', '✅', '❌', '⭐', '👋', '☀️', '⚡', '🔋', '💡', '🏠', '🔌', '📦', '🚚', '💰', '📞'];
+            // Typed emoticons become emoji when the message is sent: ":)" → 🙂, "<3" → ❤️ and so on.
+            const EMOTICONS = { ':)': '🙂', ':-)': '🙂', ':]': '🙂', '=)': '🙂', ':D': '😄', ':-D': '😄', '=D': '😄', ';)': '😉', ';-)': '😉', ':(': '🙁', ':-(': '🙁', ":'(": '😢', ':P': '😛', ':p': '😛', ':-P': '😛', ':-p': '😛', ':O': '😮', ':o': '😮', ':-O': '😮', '<3': '❤️', '</3': '💔', 'XD': '😆', 'xD': '😆', ':*': '😘', ':-*': '😘', '(y)': '👍', '(Y)': '👍', '^_^': '😊', '^^': '😊', ':/': '😕', ':-/': '😕', ':|': '😐', 'B)': '😎', 'B-)': '😎', 'T_T': '😭', ';(': '😢' };
+            const emoRe = new RegExp('(^|\\s)(' + Object.keys(EMOTICONS).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join('|') + ')(?=$|\\s|[.,!?])', 'g');
+            const emoticons = (t) => t.replace(emoRe, (all, pre, k) => pre + EMOTICONS[k]);
             const starters = ['How much is the 6kW Trio Package?', 'Which battery should I choose?', 'How do I order and pick up?', 'Talk to a person', 'Mag-Filipino tayo'];
             // messages: what the visitor sees (user, assistant = Buckny, agent = JFL Solar staff in a live chat, note).
             let messages = [], busy = false, live = false, agent = '', srv = 0;
@@ -149,16 +178,42 @@
                 }
                 el.append(document.createTextNode(text.slice(last)));
             };
-            const bubble = (role, text, name) => {
+            const SMILE_PLUS = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.2A8.5 8.5 0 1 1 12.8 3.5"/><path d="M8.5 14s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/><path d="M19 2.5v5M16.5 5h5"/></svg>';
+            let openBar = null;
+            const closeBar = (focusBtn) => { if (!openBar) return; const b = openBar; openBar = null; b.bar.remove(); b.btn.setAttribute('aria-expanded', 'false'); if (focusBtn) b.btn.focus(); };
+            // A reaction button on each of Buckny's and staff's messages: tap it, pick an emoji; tap the same emoji again to remove it.
+            const reactable = (d, m) => {
+                d.classList.add('has-rx');
+                const b = document.createElement('button'); b.type = 'button'; b.className = 'jc-rx'; b.setAttribute('aria-expanded', 'false');
+                const paint = () => { if (m.r) { b.textContent = m.r; b.classList.add('is-set'); b.setAttribute('aria-label', 'Your reaction ' + m.r + '. Change reaction'); } else { b.innerHTML = SMILE_PLUS; b.classList.remove('is-set'); b.setAttribute('aria-label', 'React to this message'); } b.title = b.getAttribute('aria-label'); };
+                paint();
+                const pick = (e) => {
+                    m.r = m.r === e ? '' : e; if (!m.r) delete m.r; save(); paint(); closeBar(true);
+                    fetch('/chat/react', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': root.dataset.csrf }, body: JSON.stringify({ cid, emoji: m.r || '', text: m.content.slice(0, 120) }) }).catch(() => {});
+                };
+                b.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    if (openBar && openBar.btn === b) { closeBar(true); return; }
+                    closeBar(false);
+                    const bar = document.createElement('div'); bar.className = 'jc-rbar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Reactions');
+                    REACTIONS.forEach((e) => { const o = document.createElement('button'); o.type = 'button'; o.textContent = e; o.setAttribute('aria-pressed', String(m.r === e)); o.setAttribute('aria-label', 'React ' + e); o.addEventListener('click', (x) => { x.stopPropagation(); pick(e); }); bar.append(o); });
+                    d.append(bar); openBar = { bar, btn: b }; b.setAttribute('aria-expanded', 'true');
+                    bar.scrollIntoView({ block: 'nearest' }); bar.querySelector('button').focus();
+                });
+                d.append(b);
+            };
+            const bubble = (role, text, name, m) => {
                 const d = document.createElement('div'); d.className = 'jc-msg ' + (role === 'user' ? 'jc-me' : 'jc-bot' + (role === 'agent' ? ' jc-agent' : ''));
                 if (role === 'agent') { const w = document.createElement('span'); w.className = 'jc-who'; w.textContent = (name || 'JFL Solar') + ' · JFL Solar'; d.append(w); }
-                render(d, text); log.append(d); log.scrollTop = log.scrollHeight; return d;
+                render(d, text);
+                if (m && role !== 'user') reactable(d, m);
+                log.append(d); log.scrollTop = log.scrollHeight; return d;
             };
             // Scroll so the visitor's question sits at the top, with the start of Buckny's reply below it.
             const showFrom = (el) => { if (el) log.scrollTop += el.getBoundingClientRect().top - log.getBoundingClientRect().top - 8; };
             const note = (text) => { const p = document.createElement('p'); p.className = 'jc-note'; p.textContent = text; log.append(p); log.scrollTop = log.scrollHeight; };
             const draw = () => {
-                log.textContent = '';
+                openBar = null; log.textContent = '';
                 bubble('assistant', greeting);
                 if (!messages.length) {
                     const chips = document.createElement('div'); chips.className = 'jc-chips';
@@ -166,7 +221,7 @@
                     log.append(chips);
                 }
                 let lastQ = null;
-                messages.forEach((m) => { if (m.role === 'note') { note(m.content); return; } const d = bubble(m.role, m.content, m.name); if (m.role === 'user') lastQ = d; });
+                messages.forEach((m) => { if (m.role === 'note') { note(m.content); return; } const d = bubble(m.role, m.content, m.name, m); if (m.role === 'user') lastQ = d; });
                 showFrom(lastQ);
             };
             // Buckny says hello (speech bubble + talking face) when the chat opens or his face is clicked.
@@ -219,7 +274,7 @@
                         if (messages.some((x) => x.i === m.i)) return;
                         const item = { role: m.role, content: m.content, i: m.i }; if (m.name) item.name = m.name;
                         messages.push(item); fresh = true;
-                        if (!panel.hidden) { if (m.role === 'note') note(m.content); else bubble(m.role, m.content, m.name); }
+                        if (!panel.hidden) { if (m.role === 'note') note(m.content); else bubble(m.role, m.content, m.name, item); }
                     });
                     srv = Math.max(srv, Number(d.count) || 0);
                     if (!!d.live !== live || (d.live && d.agent && d.agent !== agent)) setLive(d.live, d.agent); else save();
@@ -231,7 +286,7 @@
             let tick = 0;
             setInterval(() => { tick++; if (!document.hidden && !busy && (!panel.hidden || live || (messages.length && tick % 6 === 0))) poll(); }, 3500);
             const ask = async (text) => {
-                text = text.trim();
+                text = emoticons(text.trim());
                 if (!text || busy) return;
                 busy = true; send.disabled = true; panel.classList.add('is-thinking');
                 root.querySelector('.jc-chips')?.remove();
@@ -259,8 +314,8 @@
                     if (r.ok && data.live) { srv = Math.max(srv, Number(data.count) || 0); setLive(true, data.agent); return; }
                     if (!r.ok || !data.reply) { messages.pop(); save(); note(data.error || 'Sorry, something went wrong. Please try again, or call {{ $chatPhone }}.'); return; }
                     srv = Math.max(srv, Number(data.count) || 0);
-                    messages.push({ role: 'assistant', content: data.reply }); save();
-                    bubble('assistant', data.reply);
+                    const answer = { role: 'assistant', content: data.reply }; messages.push(answer); save();
+                    bubble('assistant', data.reply, '', answer);
                     showFrom(question);
                 } catch (e) {
                     typing.remove(); messages.pop(); save();
@@ -270,8 +325,24 @@
             btn.addEventListener('click', () => open(true));
             root.querySelector('[data-chat-close]').addEventListener('click', () => open(false));
             root.querySelector('[data-chat-reset]').addEventListener('click', () => { forget(); messages = []; srv = 0; setId(newId()); setLive(false); draw(); input.focus(); });
-            panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
-            form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; input.style.height = ''; ask(t); });
+            // Emoji picker: tap an emoji to put it in the message where the cursor is.
+            const emoBtn = root.querySelector('[data-chat-emo]'), emoPanel = root.querySelector('[data-chat-emopanel]');
+            EMOJIS.forEach((e) => { const o = document.createElement('button'); o.type = 'button'; o.textContent = e; o.setAttribute('aria-label', e); o.addEventListener('click', () => {
+                const a = input.selectionStart ?? input.value.length, z = input.selectionEnd ?? a;
+                input.setRangeText(e, a, z, 'end'); input.dispatchEvent(new Event('input')); input.focus();
+            }); emoPanel.append(o); });
+            const tip = document.createElement('p'); tip.textContent = 'Tip: typed smileys like :) ;) :D <3 turn into emoji when you send.'; emoPanel.append(tip);
+            const showEmo = (yes) => { emoPanel.hidden = !yes; emoBtn.setAttribute('aria-expanded', String(yes)); if (yes) closeBar(false); };
+            emoBtn.addEventListener('click', (e) => { e.stopPropagation(); showEmo(emoPanel.hidden); if (!emoPanel.hidden) emoPanel.querySelector('button').focus(); });
+            emoPanel.addEventListener('click', (e) => e.stopPropagation());
+            panel.addEventListener('click', () => { closeBar(false); showEmo(false); });
+            panel.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                if (openBar) { e.stopPropagation(); closeBar(true); return; }
+                if (!emoPanel.hidden) { e.stopPropagation(); showEmo(false); emoBtn.focus(); return; }
+                open(false);
+            });
+            form.addEventListener('submit', (e) => { e.preventDefault(); showEmo(false); const t = input.value; input.value = ''; input.style.height = ''; ask(t); });
             input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
             input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 112) + 'px'; });
         })();
