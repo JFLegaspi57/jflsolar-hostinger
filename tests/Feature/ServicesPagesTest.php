@@ -46,6 +46,8 @@ class ServicesPagesTest extends TestCase
             ->assertSee('Engr. Joselito S. Baldapan, PEE')->assertSee('Resource Person')->assertSee('Organizer')->assertDontSee('Guest Speaker')->assertSee('sem-full', false)->assertSee('Fully booked!')->assertDontSee('Reserve a Slot')->assertSee('seminar-surigao-2026-poster-v2-640.jpg', false)
             ->assertSee('aria-current="page"', false)->assertDontSee('This seminar has ended');
         $this->get('/contact?from=seminar&seminar=solar-pv-installation-seminar-surigao-2026')->assertOk()->assertSee('I would like to join the 2-Day Seminar', false);
+        $this->get('/contact?type=training')->assertOk()->assertSee('Solar PV training or seminar')->assertSee('<option value="training" selected>', false);
+        $this->get('/services/training-seminars')->assertSee('href="/contact?type=training#quote"', false)->assertSee('pro bono');
         $this->get('/sitemap.xml')->assertSee($url);
         $this->get('/services/training-seminars/nope')->assertNotFound();
 

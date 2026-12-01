@@ -37,8 +37,13 @@ class ContactController extends Controller
         }
         // From a seminar page ("Reserve a Slot"): start the message for them.
         if (! $pkg && ! $product && $request->query('from') === 'seminar' && ($sem = \App\Support\Seminars::find($pick('seminar')))) {
-            $values['inquiry_type'] = 'other';
+            $values['inquiry_type'] = 'training';
             $values['message'] = "I would like to join the {$sem['kind']} \"{$sem['title']}\" on {$sem['when']} in {$sem['where']}.\n\nNumber of participants: ";
+        }
+
+        // A link can pick the topic, e.g. /contact?type=training#quote from the Training & Seminars page.
+        if ($values['inquiry_type'] === '' && array_key_exists($pick('type'), \App\Support\Labels::INQUIRY_TYPES)) {
+            $values['inquiry_type'] = $pick('type');
         }
 
         // Coming from the solar calculator: re-run it from the same query and pre-fill the message.

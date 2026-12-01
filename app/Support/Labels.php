@@ -60,6 +60,7 @@ final class Labels
         'equipment' => 'Equipment or product quotation',
         'package' => 'Package inquiry',
         'support' => 'After-sales or technical support',
+        'training' => 'Solar PV training or seminar',
         'other' => 'Something else',
     ];
 
