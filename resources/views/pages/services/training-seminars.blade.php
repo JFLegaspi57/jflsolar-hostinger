@@ -52,6 +52,38 @@
         </x-section>
     @endif
 
+    @if ($latest = \App\Support\Seminars::latest())
+        <style>
+            .lt-sem { padding-bottom: 1rem !important; }
+            .lt-card { display: grid; gap: 1.5rem; align-items: center; }
+            @media (min-width: 40rem) { .lt-card { grid-template-columns: 10rem minmax(0, 1fr); } }
+            .lt-poster { border-radius: .5rem; }
+            .lt-label { letter-spacing: .12em; }
+        </style>
+        <x-section labelledby="latest-title" class="lt-sem" data-latest-seminar>
+            <x-section-heading id="latest-title" eyebrow="Latest" title="Latest Seminar" />
+            <div class="lt-card mt-8 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4 shadow-sm sm:p-6">
+                <a href="{{ $latest['blog'] ?? $latest['url'] }}" aria-hidden="true" tabindex="-1">
+                    <picture>
+                        <source type="image/webp" srcset="/images/{{ $latest['poster'] }}-640.webp">
+                        <img src="/images/{{ $latest['poster'] }}-640.jpg" alt="" width="640" height="800" loading="lazy" decoding="async" class="lt-poster mx-auto w-40 border border-steel-200">
+                    </picture>
+                </a>
+                <div>
+                    <p class="text-sm lt-label font-extrabold uppercase text-gold-800">{{ $latest['kind'] }} · {{ $latest['when'] }}</p>
+                    <h3 class="mt-1 text-2xl font-bold text-steel-950">{{ $latest['title'] }}</h3>
+                    <p class="mt-2 text-steel-700">{{ $latest['where'] }}. With guest speaker JF Legaspi, in partnership with {{ $latest['partner'] }}.</p>
+                    <div class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+                        @if (! empty($latest['blog']))
+                            <a href="{{ $latest['blog'] }}" class="inline-flex min-h-11 items-center font-semibold text-steel-900 underline">Read about it on our blog →</a>
+                        @endif
+                        <a href="{{ $latest['url'] }}" class="inline-flex min-h-11 items-center font-semibold text-steel-900 underline">Seminar details →</a>
+                    </div>
+                </div>
+            </div>
+        </x-section>
+    @endif
+
     <x-section labelledby="trainer-title">
         <x-section-heading id="trainer-title" eyebrow="Your trainer" title="JF Legaspi" />
         {{-- Text with JF's YouTube Short beside it (stacked on phones). From tablet width the video is exactly as tall as the text (9:16, width follows). --}}

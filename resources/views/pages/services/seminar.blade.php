@@ -37,7 +37,7 @@
                 <h1 id="sem-title" class="mt-4 text-4xl font-extrabold leading-tight text-steel-950 sm:text-5xl">{{ $s['title'] }}</h1>
                 <p class="sem-tagline mt-3 text-xl text-steel-700">“{{ $s['tagline'] }}”</p>
                 @if ($over)
-                    <p class="mt-6 rounded-[var(--radius-panel)] border border-steel-300 bg-steel-50 p-4 font-semibold text-steel-800">This seminar has ended. See our <a href="{{ Seminars::BASE }}" class="underline">Training &amp; Seminars</a> page for upcoming ones.</p>
+                    <p class="mt-6 rounded-[var(--radius-panel)] border border-steel-300 bg-steel-50 p-4 font-semibold text-steel-800">This seminar has ended.@if (! empty($s['blog'])) <a href="{{ $s['blog'] }}" class="underline">Read about it on our blog</a>.@endif See our <a href="{{ Seminars::BASE }}" class="underline">Training &amp; Seminars</a> page for upcoming ones.</p>
                 @endif
                 <dl class="mt-8 grid gap-5 sm:grid-cols-3">
                     @foreach (['When' => $s['when'], 'Where' => $s['where'], 'Who' => $s['who']] as $label => $val)

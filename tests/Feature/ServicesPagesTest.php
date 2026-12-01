@@ -41,7 +41,7 @@ class ServicesPagesTest extends TestCase
     {
         $this->travelTo(\Carbon\CarbonImmutable::parse('2026-11-23 10:00', 'Asia/Manila'));
         $url = '/services/training-seminars/solar-pv-installation-seminar-surigao-2026';
-        $this->get('/services/training-seminars')->assertOk()->assertSee('Upcoming seminar')->assertSee('Fully booked!')->assertSee('href="'.$url.'"', false);
+        $this->get('/services/training-seminars')->assertOk()->assertSee('Upcoming seminar')->assertSee('Fully booked!')->assertSee('href="'.$url.'"', false)->assertDontSee('Latest Seminar');
         $this->get($url)->assertOk()->assertSee('Solar Photovoltaic Installation')->assertSee('November 28–29, 2026')
             ->assertSee('Engr. Joselito S. Baldapan, PEE')->assertSee('sem-full', false)->assertSee('Fully booked!')->assertDontSee('Reserve a Slot')->assertSee('seminar-surigao-2026-poster-v2-640.jpg', false)
             ->assertSee('aria-current="page"', false)->assertDontSee('This seminar has ended');
@@ -50,7 +50,8 @@ class ServicesPagesTest extends TestCase
         $this->get('/services/training-seminars/nope')->assertNotFound();
 
         $this->travelTo(\Carbon\CarbonImmutable::parse('2026-11-30 08:00', 'Asia/Manila'));
-        $this->get('/services/training-seminars')->assertOk()->assertDontSee('Upcoming seminar');
-        $this->get($url)->assertOk()->assertSee('This seminar has ended')->assertDontSee('Reserve a Slot')->assertDontSee('Fully booked!');
+        $this->get('/services/training-seminars')->assertOk()->assertDontSee('Upcoming seminar')
+            ->assertSee('Latest Seminar')->assertSee('href="/blog/solar-pv-seminar-surigao-del-norte-rme-2026"', false)->assertSee('href="'.$url.'"', false);
+        $this->get($url)->assertOk()->assertSee('This seminar has ended')->assertSee('href="/blog/solar-pv-seminar-surigao-del-norte-rme-2026"', false)->assertDontSee('Reserve a Slot')->assertDontSee('Fully booked!');
     }
 }

@@ -26,6 +26,7 @@ class Seminars
             'partner' => 'Early Sky Builders Inc.',
             'full' => true, // Fully booked: no more reservations.
             'poster' => 'seminar-surigao-2026-poster-v2',
+            'blog' => '/blog/solar-pv-seminar-surigao-del-norte-rme-2026', // Write-up after the event.
             'speakers' => [
                 ['Guest Speaker', 'JF Legaspi', 'JFL Solar CEO & Founder of Lithium Power Philippines'],
                 ['Lecturer', 'Engr. Joselito S. Baldapan, PEE', 'Founder of Early Sky Builders Inc. and lecturer at the Early Sky Training and Development Center'],
@@ -48,6 +49,13 @@ class Seminars
     public static function isOver(array $s): bool
     {
         return CarbonImmutable::now('Asia/Manila')->toDateString() > $s['end'];
+    }
+
+    /** The most recent seminar that has ended (shown as "Latest seminar"), or null. */
+    public static function latest(): ?array
+    {
+        return collect(array_keys(self::ALL))->map(fn ($k) => self::find($k))
+            ->filter(fn ($s) => self::isOver($s))->sortByDesc('end')->first();
     }
 
     /** Seminars that have not ended yet, soonest first. */
