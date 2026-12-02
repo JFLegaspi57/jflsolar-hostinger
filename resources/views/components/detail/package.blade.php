@@ -19,23 +19,22 @@
 <article aria-labelledby="pkg-title">
     <div class="border-b border-steel-200 bg-steel-50">
         <x-container class="py-8 sm:py-10">
+            <x-breadcrumbs :items="[['href' => '/', 'label' => 'Home'], ['href' => '/packages', 'label' => 'Packages'], ['label' => $pkg->name]]" />
             @if ($banner)
+                {{-- Banner: on computers the package name and summary sit inside the banner, over its empty left part;
+                     on tablets the text is above the banner; on phones the poster (if any) replaces the banner. --}}
                 <style>
                     .pkg-hero { margin-top: 1.75rem; display: block; max-width: 26rem; }
                     @media (min-width: 640px) { .pkg-hero { max-width: none; } }
-                </style>
-            @elseif ($poster)
-                <style>
-                    .pkg-banner-poster { margin-top: 1.75rem; max-width: 26rem; }
                     @media (min-width: 1024px) {
-                        .pkg-banner { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2.5rem; align-items: center; }
-                        .pkg-banner-poster { margin-top: 0; max-width: none; }
+                        .pkg-herobox { position: relative; margin-top: 1.5rem; overflow: hidden; border: 1px solid var(--color-steel-300); border-radius: var(--radius-panel); background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+                        .pkg-herotext { position: absolute; top: 0; bottom: 0; left: 0; z-index: 1; width: 40%; padding: 1.5rem 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+                        .pkg-herotext > :first-child { margin-top: 0; }
+                        .pkg-herobox .pkg-hero { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; }
                     }
                 </style>
-            @endif
-            <div class="{{ $poster && ! $banner ? 'pkg-banner' : '' }}">
-            <div class="min-w-0">
-            <x-breadcrumbs :items="[['href' => '/', 'label' => 'Home'], ['href' => '/packages', 'label' => 'Packages'], ['label' => $pkg->name]]" />
+                <div class="pkg-herobox" data-hero>
+                    <div class="pkg-herotext">
             <div class="mt-6 flex flex-wrap items-center gap-2">
                 <x-package-type-tag :type="$pkg->package_type" />
                 @if ($pkg->system_type)<span class="text-sm font-semibold tracking-wide text-steel-600 uppercase">{{ Labels::SYSTEM_TYPE[$pkg->system_type] }}</span>@endif
@@ -44,27 +43,47 @@
             <h1 id="pkg-title" class="mt-3 max-w-3xl text-3xl font-extrabold text-steel-950 sm:text-4xl">{{ $pkg->name }}</h1>
             <p class="mt-3 max-w-2xl text-lg text-steel-600">{{ $pkg->summary }}</p>
             <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-steel-800"><x-icon name="check" class="size-4 text-gold-800" /> {{ Labels::PACKAGE_TYPE_HINT[$pkg->package_type] }}</p>
+                    </div>
+                    @php $phone = $poster ?? $banner; @endphp
+                    <a href="{{ $banner->url(max($banner->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-hero overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-wide-banner>
+                        <picture>
+                            <source media="(min-width: 640px)" srcset="{{ $banner->srcset($admin) }}" sizes="(min-width: 1216px) 1152px, 100vw" width="{{ $banner->width }}" height="{{ $banner->height }}">
+                            <img src="{{ $phone->url($phone->bestWidth(1280), $admin) }}" srcset="{{ $phone->srcset($admin) }}" sizes="(min-width: 480px) 416px, 100vw"
+                                alt="{{ $pkg->name }}: the complete package materials" width="{{ $phone->width }}" height="{{ $phone->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
+                        </picture>
+                        <span class="sr-only"> (opens full-size image in a new tab)</span>
+                    </a>
+                </div>
+            @else
+                @if ($poster)
+                    <style>
+                        .pkg-banner-poster { margin-top: 1.75rem; max-width: 26rem; }
+                        @media (min-width: 1024px) {
+                            .pkg-banner { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2.5rem; align-items: center; }
+                            .pkg-banner-poster { margin-top: 0; max-width: none; }
+                        }
+                    </style>
+                @endif
+                <div class="{{ $poster ? 'pkg-banner' : '' }}">
+                    <div class="min-w-0">
+            <div class="mt-6 flex flex-wrap items-center gap-2">
+                <x-package-type-tag :type="$pkg->package_type" />
+                @if ($pkg->system_type)<span class="text-sm font-semibold tracking-wide text-steel-600 uppercase">{{ Labels::SYSTEM_TYPE[$pkg->system_type] }}</span>@endif
+                @if ($pkg->is_sample && ! Site::isProduction())<x-sample-badge label="Sample package" />@endif
             </div>
-            @if ($banner)
-                {{-- Wide banner across the top on tablets and computers; on phones the poster (if any), since the banner would be too small to see. --}}
-                @php $phone = $poster ?? $banner; @endphp
-                <a href="{{ $banner->url(max($banner->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-hero overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-wide-banner>
-                    <picture>
-                        <source media="(min-width: 640px)" srcset="{{ $banner->srcset($admin) }}" sizes="(min-width: 1216px) 1152px, 100vw" width="{{ $banner->width }}" height="{{ $banner->height }}">
-                        <img src="{{ $phone->url($phone->bestWidth(1280), $admin) }}" srcset="{{ $phone->srcset($admin) }}" sizes="(min-width: 480px) 416px, 100vw"
-                            alt="{{ $pkg->name }}: the complete package materials" width="{{ $phone->width }}" height="{{ $phone->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
-                    </picture>
-                    <span class="sr-only"> (opens full-size image in a new tab)</span>
-                </a>
-            @elseif ($poster)
-                {{-- Banner: the package poster (portrait image), next to the title on large screens. --}}
-                <a href="{{ $poster->url(max($poster->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-banner-poster block overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-poster-banner>
-                    <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, (min-width: 480px) 416px, 100vw"
-                        alt="{{ $poster->alt }}" width="{{ $poster->width }}" height="{{ $poster->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
-                    <span class="sr-only"> (opens full-size image in a new tab)</span>
-                </a>
+            <h1 id="pkg-title" class="mt-3 max-w-3xl text-3xl font-extrabold text-steel-950 sm:text-4xl">{{ $pkg->name }}</h1>
+            <p class="mt-3 max-w-2xl text-lg text-steel-600">{{ $pkg->summary }}</p>
+            <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-steel-800"><x-icon name="check" class="size-4 text-gold-800" /> {{ Labels::PACKAGE_TYPE_HINT[$pkg->package_type] }}</p>
+                    </div>
+                    @if ($poster)
+                        <a href="{{ $poster->url(max($poster->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-banner-poster block overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-poster-banner>
+                            <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, (min-width: 480px) 416px, 100vw"
+                                alt="{{ $poster->alt }}" width="{{ $poster->width }}" height="{{ $poster->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
+                            <span class="sr-only"> (opens full-size image in a new tab)</span>
+                        </a>
+                    @endif
+                </div>
             @endif
-            </div>
         </x-container>
     </div>
 
