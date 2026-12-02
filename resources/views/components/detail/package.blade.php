@@ -145,6 +145,23 @@
                         <x-paragraphs :text="$pkg->description" class="text-[0.95rem] text-steel-700" />
                     </section>
                 @endif
+                {{-- Complete packages: Included and Not included, each in its own box under "About this package". --}}
+                @if ($pkg->package_type === 'installed_system')
+                    @foreach ([['incl', 'Included', $pkg->inclusions ?? [], 'check', 'text-ok-700'], ['excl', 'Not included', $pkg->exclusions ?? [], 'x', 'text-danger-700']] as [$id, $label, $items, $icon, $tone])
+                        <section aria-labelledby="{{ $id }}-title" data-{{ $id }}-box class="mt-5 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
+                            <h2 id="{{ $id }}-title" class="text-lg font-bold text-steel-950">{{ $label }}</h2>
+                            @if ($items)
+                                <ul class="mt-3 space-y-2">
+                                    @foreach ($items as $x)
+                                        <li class="flex items-start gap-2 text-[0.95rem] text-steel-800"><x-icon :name="$icon" class="mt-1 size-4 {{ $tone }}" />{{ $x }}</li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                <p class="mt-3 text-steel-600">Confirmed in your quotation.</p>
+                            @endif
+                        </section>
+                    @endforeach
+                @endif
         </aside>
         <div class="min-w-0 space-y-10 lg:col-start-1 lg:row-start-1">
             <section aria-labelledby="capacity-title">
@@ -233,6 +250,7 @@
             @endif
 
 
+            @if ($pkg->package_type !== 'installed_system')
             <div class="grid gap-6 sm:grid-cols-2">
                 @foreach ([['incl', 'Included', $pkg->inclusions ?? [], 'check', 'text-ok-700'], ['excl', 'Not included', $pkg->exclusions ?? [], 'x', 'text-danger-700']] as [$id, $label, $items, $icon, $tone])
                     <section aria-labelledby="{{ $id }}-title" class="rounded-[var(--radius-panel)] border border-steel-200 p-5">
@@ -249,6 +267,7 @@
                     </section>
                 @endforeach
             </div>
+            @endif
 
             @if ($pkg->description && $pkg->package_type !== 'installed_system')
                 <section aria-labelledby="about-title">
