@@ -81,7 +81,7 @@
                     <a href="{{ Site::telHref($settings->phone_e164) }}" class="mt-3 flex min-h-11 items-center justify-center gap-2 font-semibold text-steel-900 hover:underline"><x-icon name="phone" class="size-4" /> Call {{ $settings->phone_display }}</a>
                 @endif
                 @if (! $admin && $pkg->price_php && config('package_quotations.'.$pkg->slug))
-                    <a href="/packages/{{ $pkg->slug }}/quotation" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}" data-quotation-link><x-icon name="file" class="size-5" /> Download Quotation (PDF)</a>
+                    <a href="/packages/{{ $pkg->slug }}/quotation" target="_blank" rel="noopener" onclick="var w = window.open(this.href, 'jflQuotation', 'popup,width=820,height=1000'); if (w) { w.focus(); return false; }" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}" data-quotation-link><x-icon name="file" class="size-5" /> Download Quotation (PDF)</a>
                 @endif
                 @if ($settings->service_area_note)<p class="mt-4 border-t border-steel-200 pt-4 text-sm text-steel-600">{{ $settings->service_area_note }}</p>@endif
             </div>
