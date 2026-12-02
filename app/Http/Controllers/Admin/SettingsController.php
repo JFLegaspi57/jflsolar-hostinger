@@ -19,7 +19,7 @@ class SettingsController extends Controller
     {
         $settings = SiteSetting::query()->find(1) ?? abort(500, 'site_settings row missing');
 
-        return view('admin.settings', ['settings' => $settings, 'form' => new FormState(Values::settings($settings), $request->session()->get('errors'))]);
+        return view('admin.settings', ['settings' => $settings, 'form' => new FormState(Values::settings($settings), $request->session()->get('errors')), 'quotePay' => \App\Support\QuotationPayment::get()]);
     }
 
     public function update(Request $request): RedirectResponse
@@ -82,5 +82,13 @@ class SettingsController extends Controller
         PublicContent::flush();
 
         return redirect('/admin/settings')->with('status', 'Settings saved. The public site is updated.');
+    }
+
+    /** Bank and GCash details for the downloadable package quotations (kept out of the public code). */
+    public function quotationPayment(Request $request): RedirectResponse
+    {
+        \App\Support\QuotationPayment::set($request->only(array_keys(\App\Support\QuotationPayment::FIELDS)));
+
+        return redirect('/admin/settings#quotation-payment')->with('status', 'Quotation payment details saved.');
     }
 }

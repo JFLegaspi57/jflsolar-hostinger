@@ -236,6 +236,7 @@ Route::prefix('admin')->group(function () {
 
         Route::get('settings', [Admin\SettingsController::class, 'edit']);
         Route::post('settings', [Admin\SettingsController::class, 'update']);
+        Route::post('settings/quotation-payment', [Admin\SettingsController::class, 'quotationPayment']);
         Route::post('reload-settings', function () {
             abort_unless(auth('web')->user()?->isOwner(), 403);
             \Illuminate\Support\Facades\Artisan::call('config:clear');

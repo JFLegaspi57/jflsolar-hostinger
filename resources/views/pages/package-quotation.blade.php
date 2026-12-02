@@ -4,6 +4,8 @@
     $exclusions = array_values(array_filter((array) ($pkg->exclusions ?? [])));
     $warranty = array_values(array_filter(array_map('trim', preg_split('/;\s*/', (string) $pkg->warranty_terms))));
     $n = 0;
+    $hasBank = ($pay['quote_bank_name'] ?? '') !== '' || ($pay['quote_bank_account_number'] ?? '') !== '';
+    $hasGcash = ($pay['quote_gcash_number'] ?? '') !== '';
 @endphp
 <!DOCTYPE html>
 <html lang="en-PH">
@@ -45,7 +47,7 @@
         .pay h4 { margin: 0 0 2px; font-size: 11.5px; }
         .sup { border: 1.5px solid #e6a817; background: #fff8e6; border-radius: 6px; padding: 6px 18px; margin-top: 12px; text-align: center; font-size: 10px; line-height: 1.4; font-style: italic; }
         .sup b { display: block; font-style: normal; color: #e6a817; font-size: 13px; margin-top: 2px; }
-        .foot { position: absolute; left: 48px; right: 48px; bottom: 62px; display: flex; justify-content: flex-end; font-size: 9.5px; line-height: 1.55; text-align: right; }
+        .foot { position: absolute; left: 48px; right: 48px; bottom: 62px; display: flex; justify-content: space-between; gap: 24px; font-size: 9.5px; line-height: 1.55; text-align: right; }
         .foot h4 { margin: 0 0 4px; font-size: 11.5px; }
         .repro { position: absolute; left: 0; right: 0; bottom: 42px; text-align: center; font-size: 8px; }
         .band { position: absolute; left: -4px; right: -4px; bottom: -4px; height: 42px; background: #ffd34d; text-align: center; font-size: 9px; line-height: 1.5; padding-top: 8px; }
@@ -112,11 +114,15 @@
             </div>
         </div>
         <div class="pay"><h4>6. Mode of Payment</h4>
-            <div style="display:grid;grid-template-columns:1fr 1.25fr;column-gap:20px"><div>• Bank transfer or deposit</div><div>• Cash or check (payable to JFL Solar &amp; Renewables Corporation)</div><div>• GCash</div><div>• Credit/debit card (additional charges apply)</div></div>
-            <span style="display:block;margin-top:3px">Payment details and the payment schedule are given in the final project proposal. No cash on delivery (COD). Please send a photo of the deposit slip or transfer confirmation to our Sales team at 0969 471 2098.</span>
+            <div style="display:grid;grid-template-columns:1fr 1.25fr;column-gap:20px"><div>• Bank transfer or deposit{{ $hasBank ? ' (see Bank Details below)' : '' }}</div><div>• Cash or check (payable to JFL Solar &amp; Renewables Corporation)</div><div>• GCash{{ $hasGcash ? ' (see GCash Details below)' : '' }}</div><div>• Credit/debit card (additional charges apply)</div></div>
+            <span style="display:block;margin-top:3px">The payment schedule is given in the final project proposal. No cash on delivery (COD). Please send a photo of the deposit slip or transfer confirmation to our Sales team at 0969 471 2098.</span>
         </div>
         <div class="sup">“We offer free comprehensive and unparalleled technical support, from installation, commissioning, and to troubleshooting, for all clients who purchase their supplies from us.”<b>Sagot ka namin!</b></div>
-        <div class="foot"><div><h4>Contact Details:</h4>Sales:<br>0969 471 2098</div></div>
+        <div class="foot">
+            @if ($hasBank)<div style="text-align:left"><h4>Bank Details:</h4>@if ($pay['quote_bank_name'])Bank: {{ $pay['quote_bank_name'] }}<br>@endif @if ($pay['quote_bank_account_name'])Account Name: {{ $pay['quote_bank_account_name'] }}<br>@endif @if ($pay['quote_bank_account_number'])Account Number: {{ $pay['quote_bank_account_number'] }}@endif</div>@endif
+            @if ($hasGcash)<div style="text-align:left"><h4>GCash Details:</h4>@if ($pay['quote_gcash_name'])Account Name: {{ $pay['quote_gcash_name'] }}<br>@endif @if ($pay['quote_gcash_number'])GCash Number: {{ $pay['quote_gcash_number'] }}@endif</div>@endif
+            <div><h4>Contact Details:</h4>Sales:<br>0969 471 2098</div>
+        </div>
         <div class="repro">This document should not be reproduced without the company's consent.</div>
         <div class="band">Unit-12 Garnet Building, Metro Gate Estate, Sampaloc 2, Dasmariñas, Cavite<br>www.jflsolar.ph</div>
     </div>
