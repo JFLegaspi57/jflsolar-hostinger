@@ -70,10 +70,10 @@
     <div class="page">
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="JFL Solar &amp; Renewables Corp.">
         <hr>
-        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}</div><div style="white-space:nowrap">Date:&nbsp; <span data-q-date>{{ $date->format('m/d/Y') }}</span></div></div>
+        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}</div></div>
         <div class="meta">
             <div><b>To:</b> Valued Client<br><b>Reference:</b> {{ $q['reference'] }}</div>
-            <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Valid until:</b> <span data-q-valid>{{ $validUntil->format('m/d/Y') }}</span> (1 week from the date of issuance)</div>
+            <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Validity:</b> 1 week from the date of issuance</div>
         </div>
         <table data-quotation-items>
             <tr><th style="width:30px">No.</th><th>Components Description</th><th class="c" style="width:52px">Qty</th><th class="c" style="width:52px">Unit</th></tr>
@@ -92,7 +92,7 @@
     <div class="page">
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="">
         <hr>
-        <div class="subj"><div>Quotation No. <span data-q-number>{{ $number }}</span> · {{ $pkg->name }} (page 2)</div><div style="white-space:nowrap">Date:&nbsp; <span data-q-date>{{ $date->format('m/d/Y') }}</span></div></div>
+        <div class="subj"><div>Quotation No. <span data-q-number>{{ $number }}</span> · {{ $pkg->name }} (page 2)</div></div>
         <div class="cols">
             <div>
                 <h4>1. Included in the Package</h4>
@@ -108,7 +108,7 @@
             </div>
             <div>
                 <h4>4. Validity</h4>
-                This quotation is valid for 1 week from the date of issuance (until <span data-q-valid-long>{{ $validUntil->format('F j, Y') }}</span>). The final price is confirmed in a project proposal after the site ocular inspection.
+                This quotation is valid for 1 week from the date of issuance. The final price is confirmed in a project proposal after the site ocular inspection.
                 <h4>5. Options</h4>
                 The price is for the GoodWe inverter and ATE battery. A LuxPower inverter or a GoodWe Lynx A G4 battery can be chosen instead; the price changes accordingly.
             </div>
