@@ -11,6 +11,9 @@ return [
     'tariff_label' => 'Meralco typical-household rate, November 2026',
     // Peak sun hours per day (equivalent hours of full sun) used for the annual production.
     'sun_hours' => 4,
+    // Performance ratio: the PV production is multiplied by this to allow for weather, the panels'
+    // temperature coefficient in the summer months, the rainy season, cable and conversion losses, etc.
+    'performance_ratio' => 0.8,
     // Inverter self-consumption in watts, running 24 hours a day (check the inverter datasheet).
     'inverter_w' => 50,
     // Assessment period for the production cost (years).
