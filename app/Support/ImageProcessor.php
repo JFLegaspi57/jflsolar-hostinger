@@ -17,7 +17,7 @@ final class ImageProcessor
 
     private const MAX_PIXELS = 60_000_000;
 
-    private const QUALITY = 82;
+    private const QUALITY = 90;
 
     /** @return array{width:int,height:int,widths:list<int>,bytes:int}|array{error:string} */
     public static function process(?UploadedFile $file, string $targetDir): array

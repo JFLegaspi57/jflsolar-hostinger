@@ -9,7 +9,8 @@
     $poster = $showImage ? $pkg->posterImage() : null;
 @endphp
 @if ($poster)
-{{-- Poster card: the whole card is the package poster (it shows the specs, price and inclusions). --}}
+{{-- Poster card: the whole card is the package poster (it shows the specs, price and inclusions).
+     sizes asks for a large file on purpose: the poster's small text stays sharp when the browser scales it down. --}}
 <article aria-labelledby="{{ $headingId }}" class="row-span-7 self-start overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white" data-poster-card>
     @php
         $num = fn ($v) => rtrim(rtrim(number_format((float) $v, 2), '0'), '.');
@@ -21,7 +22,7 @@
     @endphp
     <{{ $heading }} id="{{ $headingId }}" class="sr-only">{{ $pkg->name }}</{{ $heading }}>
     <a href="/packages/{{ $pkg->slug }}" class="pkg-photo block overflow-hidden">
-        <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+        <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 768px) 1280px, 200vw"
             alt="{{ $pkg->name }}: {{ $pkg->price($promo)['headline'] }}{{ $specs ? ', '.$specs : '' }}. View package."
             width="{{ $poster->width }}" height="{{ $poster->height }}" loading="lazy" decoding="async" class="block h-auto w-full">
     </a>
