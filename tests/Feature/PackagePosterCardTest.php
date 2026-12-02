@@ -46,10 +46,19 @@ class PackagePosterCardTest extends TestCase
         // Poster cards have no Compare checkboxes, so the compare bar is hidden.
         $this->assertStringNotContainsString('data-compare-bar', $html);
 
-        // The package page keeps the landscape photo and shows the poster uncropped.
+        // The package page shows the poster as its banner; the gallery keeps the landscape photo only.
         $page = $this->get('/packages/t-poster-a')->assertOk()->getContent();
-        $this->assertStringContainsString('0000000000a1/', $page);
-        $this->assertMatchesRegularExpression('#aspect-ratio: 3 / 4"><img[^>]+0000000000a2/[^>]+object-contain#', $page);
+        $this->assertMatchesRegularExpression('#data-poster-banner>\s*<img src="[^"]+0000000000a2/#', $page);
+        $gallery = substr($page, strpos($page, 'aria-label="Package images"'));
+        $this->assertStringContainsString('0000000000a1/', $gallery);
+        $this->assertStringNotContainsString('0000000000a2/', $gallery);
+
+        // A package without a poster has no banner.
+        $this->get('/packages/t-poster-b')->assertOk();
+        $c = $this->package('t-plain');
+        $this->image($c, '00000000-0000-4000-8000-0000000000c1', 1280, 720, true);
+        PublicContent::flush();
+        $this->get('/packages/t-plain')->assertOk()->assertDontSee('data-poster-banner', false);
     }
 
     public function test_landscape_only_package_keeps_the_normal_card(): void
