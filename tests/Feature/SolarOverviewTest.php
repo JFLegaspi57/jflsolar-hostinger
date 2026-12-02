@@ -23,7 +23,7 @@ class SolarOverviewTest extends TestCase
         PublicContent::flush();
 
         $this->get('/packages/t-overview')->assertOk()
-            ->assertSee('Production Forecast')->assertSee('Financial Analysis')->assertDontSee('Number of modules')->assertDontSee('Number of inverter')->assertDontSee('Number of battery')->assertSee('100% of about 850 kWh a month')->assertSee('7.04 tons a year')->assertSee('33.75%')
+            ->assertSee('Production Forecast')->assertSee('Financial Analysis')->assertDontSee('Number of modules')->assertDontSee('Number of inverter')->assertDontSee('Number of battery')->assertSee('100% on average')->assertSee('7.04 tons/yr')->assertSee('33.75%')
             ->assertSee('10,191 kWh')          // 9.1 kWp × 4 h × 365 × 80% − 50 W × 24 × 365
             ->assertSee('9.1 kWp')
             ->assertSee('₱2.30 /kWh')          // 468,100 ÷ (20 × 10,191)
@@ -63,7 +63,7 @@ class SolarOverviewTest extends TestCase
 
         $res = $this->get('/packages/6kw-hybrid-pv-system/quotation')->assertOk()
             ->assertSee('6. Production Forecast &amp; Financial Analysis', false)
-            ->assertSee('10,191 kWh')->assertSee('100% of about 850 kWh a month')->assertSee('33.75%')->assertSee('3.0 years')
+            ->assertSee('10,191 kWh')->assertSee('100% on average')->assertSee('33.75%')->assertSee('3.0 years')
             ->assertSee('₱2.30 /kWh')->assertSee('37.82 m²')->assertSee('7. Mode of Payment');
         if (getenv('DUMP_QUOTE')) {
             file_put_contents(getenv('DUMP_QUOTE'), $res->getContent());

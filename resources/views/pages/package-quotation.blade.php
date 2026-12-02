@@ -131,8 +131,8 @@
                     ['PV array power', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp'],
                     ['PV array surface', $nf($est['area'], 2).' m²'],
                     ['Annual production', $nf($est['annual_kwh']).' kWh'],
-                    ['PV system coverage', '100% of about '.$nf(round($est['monthly_kwh'], -1)).' kWh a month'],
-                    ['CO₂ emissions avoided', $nf($est['co2'] / 1000, 2).' tons a year'],
+                    ['PV system coverage', '100% on average'],
+                    ['CO₂ emissions avoided', $nf($est['co2'] / 1000, 2).' tons/yr'],
                 ];
                 $finance = [
                     ['Total investment cost', '₱'.$nf($est['price'])],
