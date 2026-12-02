@@ -24,12 +24,12 @@ class SolarOverviewTest extends TestCase
 
         $this->get('/packages/t-overview')->assertOk()
             ->assertSee('Solar PV System Overview')
-            ->assertSee('11,830 kWh')          // 9.1 kWp × 1,300
+            ->assertSee('12,848 kWh')          // 9.1 kWp × 4 h × 365 − 50 W × 24 × 365
             ->assertSee('9.1 kWp')
-            ->assertSee('₱1.67 /kWh')
-            ->assertSee('2.5 – 3.0 years')
-            ->assertSee('38 m²')               // 14 × 2.701
-            ->assertSee('8,087 kg/year');
+            ->assertSee('₱1.82 /kWh')          // 468,100 ÷ (20 × 12,848)
+            ->assertSee('2.3 years')           // 468,100 ÷ (12,848 × 15.551)
+            ->assertSee('38 m²')               // 14 × 2.382 × 1.134
+            ->assertSee('8,878 kg/year');      // 12,848 × 0.691
     }
 
     public function test_analysis_page_shows_formulas_and_this_packages_numbers(): void
@@ -37,12 +37,12 @@ class SolarOverviewTest extends TestCase
         $this->test_complete_package_shows_production_and_payback();
         $this->get('/packages/t-overview')->assertSee('href="/packages/t-overview/solar-analysis#production"', false);
         $this->get('/packages/t-overview/solar-analysis')->assertOk()
-            ->assertSee('how the figures are calculated')
-            ->assertSee('9.1 kWp × 1,300')
-            ->assertSee('14 panels × 650 W')
-            ->assertSee('Lifetime factor: 23.70')
-            ->assertSee('₱468,100 ÷')
-            ->assertSee('0.6836');
+            ->assertSee('production forecast and financial analysis')
+            ->assertSee('9.1 kWp × 4 hrs × 365 days = 13,286 kWh')
+            ->assertSee('50 W × 24 hrs × 365 days = 438 kWh')
+            ->assertSee('14 modules × 650 W')
+            ->assertSee('42.68% a year')
+            ->assertSee('0.691');
         $this->get('/packages/nope/solar-analysis')->assertNotFound();
     }
 }
