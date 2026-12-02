@@ -116,6 +116,35 @@
         </x-section>
     @endif
 
+    {{-- Latest blog posts (newest first), right under the packages. --}}
+    @if ($latestPosts->isNotEmpty())
+        <x-section labelledby="blog-title" data-latest-blog>
+            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <x-section-heading id="blog-title" eyebrow="Blog" title="Latest from our blog" intro="News, seminars and projects from JFL Solar." />
+                <a href="/blog" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All blog posts</a>
+            </div>
+            <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                @foreach ($latestPosts as $post)
+                    <li class="flex">
+                        <article class="group relative flex w-full flex-col overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white">
+                            @if ($post->cover)
+                                <div class="aspect-[3/2] overflow-hidden bg-steel-100">
+                                    <x-media-image :asset="$post->cover" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" class="transition-transform duration-300 group-hover:scale-[1.02]" style="object-position: {{ \App\Support\Blog::focus($post->cover) }}" />
+                                </div>
+                            @endif
+                            <div class="flex flex-1 flex-col p-5">
+                                <p class="text-xs font-semibold tracking-wide text-steel-600 uppercase"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ \App\Support\Blog::date($post) }}</time></p>
+                                <h3 class="mt-2 text-lg font-bold text-steel-950"><a href="/blog/{{ $post->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $post->title }}</a></h3>
+                                @if ($post->excerpt)<p class="mt-1.5 text-[0.95rem] text-steel-600">{{ $post->excerpt }}</p>@endif
+                                <p class="mt-auto pt-4 text-sm font-semibold text-steel-900">Read more <span aria-hidden="true">→</span></p>
+                            </div>
+                        </article>
+                    </li>
+                @endforeach
+            </ul>
+        </x-section>
+    @endif
+
     {{-- Two pathways --}}
     <section aria-labelledby="paths-title" class="border-b border-steel-200 bg-white">
         <x-container class="py-14 sm:py-16">
