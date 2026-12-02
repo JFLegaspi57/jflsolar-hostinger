@@ -161,6 +161,19 @@
                             @endif
                         </section>
                     @endforeach
+                    {{-- Installation and pickup/delivery, in their own box under "Not included". --}}
+                    <section aria-label="Installation, pickup and delivery" data-install-box class="mt-5 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
+                        <dl class="space-y-4">
+                            <div>
+                                <dt class="text-sm font-bold tracking-wide text-steel-950 uppercase">Installation</dt>
+                                <dd class="mt-1 text-[0.95rem] text-steel-700">{{ $pkg->installation_terms ?: 'Confirmed during quotation.' }}</dd>
+                            </div>
+                            <div>
+                                <dt class="text-sm font-bold tracking-wide text-steel-950 uppercase">Pickup and delivery</dt>
+                                <dd class="mt-1 text-[0.95rem] text-steel-700">{{ Labels::FULFILLMENT[$pkg->fulfillment] }}@if ($pkg->fulfillment_notes)<span class="block text-sm text-steel-600">{{ $pkg->fulfillment_notes }}</span>@endif</dd>
+                            </div>
+                        </dl>
+                    </section>
                 @endif
         </aside>
         <div class="min-w-0 space-y-10 lg:col-start-1 lg:row-start-1">
@@ -298,6 +311,7 @@
             @endif
 
             <dl class="grid gap-x-8 gap-y-5 border-t border-steel-200 pt-8 sm:grid-cols-2">
+                @if ($pkg->package_type !== 'installed_system')
                 <div>
                     <dt class="text-sm font-bold tracking-wide text-steel-950 uppercase">Installation</dt>
                     <dd class="mt-1 text-steel-700">{{ $pkg->installation_terms ?: 'Confirmed during quotation.' }}</dd>
@@ -306,6 +320,7 @@
                     <dt class="text-sm font-bold tracking-wide text-steel-950 uppercase">Pickup and delivery</dt>
                     <dd class="mt-1 text-steel-700">{{ Labels::FULFILLMENT[$pkg->fulfillment] }}@if ($pkg->fulfillment_notes)<span class="block text-sm text-steel-600">{{ $pkg->fulfillment_notes }}</span>@endif</dd>
                 </div>
+                @endif
                 <div class="sm:col-span-2">
                     <dt class="text-sm font-bold tracking-wide text-steel-950 uppercase">Warranty</dt>
                     <dd class="mt-1 text-steel-700"><x-paragraphs :text="$warranty" class="space-y-2" /></dd>
