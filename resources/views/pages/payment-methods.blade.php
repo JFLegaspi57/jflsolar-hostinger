@@ -57,6 +57,7 @@
                 <h2 id="pm-good" class="text-xl font-bold text-steel-950">Good to know</h2>
                 <ul class="mt-3 list-disc text-steel-700" style="padding-left: 1.4rem">
                     <li class="mt-1">For GCash and bank transfer, only pay to the GCash number or bank account that JFL Solar sends you when we confirm your order.</li>
+                    <li class="mt-1">We do not offer installment plans: orders are paid in full before pickup or delivery. You can pay by credit or debit card (card charges apply).</li>
                     <li class="mt-1">Keep your receipt or reference number until you have your order.</li>
                     <li class="mt-1">Questions about payment? Call or text our Sales team at <a href="tel:+639694712098" class="font-semibold whitespace-nowrap underline">0969 471 2098</a>, or <a href="/contact" class="font-semibold underline">contact us</a>.</li>
                 </ul>

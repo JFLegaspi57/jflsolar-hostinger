@@ -103,4 +103,35 @@ class ChatbotTest extends TestCase
         $this->postJson('/chat', ['messages' => [['role' => 'user', 'content' => 'Hi']]])->assertOk()
             ->assertJsonPath('callback', false)->assertJson(fn ($j) => $j->where('reply', fn ($r) => str_contains($r, 'call us at'))->etc());
     }
+
+    public function test_buckny_reads_service_payment_and_guide_pages_and_seminars(): void
+    {
+        $system = Chatbot::systemPrompt();
+
+        $this->assertStringContainsString('=== /services/training-seminars ===', $system);
+        $this->assertStringContainsString('pro bono', $system);
+        $this->assertStringContainsString('no honorarium', $system);
+        $this->assertStringContainsString('=== /payment-methods ===', $system);
+        $this->assertStringContainsString('We do not offer installment plans', $system);
+        $this->assertStringContainsString('=== /net-metering ===', $system);
+        $this->assertStringContainsString('=== /hybrid-pv-system-guide ===', $system);
+        $this->assertStringContainsString('Solar Photovoltaic Installation', $system);
+        $this->assertStringContainsString('November 28–29, 2026', $system);
+        $this->assertStringNotContainsString('<div', $system);
+        $this->assertStringNotContainsString('function (', $system);
+    }
+
+    public function test_long_replies_are_not_cut_mid_sentence(): void
+    {
+        $this->on();
+        config(['chatbot.max_tokens' => 700]);
+        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => "Hybrid inverters available to order:\n- GoodWe 6kW, ₱40,000\n- GoodWe 8kW, ₱55,000\n- GoodWe 10K-ES (10 k"]], 'stop_reason' => 'max_tokens'])]);
+
+        $reply = $this->postJson('/chat', ['messages' => [['role' => 'user', 'content' => 'Available hybrid inverter?']]])->assertOk()->json('reply');
+
+        $this->assertStringContainsString('GoodWe 8kW, ₱55,000', $reply);
+        $this->assertStringNotContainsString('(10 k', $reply);
+        $this->assertStringContainsString('our Sales team is happy to help', $reply);
+        Http::assertSent(fn (HttpRequest $r) => $r['max_tokens'] >= Chatbot::MIN_TOKENS);
+    }
 }
