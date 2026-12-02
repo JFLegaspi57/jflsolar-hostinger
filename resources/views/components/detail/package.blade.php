@@ -172,32 +172,55 @@
             @if ($est = \App\Support\SolarEstimate::for($pkg))
                 @php
                     $nf = fn ($v, $d = 0) => number_format($v, $d);
-                    $rows = [
-                        ['bulb', 'Estimated annual production', $nf($est['annual_kwh']).' kWh', 'production'],
-                        ['expand', 'PV system output', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp', 'output'],
-                        ['bolt', 'Electricity production cost', $est['cost_per_kwh'] ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : 'With the quotation', 'cost'],
-                        ['chart', 'Amortization period (ROI)', $est['payback'] ? $nf($est['payback'], 1).' years' : 'With the quotation', 'payback'],
-                        ['panel', 'PV array surface', $nf($est['area']).' m²', 'surface'],
-                        ['leaf', 'CO₂ emissions avoided', $nf($est['co2']).' kg/year ('.$nf(config('solar_estimate.co2_per_kwh') * 1000).' g/kWh)', 'co2'],
-                    ];
                     $analysis = '/packages/'.$pkg->slug.'/solar-analysis';
+                    $hasPrice = $est['price'] > 0;
+                    $tables = [
+                        'Production Forecast' => [
+                            ['expand', 'PV array power', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp', 'output'],
+                            ['panel', 'Number of modules', $est['panels'].' pcs', 'output'],
+                            ['panel', 'PV array surface', $nf($est['area'], 2).' m²', 'surface'],
+                            ['bolt', 'Number of inverter', $est['inverters'].' unit', null],
+                            ['battery', 'Number of battery', $est['batteries'] ? $est['batteries'].' unit'.($est['batteries'] > 1 ? 's' : '') : '—', null],
+                            ['bulb', 'Annual production', $nf($est['annual_kwh']).' kWh', 'production'],
+                            ['sun', 'PV system coverage', '100% of about '.$nf(round($est['monthly_kwh'], -1)).' kWh a month', 'coverage'],
+                            ['leaf', 'CO₂ emissions avoided', $nf($est['co2'] / 1000, 2).' tons a year', 'co2'],
+                        ],
+                        'Financial Analysis' => [
+                            ['file', 'Total investment cost', $hasPrice ? '₱'.$nf($est['price']) : 'With the quotation', 'basis'],
+                            ['chart', 'Assessment period', config('solar_estimate.years').' years', 'cost'],
+                            ['chart', 'Internal rate of return (IRR)', $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'With the quotation', 'return'],
+                            ['chart', 'Amortization period (ROI)', $hasPrice ? $nf($est['payback'], 1).' years' : 'With the quotation', 'payback'],
+                            ['bolt', 'Electricity production cost', $hasPrice ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : 'With the quotation', 'cost'],
+                        ],
+                    ];
                 @endphp
+                <style>
+                    [data-solar-overview] .ov-row { transition: background-color .15s ease; }
+                    [data-solar-overview] .ov-row svg { transition: transform .2s ease, color .2s ease; }
+                    [data-solar-overview] .ov-row:hover { background: var(--color-gold-50); }
+                    [data-solar-overview] .ov-row:hover svg { transform: scale(1.2) rotate(-8deg); color: var(--color-gold-500); }
+                    @media (prefers-reduced-motion: reduce) { [data-solar-overview] .ov-row, [data-solar-overview] .ov-row svg { transition: none; } [data-solar-overview] .ov-row:hover svg { transform: none; } }
+                </style>
                 <section aria-labelledby="overview-title" data-solar-overview>
-                    <h2 id="overview-title" class="mb-1 text-xl font-bold text-steel-950">Solar PV System Overview</h2>
-                    <p class="mb-3 text-steel-600">Estimated yearly figures for this package in the Philippines.</p>
-                    <dl class="divide-y divide-steel-200 rounded-[var(--radius-panel)] border border-steel-200 bg-white">
-                        @foreach ($rows as [$icon, $label, $value, $anchor])
-                            <div class="flex items-center gap-3 px-4 py-3">
-                                <x-icon :name="$icon" class="size-6 text-gold-800" />
-                                <dt class="min-w-0 flex-1 text-steel-700"><a href="{{ $analysis }}#{{ $anchor }}" class="hover:underline" title="How this is calculated">{{ $label }}</a></dt>
-                                <dd class="text-right font-semibold text-steel-950 tabular">{{ $value }}</dd>
+                    <h2 id="overview-title" class="mb-1 text-xl font-bold text-steel-950">Production Forecast & Financial Analysis</h2>
+                    <p class="mb-3 text-steel-600">Estimated figures for this package, with Meralco's current rate of ₱{{ $nf(config('solar_estimate.tariff'), 4) }}/kWh.</p>
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        @foreach ($tables as $title => $rows)
+                            <div>
+                                <h3 class="mb-2 text-sm font-bold tracking-wide text-steel-600 uppercase">{{ $title }}</h3>
+                                <dl class="divide-y divide-steel-200 rounded-[var(--radius-panel)] border border-steel-200 bg-white">
+                                    @foreach ($rows as [$icon, $label, $value, $anchor])
+                                        <div class="ov-row flex items-center gap-3 px-3 py-2.5">
+                                            <x-icon :name="$icon" class="size-5 text-gold-800" />
+                                            <dt class="min-w-0 flex-1 text-[0.95rem] text-steel-700">@if ($anchor)<a href="{{ $analysis }}#{{ $anchor }}" class="hover:underline" title="How this is calculated">{{ $label }}</a>@else{{ $label }}@endif</dt>
+                                            <dd class="text-right text-[0.95rem] font-semibold text-steel-950 tabular">{{ $value }}</dd>
+                                        </div>
+                                    @endforeach
+                                </dl>
                             </div>
                         @endforeach
-                    </dl>
-                    <p class="mt-2 text-sm text-steel-600">
-                        Based on {{ config('solar_estimate.sun_hours') }} peak sun hours a day, the inverter's own consumption, a {{ config('solar_estimate.years') }}-year assessment period and the {{ config('solar_estimate.tariff_label') }} of ₱{{ $nf(config('solar_estimate.tariff'), 4) }}/kWh.
-                        Actual results depend on your roof, consumption and tariff.
-                    </p>
+                    </div>
+                    <p class="mt-2 text-sm text-steel-600">Based on {{ config('solar_estimate.sun_hours') }} peak sun hours a day, the inverter's own consumption and a {{ config('solar_estimate.years') }}-year assessment period. Actual results depend on your roof, consumption and tariff.</p>
                     <p class="mt-2"><a href="{{ $analysis }}" class="font-semibold text-steel-900 underline">How these figures are calculated →</a></p>
                 </section>
             @endif
