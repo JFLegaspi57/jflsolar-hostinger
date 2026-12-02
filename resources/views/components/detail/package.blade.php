@@ -176,7 +176,7 @@
                         ['bulb', 'Estimated annual production', $nf($est['annual_kwh']).' kWh', 'production'],
                         ['expand', 'PV system output', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp', 'output'],
                         ['bolt', 'Electricity production cost', $est['cost_per_kwh'] ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : 'With the quotation', 'cost'],
-                        ['chart', 'Amortization period (ROI)', $est['payback_low'] ? $nf($est['payback_low'], 1).' – '.$nf($est['payback_high'], 1).' years' : 'With the quotation', 'payback'],
+                        ['chart', 'Amortization period (ROI)', $est['payback'] ? $nf($est['payback'], 1).' years' : 'With the quotation', 'payback'],
                         ['panel', 'PV array surface', $nf($est['area']).' m²', 'surface'],
                         ['leaf', 'CO₂ emissions avoided', $nf($est['co2']).' kg/year ('.$nf(config('solar_estimate.co2_per_kwh') * 1000).' g/kWh)', 'co2'],
                     ];
@@ -195,9 +195,8 @@
                         @endforeach
                     </dl>
                     <p class="mt-2 text-sm text-steel-600">
-                        Based on {{ $nf(config('solar_estimate.yield')) }} kWh per kWp a year (Cavite), the {{ config('solar_estimate.tariff_label') }} of ₱{{ $nf(config('solar_estimate.tariff'), 4) }}/kWh,
-                        {{ config('solar_estimate.years') }} years of panel output and the DOE grid emission factor. The shorter payback assumes all solar power is used at home;
-                        the longer one, {{ $nf(config('solar_estimate.self_use') * 100) }}% used at home and the rest exported through net metering. Actual results depend on your roof, consumption and tariff; battery replacement is not included.
+                        Based on {{ config('solar_estimate.sun_hours') }} peak sun hours a day, the inverter's own consumption, a {{ config('solar_estimate.years') }}-year assessment period and the {{ config('solar_estimate.tariff_label') }} of ₱{{ $nf(config('solar_estimate.tariff'), 4) }}/kWh.
+                        Actual results depend on your roof, consumption and tariff.
                     </p>
                     <p class="mt-2"><a href="{{ $analysis }}" class="font-semibold text-steel-900 underline">How these figures are calculated →</a></p>
                 </section>

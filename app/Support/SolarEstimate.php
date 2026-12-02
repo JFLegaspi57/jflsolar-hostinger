@@ -4,12 +4,17 @@ namespace App\Support;
 
 use App\Models\Package;
 
-/** Production forecast and simple financial figures for a complete package (see config/solar_estimate.php). */
+/**
+ * Production forecast and financial analysis for a complete package, following
+ * JFL Solar's method (see config/solar_estimate.php):
+ *   annual production = kWp × sun hours × 365 − inverter W × 24 × 365 / 1000
+ *   annual cash flow = annual production × grid tariff
+ *   yearly return = annual cash flow ÷ investment; ROI (years) = investment ÷ annual cash flow
+ *   production cost = investment ÷ (assessment period × annual production)
+ *   CO2 avoided = annual production × emission factor; array surface = panels × length × width
+ */
 final class SolarEstimate
 {
-    /**
-     * @return array{annual_kwh: float, kwp: float, cost_per_kwh: ?float, payback_low: ?float, payback_high: ?float, area: float, co2: float, monthly_savings: float}|null
-     */
     public static function for(Package $pkg): ?array
     {
         $kwp = (float) ($pkg->array_kwp ?? 0);
@@ -17,31 +22,27 @@ final class SolarEstimate
             return null;
         }
         $c = config('solar_estimate');
-        $annual = $kwp * $c['yield'];
-        $life = 0.0;
-        for ($t = 1; $t <= $c['years']; $t++) {
-            $life += 1 - $c['first_year_loss'] - $c['yearly_loss'] * ($t - 1);
-        }
+        $gross = $kwp * $c['sun_hours'] * 365;
+        $inverter = $c['inverter_w'] * 24 * 365 / 1000;
+        $annual = max(0, $gross - $inverter);
         $panels = self::panels($pkg) ?? (int) round($kwp / $c['panel_kw']);
         $price = (float) ($pkg->price_php ?? 0);
-        $full = $annual * $c['tariff'];
-        $mixed = $annual * ($c['self_use'] * $c['tariff'] + (1 - $c['self_use']) * $c['export_credit']);
+        $cash = $annual * $c['tariff'];
 
         return [
-            'panels' => $panels,
-            'life_factor' => $life,
-            'price' => $price,
-            'full_savings' => $full,
-            'mixed_rate' => $c['self_use'] * $c['tariff'] + (1 - $c['self_use']) * $c['export_credit'],
-            'mixed_savings' => $mixed,
-            'annual_kwh' => $annual,
             'kwp' => $kwp,
-            'cost_per_kwh' => $price > 0 ? $price / ($annual * $life) : null,
-            'payback_low' => $price > 0 ? $price / $full : null,
-            'payback_high' => $price > 0 ? $price / $mixed : null,
-            'area' => $panels * $c['panel_area'],
+            'panels' => $panels,
+            'gross_kwh' => $gross,
+            'inverter_kwh' => $inverter,
+            'annual_kwh' => $annual,
+            'price' => $price,
+            'cash_flow' => $cash,
+            'yearly_return' => $price > 0 ? $cash / $price : null,
+            'payback' => $price > 0 ? $price / $cash : null,
+            'cost_per_kwh' => $price > 0 ? $price / ($c['years'] * $annual) : null,
+            'panel_area' => $c['panel_length'] * $c['panel_width'],
+            'area' => $panels * $c['panel_length'] * $c['panel_width'],
             'co2' => $annual * $c['co2_per_kwh'],
-            'monthly_savings' => $full / 12,
         ];
     }
 

@@ -1,26 +1,24 @@
 <?php
 
 /*
- * Assumptions behind the "Solar PV System Overview" on complete package pages.
+ * Assumptions behind the "Solar PV System Overview" on complete package pages,
+ * following JFL Solar's "Production Forecast & Financial Analysis" method.
  * Update the tariff when Meralco announces a new rate.
  */
 return [
     // Meralco overall rate for a typical household, November 2026 (₱/kWh).
     'tariff' => 15.5510,
     'tariff_label' => 'Meralco typical-household rate, November 2026',
-    // Credit for exported solar power under net metering (about the generation charge), ₱/kWh.
-    'export_credit' => 7.7471,
-    // Share of the solar output used at home in the conservative payback case.
-    'self_use' => 0.70,
-    // First-year output per kWp (kWh): Global Solar Atlas GHI for Cavite (1,824.5 kWh/m²) × ~0.75 performance ratio ≈ 1,370, rounded down.
-    'yield' => 1300,
-    // Panel degradation (Jinko N-type warranty): 1% in year 1, then 0.35% a year.
-    'first_year_loss' => 0.01,
-    'yearly_loss' => 0.0035,
-    'years' => 25,
-    // DOE Luzon-Visayas grid emission factor for solar projects (combined margin), kg CO2 per kWh.
-    'co2_per_kwh' => 0.6836,
-    // Area of one Jinko 650W panel (2382 × 1134 mm), m².
-    'panel_area' => 2.701,
+    // Peak sun hours per day (equivalent hours of full sun) used for the annual production.
+    'sun_hours' => 4,
+    // Inverter self-consumption in watts, running 24 hours a day (check the inverter datasheet).
+    'inverter_w' => 50,
+    // Assessment period for the production cost (years).
+    'years' => 20,
+    // Grid CO2 emission factor, kg per kWh.
+    'co2_per_kwh' => 0.691,
+    // Jinko 650W panel: 2.382 m × 1.134 m.
+    'panel_length' => 2.382,
+    'panel_width' => 1.134,
     'panel_kw' => 0.65,
 ];
