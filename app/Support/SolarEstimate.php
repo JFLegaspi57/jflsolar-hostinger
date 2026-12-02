@@ -15,7 +15,8 @@ use App\Models\Package;
  */
 final class SolarEstimate
 {
-    public static function for(Package $pkg): ?array
+    /** $price overrides the package price (e.g. the estimated price of a customized setup). */
+    public static function for(Package $pkg, ?float $price = null): ?array
     {
         $kwp = (float) ($pkg->array_kwp ?? 0);
         if (($pkg->package_type ?? '') !== 'installed_system' || $kwp <= 0) {
@@ -28,7 +29,7 @@ final class SolarEstimate
         $inverter = $c['inverter_w'] * 24 * 365 / 1000;
         $annual = max(0, $net - $inverter);
         $panels = self::panels($pkg) ?? (int) round($kwp / $c['panel_kw']);
-        $price = (float) ($pkg->price_php ?? 0);
+        $price = $price ?? (float) ($pkg->price_php ?? 0);
         $cash = $annual * $c['tariff'];
 
         return [

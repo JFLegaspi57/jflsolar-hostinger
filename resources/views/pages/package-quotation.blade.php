@@ -43,6 +43,13 @@
         .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px; margin-top: 4px; font-size: 9.5px; line-height: 1.45; }
         .cols h4 { margin: 8px 0 3px; font-size: 10.5px; }
         .cols ul { margin: 0; padding-left: 14px; }
+        .an { margin-top: 12px; }
+        .an h4 { margin: 0 0 4px; font-size: 10.5px; }
+        .an .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+        .an th { padding: 3px 6px; font-size: 9.5px; }
+        .an td { height: 15px; font-size: 9.5px; background: #f3f5f8; border-bottom: 2px solid #fff; }
+        .an td.r { font-weight: 700; white-space: nowrap; }
+        .an p { margin: 4px 0 0; font-size: 8.5px; color: #555; line-height: 1.4; }
         .pay { border: 1px solid #b8c7dd; background: #f2f5fa; border-radius: 6px; padding: 7px 14px; margin-top: 14px; font-size: 9.5px; line-height: 1.55; }
         .pay h4 { margin: 0 0 2px; font-size: 11.5px; }
         .sup { border: 1.5px solid #e6a817; background: #fff8e6; border-radius: 6px; padding: 6px 18px; margin-top: 12px; text-align: center; font-size: 10px; line-height: 1.4; font-style: italic; }
@@ -116,7 +123,36 @@
                 The price is for the GoodWe inverter and ATE battery. A LuxPower inverter or a GoodWe Lynx A G4 battery can be chosen instead; the price changes accordingly.
             </div>
         </div>
-        <div class="pay"><h4>6. Mode of Payment</h4>
+        @if ($est)
+            @php
+                $nf = fn ($v, $d = 0) => number_format((float) $v, $d);
+                $c = config('solar_estimate');
+                $forecast = [
+                    ['PV array power', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp'],
+                    ['Number of modules', $est['panels'].' pcs'],
+                    ['PV array surface', $nf($est['area'], 2).' m²'],
+                    ['Annual production', $nf($est['annual_kwh']).' kWh'],
+                    ['PV system coverage', '100% of about '.$nf(round($est['monthly_kwh'], -1)).' kWh a month'],
+                    ['CO₂ emissions avoided', $nf($est['co2'] / 1000, 2).' tons a year'],
+                ];
+                $finance = [
+                    ['Total investment cost', '₱'.$nf($est['price'])],
+                    ['Assessment period', $c['years'].' years'],
+                    ['Internal rate of return (IRR)', $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : '—'],
+                    ['Amortization period (ROI)', $est['payback'] !== null ? $nf($est['payback'], 1).' years' : '—'],
+                    ['Electricity production cost', $est['cost_per_kwh'] !== null ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : '—'],
+                ];
+            @endphp
+            <div class="an" data-quotation-analysis>
+                <h4>6. Production Forecast &amp; Financial Analysis</h4>
+                <div class="two">
+                    <table><tr><th colspan="2">Production Forecast</th></tr>@foreach ($forecast as [$k, $v])<tr><td>{{ $k }}</td><td class="r">{{ $v }}</td></tr>@endforeach</table>
+                    <table><tr><th colspan="2">Financial Analysis</th></tr>@foreach ($finance as [$k, $v])<tr><td>{{ $k }}</td><td class="r">{{ $v }}</td></tr>@endforeach</table>
+                </div>
+                <p>Estimates based on {{ $c['sun_hours'] }} peak sun hours a day, an {{ round(($c['performance_ratio'] ?? 1) * 100) }}% performance ratio (weather, temperature, rainy season and losses), the inverter's own consumption of {{ $c['inverter_w'] }} W, and Meralco's rate of ₱{{ $nf($c['tariff'], 2) }}/kWh ({{ $c['tariff_label'] }}). Actual results depend on the roof, the household's consumption and the tariff. Formulas and worked figures: www.jflsolar.ph/packages/{{ $pkg->slug }}/solar-analysis</p>
+            </div>
+        @endif
+        <div class="pay"><h4>{{ $est ? 7 : 6 }}. Mode of Payment</h4>
             <div style="display:grid;grid-template-columns:1fr 1.25fr;column-gap:20px"><div>• Bank transfer or deposit{{ $hasBank ? ' (see Bank Details below)' : '' }}</div><div>• Cash or check (payable to JFL Solar &amp; Renewables Corporation)</div><div>• GCash{{ $hasGcash ? ' (see GCash Details below)' : '' }}</div><div>• Credit/debit card (additional charges apply)</div></div>
             <span style="display:block;margin-top:3px">The payment schedule is given in the final project proposal. No cash on delivery (COD). Please send a photo of the deposit slip or transfer confirmation to our Sales team at 0969 471 2098.</span>
         </div>
