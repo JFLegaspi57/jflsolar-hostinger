@@ -82,7 +82,7 @@
                     <a href="{{ $askHref }}" class="{{ Ui::button('primary', 'lg', $pkg->package_type === 'installed_system' ? 'w-full' : 'mt-6 w-full') }}">Ask About This Package</a>
                     @if ($custom)<a href="#customize" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}">Customize This Package</a>@endif
                     @if (! $admin && $pkg->price_php && config('package_quotations.'.$pkg->slug))
-                        <a href="/packages/{{ $pkg->slug }}/quotation" target="_blank" rel="noopener" onclick="var w = window.open(this.href, 'jflQuotation', 'popup,width=820,height=1000'); if (w) { w.focus(); return false; }" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}" data-quotation-link><x-icon name="file" class="size-5" /> Download BOM Quotation (PDF)</a>
+                        <a href="/packages/{{ $pkg->slug }}/quotation" target="_blank" rel="noopener" onclick="var w = window.open(this.href, 'jflQuotation', 'popup,width=820,height=1000'); if (w) { w.focus(); return false; }" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}" data-quotation-link><x-icon name="file" class="size-5" /> Download Quotation (PDF)</a>
                         <p class="mt-1 text-center text-sm text-steel-600">Includes installation · VAT exclusive</p>
                     @endif
                     <a href="{{ Site::telHref($settings->phone_e164) }}" class="mt-3 flex min-h-11 items-center justify-center gap-2 font-semibold text-steel-900 hover:underline"><x-icon name="phone" class="size-4" /> Call {{ $settings->phone_display }}</a>

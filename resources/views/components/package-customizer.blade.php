@@ -117,6 +117,14 @@
                     if (+opt.dataset.kwh) { kwh += qty * (+opt.dataset.kwh); hasKwh = true; }
                 });
                 form.querySelector('[data-changes]').textContent = changes > 0 ? '+' + peso(changes) : peso(changes);
+                // The Download BOM Quotation button follows this setup.
+                const link = document.querySelector('a[data-quotation-link]');
+                if (link) {
+                    const params = new URLSearchParams();
+                    new FormData(form).forEach((v, k) => { if (k !== 'package' && k !== 'custom') params.append(k, v); });
+                    const base = link.getAttribute('href').split('?')[0];
+                    link.setAttribute('href', changes !== 0 || form.querySelector('[data-extra]') || [...form.querySelectorAll('[data-line]:not([data-extra])')].some((r) => +r.querySelector('[data-qty]').value !== +r.dataset.baseQty || (r.querySelector('select[data-product]') && r.querySelector('select[data-product]').selectedIndex > 0)) ? base + '?' + params.toString() : base);
+                }
                 form.querySelector('[data-total]').textContent = peso(Math.max(0, (+form.dataset.base) + changes));
                 const parts = [];
                 if (hasW) parts.push((Math.round(watts / 10) / 100) + ' kWp of solar panels');
