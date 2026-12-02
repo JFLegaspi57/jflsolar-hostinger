@@ -55,7 +55,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <p class="mt-4 text-steel-700">That works out to about <b class="text-steel-950">{{ Pricing::formatPhp(round($minPer, -3)) }} to {{ Pricing::formatPhp(round($maxPer, -3)) }} per kWp</b>, installed, with the battery included. Published 2026 price guides for the Philippines put a fully installed solar PV system at roughly ₱45,000 to ₱75,000 per kW, so our packages sit in the lower part of that range while including more panels and battery than most.</p>
+                    <p class="mt-4 text-steel-700">That works out to about <b class="text-steel-950">{{ Pricing::formatPhp(round($minPer, -3)) }} to {{ Pricing::formatPhp(round($maxPer, -3)) }} per kWp</b>, installed, with the battery included. Published 2026 price guides for the Philippines put a fully installed solar PV system at roughly ₱45,000 to ₱75,000 per kW, so our packages sit at the low end of that range, or just below it, while including more panels and battery than most.</p>
                     <p class="mt-3 text-sm text-steel-600">Prices shown are the current package prices on this website. The final price is confirmed after the site ocular inspection (see below).</p>
                 </section>
             @endif
