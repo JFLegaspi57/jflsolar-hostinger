@@ -185,8 +185,8 @@
                         'Financial Analysis' => [
                             ['file', 'Total investment cost', $hasPrice ? '₱'.$nf($est['price']) : 'With the quotation', 'basis'],
                             ['chart', 'Assessment period', config('solar_estimate.years').' years', 'cost'],
-                            ['chart', 'Internal rate of return (IRR)', $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'With the quotation', 'return'],
-                            ['chart', 'Amortization period (ROI)', $hasPrice ? $nf($est['payback'], 1).' years' : 'With the quotation', 'payback'],
+                            ['chart', 'Internal Rate of Return', $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'With the quotation', 'return'],
+                            ['chart', 'Return On Investment', $hasPrice ? $nf($est['payback'], 1).' years' : 'With the quotation', 'payback'],
                             ['bolt', 'Electricity production cost', $hasPrice ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : 'With the quotation', 'cost'],
                         ],
                     ];

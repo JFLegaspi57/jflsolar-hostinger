@@ -23,7 +23,7 @@ class SolarOverviewTest extends TestCase
         PublicContent::flush();
 
         $this->get('/packages/t-overview')->assertOk()
-            ->assertSee('Production Forecast')->assertSee('Financial Analysis')->assertDontSee('Number of modules')->assertDontSee('Number of inverter')->assertDontSee('Number of battery')->assertSee('100% on average')->assertSee('7.04 tons/yr')->assertSee('33.75%')
+            ->assertSee('Production Forecast')->assertSee('Financial Analysis')->assertSee('Internal Rate of Return')->assertDontSee('(IRR)')->assertSee('Return On Investment')->assertDontSee('Amortization period')->assertDontSee('Number of modules')->assertDontSee('Number of inverter')->assertDontSee('Number of battery')->assertSee('100% on average')->assertSee('7.04 tons/yr')->assertSee('33.75%')
             ->assertSee('10,191 kWh')          // 9.1 kWp × 4 h × 365 × 80% − 50 W × 24 × 365
             ->assertSee('9.1 kWp')
             ->assertSee('₱2.30 /kWh')          // 468,100 ÷ (20 × 10,191)
@@ -43,7 +43,7 @@ class SolarOverviewTest extends TestCase
             ->assertSee('50 W × 24 hrs × 365 days = 438 kWh')
             ->assertSee('14 modules × 650 W')
             ->assertSee('33.86% a year')
-            ->assertSee('Internal rate of return (IRR)')
+            ->assertSee('Internal Rate of Return')
             ->assertSee('33.75%')
             ->assertSee('0.691');
         $this->get('/packages/nope/solar-analysis')->assertNotFound();
