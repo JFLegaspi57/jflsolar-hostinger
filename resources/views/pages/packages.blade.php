@@ -5,7 +5,7 @@
     $intro = match ($active) {
         'materials' => 'Includes three main components, the inverter, battery and solar panels only. A highly customizable bundle ideal for professional DIYers and professional installers. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
         // Matches what the Complete packages list as included; no promises beyond that.
-        'complete' => 'Everything done for you: the inverter, battery and solar panels plus mounting, cables and safety devices, with site assessment, system design, installation and commissioning by our team. We’ll also show you how your system works and how to monitor it on the mobile app. The final price is confirmed after the site ocular inspection.',
+        'complete' => new \Illuminate\Support\HtmlString(e('Everything done for you: the inverter, battery and solar panels plus mounting, cables and safety devices, with site assessment, system design, installation and commissioning by our team. We’ll also show you how your system works and how to monitor it on the mobile app. The final price is confirmed after the site ocular inspection.').' <a href="/packages/pricing" class="pkg-intro-link">How our package pricing works →</a>'),
         default => new \Illuminate\Support\HtmlString('Three ways to go solar with us. <a href="/packages?type=materials" class="pkg-intro-link">Materials Only</a>: the inverter, battery and solar panels, for DIYers and installers. <a href="/packages/build-your-own" class="pkg-intro-link">Build Your Own</a>: pick every part and see your total as you go. <a href="/packages?type=complete" class="pkg-intro-link">Complete packages</a>: supply, installation and commissioning, done for you.'),
     };
 @endphp

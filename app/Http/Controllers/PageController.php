@@ -94,6 +94,17 @@ class PageController extends Controller
         return view('pages.packages', ['active' => $active, 'shown' => $shown]);
     }
 
+    /** Why the complete (installed) packages cost what they do: per-kWp value, inclusions, what to compare. */
+    public function packagePricing(): View
+    {
+        $packages = PublicContent::snapshot()['packages']
+            ->filter(fn ($p) => $p->package_type === 'installed_system' && $p->price_php > 0 && $p->array_kwp > 0)
+            ->sortBy('inverter_kw')->values();
+        $cover = $packages->map(fn ($p) => $p->images->firstWhere('is_cover', true) ?? $p->images->first())->filter()->last();
+
+        return view('pages.package-pricing', ['packages' => $packages, 'cover' => $cover]);
+    }
+
     public function compare(Request $request): View
     {
         // The compare form submits one "p" per ticked checkbox (?p=a&p=b). PHP keeps
