@@ -37,7 +37,8 @@
         <p class="mt-4 text-sm text-steel-600" role="status">{{ $shown->count() }} {{ $shown->count() === 1 ? 'package' : 'packages' }}</p>
 
         <form id="compare-form" action="/packages/compare" method="get" aria-label="Compare packages"></form>
-        @if ($shown->count() > 1)
+        @php $comparable = $shown->reject(fn ($p) => $p->posterImage())->count(); @endphp
+        @if ($comparable > 1)
             {{-- Compare controls. In page flow: instructions + submit (works without JS).
                  After the first selection (JS): a compact sticky bar so the action stays reachable. --}}
             <div class="mt-4" data-compare-bar="compare-form" data-max="3">
