@@ -86,6 +86,7 @@
             <tr class="tot"><td colspan="3" class="r">PACKAGE PRICE (supply, installation &amp; commissioning):</td><td class="r" style="white-space:nowrap">{{ $money($pkg->price_php) }}</td></tr>
         </table>
         @if ($pkg->price_basis)<p class="basis">{{ $pkg->price_basis }}</p>@endif
+        <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Please confirm the availability of this package with our JFL Solar Sales Staff at 0969 471 2098.</p>
         <div class="cont">Continued on page 2</div>
     </div>
 
@@ -108,7 +109,7 @@
             </div>
             <div>
                 <h4>4. Validity</h4>
-                This quotation is valid for 1 week from the date of issuance. The final price is confirmed in a project proposal after the site ocular inspection.
+                This quotation is valid for 1 week from the date of issuance. Please confirm the availability of the package with our JFL Solar Sales Staff at 0969 471 2098. The final price is confirmed in a project proposal after the site ocular inspection.
                 <h4>5. Options</h4>
                 The price is for the GoodWe inverter and ATE battery. A LuxPower inverter or a GoodWe Lynx A G4 battery can be chosen instead; the price changes accordingly.
             </div>
