@@ -128,21 +128,6 @@
         </x-container>
     </section>
 
-    {{-- Services --}}
-    <x-section labelledby="services-title">
-        <x-section-heading id="services-title" :eyebrow="PageText::get('home.services.eyebrow')" :title="PageText::get('home.services.title')" />
-        <ul class="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-steel-200 md:grid-cols-3">
-            @foreach (Services::services() as $s)
-                <li class="flex flex-col bg-white p-6 sm:p-8">
-                    <span class="inline-flex size-11 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon :name="$s['icon']" class="size-5" /></span>
-                    <h3 class="mt-5 text-xl font-bold text-steel-950">{{ $s['title'] }}</h3>
-                    <p class="mt-2 flex-1 text-steel-600">{{ $s['body'] }}</p>
-                    <a href="{{ $s['href'] }}" class="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-steel-900 hover:underline">{{ $s['cta'] }} <x-icon name="arrow" class="size-4" /></a>
-                </li>
-            @endforeach
-        </ul>
-    </x-section>
-
     {{-- Featured packages --}}
     @if ($featuredPackages->isNotEmpty())
         <x-section tone="muted" labelledby="packages-title">
@@ -158,27 +143,19 @@
         </x-section>
     @endif
 
-    {{-- Product categories --}}
-    <x-section labelledby="categories-title">
-        <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-            <x-section-heading id="categories-title" :eyebrow="PageText::get('home.equipment.eyebrow')" :title="PageText::get('home.equipment.title')" :intro="PageText::get('home.equipment.intro')" />
-            <ul class="divide-y divide-steel-200 border-y border-steel-200">
-                @foreach ($categories as $c)
-                    <li>
-                        <a href="/products?category={{ $c->slug }}" class="group flex min-h-16 items-center justify-between gap-4 py-3 hover:bg-steel-50 sm:px-2">
-                            <span>
-                                <span class="block text-lg font-bold text-steel-950 group-hover:underline">{{ $c->name }}</span>
-                                @if ($c->description)<span class="block text-sm text-steel-600">{{ $c->description }}</span>@endif
-                            </span>
-                            <span class="flex shrink-0 items-center gap-3 text-sm text-steel-600">
-                                <span class="tabular">{{ $products->where('category_id', $c->id)->count() }} {{ PageText::get('home.equipment.count') }}</span>
-                                <x-icon name="arrow" class="size-4 text-steel-900" />
-                            </span>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        </div>
+    {{-- Services --}}
+    <x-section labelledby="services-title">
+        <x-section-heading id="services-title" :eyebrow="PageText::get('home.services.eyebrow')" :title="PageText::get('home.services.title')" />
+        <ul class="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-steel-200 md:grid-cols-3">
+            @foreach (Services::services() as $s)
+                <li class="flex flex-col bg-white p-6 sm:p-8">
+                    <span class="inline-flex size-11 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon :name="$s['icon']" class="size-5" /></span>
+                    <h3 class="mt-5 text-xl font-bold text-steel-950">{{ $s['title'] }}</h3>
+                    <p class="mt-2 flex-1 text-steel-600">{{ $s['body'] }}</p>
+                    <a href="{{ $s['href'] }}" class="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-steel-900 hover:underline">{{ $s['cta'] }} <x-icon name="arrow" class="size-4" /></a>
+                </li>
+            @endforeach
+        </ul>
     </x-section>
 
     {{-- Process --}}
