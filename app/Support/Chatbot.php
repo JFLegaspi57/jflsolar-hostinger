@@ -23,6 +23,9 @@ final class Chatbot
 
     public const MAX_USER_CHARS = 1000;
 
+    /** Room for the model's answer (and any thinking) so replies are never cut off mid-sentence. */
+    public const MIN_TOKENS = 2048;
+
     public static function available(): bool
     {
         return (bool) config('chatbot.enabled') && trim((string) config('chatbot.api_key')) !== '';
@@ -71,6 +74,15 @@ final class Chatbot
         return preg_replace('/\b(batter(?:y|ies)|baterya)(\s+(?:is|are|ay)?\s*)48\s*-?\s*(?:V|volts?)\b/i', '$1${2}51.2V', $text);
     }
 
+    /** A reply that hit the length limit: keep the complete lines/sentences and point to Sales for the rest. */
+    public static function trimCut(string $text, string $phone): string
+    {
+        $cut = max((int) mb_strrpos($text, "\n"), (int) mb_strrpos($text, '. '));
+        $kept = $cut > 40 ? rtrim(mb_substr($text, 0, $cut + 1)) : '';
+
+        return ($kept !== '' ? $kept."\n\n" : '').'For the full details, our Sales team is happy to help: call '.$phone.'.';
+    }
+
     /** Last answer or error, for the admin dashboard (no message content is kept). */
     public static function noteStatus(bool $ok, string $detail = ''): void
     {
@@ -96,7 +108,7 @@ final class Chatbot
                     'anthropic-version' => '2023-06-01',
                 ])->timeout(40)->acceptJson()->post(self::API_URL, [
                     'model' => (string) config('chatbot.model'),
-                    'max_tokens' => (int) config('chatbot.max_tokens'),
+                    'max_tokens' => max(self::MIN_TOKENS, (int) config('chatbot.max_tokens')),
                     'system' => [['type' => 'text', 'text' => self::systemPrompt(), 'cache_control' => ['type' => 'ephemeral']],
                         ['type' => 'text', 'text' => 'Language: reply in English by default. Switch to Filipino (natural Taglish is fine; keep technical terms in English) when the visitor writes in Filipino, Tagalog or Taglish, or asks to talk in Filipino, and keep using Filipino while they do. Go back to English when they write in English.']],
                     'tools' => [self::callbackTool()],
@@ -121,6 +133,9 @@ final class Chatbot
                 self::noteStatus(false, 'Empty answer (stop_reason '.$res->json('stop_reason').', blocks: '.implode(',', array_map(fn ($b) => (string) ($b['type'] ?? '?'), $content)).').');
             } else {
                 self::noteStatus(true);
+            }
+            if ($res->json('stop_reason') === 'max_tokens' && $text !== '') {
+                $text = self::trimCut($text, $settings->phone_display);
             }
             if ($res->json('stop_reason') !== 'tool_use' || ! $uses) {
                 return ['reply' => $text !== '' ? self::pvWording($text) : $fallback, 'callback' => $callback];
@@ -203,7 +218,7 @@ final class Chatbot
     public static function systemPrompt(): string
     {
         // Always valid UTF-8, so the request to Anthropic can be encoded.
-        return Cache::remember('chatbot-system-v15', 300, fn () => mb_scrub(self::rules()."\n\n".self::knowledge(), 'UTF-8'));
+        return Cache::remember('chatbot-system-v16', 300, fn () => mb_scrub(self::rules()."\n\n".self::knowledge(), 'UTF-8'));
     }
 
     private static function rules(): string
@@ -221,6 +236,7 @@ How to answer:
 - Always say "solar PV system" (Filipino: "solar PV system" too), never "solar system".
 - Battery life from cycles: years ≈ rated cycle life ÷ (cycles per day × 365). Assume 1 cycle per day (charged by solar in the day, used at night) unless the customer says otherwise. Example: 6,000 cycles ÷ (1 × 365) ≈ 16.4 years; 8,000 cycles ≈ 21.9 years; with 2 cycles a day, 6,000 cycles ≈ 8.2 years. Show the working in one line. Use the battery's rated cycles from SITE FACTS when known (they are rated at the depth of discharge on the datasheet). Add that this is an estimate, and that the warranty period on the product page is what is guaranteed.
 - Our LiFePO4 batteries are 51.2V (nominal). Always write "51.2V battery", never "48V battery" (also when a product name or datasheet says 48V).
+- Never write "our website doesn't list", "the site doesn't say" or similar: answer from SITE FACTS, and when something is missing, say our Sales team can give the details.
 - Never write "I don't know", "I'm not sure", "I can't see", "I don't want to", "I don't have that information" or similar, and avoid "don't" and "can't" in general; phrase things positively (e.g. "Cash on delivery is not available" → "We accept cash, GCash, bank transfer, check or card when you pick up"). When the answer is not in SITE FACTS or needs an expert, say our Sales or technical support team can give the details, give the Sales number and offer a callback.
 - Keep replies short and friendly (usually under 120 words). Mix plain words with technical terms; don't over-explain. English is the default; reply in Filipino or Taglish when the customer writes that way.
 - Link to pages with Markdown links using the site paths given, e.g. [6kW Trio Package Combo](/packages/6kw-trio-package-combo). Use **bold** sparingly. No tables, no headings.
@@ -329,6 +345,16 @@ TXT;
             foreach ((array) $pkg->components as $c) {
                 $lines[] = '  Component: '.($c['label'] ?? '').' — '.($c['detail'] ?? '').(($c['quantity'] ?? null) ? ' × '.$c['quantity'] : '');
             }
+            $parts = PackageBuilder::lines($pkg);
+            foreach ($parts as $l) {
+                $first = $l['options'][0];
+                $others = array_map(fn ($o) => $o->name.' '.Pricing::formatPhp($o->price_php), array_slice($l['options'], 1));
+                $lines[] = '  Part: '.$l['label'].' — default (in the headline price): '.$first->name.' '.Pricing::formatPhp($first->price_php).' × '.$l['quantity']
+                    .($others ? ' — other choices in the builder: '.implode('; ', $others) : '');
+            }
+            if ($parts) {
+                $lines[] = '  Parts total at the default choices: '.Pricing::formatPhp(PackageBuilder::defaultTotal($parts)).' (customers can change parts and quantities on the package page)';
+            }
             if ($pkg->inclusions) {
                 $lines[] = '  Included: '.implode('; ', (array) $pkg->inclusions);
             }
@@ -344,6 +370,43 @@ TXT;
         $lines = array_merge($lines, self::siteContent());
 
         return implode("\n", $lines);
+    }
+
+    /** Public pages whose own wording Buckny reads (path => view). */
+    public const PAGES = [
+        '/services' => 'pages.services',
+        '/services/consultation' => 'pages.services.consultation',
+        '/services/training-seminars' => 'pages.services.training-seminars',
+        '/services/sld-block-diagram' => 'pages.services.sld-block-diagram',
+        '/payment-methods' => 'pages.payment-methods',
+        '/terms' => 'pages.terms',
+        '/net-metering' => 'pages.net-metering',
+        '/hybrid-pv-system-guide' => 'pages.hybrid-pv-guide',
+        '/grid-tied-pv-system-guide' => 'pages.grid-tied-pv-guide',
+    ];
+
+    /** The readable text of a page's main content (menus, scripts and forms left out). */
+    public static function pageText(string $view, int $max = 9000): string
+    {
+        try {
+            $html = view($view, ['settings' => PublicContent::settings()])->render();
+        } catch (\Throwable $e) {
+            Log::warning('[chatbot] page text skipped', ['view' => $view, 'error' => $e::class]);
+
+            return '';
+        }
+        if (preg_match('#<main\b[^>]*>(.*)</main>#si', $html, $m)) {
+            $html = $m[1];
+        }
+        $html = (string) preg_replace('#<(script|style|svg|noscript|form|dialog|template)\b.*?</\1>#si', ' ', $html);
+        $html = (string) preg_replace('#<a\b[^>]*href="(/[^"]*)"[^>]*>(.*?)</a>#si', '[$2]($1)', $html);
+        $html = (string) preg_replace('#<(br|/p|/li|/h[1-6]|/tr|/dt|/dd|/section|/div)\b[^>]*>#i', "\n", $html);
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = (string) preg_replace('/[ \t\x{00A0}]+/u', ' ', $text);
+        $text = (string) preg_replace('/\s*\n\s*/u', "\n", $text);
+        $text = (string) preg_replace('/\[\s*\]\([^)]*\)/', '', $text);
+
+        return mb_substr(trim(mb_scrub($text, 'UTF-8')), 0, $max);
     }
 
     /** Everything else on the website: page wording, FAQ, features, guides, brands, projects and blog posts. */
@@ -401,6 +464,27 @@ TXT;
                 $lines[] = '- ['.$one($p->title).'](/projects/'.$p->slug.') — '.ucfirst((string) $p->project_type).($p->location ? ', '.$one($p->location) : '')
                     .($p->system_size_kwp && $p->system_size_confirmed ? ', '.rtrim(rtrim(number_format((float) $p->system_size_kwp, 2, '.', ''), '0'), '.').' kWp' : '')
                     .($p->summary ? ' — '.$one($p->summary) : '');
+            }
+        }
+
+        $lines[] = '';
+        $lines[] = 'Seminars and trainings with JF Legaspi (/services/training-seminars):';
+        foreach (array_keys(Seminars::ALL) as $slug) {
+            $sem = Seminars::find($slug);
+            $state = Seminars::isOver($sem) ? 'ended' : (! empty($sem['full']) ? 'upcoming, fully booked' : 'upcoming, open for reservations');
+            $lines[] = '- ['.$sem['kind'].': '.$sem['title'].']('.$sem['url'].') — '.$sem['when'].' — '.$sem['where'].' — '.$state
+                .(! empty($sem['partner']) ? ' — organized with '.$sem['partner'] : '')
+                .(! empty($sem['blog']) ? ' — write-up: ['.$sem['title'].' blog post]('.$sem['blog'].')' : '');
+        }
+        $lines[] = '- When no upcoming seminar is listed, say none is scheduled yet and invite organizers to [book a seminar](/contact?type=training#quote).';
+
+        $lines[] = '';
+        $lines[] = 'Page text (what these pages say, word for word; link the page when you use it):';
+        foreach (self::PAGES as $path => $view) {
+            $text = self::pageText($view);
+            if ($text !== '') {
+                $lines[] = '=== '.$path.' ===';
+                $lines[] = $text;
             }
         }
 
