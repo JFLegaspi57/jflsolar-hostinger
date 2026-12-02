@@ -71,12 +71,15 @@
     <x-container class="grid gap-10 py-10 lg:grid-cols-[1fr_22rem] lg:py-14">
         <aside aria-label="Price and inquiry" class="lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:self-start">
             <div class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
-                <x-price-block :price="$pkg->price($promo)" :promo="$promo" :promo-label="$pkg->promo_label" :promo-window="Pricing::promoWindow($pkg->promoStart(), $pkg->promoEnd())" size="lg" />
+                {{-- Complete packages: no price in this box (it is in the Customize section and the BOM quotation). --}}
+                @if ($pkg->package_type !== 'installed_system')
+                    <x-price-block :price="$pkg->price($promo)" :promo="$promo" :promo-label="$pkg->promo_label" :promo-window="Pricing::promoWindow($pkg->promoStart(), $pkg->promoEnd())" size="lg" />
+                @endif
                 @if ($build)
                     {{-- Buyable online: one action only (no inquiry or call buttons). --}}
                     <a href="#build" class="{{ Ui::button('primary', 'lg', 'mt-6 w-full') }}"><x-icon name="cart" class="size-5" /> Add to Basket and Customize</a>
                 @else
-                    <a href="{{ $askHref }}" class="{{ Ui::button('primary', 'lg', 'mt-6 w-full') }}">Ask About This Package</a>
+                    <a href="{{ $askHref }}" class="{{ Ui::button('primary', 'lg', $pkg->package_type === 'installed_system' ? 'w-full' : 'mt-6 w-full') }}">Ask About This Package</a>
                     @if ($custom)<a href="#customize" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}">Customize This Package</a>@endif
                     @if (! $admin && $pkg->price_php && config('package_quotations.'.$pkg->slug))
                         <a href="/packages/{{ $pkg->slug }}/quotation" target="_blank" rel="noopener" onclick="var w = window.open(this.href, 'jflQuotation', 'popup,width=820,height=1000'); if (w) { w.focus(); return false; }" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}" data-quotation-link><x-icon name="file" class="size-5" /> Download BOM Quotation (PDF)</a>
