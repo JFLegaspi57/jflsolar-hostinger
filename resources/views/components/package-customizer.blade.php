@@ -9,6 +9,8 @@
     $extras = PackageCustomizer::extras();
     $label = fn ($o) => trim(($o->brand && $o->brand !== 'Generic' && ! str_starts_with($o->name, $o->brand) ? $o->brand.' ' : '').$o->name);
 @endphp
+{{-- Hidden until the visitor clicks "Customize This Package" (link to #customize); stays open after that. --}}
+<style>#customize:not(:target):not(.is-open) { display: none; }</style>
 <section id="customize" aria-labelledby="customize-title" style="scroll-margin-top: 7rem" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-5 sm:p-6">
     <h2 id="customize-title" class="text-xl font-bold text-steel-950">Customize this package</h2>
     <p class="mt-1 text-steel-700">Change the quantity of any part, set it to 0 to remove it, or add other parts we have available. You'll see the estimated price of your own setup.</p>
@@ -86,6 +88,16 @@
         <p class="mt-2 text-sm text-steel-600">Parts are added or taken away at our current prices; installation stays included. Availability of each part is confirmed by our Sales staff, and the final price after the site ocular inspection.</p>
     </form>
     <script>
+        (() => {
+            const box = document.getElementById('customize');
+            const open = () => { if (location.hash === '#customize') box.classList.add('is-open'); };
+            open();
+            window.addEventListener('hashchange', open);
+            document.addEventListener('click', (e) => {
+                const a = e.target.closest('a[href="#customize"]');
+                if (a) { box.classList.add('is-open'); }
+            });
+        })();
         (() => {
             const form = document.querySelector('[data-pkg-custom]');
             if (!form) return;
