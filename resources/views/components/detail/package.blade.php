@@ -69,7 +69,7 @@
     </div>
 
     <x-container class="grid gap-10 py-10 lg:grid-cols-[1fr_22rem] lg:py-14">
-        <aside aria-label="Price and inquiry" class="{{ $datasheets ? '' : 'lg:sticky lg:top-28' }} lg:col-start-2 lg:row-start-1 lg:self-start">
+        <aside aria-label="Price and inquiry" class="{{ $datasheets || ($pkg->description && $pkg->package_type === 'installed_system') ? '' : 'lg:sticky lg:top-28' }} lg:col-start-2 lg:row-start-1 lg:self-start">
             <div class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
                 {{-- The package price; hidden once the visitor opens Customize This Package (the estimate is shown there). --}}
                 <div data-aside-price>
@@ -117,6 +117,13 @@
                                 </div>
                             @endforeach
                         </div>
+                    </section>
+                @endif
+                {{-- Complete packages: "About this package" in its own box under the datasheets. --}}
+                @if ($pkg->description && $pkg->package_type === 'installed_system')
+                    <section aria-labelledby="about-title" data-about-package class="mt-5 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
+                        <h2 id="about-title" class="mb-2 text-lg font-bold text-steel-950">About this package</h2>
+                        <x-paragraphs :text="$pkg->description" class="text-[0.95rem] text-steel-700" />
                     </section>
                 @endif
         </aside>
@@ -192,7 +199,7 @@
                 @endforeach
             </div>
 
-            @if ($pkg->description)
+            @if ($pkg->description && $pkg->package_type !== 'installed_system')
                 <section aria-labelledby="about-title">
                     <h2 id="about-title" class="mb-2 text-xl font-bold text-steel-950">About this package</h2>
                     <x-paragraphs :text="$pkg->description" class="max-w-2xl text-steel-700" />
