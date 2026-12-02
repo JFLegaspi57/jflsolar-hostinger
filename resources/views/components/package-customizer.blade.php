@@ -15,6 +15,7 @@
     body:has(#customize:target) [data-aside-price], body:has(#customize.is-open) [data-aside-price] { display: none; }
     body:has(#customize:target) [data-ask-package], body:has(#customize.is-open) [data-ask-package] { margin-top: 0; }
     body:has(#customize:target) [data-components-list], body:has(#customize.is-open) [data-components-list] { display: none; }
+    body:has(#customize:target) [data-solar-overview], body:has(#customize.is-open) [data-solar-overview] { display: none; }
 </style>
 <section id="customize" aria-labelledby="customize-title" style="scroll-margin-top: 7rem" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-5 sm:p-6">
     <h2 id="customize-title" class="text-xl font-bold text-steel-950">Customize this package</h2>
