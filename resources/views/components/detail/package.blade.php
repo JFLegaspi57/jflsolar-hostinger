@@ -91,6 +91,13 @@
             </div>
                 @if ($datasheets)
                     <section aria-labelledby="datasheets-title" data-package-datasheets class="mt-5 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
+                        <style>
+                            [data-package-datasheets] .ds-link { margin-inline: -.5rem; padding-inline: .5rem; border-radius: var(--radius-control); text-decoration-color: var(--color-steel-300); transition: background-color .15s ease, color .15s ease, text-decoration-color .15s ease; }
+                            [data-package-datasheets] .ds-link svg { transition: transform .15s ease; }
+                            [data-package-datasheets] .ds-link:hover, [data-package-datasheets] .ds-link:focus-visible { background: var(--color-gold-50); color: var(--color-steel-950); text-decoration-color: var(--color-gold-500); }
+                            [data-package-datasheets] .ds-link:hover svg, [data-package-datasheets] .ds-link:focus-visible svg { transform: translateY(2px); }
+                            @media (prefers-reduced-motion: reduce) { [data-package-datasheets] .ds-link, [data-package-datasheets] .ds-link svg { transition: none; } }
+                        </style>
                         <h2 id="datasheets-title" class="mb-1 text-lg font-bold text-steel-950">Datasheets</h2>
                         <p class="mb-3 text-sm text-steel-600">Technical specifications of the main components, from the manufacturers (PDF).</p>
                         <div class="divide-y divide-steel-200">
@@ -100,7 +107,7 @@
                                     <ul class="mt-1">
                                         @foreach ($group['products'] as $p)
                                             <li>
-                                                <a href="{{ $p->datasheet->url(null, $admin) }}" download class="inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
+                                                <a href="{{ $p->datasheet->url(null, $admin) }}" download class="ds-link inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
                                                     <x-icon name="file" class="size-5 shrink-0 text-gold-800" />
                                                     <span>{{ trim(($p->brand ? $p->brand.' ' : '').$p->name) }}@if ($p->model) <span class="font-normal text-steel-600">· {{ $p->model }}</span>@endif <span class="font-normal text-steel-600">(PDF{{ $p->datasheet->bytes ? ', '.number_format(max(1, round($p->datasheet->bytes / 1024))).' KB' : '' }})</span></span>
                                                 </a>
