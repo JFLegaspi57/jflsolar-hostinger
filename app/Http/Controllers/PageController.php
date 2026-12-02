@@ -144,6 +144,23 @@ class PageController extends Controller
         return view('pages.package', ['pkg' => $pkg, 'settings' => PublicContent::settings()]);
     }
 
+    /** Printable quotation for a complete package (Download PDF = the browser's Save as PDF). */
+    public function packageQuotation(string $slug): View
+    {
+        $pkg = PublicContent::package($slug) ?? abort(404);
+        $q = config('package_quotations.'.$slug) ?? abort(404);
+        if ($pkg->package_type !== 'installed_system' || ! $pkg->price_php) {
+            abort(404);
+        }
+        $today = now('Asia/Manila');
+
+        return view('pages.package-quotation', [
+            'pkg' => $pkg, 'q' => $q, 'settings' => PublicContent::settings(),
+            'date' => $today, 'validUntil' => $today->copy()->addWeek(),
+            'number' => 'JFL-Q-'.$today->format('Ymd').'-'.$q['number'],
+        ]);
+    }
+
     public function products(Request $request): View
     {
         $s = PublicContent::snapshot();
