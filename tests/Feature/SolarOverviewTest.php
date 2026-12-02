@@ -48,4 +48,25 @@ class SolarOverviewTest extends TestCase
             ->assertSee('0.691');
         $this->get('/packages/nope/solar-analysis')->assertNotFound();
     }
+
+    public function test_quotation_includes_production_forecast_and_financial_analysis(): void
+    {
+        $this->seed();
+        Package::query()->where('slug', '6kw-hybrid-pv-system')->delete();
+        Package::query()->create([
+            'slug' => '6kw-hybrid-pv-system', 'name' => '6kW Hybrid PV System', 'description' => '', 'package_type' => 'installed_system',
+            'inclusions' => [], 'exclusions' => [], 'status' => 'published', 'is_sample' => false, 'pricing_mode' => 'fixed',
+            'array_kwp' => 9.1, 'price_php' => 468100,
+            'components' => [['label' => 'Solar panels', 'detail' => 'Jinko 650W', 'quantity' => '14']],
+        ]);
+        PublicContent::flush();
+
+        $res = $this->get('/packages/6kw-hybrid-pv-system/quotation')->assertOk()
+            ->assertSee('6. Production Forecast &amp; Financial Analysis', false)
+            ->assertSee('10,191 kWh')->assertSee('100% of about 850 kWh a month')->assertSee('33.75%')->assertSee('3.0 years')
+            ->assertSee('₱2.30 /kWh')->assertSee('37.82 m²')->assertSee('7. Mode of Payment');
+        if (getenv('DUMP_QUOTE')) {
+            file_put_contents(getenv('DUMP_QUOTE'), $res->getContent());
+        }
+    }
 }

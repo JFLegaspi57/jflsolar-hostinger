@@ -222,6 +222,7 @@ class PageController extends Controller
             'date' => $today, 'validUntil' => $today->copy()->addWeek(),
             'number' => 'JFL-Q-'.$today->format('Ymd').'-'.$q['number'].($customized ? 'C' : ''),
             'pay' => \App\Support\QuotationPayment::get(),
+            'est' => \App\Support\SolarEstimate::for($pkg, (float) $price),
         ]);
     }
 
