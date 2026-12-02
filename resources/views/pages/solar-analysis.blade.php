@@ -59,10 +59,11 @@
             <section id="production" aria-labelledby="h-production" class="{{ $card }}" style="scroll-margin-top: 7rem">
                 <h3 id="h-production" class="text-xl font-bold text-steel-950">Annual production: {{ $nf($est['annual_kwh']) }} kWh</h3>
                 <p class="mt-3 text-steel-700">What the solar panels produce in a year, less the electricity the inverter itself uses day and night.</p>
-                <div class="{{ $formula }}"><b>Formula:</b> annual production = (PV array power × {{ $c['sun_hours'] }} peak sun hours × 365 days) − inverter annual consumption</div>
+                <div class="{{ $formula }}"><b>Formula:</b> annual production = (PV array power × {{ $c['sun_hours'] }} peak sun hours × 365 days × {{ $nf($est['performance_ratio'] * 100) }}%) − inverter annual consumption</div>
                 <p class="mt-3 text-steel-700"><b class="text-steel-950">Solar production:</b> {{ $kwp }} kWp × {{ $c['sun_hours'] }} hrs × 365 days = {{ $nf($est['gross_kwh']) }} kWh.</p>
+                <p class="mt-3 text-steel-700"><b class="text-steel-950">Performance ratio ({{ $nf($est['performance_ratio'] * 100) }}%):</b> {{ $nf($est['gross_kwh']) }} kWh × {{ $nf($est['performance_ratio'] * 100) }}% = {{ $nf($est['net_kwh']) }} kWh. Real production is lower than the ideal figure because of the weather, the rainy season, the panels' temperature coefficient (hot panels produce less in the summer months), dust, and cable and inverter conversion losses.</p>
                 <p class="mt-3 text-steel-700"><b class="text-steel-950">Inverter annual consumption:</b> {{ $c['inverter_w'] }} W × 24 hrs × 365 days = {{ $nf($est['inverter_kwh']) }} kWh (the exact figure is in the inverter's datasheet).</p>
-                <p class="mt-3 text-steel-700"><b class="text-steel-950">This package:</b> {{ $nf($est['gross_kwh']) }} kWh − {{ $nf($est['inverter_kwh']) }} kWh = <b class="text-steel-950">{{ $nf($est['annual_kwh']) }} kWh a year</b>, about {{ $nf($est['annual_kwh'] / 12) }} kWh a month.</p>
+                <p class="mt-3 text-steel-700"><b class="text-steel-950">This package:</b> {{ $nf($est['net_kwh']) }} kWh − {{ $nf($est['inverter_kwh']) }} kWh = <b class="text-steel-950">{{ $nf($est['annual_kwh']) }} kWh a year</b>, about {{ $nf($est['annual_kwh'] / 12) }} kWh a month.</p>
                 <p class="mt-3 text-sm text-steel-600">{{ $c['sun_hours'] }} peak sun hours means the sunlight of a whole day is equal to {{ $c['sun_hours'] }} hours of full sun (1,000 W per m²). Sunny months produce more, rainy months less.</p>
             </section>
 
@@ -125,6 +126,7 @@
                     <li><b class="text-steel-950">Total investment cost:</b> {{ $hasPrice ? '₱'.$nf($est['price']).' (package price: supply, installation and commissioning, VAT exclusive)' : 'not published yet' }}.</li>
                     <li><b class="text-steel-950">Grid tariff:</b> ₱{{ $nf($c['tariff'], 4) }} per kWh, {{ $c['tariff_label'] }}.</li>
                     <li><b class="text-steel-950">Peak sun hours:</b> {{ $c['sun_hours'] }} hours a day.</li>
+                    <li><b class="text-steel-950">Performance ratio:</b> {{ $nf($est['performance_ratio'] * 100) }}% of the ideal PV production (weather, temperature, rainy season and losses).</li>
                     <li><b class="text-steel-950">Inverter consumption:</b> {{ $c['inverter_w'] }} W, 24 hours a day.</li>
                     <li><b class="text-steel-950">Assessment period:</b> {{ $c['years'] }} years.</li>
                     <li><b class="text-steel-950">CO₂ factor:</b> {{ $c['co2_per_kwh'] }} kg per kWh.</li>

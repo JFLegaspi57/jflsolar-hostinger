@@ -7,7 +7,7 @@ use App\Models\Package;
 /**
  * Production forecast and financial analysis for a complete package, following
  * JFL Solar's method (see config/solar_estimate.php):
- *   annual production = kWp × sun hours × 365 − inverter W × 24 × 365 / 1000
+ *   annual production = kWp × sun hours × 365 × 80% − inverter W × 24 × 365 / 1000
  *   annual cash flow = annual production × grid tariff
  *   yearly return = annual cash flow ÷ investment; ROI (years) = investment ÷ annual cash flow
  *   production cost = investment ÷ (assessment period × annual production)
@@ -23,8 +23,10 @@ final class SolarEstimate
         }
         $c = config('solar_estimate');
         $gross = $kwp * $c['sun_hours'] * 365;
+        $pr = (float) ($c['performance_ratio'] ?? 1);
+        $net = $gross * $pr;
         $inverter = $c['inverter_w'] * 24 * 365 / 1000;
-        $annual = max(0, $gross - $inverter);
+        $annual = max(0, $net - $inverter);
         $panels = self::panels($pkg) ?? (int) round($kwp / $c['panel_kw']);
         $price = (float) ($pkg->price_php ?? 0);
         $cash = $annual * $c['tariff'];
@@ -36,6 +38,8 @@ final class SolarEstimate
             'batteries' => self::count($pkg, 'battery'),
             'monthly_kwh' => $annual / 12,
             'gross_kwh' => $gross,
+            'performance_ratio' => $pr,
+            'net_kwh' => $net,
             'inverter_kwh' => $inverter,
             'annual_kwh' => $annual,
             'price' => $price,

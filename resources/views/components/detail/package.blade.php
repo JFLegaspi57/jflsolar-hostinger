@@ -220,7 +220,7 @@
                             </div>
                         @endforeach
                     </div>
-                    <p class="mt-2 text-sm text-steel-600">Based on {{ config('solar_estimate.sun_hours') }} peak sun hours a day, the inverter's own consumption and a {{ config('solar_estimate.years') }}-year assessment period. Actual results depend on your roof, consumption and tariff.</p>
+                    <p class="mt-2 text-sm text-steel-600">Based on {{ config('solar_estimate.sun_hours') }} peak sun hours a day, an {{ round(config('solar_estimate.performance_ratio', 1) * 100) }}% performance ratio (weather, temperature and losses), the inverter's own consumption and a {{ config('solar_estimate.years') }}-year assessment period. Actual results depend on your roof, consumption and tariff.</p>
                     <p class="mt-2"><a href="{{ $analysis }}" class="font-semibold text-steel-900 underline">How these figures are calculated →</a></p>
                 </section>
             @endif
