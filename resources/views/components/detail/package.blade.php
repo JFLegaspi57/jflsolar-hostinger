@@ -69,7 +69,7 @@
     </div>
 
     <x-container class="grid gap-10 py-10 lg:grid-cols-[1fr_22rem] lg:py-14">
-        <aside aria-label="Price and inquiry" class="lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:self-start">
+        <aside aria-label="Price and inquiry" class="{{ $datasheets ? '' : 'lg:sticky lg:top-28' }} lg:col-start-2 lg:row-start-1 lg:self-start">
             <div class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
                 {{-- Complete packages: no price in this box (it is in the Customize section and the BOM quotation). --}}
                 @if ($pkg->package_type !== 'installed_system')
@@ -89,6 +89,29 @@
                 @endif
                 @if ($settings->service_area_note)<p class="mt-4 border-t border-steel-200 pt-4 text-sm text-steel-600">{{ $settings->service_area_note }}</p>@endif
             </div>
+                @if ($datasheets)
+                    <section aria-labelledby="datasheets-title" data-package-datasheets class="mt-5 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
+                        <h2 id="datasheets-title" class="mb-1 text-lg font-bold text-steel-950">Datasheets</h2>
+                        <p class="mb-3 text-sm text-steel-600">Technical specifications of the main components, from the manufacturers (PDF).</p>
+                        <div class="divide-y divide-steel-200">
+                            @foreach ($datasheets as $group)
+                                <div class="py-3">
+                                    <h3 class="text-xs font-semibold tracking-wide text-steel-600 uppercase">{{ $group['label'] }}</h3>
+                                    <ul class="mt-1">
+                                        @foreach ($group['products'] as $p)
+                                            <li>
+                                                <a href="{{ $p->datasheet->url(null, $admin) }}" download class="inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
+                                                    <x-icon name="file" class="size-5 shrink-0 text-gold-800" />
+                                                    <span>{{ trim(($p->brand ? $p->brand.' ' : '').$p->name) }}@if ($p->model) <span class="font-normal text-steel-600">· {{ $p->model }}</span>@endif <span class="font-normal text-steel-600">(PDF{{ $p->datasheet->bytes ? ', '.number_format(max(1, round($p->datasheet->bytes / 1024))).' KB' : '' }})</span></span>
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
         </aside>
         <div class="min-w-0 space-y-10 lg:col-start-1 lg:row-start-1">
             <section aria-labelledby="capacity-title">
@@ -144,29 +167,6 @@
                 </section>
             @endif
 
-            @if ($datasheets)
-                <section aria-labelledby="datasheets-title" data-package-datasheets>
-                    <h2 id="datasheets-title" class="mb-1 text-xl font-bold text-steel-950">Datasheets</h2>
-                    <p class="mb-3 text-steel-600">Technical specifications of the main components, from the manufacturers (PDF).</p>
-                    <div class="divide-y divide-steel-200 rounded-[var(--radius-panel)] border border-steel-200">
-                        @foreach ($datasheets as $group)
-                            <div class="px-4 py-3">
-                                <h3 class="text-xs font-semibold tracking-wide text-steel-600 uppercase">{{ $group['label'] }}</h3>
-                                <ul class="mt-1">
-                                    @foreach ($group['products'] as $p)
-                                        <li>
-                                            <a href="{{ $p->datasheet->url(null, $admin) }}" download class="inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
-                                                <x-icon name="file" class="size-5 shrink-0 text-gold-800" />
-                                                <span>{{ trim(($p->brand ? $p->brand.' ' : '').$p->name) }}@if ($p->model) <span class="font-normal text-steel-600">· {{ $p->model }}</span>@endif <span class="font-normal text-steel-600">(PDF{{ $p->datasheet->bytes ? ', '.number_format(max(1, round($p->datasheet->bytes / 1024))).' KB' : '' }})</span></span>
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endforeach
-                    </div>
-                </section>
-            @endif
 
             <div class="grid gap-6 sm:grid-cols-2">
                 @foreach ([['incl', 'Included', $pkg->inclusions ?? [], 'check', 'text-ok-700'], ['excl', 'Not included', $pkg->exclusions ?? [], 'x', 'text-danger-700']] as [$id, $label, $items, $icon, $tone])
