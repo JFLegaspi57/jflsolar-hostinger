@@ -36,7 +36,7 @@ class PackageDatasheetsTest extends TestCase
         PublicContent::flush();
 
         $html = $this->get('/packages/ds-test')->assertOk()->assertSee('data-package-datasheets', false)->getContent();
-        $section = substr($html, strpos($html, 'data-package-datasheets'), 4000);
+        $section = substr($html, strpos($html, '<section aria-labelledby="datasheets-title"'), 6000);
         $section = substr($section, 0, strpos($section, '</section>'));
         $url = fn ($p) => MediaAsset::query()->where('product_id', $p->id)->where('kind', 'datasheet')->first()->url();
         $this->assertStringContainsString($url($inv), $section);
