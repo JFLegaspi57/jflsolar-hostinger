@@ -27,7 +27,7 @@
                         ['surface', 'PV array surface', $nf($est['area'], 2).' m²'],
                         ['production', 'Annual production', $nf($est['annual_kwh']).' kWh'],
                         ['co2', 'CO₂ emissions avoided', $nf($est['co2']).' kg/year'],
-                        ['return', 'Yearly return', $hasPrice ? $nf($est['yearly_return'] * 100, 2).'%' : 'With the quotation'],
+                        ['return', 'Internal rate of return (IRR)', $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'With the quotation'],
                         ['payback', 'Amortization period (ROI)', $hasPrice ? $nf($est['payback'], 1).' years' : 'With the quotation'],
                         ['cost', 'Electricity production cost', $hasPrice ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : 'With the quotation'],
                     ] as [$id, $label, $value])
@@ -70,6 +70,7 @@
                 <h3 id="h-coverage" class="text-xl font-bold text-steel-950">PV system coverage</h3>
                 <p class="mt-3 text-steel-700">How much of your yearly electricity use the system covers. Your annual consumption is on your Meralco bills: add up the kWh of the last 12 months.</p>
                 <div class="{{ $formula }}"><b>Formula:</b> PV system coverage = PV system annual production ÷ annual consumption</div>
+                <p class="mt-3 text-steel-700"><b class="text-steel-950">This package</b> covers 100% of a home that uses about {{ $nf(round($est['annual_kwh'] / 12, -1)) }} kWh a month ({{ $nf($est['annual_kwh']) }} kWh a year), about ₱{{ $nf(round($est['annual_kwh'] / 12 * $c['tariff'], -2)) }} a month at Meralco's current rate.</p>
                 <p class="mt-3 text-steel-700"><b class="text-steel-950">Example:</b> if your home uses {{ $nf(round($est['annual_kwh'], -3)) }} kWh a year: {{ $nf($est['annual_kwh']) }} kWh ÷ {{ $nf(round($est['annual_kwh'], -3)) }} kWh = {{ $nf($est['annual_kwh'] / max(1, round($est['annual_kwh'], -3)), 3) }}, or about {{ $nf(min(100, 100 * $est['annual_kwh'] / max(1, round($est['annual_kwh'], -3)))) }}%.</p>
             </section>
 
@@ -83,14 +84,15 @@
             <h2 class="text-2xl font-extrabold text-steel-950">Financial analysis</h2>
 
             <section id="return" aria-labelledby="h-return" class="{{ $card }}" style="scroll-margin-top: 7rem">
-                <h3 id="h-return" class="text-xl font-bold text-steel-950">Yearly return: {{ $hasPrice ? $nf($est['yearly_return'] * 100, 2).'%' : 'with the quotation' }}</h3>
-                <p class="mt-3 text-steel-700">The money the system saves you every year (the annual cash flow), as a share of the total investment.</p>
-                <div class="{{ $formula }}"><b>Formulas:</b> annual cash flow = annual production × grid tariff<br>yearly return = annual cash flow ÷ total investment cost</div>
+                <h3 id="h-return" class="text-xl font-bold text-steel-950">Internal rate of return (IRR): {{ $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'with the quotation' }}</h3>
+                <p class="mt-3 text-steel-700">The yearly interest rate your investment earns. Think of the package price as money put in the bank: the IRR is the interest rate that would pay you the same savings every year for the {{ $c['years'] }}-year assessment period.</p>
+                <div class="{{ $formula }}"><b>Step 1, annual cash flow</b> = annual production × grid tariff<br><b>Step 2, quick estimate</b> = annual cash flow ÷ total investment cost<br><b>Step 3, IRR</b> = the rate r where total investment cost = Σ annual cash flow ÷ (1 + r)<sup>t</sup>, for t = 1 to {{ $c['years'] }} years</div>
                 <p class="mt-3 text-steel-700"><b class="text-steel-950">Annual cash flow:</b> {{ $nf($est['annual_kwh']) }} kWh × ₱{{ $nf($c['tariff'], 4) }} ({{ $c['tariff_label'] }}) = ₱{{ $nf($est['cash_flow'], 2) }} a year, about ₱{{ $nf($est['cash_flow'] / 12) }} a month.</p>
                 @if ($hasPrice)
-                    <p class="mt-3 text-steel-700"><b class="text-steel-950">This package:</b> ₱{{ $nf($est['cash_flow'], 2) }} ÷ ₱{{ $nf($est['price'], 2) }} = <b class="text-steel-950">{{ $nf($est['yearly_return'] * 100, 2) }}% a year</b>.</p>
+                    <p class="mt-3 text-steel-700"><b class="text-steel-950">Quick estimate:</b> ₱{{ $nf($est['cash_flow'], 2) }} ÷ ₱{{ $nf($est['price'], 2) }} = {{ $nf($est['yearly_return'] * 100, 2) }}% a year.</p>
+                    <p class="mt-3 text-steel-700"><b class="text-steel-950">IRR over {{ $c['years'] }} years:</b> <b class="text-steel-950">{{ $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : '—' }}</b>. It is a little lower than the quick estimate because it counts the {{ $c['years'] }} years as the whole life of the investment; the longer the period, the closer the two figures are.</p>
                 @else
-                    <p class="mt-3 text-steel-700">This package does not have a published price yet; the return is worked out in your quotation.</p>
+                    <p class="mt-3 text-steel-700">This package does not have a published price yet; the IRR is worked out in your quotation.</p>
                 @endif
             </section>
 
@@ -117,7 +119,7 @@
                 @endif
             </section>
 
-            <section aria-labelledby="h-basis" class="{{ $card }}">
+            <section id="basis" aria-labelledby="h-basis" class="{{ $card }}" style="scroll-margin-top: 7rem">
                 <h2 id="h-basis" class="text-xl font-bold text-steel-950">Values used</h2>
                 <ul class="mt-3 space-y-2 text-steel-700">
                     <li><b class="text-steel-950">Total investment cost:</b> {{ $hasPrice ? '₱'.$nf($est['price']).' (package price: supply, installation and commissioning, VAT exclusive)' : 'not published yet' }}.</li>

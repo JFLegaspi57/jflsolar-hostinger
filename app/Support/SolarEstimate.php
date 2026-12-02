@@ -32,18 +32,54 @@ final class SolarEstimate
         return [
             'kwp' => $kwp,
             'panels' => $panels,
+            'inverters' => self::count($pkg, 'inverter') ?? 1,
+            'batteries' => self::count($pkg, 'battery'),
+            'monthly_kwh' => $annual / 12,
             'gross_kwh' => $gross,
             'inverter_kwh' => $inverter,
             'annual_kwh' => $annual,
             'price' => $price,
             'cash_flow' => $cash,
             'yearly_return' => $price > 0 ? $cash / $price : null,
+            'irr' => $price > 0 ? self::irr($price, $cash, (int) $c['years']) : null,
             'payback' => $price > 0 ? $price / $cash : null,
             'cost_per_kwh' => $price > 0 ? $price / ($c['years'] * $annual) : null,
             'panel_area' => $c['panel_length'] * $c['panel_width'],
             'area' => $panels * $c['panel_length'] * $c['panel_width'],
             'co2' => $annual * $c['co2_per_kwh'],
         ];
+    }
+
+    /**
+     * Internal rate of return: the rate r at which the investment equals the present value of the
+     * yearly cash flows over the assessment period (price = Σ cash ÷ (1 + r)^t, t = 1…years).
+     */
+    public static function irr(float $price, float $cash, int $years): ?float
+    {
+        if ($price <= 0 || $cash <= 0 || $cash * $years <= $price) {
+            return null;
+        }
+        $pv = fn (float $r) => array_sum(array_map(fn ($t) => $cash / ((1 + $r) ** $t), range(1, $years)));
+        [$lo, $hi] = [0.0, 10.0];
+        for ($i = 0; $i < 200; $i++) {
+            $mid = ($lo + $hi) / 2;
+            $pv($mid) > $price ? $lo = $mid : $hi = $mid;
+        }
+
+        return ($lo + $hi) / 2;
+    }
+
+    /** Quantity of the first component whose label contains $word (e.g. "inverter", "battery"). */
+    private static function count(Package $pkg, string $word): ?int
+    {
+        foreach ((array) ($pkg->components ?? []) as $c) {
+            $label = mb_strtolower((string) ($c['label'] ?? ''));
+            if (preg_match('/^'.preg_quote($word, '/').'|\s'.preg_quote($word, '/').'/', $label) && ! str_contains($label, 'breaker') && preg_match('/^\d+$/', trim((string) ($c['quantity'] ?? '')))) {
+                return (int) $c['quantity'];
+            }
+        }
+
+        return null;
     }
 
     /** Number of solar panels from the package's "Solar panels" component line. */

@@ -23,13 +23,13 @@ class SolarOverviewTest extends TestCase
         PublicContent::flush();
 
         $this->get('/packages/t-overview')->assertOk()
-            ->assertSee('Solar PV System Overview')
+            ->assertSee('Production Forecast')->assertSee('Financial Analysis')->assertSee('Number of modules')->assertSee('100% of about 1,070 kWh a month')->assertSee('8.88 tons a year')->assertSee('42.65%')
             ->assertSee('12,848 kWh')          // 9.1 kWp × 4 h × 365 − 50 W × 24 × 365
             ->assertSee('9.1 kWp')
             ->assertSee('₱1.82 /kWh')          // 468,100 ÷ (20 × 12,848)
             ->assertSee('2.3 years')           // 468,100 ÷ (12,848 × 15.551)
-            ->assertSee('38 m²')               // 14 × 2.382 × 1.134
-            ->assertSee('8,878 kg/year');      // 12,848 × 0.691
+            ->assertSee('37.82 m²')            // 14 × 2.382 × 1.134
+            ->assertSee('₱468,100');
     }
 
     public function test_analysis_page_shows_formulas_and_this_packages_numbers(): void
@@ -42,6 +42,8 @@ class SolarOverviewTest extends TestCase
             ->assertSee('50 W × 24 hrs × 365 days = 438 kWh')
             ->assertSee('14 modules × 650 W')
             ->assertSee('42.68% a year')
+            ->assertSee('Internal rate of return (IRR)')
+            ->assertSee('42.65%')
             ->assertSee('0.691');
         $this->get('/packages/nope/solar-analysis')->assertNotFound();
     }
