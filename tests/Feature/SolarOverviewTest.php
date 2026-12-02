@@ -23,7 +23,7 @@ class SolarOverviewTest extends TestCase
         PublicContent::flush();
 
         $this->get('/packages/t-overview')->assertOk()
-            ->assertSee('Production Forecast')->assertSee('Financial Analysis')->assertSee('Number of modules')->assertSee('100% of about 850 kWh a month')->assertSee('7.04 tons a year')->assertSee('33.75%')
+            ->assertSee('Production Forecast')->assertSee('Financial Analysis')->assertSee('Number of modules')->assertDontSee('Number of inverter')->assertDontSee('Number of battery')->assertSee('100% of about 850 kWh a month')->assertSee('7.04 tons a year')->assertSee('33.75%')
             ->assertSee('10,191 kWh')          // 9.1 kWp × 4 h × 365 × 80% − 50 W × 24 × 365
             ->assertSee('9.1 kWp')
             ->assertSee('₱2.30 /kWh')          // 468,100 ÷ (20 × 10,191)

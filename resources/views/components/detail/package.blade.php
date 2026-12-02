@@ -179,8 +179,6 @@
                             ['expand', 'PV array power', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp', 'output'],
                             ['panel', 'Number of modules', $est['panels'].' pcs', 'output'],
                             ['panel', 'PV array surface', $nf($est['area'], 2).' m²', 'surface'],
-                            ['bolt', 'Number of inverter', $est['inverters'].' unit', null],
-                            ['battery', 'Number of battery', $est['batteries'] ? $est['batteries'].' unit'.($est['batteries'] > 1 ? 's' : '') : '—', null],
                             ['bulb', 'Annual production', $nf($est['annual_kwh']).' kWh', 'production'],
                             ['sun', 'PV system coverage', '100% of about '.$nf(round($est['monthly_kwh'], -1)).' kWh a month', 'coverage'],
                             ['leaf', 'CO₂ emissions avoided', $nf($est['co2'] / 1000, 2).' tons a year', 'co2'],
