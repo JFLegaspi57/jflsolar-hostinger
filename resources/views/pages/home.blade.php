@@ -101,6 +101,21 @@
     {{-- Customer reviews right under the banner (on other pages they sit above the footer). --}}
     @include('partials.reviews')
 
+    {{-- Featured packages --}}
+    @if ($featuredPackages->isNotEmpty())
+        <x-section tone="muted" labelledby="packages-title">
+            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <x-section-heading id="packages-title" :eyebrow="PageText::get('home.packages.eyebrow')" :title="PageText::get('home.packages.title')" :intro="PageText::get('home.packages.intro')" />
+                <a href="/packages" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">{{ PageText::get('home.packages.button') }}</a>
+            </div>
+            <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                @foreach ($featuredPackages as $pkg)
+                    <x-package-card :pkg="$pkg" :show-image="true" />
+                @endforeach
+            </div>
+        </x-section>
+    @endif
+
     {{-- Two pathways --}}
     <section aria-labelledby="paths-title" class="border-b border-steel-200 bg-white">
         <x-container class="py-14 sm:py-16">
@@ -127,21 +142,6 @@
             </div>
         </x-container>
     </section>
-
-    {{-- Featured packages --}}
-    @if ($featuredPackages->isNotEmpty())
-        <x-section tone="muted" labelledby="packages-title">
-            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <x-section-heading id="packages-title" :eyebrow="PageText::get('home.packages.eyebrow')" :title="PageText::get('home.packages.title')" :intro="PageText::get('home.packages.intro')" />
-                <a href="/packages" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">{{ PageText::get('home.packages.button') }}</a>
-            </div>
-            <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                @foreach ($featuredPackages as $pkg)
-                    <x-package-card :pkg="$pkg" :show-image="true" />
-                @endforeach
-            </div>
-        </x-section>
-    @endif
 
     {{-- Services --}}
     <x-section labelledby="services-title">
