@@ -75,4 +75,25 @@ class PackagePosterCardTest extends TestCase
         $this->assertStringNotContainsString('data-poster-card', $html);
         $this->assertStringContainsString('data-compare-bar', $html);
     }
+
+    public function test_a_wide_image_is_the_page_banner_with_the_poster_on_phones(): void
+    {
+        $this->seed();
+        $p = $this->package('t-wide');
+        $this->image($p, '00000000-0000-4000-8000-0000000000d1', 1280, 720, true);
+        $this->image($p, '00000000-0000-4000-8000-0000000000d2', 1200, 1600, false);
+        $this->image($p, '00000000-0000-4000-8000-0000000000d3', 1920, 640, false);
+        PublicContent::flush();
+
+        $page = $this->get('/packages/t-wide')->assertOk()->getContent();
+        $this->assertStringContainsString('data-wide-banner', $page);
+        $this->assertStringNotContainsString('data-poster-banner', $page);
+        $this->assertMatchesRegularExpression('#<source media="\(min-width: 640px\)" srcset="[^"]+0000000000d3/#', $page);
+        $this->assertMatchesRegularExpression('#<img src="[^"]+0000000000d2/#', $page);
+        // The product photo, poster and banner are all at the top, so there is no gallery below.
+        $this->assertStringNotContainsString('aria-label="Package images"', $page);
+
+        // The card still uses the poster.
+        $this->assertStringContainsString('0000000000d2/', $this->get('/packages?type=complete')->getContent());
+    }
 }
