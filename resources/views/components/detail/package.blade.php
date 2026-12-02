@@ -152,6 +152,38 @@
                 <x-spec-row :inverter="$pkg->inverter_kw" :array="$pkg->array_kwp" :battery="$pkg->battery_kwh" />
             </section>
 
+            @if ($est = \App\Support\SolarEstimate::for($pkg))
+                @php
+                    $nf = fn ($v, $d = 0) => number_format($v, $d);
+                    $rows = [
+                        ['bulb', 'Estimated annual production', $nf($est['annual_kwh']).' kWh'],
+                        ['expand', 'PV system output', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp'],
+                        ['bolt', 'Electricity production cost', $est['cost_per_kwh'] ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : 'With the quotation'],
+                        ['chart', 'Amortization period (ROI)', $est['payback_low'] ? $nf($est['payback_low'], 1).' – '.$nf($est['payback_high'], 1).' years' : 'With the quotation'],
+                        ['panel', 'PV array surface', $nf($est['area']).' m²'],
+                        ['leaf', 'CO₂ emissions avoided', $nf($est['co2']).' kg/year ('.$nf(config('solar_estimate.co2_per_kwh') * 1000).' g/kWh)'],
+                    ];
+                @endphp
+                <section aria-labelledby="overview-title" data-solar-overview>
+                    <h2 id="overview-title" class="mb-1 text-xl font-bold text-steel-950">Solar PV System Overview</h2>
+                    <p class="mb-3 text-steel-600">Estimated yearly figures for this package in the Philippines.</p>
+                    <dl class="divide-y divide-steel-200 rounded-[var(--radius-panel)] border border-steel-200 bg-white">
+                        @foreach ($rows as [$icon, $label, $value])
+                            <div class="flex items-center gap-3 px-4 py-3">
+                                <x-icon :name="$icon" class="size-6 text-gold-800" />
+                                <dt class="min-w-0 flex-1 text-steel-700">{{ $label }}</dt>
+                                <dd class="text-right font-semibold text-steel-950 tabular">{{ $value }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                    <p class="mt-2 text-sm text-steel-600">
+                        Based on {{ $nf(config('solar_estimate.yield')) }} kWh per kWp a year (Cavite), the {{ config('solar_estimate.tariff_label') }} of ₱{{ $nf(config('solar_estimate.tariff'), 4) }}/kWh,
+                        {{ config('solar_estimate.years') }} years of panel output and the DOE grid emission factor. The shorter payback assumes all solar power is used at home;
+                        the longer one, {{ $nf(config('solar_estimate.self_use') * 100) }}% used at home and the rest exported through net metering. Actual results depend on your roof, consumption and tariff; battery replacement is not included.
+                    </p>
+                </section>
+            @endif
+
             @if ($build)
                 <x-package-builder :lines="$build" :action="'/packages/'.$pkg->slug.'/basket'" />
             @elseif ($custom)
