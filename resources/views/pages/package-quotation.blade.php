@@ -83,9 +83,10 @@
                     <tr class="it"><td></td><td><b>{{ $item }}</b>@if ($note) <span class="note">· {{ $note }}</span>@endif</td><td class="c">{{ $qty }}</td><td class="c">{{ $unit }}</td></tr>
                 @endforeach
             @endforeach
-            <tr class="tot"><td colspan="3" class="r">PACKAGE PRICE (supply, installation &amp; commissioning):</td><td class="r" style="white-space:nowrap">{{ $money($pkg->price_php) }}</td></tr>
+            <tr class="tot"><td colspan="3" class="r">PACKAGE PRICE (supply, installation &amp; commissioning, VAT exclusive):</td><td class="r" style="white-space:nowrap">{{ $money($pkg->price_php) }}</td></tr>
         </table>
         @if ($pkg->price_basis)<p class="basis">{{ $pkg->price_basis }}</p>@endif
+        <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">The package price includes installation and is VAT exclusive.</p>
         <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Please confirm the availability of this package with our JFL Solar Sales Staff at 0969 471 2098.</p>
         <div class="cont">Continued on page 2</div>
     </div>
