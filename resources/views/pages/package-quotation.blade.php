@@ -63,7 +63,7 @@
 <body>
 <div class="bar">
     <button type="button" id="dl">Download PDF</button>
-    <a href="/packages/{{ $pkg->slug }}">Back to package</a>
+    <a href="/packages/{{ $pkg->slug }}" id="close">Close</a>
     <span>In the print window, choose “Save as PDF”.</span>
 </div>
 <div class="wrap">
@@ -129,6 +129,10 @@
 </div>
 <script>
     document.getElementById('dl').addEventListener('click', function () { window.print(); });
+    document.getElementById('close').addEventListener('click', function (e) {
+        // Opened as a popup or new tab: close it. Opened directly: the link goes back to the package.
+        if (window.opener || history.length === 1) { e.preventDefault(); window.close(); }
+    });
 </script>
 </body>
 </html>
