@@ -231,8 +231,8 @@ final class FormParser
             }
             $out[] = $row;
         }
-        if (count($out) > 20) {
-            $this->errors[$name] = 'At most 20 components.';
+        if (count($out) > 40) {
+            $this->errors[$name] = 'At most 40 components.';
         }
 
         return $out;

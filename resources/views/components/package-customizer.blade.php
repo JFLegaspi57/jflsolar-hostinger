@@ -6,11 +6,12 @@
     use App\Support\Pricing;
     use App\Support\Ui;
     $base = PackageCustomizer::basePrice($pkg);
+    $extras = PackageCustomizer::extras();
     $label = fn ($o) => trim(($o->brand && $o->brand !== 'Generic' && ! str_starts_with($o->name, $o->brand) ? $o->brand.' ' : '').$o->name);
 @endphp
 <section id="customize" aria-labelledby="customize-title" style="scroll-margin-top: 7rem" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-5 sm:p-6">
     <h2 id="customize-title" class="text-xl font-bold text-steel-950">Customize this package</h2>
-    <p class="mt-1 text-steel-700">Need more or fewer solar panels or batteries? Change the quantities below to see the estimated price of your own setup, then ask us about it.</p>
+    <p class="mt-1 text-steel-700">Change the quantity of any part, set it to 0 to remove it, or add other parts we have available. You'll see the estimated price of your own setup, then ask us about it.</p>
     <form method="get" action="/contact" class="mt-4" data-pkg-custom data-base="{{ $base }}">
         <input type="hidden" name="package" value="{{ $pkg->slug }}">
         <input type="hidden" name="custom" value="1">
@@ -44,20 +45,45 @@
                                 <label for="cq-{{ $i }}" class="sr-only">Quantity of {{ mb_strtolower($line['label']) }}</label>
                                 <input id="cq-{{ $i }}" name="q[{{ $i }}]" type="number" inputmode="numeric" min="0" max="99" step="1" value="{{ $line['quantity'] }}" data-qty
                                     style="width: 5rem" class="min-h-11 rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-right text-base text-steel-950 tabular">
+                                <button type="button" data-remove class="mt-1 block w-full text-right text-sm font-semibold text-steel-700 underline">Remove<span class="sr-only"> {{ mb_strtolower($line['label']) }}</span></button>
                             </td>
                             <td class="py-3 text-right align-top font-semibold whitespace-nowrap text-steel-950 tabular" data-change>₱0</td>
                         </tr>
                     @endforeach
                 </tbody>
+                <tbody class="divide-y divide-steel-200" data-added></tbody>
             </table>
         </div>
+        @if ($extras)
+            <div class="mt-4 rounded-[var(--radius-panel)] border border-dashed border-steel-400 p-4" data-add-part>
+                <p class="font-semibold text-steel-950">Add a part</p>
+                <div class="mt-2 flex flex-wrap items-end gap-3">
+                    <label class="grid min-w-0 flex-1 gap-1 text-sm font-semibold text-steel-800" style="min-width: 14rem">Part
+                        <select data-add-select class="min-h-11 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-[0.95rem] font-normal text-steel-950">
+                            <option value="">Choose a part…</option>
+                            @foreach ($extras as $group => $items)
+                                <optgroup label="{{ $group }}">
+                                    @foreach ($items as $o)
+                                        <option value="{{ $o->slug }}" data-price="{{ (float) $o->price_php }}" data-name="{{ $label($o) }}" data-w="{{ PackageBuilder::rating($o, 'W') }}" data-kwh="{{ PackageBuilder::rating($o, 'kWh') }}">{{ $label($o) }} — {{ Pricing::formatPhp($o->price_php) }}</option>
+                                    @endforeach
+                                </optgroup>
+                            @endforeach
+                        </select>
+                    </label>
+                    <label class="grid gap-1 text-sm font-semibold text-steel-800">Qty
+                        <input type="number" inputmode="numeric" min="1" max="999" step="1" value="1" data-add-qty style="width: 5rem" class="min-h-11 rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-right text-base font-normal text-steel-950 tabular">
+                    </label>
+                    <button type="button" data-add-button class="{{ Ui::button('secondary', 'md') }}">Add</button>
+                </div>
+            </div>
+        @endif
         <dl class="mt-5 space-y-1 rounded-[var(--radius-panel)] bg-steel-50 p-4">
             <div class="flex justify-between gap-4 text-steel-700"><dt>Package price</dt><dd class="tabular">{{ Pricing::formatPhp($base) }}</dd></div>
             <div class="flex justify-between gap-4 text-steel-700"><dt>Your changes</dt><dd class="tabular" data-changes>₱0</dd></div>
             <div class="flex justify-between gap-4 text-steel-700" data-cap hidden><dt>Your setup</dt><dd class="text-right" data-cap-text></dd></div>
             <div class="flex justify-between gap-4 border-t border-steel-300 text-lg font-extrabold text-steel-950" style="padding-top: .5rem; margin-top: .5rem"><dt>Estimated price</dt><dd class="tabular" data-total>{{ Pricing::formatPhp($base) }}</dd></div>
         </dl>
-        <p class="mt-2 text-sm text-steel-600">Parts are added or taken away at our current prices; installation stays included. The final price is confirmed after the site ocular inspection.</p>
+        <p class="mt-2 text-sm text-steel-600">Parts are added or taken away at our current prices; installation stays included. Availability of each part is confirmed by our Sales staff, and the final price after the site ocular inspection.</p>
         <div class="mt-4 flex flex-wrap gap-3">
             <button type="submit" class="{{ Ui::button('primary', 'lg', 'w-full sm:w-auto') }}">Ask About This Setup</button>
         </div>
@@ -91,6 +117,52 @@
             };
             form.addEventListener('input', update);
             form.addEventListener('change', update);
+            form.addEventListener('click', (e) => {
+                const rm = e.target.closest('[data-remove]');
+                if (rm) {
+                    const row = rm.closest('tr');
+                    if (row.hasAttribute('data-extra')) { row.remove(); } else { row.querySelector('[data-qty]').value = 0; }
+                    update();
+                    return;
+                }
+                if (e.target.closest('[data-add-button]')) {
+                    const sel = form.querySelector('[data-add-select]');
+                    const opt = sel.selectedOptions[0];
+                    const n = Math.max(1, Math.min(999, parseInt(form.querySelector('[data-add-qty]').value, 10) || 1));
+                    if (!opt || !opt.value) { sel.focus(); return; }
+                    let row = form.querySelector('[data-extra="' + CSS.escape(opt.value) + '"]');
+                    if (row) {
+                        const q = row.querySelector('[data-qty]');
+                        q.value = Math.min(999, (parseInt(q.value, 10) || 0) + n);
+                    } else {
+                        row = document.createElement('tr');
+                        row.setAttribute('data-line', '');
+                        row.setAttribute('data-extra', opt.value);
+                        row.dataset.baseQty = '0';
+                        row.dataset.basePrice = '0';
+                        const td = (cls) => { const c = document.createElement('td'); c.className = cls; row.appendChild(c); return c; };
+                        const c1 = td('py-3 pr-4 align-top');
+                        const name = document.createElement('span'); name.className = 'block font-semibold text-steel-950'; name.textContent = opt.dataset.name;
+                        const note = document.createElement('span'); note.className = 'block text-sm text-steel-600'; note.textContent = 'Added part';
+                        const hid = document.createElement('input'); hid.type = 'hidden'; hid.setAttribute('data-product', ''); hid.value = opt.value;
+                        ['price', 'w', 'kwh'].forEach((k) => { hid.dataset[k] = opt.dataset[k] || '0'; });
+                        c1.append(name, note, hid);
+                        td('py-3 pr-4 text-right align-top whitespace-nowrap tabular').setAttribute('data-unit', '');
+                        const c3 = td('py-3 pr-4 text-right align-top');
+                        const q = document.createElement('input');
+                        q.type = 'number'; q.min = '0'; q.max = '999'; q.step = '1'; q.value = n; q.name = 'a[' + opt.value + ']';
+                        q.setAttribute('data-qty', ''); q.setAttribute('aria-label', 'Quantity of ' + opt.dataset.name);
+                        q.style.width = '5rem'; q.className = 'min-h-11 rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-right text-base text-steel-950 tabular';
+                        const rm2 = document.createElement('button'); rm2.type = 'button'; rm2.setAttribute('data-remove', ''); rm2.className = 'mt-1 block w-full text-right text-sm font-semibold text-steel-700 underline'; rm2.textContent = 'Remove';
+                        c3.append(q, rm2);
+                        td('py-3 text-right align-top font-semibold whitespace-nowrap text-steel-950 tabular').setAttribute('data-change', '');
+                        form.querySelector('[data-added]').appendChild(row);
+                    }
+                    sel.value = '';
+                    form.querySelector('[data-add-qty]').value = 1;
+                    update();
+                }
+            });
             update();
         })();
     </script>
