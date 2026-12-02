@@ -25,7 +25,7 @@
         ['/services/sld-block-diagram', 'SLD & Block Diagram', request()->is('services/sld-block-diagram')],
     ]];
     $subMenus['/about'] = ['About JFL Solar', null, array_map(fn ($i) => [$i['href'], $i['label'], request()->is(ltrim($i['href'], '/'), ltrim($i['href'], '/').'/*')], Site::ABOUT_MENU)];
-    $subMenus['/packages'] = ['Package types', null, [
+    $subMenus['/packages'] = ['Package types', ['/packages', 'All Packages', request()->is('packages') && $currentPackageType === ''], [
         ['/packages?type=materials', 'Materials Only', $currentPackageType === 'materials'],
         ['/packages/build-your-own', 'Build Your Own', request()->is('packages/build-your-own')],
         ['/packages?type=complete', 'Complete Packages', $currentPackageType === 'complete'],

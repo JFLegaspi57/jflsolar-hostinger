@@ -16,7 +16,12 @@ class PageController extends Controller
     public function home(): View
     {
         $s = PublicContent::snapshot();
-        $featured = $s['packages']->where('featured', true);
+        // Home page "Start from a package": one of each kind, in this order (Duo, Trio, Complete).
+        $featured = collect(['6kw-duo-package-combo', '6kw-trio-package-combo', '6kw-hybrid-pv-system'])
+            ->map(fn ($slug) => $s['packages']->firstWhere('slug', $slug))->filter()->values();
+        if ($featured->isEmpty()) {
+            $featured = $s['packages']->where('featured', true);
+        }
 
         return view('pages.home', [
             'settings' => $s['settings'],
