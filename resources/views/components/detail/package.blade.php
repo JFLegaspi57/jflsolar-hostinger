@@ -11,13 +11,20 @@
     $custom = $build ? [] : \App\Support\PackageCustomizer::lines($pkg);
     $datasheets = \App\Support\PackageDatasheets::for($pkg);
     $poster = $pkg->posterImage();
-    $gallery = $poster ? $pkg->images->reject(fn ($m) => $m->id === $poster->id)->values() : $pkg->images;
+    $banner = $pkg->bannerImage();
+    // With a banner, the product photo (cover) is already shown at the top, so the gallery skips it too.
+    $gallery = $pkg->images->reject(fn ($m) => ($poster && $m->id === $poster->id) || ($banner && ($m->id === $banner->id || $m->is_cover)))->values();
 @endphp
 {{-- Shared by the public page and the admin draft preview ($admin = staff-only media URLs). --}}
 <article aria-labelledby="pkg-title">
     <div class="border-b border-steel-200 bg-steel-50">
         <x-container class="py-8 sm:py-10">
-            @if ($poster)
+            @if ($banner)
+                <style>
+                    .pkg-hero { margin-top: 1.75rem; display: block; max-width: 26rem; }
+                    @media (min-width: 640px) { .pkg-hero { max-width: none; } }
+                </style>
+            @elseif ($poster)
                 <style>
                     .pkg-banner-poster { margin-top: 1.75rem; max-width: 26rem; }
                     @media (min-width: 1024px) {
@@ -26,7 +33,7 @@
                     }
                 </style>
             @endif
-            <div class="{{ $poster ? 'pkg-banner' : '' }}">
+            <div class="{{ $poster && ! $banner ? 'pkg-banner' : '' }}">
             <div class="min-w-0">
             <x-breadcrumbs :items="[['href' => '/', 'label' => 'Home'], ['href' => '/packages', 'label' => 'Packages'], ['label' => $pkg->name]]" />
             <div class="mt-6 flex flex-wrap items-center gap-2">
@@ -38,7 +45,18 @@
             <p class="mt-3 max-w-2xl text-lg text-steel-600">{{ $pkg->summary }}</p>
             <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-steel-800"><x-icon name="check" class="size-4 text-gold-800" /> {{ Labels::PACKAGE_TYPE_HINT[$pkg->package_type] }}</p>
             </div>
-            @if ($poster)
+            @if ($banner)
+                {{-- Wide banner across the top on tablets and computers; on phones the poster (if any), since the banner would be too small to see. --}}
+                @php $phone = $poster ?? $banner; @endphp
+                <a href="{{ $banner->url(max($banner->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-hero overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-wide-banner>
+                    <picture>
+                        <source media="(min-width: 640px)" srcset="{{ $banner->srcset($admin) }}" sizes="(min-width: 1216px) 1152px, 100vw" width="{{ $banner->width }}" height="{{ $banner->height }}">
+                        <img src="{{ $phone->url($phone->bestWidth(1280), $admin) }}" srcset="{{ $phone->srcset($admin) }}" sizes="(min-width: 480px) 416px, 100vw"
+                            alt="{{ $pkg->name }}: the complete package materials" width="{{ $phone->width }}" height="{{ $phone->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
+                    </picture>
+                    <span class="sr-only"> (opens full-size image in a new tab)</span>
+                </a>
+            @elseif ($poster)
                 {{-- Banner: the package poster (portrait image), next to the title on large screens. --}}
                 <a href="{{ $poster->url(max($poster->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-banner-poster block overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-poster-banner>
                     <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, (min-width: 480px) 416px, 100vw"

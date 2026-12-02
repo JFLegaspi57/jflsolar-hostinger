@@ -52,6 +52,20 @@ class Package extends Model
         return collect($images)->first(fn ($m) => $m->width && $m->height && $m->height > $m->width);
     }
 
+    /**
+     * A complete package's wide banner: its first image at least 2.5 times wider than tall,
+     * from the loaded `images`. Shown across the top of the package page on wider screens.
+     */
+    public function bannerImage(): ?MediaAsset
+    {
+        $images = $this->getAttribute('images');
+        if ($this->package_type !== 'installed_system' || ! $images) {
+            return null;
+        }
+
+        return collect($images)->first(fn ($m) => $m->width && $m->height && $m->width >= 2.5 * $m->height);
+    }
+
     public function promoStart(): ?string
     {
         return $this->promo_start?->format('Y-m-d');
