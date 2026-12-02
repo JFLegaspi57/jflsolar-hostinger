@@ -70,10 +70,10 @@
     <div class="page">
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="JFL Solar &amp; Renewables Corp.">
         <hr>
-        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}</div><div style="white-space:nowrap">Date:&nbsp; {{ $date->format('m/d/Y') }}</div></div>
+        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}</div><div style="white-space:nowrap">Date:&nbsp; <span data-q-date>{{ $date->format('m/d/Y') }}</span></div></div>
         <div class="meta">
             <div><b>To:</b> Valued Client<br><b>Reference:</b> {{ $q['reference'] }}</div>
-            <div><b>Quotation No.:</b> {{ $number }}<br><b>Valid until:</b> {{ $validUntil->format('m/d/Y') }} (1 week from the date of issuance)</div>
+            <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Valid until:</b> <span data-q-valid>{{ $validUntil->format('m/d/Y') }}</span> (1 week from the date of issuance)</div>
         </div>
         <table data-quotation-items>
             <tr><th style="width:30px">No.</th><th>Components Description</th><th class="c" style="width:52px">Qty</th><th class="c" style="width:52px">Unit</th></tr>
@@ -92,7 +92,7 @@
     <div class="page">
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="">
         <hr>
-        <div class="subj"><div>Quotation No. {{ $number }} · {{ $pkg->name }} (page 2)</div><div style="white-space:nowrap">Date:&nbsp; {{ $date->format('m/d/Y') }}</div></div>
+        <div class="subj"><div>Quotation No. <span data-q-number>{{ $number }}</span> · {{ $pkg->name }} (page 2)</div><div style="white-space:nowrap">Date:&nbsp; <span data-q-date>{{ $date->format('m/d/Y') }}</span></div></div>
         <div class="cols">
             <div>
                 <h4>1. Included in the Package</h4>
@@ -108,7 +108,7 @@
             </div>
             <div>
                 <h4>4. Validity</h4>
-                This quotation is valid for 1 week from the date of issuance (until {{ $validUntil->format('F j, Y') }}). The final price is confirmed in a project proposal after the site ocular inspection.
+                This quotation is valid for 1 week from the date of issuance (until <span data-q-valid-long>{{ $validUntil->format('F j, Y') }}</span>). The final price is confirmed in a project proposal after the site ocular inspection.
                 <h4>5. Options</h4>
                 The price is for the GoodWe inverter and ATE battery. A LuxPower inverter or a GoodWe Lynx A G4 battery can be chosen instead; the price changes accordingly.
             </div>
@@ -128,7 +128,26 @@
     </div>
 </div>
 <script>
-    document.getElementById('dl').addEventListener('click', function () { window.print(); });
+    // The date, quotation number and validity follow the day the PDF is saved (Philippine time),
+    // even if this page was opened on an earlier day.
+    function stamp() {
+        var parts = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' })
+            .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+        var today = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day));
+        var until = new Date(today.getTime() + 7 * 86400000);
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        var mdy = function (d) { return pad(d.getUTCMonth() + 1) + '/' + pad(d.getUTCDate()) + '/' + d.getUTCFullYear(); };
+        var long = until.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+        var ymd = parts.year + parts.month + parts.day;
+        document.querySelectorAll('[data-q-date]').forEach(function (e) { e.textContent = mdy(today); });
+        document.querySelectorAll('[data-q-valid]').forEach(function (e) { e.textContent = mdy(until); });
+        document.querySelectorAll('[data-q-valid-long]').forEach(function (e) { e.textContent = long; });
+        document.querySelectorAll('[data-q-number]').forEach(function (e) { e.textContent = e.textContent.replace(/JFL-Q-\d{8}-/, 'JFL-Q-' + ymd + '-'); });
+    }
+    stamp();
+    window.addEventListener('beforeprint', stamp);
+    document.getElementById('dl').addEventListener('click', function () { stamp(); window.print(); });
     document.getElementById('close').addEventListener('click', function (e) {
         // Opened as a popup or new tab: close it. Opened directly: the link goes back to the package.
         if (window.opener || history.length === 1) { e.preventDefault(); window.close(); }
