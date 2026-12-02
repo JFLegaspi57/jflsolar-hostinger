@@ -29,4 +29,18 @@
             <x-admin.textarea :form="$form" name="general_warranty" label="General warranty information" maxlength="4000" rows="4" class="sm:col-span-2" hint="Shown wherever a package or product has no specific warranty terms. Do not state periods or guarantees that are not confirmed." />
         </x-admin.fieldset>
     </x-admin.form>
+
+    <section id="quotation-payment" aria-labelledby="qp-title" class="mt-10 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-5 sm:p-6">
+        <h2 id="qp-title" class="text-lg font-bold text-steel-950">Quotation payment details</h2>
+        <p class="mt-1 max-w-3xl text-sm text-steel-600">Printed in the footer of the downloadable package quotations (Bank Details and GCash Details). Saved in the database only, not in the website code. Leave a field empty to leave it off.</p>
+        <form method="post" action="/admin/settings/quotation-payment" class="mt-4 grid gap-4 sm:grid-cols-2">
+            @csrf
+            @foreach (\App\Support\QuotationPayment::FIELDS as $key => $label)
+                <label class="grid gap-1 font-semibold text-steel-900">{{ $label }}
+                    <input name="{{ $key }}" value="{{ $quotePay[$key] ?? '' }}" maxlength="80" autocomplete="off" class="min-h-11 rounded-[var(--radius-control)] border border-steel-500 px-3 font-normal">
+                </label>
+            @endforeach
+            <div class="sm:col-span-2"><button type="submit" class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-steel-900 px-4 font-semibold text-white">Save payment details</button></div>
+        </form>
+    </section>
 </x-admin.layout>

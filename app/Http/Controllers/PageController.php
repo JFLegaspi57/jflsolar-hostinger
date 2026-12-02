@@ -158,6 +158,7 @@ class PageController extends Controller
             'pkg' => $pkg, 'q' => $q, 'settings' => PublicContent::settings(),
             'date' => $today, 'validUntil' => $today->copy()->addWeek(),
             'number' => 'JFL-Q-'.$today->format('Ymd').'-'.$q['number'],
+            'pay' => \App\Support\QuotationPayment::get(),
         ]);
     }
 
