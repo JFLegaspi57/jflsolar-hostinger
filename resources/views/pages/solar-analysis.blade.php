@@ -27,8 +27,8 @@
                         ['surface', 'PV array surface', $nf($est['area'], 2).' m²'],
                         ['production', 'Annual production', $nf($est['annual_kwh']).' kWh'],
                         ['co2', 'CO₂ emissions avoided', $nf($est['co2']).' kg/year'],
-                        ['return', 'Internal rate of return (IRR)', $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'With the quotation'],
-                        ['payback', 'Amortization period (ROI)', $hasPrice ? $nf($est['payback'], 1).' years' : 'With the quotation'],
+                        ['return', 'Internal Rate of Return', $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'With the quotation'],
+                        ['payback', 'Return On Investment', $hasPrice ? $nf($est['payback'], 1).' years' : 'With the quotation'],
                         ['cost', 'Electricity production cost', $hasPrice ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : 'With the quotation'],
                     ] as [$id, $label, $value])
                         <div class="flex items-center justify-between gap-4 py-2">
@@ -85,7 +85,7 @@
             <h2 class="text-2xl font-extrabold text-steel-950">Financial analysis</h2>
 
             <section id="return" aria-labelledby="h-return" class="{{ $card }}" style="scroll-margin-top: 7rem">
-                <h3 id="h-return" class="text-xl font-bold text-steel-950">Internal rate of return (IRR): {{ $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'with the quotation' }}</h3>
+                <h3 id="h-return" class="text-xl font-bold text-steel-950">Internal Rate of Return: {{ $hasPrice && $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : 'with the quotation' }}</h3>
                 <p class="mt-3 text-steel-700">The yearly interest rate your investment earns. Think of the package price as money put in the bank: the IRR is the interest rate that would pay you the same savings every year for the {{ $c['years'] }}-year assessment period.</p>
                 <div class="{{ $formula }}"><b>Step 1, annual cash flow</b> = annual production × grid tariff<br><b>Step 2, quick estimate</b> = annual cash flow ÷ total investment cost<br><b>Step 3, IRR</b> = the rate r where total investment cost = Σ annual cash flow ÷ (1 + r)<sup>t</sup>, for t = 1 to {{ $c['years'] }} years</div>
                 <p class="mt-3 text-steel-700"><b class="text-steel-950">Annual cash flow:</b> {{ $nf($est['annual_kwh']) }} kWh × ₱{{ $nf($c['tariff'], 4) }} ({{ $c['tariff_label'] }}) = ₱{{ $nf($est['cash_flow'], 2) }} a year, about ₱{{ $nf($est['cash_flow'] / 12) }} a month.</p>
@@ -98,7 +98,7 @@
             </section>
 
             <section id="payback" aria-labelledby="h-payback" class="{{ $card }}" style="scroll-margin-top: 7rem">
-                <h3 id="h-payback" class="text-xl font-bold text-steel-950">Amortization period (ROI): {{ $hasPrice ? $nf($est['payback'], 1).' years' : 'with the quotation' }}</h3>
+                <h3 id="h-payback" class="text-xl font-bold text-steel-950">Return On Investment: {{ $hasPrice ? $nf($est['payback'], 1).' years' : 'with the quotation' }}</h3>
                 <p class="mt-3 text-steel-700">How many years the savings take to pay back the investment.</p>
                 <div class="{{ $formula }}"><b>Formula:</b> amortization period = total investment cost ÷ annual cash flow</div>
                 @if ($hasPrice)

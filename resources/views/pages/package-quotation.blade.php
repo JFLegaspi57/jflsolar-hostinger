@@ -137,8 +137,8 @@
                 $finance = [
                     ['Total investment cost', '₱'.$nf($est['price'])],
                     ['Assessment period', $c['years'].' years'],
-                    ['Internal rate of return (IRR)', $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : '—'],
-                    ['Amortization period (ROI)', $est['payback'] !== null ? $nf($est['payback'], 1).' years' : '—'],
+                    ['Internal Rate of Return', $est['irr'] !== null ? $nf($est['irr'] * 100, 2).'%' : '—'],
+                    ['Return On Investment', $est['payback'] !== null ? $nf($est['payback'], 1).' years' : '—'],
                     ['Electricity production cost', $est['cost_per_kwh'] !== null ? '₱'.$nf($est['cost_per_kwh'], 2).' /kWh' : '—'],
                 ];
             @endphp
