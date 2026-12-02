@@ -231,4 +231,42 @@
         </x-section>
     @endif
 
+
+    {{-- Scroll motion: sections and their cards fade and slide in as they come into view, and play again
+         when scrolled back up. Off for visitors who prefer reduced motion; without JavaScript everything just shows. --}}
+    <style>
+        .js-reveal [data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--reveal-delay, 0s); will-change: opacity, transform; }
+        .js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+        .js-reveal [data-reveal="left"] { transform: translateX(-40px); }
+        .js-reveal [data-reveal="right"] { transform: translateX(40px); }
+        .js-reveal [data-reveal="zoom"] { transform: scale(.94); }
+        .js-reveal [data-reveal].is-in { transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; } }
+    </style>
+    <script>
+    (() => {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const main = document.getElementById('main');
+        if (!main) return;
+        document.documentElement.classList.add('js-reveal');
+        const sections = [...main.querySelectorAll(':scope > section')].slice(1); // the hero stays put
+        const targets = [];
+        sections.forEach((sec) => {
+            // Headings and intro text first, then each card in a grid one after another.
+            const cards = [...sec.querySelectorAll('[data-poster-card], article, .grid > li, .grid > div, ul.grid > li')];
+            const cardSet = new Set(cards);
+            const blocks = [...sec.querySelectorAll('h2, h2 + p, .section-heading, picture, img')].filter((el) => ![...cardSet].some((c) => c.contains(el)));
+            if (!cards.length && !blocks.length) { sec.dataset.reveal = ''; targets.push(sec); return; }
+            blocks.forEach((el, i) => { if (!el.closest('[data-reveal]')) { el.dataset.reveal = el.tagName === 'IMG' || el.tagName === 'PICTURE' ? 'zoom' : ''; el.style.setProperty('--reveal-delay', (i * 0.08) + 's'); targets.push(el); } });
+            cards.filter((c) => !cards.some((o) => o !== c && o.contains(c))).forEach((el, i) => { el.dataset.reveal = ''; el.style.setProperty('--reveal-delay', (0.1 + (i % 3) * 0.12) + 's'); targets.push(el); });
+        });
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) e.target.classList.add('is-in');
+                else if (e.boundingClientRect.top > 0 || e.boundingClientRect.bottom < 0) e.target.classList.remove('is-in'); // fully out: play again next time
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach((t) => io.observe(t));
+    })();
+    </script>
 </x-site-layout>
