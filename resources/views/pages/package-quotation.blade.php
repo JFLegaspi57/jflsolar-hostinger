@@ -45,7 +45,7 @@
         .cols ul { margin: 0; padding-left: 14px; }
         .an { margin-top: 12px; }
         .an h4 { margin: 0 0 4px; font-size: 10.5px; }
-        .an .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+        .an .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; align-items: start; }
         .an th { padding: 3px 6px; font-size: 9.5px; }
         .an td { height: 15px; font-size: 9.5px; background: #f3f5f8; border-bottom: 2px solid #fff; }
         .an td.r { font-weight: 700; white-space: nowrap; }
