@@ -10,11 +10,24 @@
     $build = \App\Support\PackageBuilder::lines($pkg);
     $custom = $build ? [] : \App\Support\PackageCustomizer::lines($pkg);
     $datasheets = \App\Support\PackageDatasheets::for($pkg);
+    $poster = $pkg->posterImage();
+    $gallery = $poster ? $pkg->images->reject(fn ($m) => $m->id === $poster->id)->values() : $pkg->images;
 @endphp
 {{-- Shared by the public page and the admin draft preview ($admin = staff-only media URLs). --}}
 <article aria-labelledby="pkg-title">
     <div class="border-b border-steel-200 bg-steel-50">
         <x-container class="py-8 sm:py-10">
+            @if ($poster)
+                <style>
+                    .pkg-banner-poster { margin-top: 1.75rem; max-width: 26rem; }
+                    @media (min-width: 1024px) {
+                        .pkg-banner { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2.5rem; align-items: center; }
+                        .pkg-banner-poster { margin-top: 0; max-width: none; }
+                    }
+                </style>
+            @endif
+            <div class="{{ $poster ? 'pkg-banner' : '' }}">
+            <div class="min-w-0">
             <x-breadcrumbs :items="[['href' => '/', 'label' => 'Home'], ['href' => '/packages', 'label' => 'Packages'], ['label' => $pkg->name]]" />
             <div class="mt-6 flex flex-wrap items-center gap-2">
                 <x-package-type-tag :type="$pkg->package_type" />
@@ -24,6 +37,16 @@
             <h1 id="pkg-title" class="mt-3 max-w-3xl text-3xl font-extrabold text-steel-950 sm:text-4xl">{{ $pkg->name }}</h1>
             <p class="mt-3 max-w-2xl text-lg text-steel-600">{{ $pkg->summary }}</p>
             <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-steel-800"><x-icon name="check" class="size-4 text-gold-800" /> {{ Labels::PACKAGE_TYPE_HINT[$pkg->package_type] }}</p>
+            </div>
+            @if ($poster)
+                {{-- Banner: the package poster (portrait image), next to the title on large screens. --}}
+                <a href="{{ $poster->url(max($poster->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-banner-poster block overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-poster-banner>
+                    <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, (min-width: 480px) 416px, 100vw"
+                        alt="{{ $poster->alt }}" width="{{ $poster->width }}" height="{{ $poster->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
+                    <span class="sr-only"> (opens full-size image in a new tab)</span>
+                </a>
+            @endif
+            </div>
         </x-container>
     </div>
 
@@ -54,9 +77,9 @@
                 <x-package-customizer :pkg="$pkg" :lines="$custom" />
             @endif
 
-            @if ($pkg->images->isNotEmpty())
+            @if ($gallery->isNotEmpty())
                 <section aria-label="Package images" class="grid gap-3 sm:grid-cols-2">
-                    @foreach ($pkg->images as $i => $img)
+                    @foreach ($gallery as $i => $img)
                         <figure class="overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 {{ $i === 0 ? 'sm:col-span-2' : '' }}">
                             @if ($img->width && $img->height && $img->height > $img->width)
                                 {{-- Portrait (a package poster): shown whole, never cropped. --}}
