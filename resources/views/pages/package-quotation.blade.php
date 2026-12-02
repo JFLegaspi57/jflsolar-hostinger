@@ -129,7 +129,6 @@
                 $c = config('solar_estimate');
                 $forecast = [
                     ['PV array power', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp'],
-                    ['Number of modules', $est['panels'].' pcs'],
                     ['PV array surface', $nf($est['area'], 2).' m²'],
                     ['Annual production', $nf($est['annual_kwh']).' kWh'],
                     ['PV system coverage', '100% of about '.$nf(round($est['monthly_kwh'], -1)).' kWh a month'],

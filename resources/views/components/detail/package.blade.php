@@ -177,7 +177,6 @@
                     $tables = [
                         'Production Forecast' => [
                             ['expand', 'PV array power', rtrim(rtrim(number_format($est['kwp'], 2), '0'), '.').' kWp', 'output'],
-                            ['panel', 'Number of modules', $est['panels'].' pcs', 'output'],
                             ['panel', 'PV array surface', $nf($est['area'], 2).' m²', 'surface'],
                             ['bulb', 'Annual production', $nf($est['annual_kwh']).' kWh', 'production'],
                             ['sun', 'PV system coverage', '100% of about '.$nf(round($est['monthly_kwh'], -1)).' kWh a month', 'coverage'],
