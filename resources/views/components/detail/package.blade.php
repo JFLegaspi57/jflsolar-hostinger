@@ -109,7 +109,7 @@
                                             <li>
                                                 <a href="{{ $p->datasheet->url(null, $admin) }}" download class="ds-link inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
                                                     <x-icon name="file" class="size-5 shrink-0 text-gold-800" />
-                                                    <span>{{ trim(($p->brand ? $p->brand.' ' : '').$p->name) }}@if ($p->model) <span class="font-normal text-steel-600">· {{ $p->model }}</span>@endif <span class="font-normal text-steel-600">(PDF{{ $p->datasheet->bytes ? ', '.number_format(max(1, round($p->datasheet->bytes / 1024))).' KB' : '' }})</span></span>
+                                                    <span>{{ trim(($p->brand ? $p->brand.' ' : '').$p->name) }}<span class="sr-only"> datasheet (PDF)</span></span>
                                                 </a>
                                             </li>
                                         @endforeach

@@ -41,7 +41,8 @@ class PackageDatasheetsTest extends TestCase
         $url = fn ($p) => MediaAsset::query()->where('product_id', $p->id)->where('kind', 'datasheet')->first()->url();
         $this->assertStringContainsString($url($inv), $section);
         $this->assertStringContainsString($url($bat), $section);
-        $this->assertStringContainsString('GW-TEST-1', $section);
+        $this->assertStringContainsString(e($inv->name), $section);
+        $this->assertStringNotContainsString('GW-TEST-1', $section);   // model and file size are not shown
         $this->assertStringNotContainsString($url($gone), $section);   // currently unavailable
         $this->assertStringNotContainsString($url($clamp), $section);  // not a main component
     }
