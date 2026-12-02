@@ -29,7 +29,8 @@ class SolarOverviewTest extends TestCase
             ->assertSee('₱2.30 /kWh')          // 468,100 ÷ (20 × 10,191)
             ->assertSee('3.0 years')           // 468,100 ÷ (10,191 × 15.551)
             ->assertSee('37.82 m²')            // 14 × 2.382 × 1.134
-            ->assertSee('₱468,100');
+            ->assertSee('₱468,100')
+            ->assertSeeInOrder(['data-excl-box', 'data-install-box', 'Installation', 'Pickup and delivery', '</aside>'], false);
     }
 
     public function test_analysis_page_shows_formulas_and_this_packages_numbers(): void
