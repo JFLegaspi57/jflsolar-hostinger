@@ -31,4 +31,18 @@ class SolarOverviewTest extends TestCase
             ->assertSee('38 m²')               // 14 × 2.701
             ->assertSee('8,087 kg/year');
     }
+
+    public function test_analysis_page_shows_formulas_and_this_packages_numbers(): void
+    {
+        $this->test_complete_package_shows_production_and_payback();
+        $this->get('/packages/t-overview')->assertSee('href="/packages/t-overview/solar-analysis#production"', false);
+        $this->get('/packages/t-overview/solar-analysis')->assertOk()
+            ->assertSee('how the figures are calculated')
+            ->assertSee('9.1 kWp × 1,300')
+            ->assertSee('14 panels × 650 W')
+            ->assertSee('Lifetime factor: 23.70')
+            ->assertSee('₱468,100 ÷')
+            ->assertSee('0.6836');
+        $this->get('/packages/nope/solar-analysis')->assertNotFound();
+    }
 }

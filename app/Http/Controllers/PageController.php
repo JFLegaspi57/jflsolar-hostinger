@@ -196,6 +196,15 @@ class PageController extends Controller
         return [array_filter($sections), $choice['total'], $choice['changed']];
     }
 
+    /** How the Solar PV System Overview figures of a complete package are calculated. */
+    public function solarAnalysis(string $slug): View
+    {
+        $pkg = PublicContent::package($slug) ?? abort(404);
+        $est = \App\Support\SolarEstimate::for($pkg) ?? abort(404);
+
+        return view('pages.solar-analysis', ['pkg' => $pkg, 'est' => $est, 'c' => config('solar_estimate')]);
+    }
+
     /** Printable quotation for a complete package (Download PDF = the browser's Save as PDF). */
     public function packageQuotation(string $slug): View
     {
