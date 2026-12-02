@@ -152,7 +152,7 @@
             </div>
             <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($featuredPackages as $pkg)
-                    <x-package-card :pkg="$pkg" />
+                    <x-package-card :pkg="$pkg" :show-image="true" />
                 @endforeach
             </div>
         </x-section>
