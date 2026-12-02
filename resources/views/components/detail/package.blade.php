@@ -58,7 +58,12 @@
                 <section aria-label="Package images" class="grid gap-3 sm:grid-cols-2">
                     @foreach ($pkg->images as $i => $img)
                         <figure class="overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 {{ $i === 0 ? 'sm:col-span-2' : '' }}">
-                            <div class="aspect-[16/10]"><x-media-image :asset="$img" :admin="$admin" sizes="(min-width: 1024px) 700px, 100vw" :priority="$i === 0" /></div>
+                            @if ($img->width && $img->height && $img->height > $img->width)
+                                {{-- Portrait (a package poster): shown whole, never cropped. --}}
+                                <div class="bg-white" style="aspect-ratio: 3 / 4"><x-media-image :asset="$img" :admin="$admin" sizes="(min-width: 1024px) 700px, 100vw" :priority="$i === 0" fit="contain" /></div>
+                            @else
+                                <div class="aspect-[16/10]"><x-media-image :asset="$img" :admin="$admin" sizes="(min-width: 1024px) 700px, 100vw" :priority="$i === 0" /></div>
+                            @endif
                             <figcaption class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 py-2 text-sm text-steel-600">
                                 <span>{{ $img->caption }}</span>
                                 <a href="{{ $img->url(max($img->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-steel-900 underline">Open full-size image<span class="sr-only"> (opens in a new tab)</span></a>

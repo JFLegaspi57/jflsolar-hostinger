@@ -1,0 +1,69 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\MediaAsset;
+use App\Models\Package;
+use App\Support\PublicContent;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PackagePosterCardTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function package(string $slug): Package
+    {
+        return Package::query()->create([
+            'slug' => $slug, 'name' => 'Poster '.$slug, 'description' => '', 'summary' => 'Complete package', 'package_type' => 'installed_system',
+            'inclusions' => [], 'exclusions' => [], 'components' => [], 'status' => 'published', 'is_sample' => false,
+            'inverter_kw' => 10, 'array_kwp' => 13, 'battery_kwh' => 16, 'pricing_mode' => 'starting', 'price_php' => 573000,
+        ]);
+    }
+
+    private function image(Package $p, string $key, int $w, int $h, bool $cover): void
+    {
+        MediaAsset::query()->create(['kind' => 'image', 'storage_key' => 'packages/'.$p->id.'/'.$key, 'package_id' => $p->id,
+            'alt' => 'Image', 'widths' => [640], 'width' => $w, 'height' => $h, 'is_cover' => $cover, 'sort_order' => $cover ? 10 : 20]);
+    }
+
+    public function test_a_portrait_image_turns_a_complete_package_card_into_a_poster(): void
+    {
+        $this->seed();
+        Package::query()->update(['status' => 'draft']);
+        $a = $this->package('t-poster-a');
+        $this->image($a, '00000000-0000-4000-8000-0000000000a1', 1280, 720, true);
+        $this->image($a, '00000000-0000-4000-8000-0000000000a2', 1200, 1600, false);
+        $b = $this->package('t-poster-b');
+        $this->image($b, '00000000-0000-4000-8000-0000000000b1', 1200, 1600, false);
+        PublicContent::flush();
+
+        $html = $this->get('/packages?type=complete')->assertOk()->getContent();
+        $this->assertSame(2, substr_count($html, 'data-poster-card'));
+        $this->assertStringContainsString('0000000000a2/640.webp', $html);
+        $this->assertStringNotContainsString('0000000000a1/640.webp', $html);
+        $this->assertStringContainsString('From ₱573,000, inverter 10 kW, solar array 13 kWp, battery 16 kWh. View package.', $html);
+        // Poster cards have no Compare checkboxes, so the compare bar is hidden.
+        $this->assertStringNotContainsString('data-compare-bar', $html);
+
+        // The package page keeps the landscape photo and shows the poster uncropped.
+        $page = $this->get('/packages/t-poster-a')->assertOk()->getContent();
+        $this->assertStringContainsString('0000000000a1/', $page);
+        $this->assertMatchesRegularExpression('#aspect-ratio: 3 / 4"><img[^>]+0000000000a2/[^>]+object-contain#', $page);
+    }
+
+    public function test_landscape_only_package_keeps_the_normal_card(): void
+    {
+        $this->seed();
+        Package::query()->update(['status' => 'draft']);
+        foreach (['t-land-a', 't-land-b'] as $i => $slug) {
+            $p = $this->package($slug);
+            $this->image($p, '00000000-0000-4000-8000-00000000000'.$i, 1280, 720, true);
+        }
+        PublicContent::flush();
+
+        $html = $this->get('/packages?type=complete')->assertOk()->getContent();
+        $this->assertStringNotContainsString('data-poster-card', $html);
+        $this->assertStringContainsString('data-compare-bar', $html);
+    }
+}

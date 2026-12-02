@@ -6,7 +6,34 @@
     $headingId = 'pkg-'.$pkg->slug;
     $promo = $pkg->promo_state ?? $pkg->promoState();
     $image = $showImage ? ($pkg->images->firstWhere('is_cover', true) ?? $pkg->images->first()) : null;
+    $poster = $showImage ? $pkg->posterImage() : null;
 @endphp
+@if ($poster)
+{{-- Poster card: the whole card is the package poster (it shows the specs, price and inclusions). --}}
+<article aria-labelledby="{{ $headingId }}" class="row-span-7 self-start overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white" data-poster-card>
+    @php
+        $num = fn ($v) => rtrim(rtrim(number_format((float) $v, 2), '0'), '.');
+        $specs = collect([
+            $pkg->inverter_kw ? 'inverter '.$num($pkg->inverter_kw).' kW' : null,
+            $pkg->array_kwp ? 'solar array '.$num($pkg->array_kwp).' kWp' : null,
+            $pkg->battery_kwh ? 'battery '.$num($pkg->battery_kwh).' kWh' : null,
+        ])->filter()->implode(', ');
+    @endphp
+    <{{ $heading }} id="{{ $headingId }}" class="sr-only">{{ $pkg->name }}</{{ $heading }}>
+    <a href="/packages/{{ $pkg->slug }}" class="pkg-photo block overflow-hidden">
+        <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+            alt="{{ $pkg->name }}: {{ $pkg->price($promo)['headline'] }}{{ $specs ? ', '.$specs : '' }}. View package."
+            width="{{ $poster->width }}" height="{{ $poster->height }}" loading="lazy" decoding="async" class="block h-auto w-full">
+    </a>
+    @once
+        <style>
+            .pkg-photo img { transition: transform .25s ease; }
+            .pkg-photo:hover img { transform: scale(1.03); }
+            @media (prefers-reduced-motion: reduce) { .pkg-photo img { transition: none; } .pkg-photo:hover img { transform: none; } }
+        </style>
+    @endonce
+</article>
+@else
 <article aria-labelledby="{{ $headingId }}"
     class="{{ $showImage ? 'row-span-7' : 'row-span-6' }} grid grid-rows-subgrid gap-y-0 overflow-hidden rounded-[var(--radius-panel)] border bg-white p-5 sm:p-6 {{ $pkg->package_type === 'installed_system' ? 'border-steel-300' : 'border-gold-200' }}">
     @if ($showImage)
@@ -59,3 +86,4 @@
         @endif
     </div>
 </article>
+@endif

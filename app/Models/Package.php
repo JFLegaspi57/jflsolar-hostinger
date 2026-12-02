@@ -38,6 +38,20 @@ class Package extends Model
         return $this->hasMany(MediaAsset::class)->orderBy('sort_order')->orderBy('created_at');
     }
 
+    /**
+     * A complete package's poster: its first portrait (taller than wide) image, from the
+     * loaded `images`. When there is one, the package card shows only the poster.
+     */
+    public function posterImage(): ?MediaAsset
+    {
+        $images = $this->getAttribute('images');
+        if ($this->package_type !== 'installed_system' || ! $images) {
+            return null;
+        }
+
+        return collect($images)->first(fn ($m) => $m->width && $m->height && $m->height > $m->width);
+    }
+
     public function promoStart(): ?string
     {
         return $this->promo_start?->format('Y-m-d');
