@@ -96,4 +96,25 @@ class PackagePosterCardTest extends TestCase
         // The card still uses the poster.
         $this->assertStringContainsString('0000000000d2/', $this->get('/packages?type=complete')->getContent());
     }
+
+    public function test_duo_and_trio_combos_get_the_poster_card_and_boxed_side_column(): void
+    {
+        $this->seed();
+        Package::query()->update(['status' => 'draft']);
+        $p = $this->package('t-duo');
+        $p->update(['package_type' => 'equipment_bundle', 'description' => 'About the duo.', 'inclusions' => ['GoodWe 6kW hybrid inverter'], 'exclusions' => ['Solar panels'],
+            'installation_terms' => 'Installation quoted on request.']);
+        $this->image($p, '00000000-0000-4000-8000-0000000000d1', 1200, 1600, false);
+        $this->image($p, '00000000-0000-4000-8000-0000000000d2', 1920, 640, false);
+        PublicContent::flush();
+
+        $this->assertStringContainsString('data-poster-card', $this->get('/packages?type=materials')->assertOk()->getContent());
+        $page = $this->get('/packages/t-duo')->assertOk()->getContent();
+        $this->assertStringContainsString('data-wide-banner', $page);
+        $this->assertStringContainsString('the package equipment', $page);
+        $aside = substr($page, strpos($page, '<aside'), strpos($page, '</aside>') - strpos($page, '<aside'));
+        foreach (['data-about-package', 'data-incl-box', 'data-excl-box', 'data-install-box', 'Installation quoted on request.'] as $needle) {
+            $this->assertStringContainsString($needle, $aside);
+        }
+    }
 }
