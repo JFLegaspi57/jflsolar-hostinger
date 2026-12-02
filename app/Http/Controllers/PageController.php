@@ -29,8 +29,8 @@ class PageController extends Controller
             'products' => $s['products'],
             'featuredPackages' => ($featured->isNotEmpty() ? $featured : $s['packages'])->take(3),
             'featuredProjects' => $s['projects']->where('featured', true)->take(3),
-            // The newest blog posts, shown under "Start from a package"; a new post appears here automatically.
-            'latestPosts' => rescue(fn () => \App\Support\Blog::published()->take(3), collect(), false),
+            // The newest blog post, shown under "Start from a package"; a new post replaces it automatically.
+            'latestPosts' => rescue(fn () => \App\Support\Blog::published()->take(1), collect(), false),
             'why' => $s['blocks']->where('section', 'why')->values(),
         ]);
     }
