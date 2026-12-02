@@ -28,6 +28,12 @@ final class SolarEstimate
         $mixed = $annual * ($c['self_use'] * $c['tariff'] + (1 - $c['self_use']) * $c['export_credit']);
 
         return [
+            'panels' => $panels,
+            'life_factor' => $life,
+            'price' => $price,
+            'full_savings' => $full,
+            'mixed_rate' => $c['self_use'] * $c['tariff'] + (1 - $c['self_use']) * $c['export_credit'],
+            'mixed_savings' => $mixed,
             'annual_kwh' => $annual,
             'kwp' => $kwp,
             'cost_per_kwh' => $price > 0 ? $price / ($annual * $life) : null,
