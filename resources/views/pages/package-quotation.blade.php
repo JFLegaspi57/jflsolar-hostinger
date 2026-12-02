@@ -1,0 +1,128 @@
+@php
+    $money = fn ($v) => '₱'.number_format((float) $v, 2);
+    $inclusions = array_values(array_filter((array) ($pkg->inclusions ?? [])));
+    $exclusions = array_values(array_filter((array) ($pkg->exclusions ?? [])));
+    $warranty = array_values(array_filter(array_map('trim', preg_split('/;\s*/', (string) $pkg->warranty_terms))));
+    $n = 0;
+@endphp
+<!DOCTYPE html>
+<html lang="en-PH">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>JFL Solar - {{ $pkg->name }} - Quotation</title>
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <style>
+        @page { size: 720px 1040px; margin: 0; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #e5e7eb; font-family: Arial, Helvetica, sans-serif; color: #222; font-size: 10px; }
+        .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 10px 12px; background: #1f2a3c; color: #fff; font-size: 14px; }
+        .bar button, .bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; font: 700 15px Arial, sans-serif; text-decoration: none; cursor: pointer; }
+        .bar button { background: #f5a800; color: #1f2a3c; border: 0; }
+        .bar a { color: #fff; border: 1px solid rgba(255, 255, 255, .5); }
+        .bar span { color: #cbd5e1; font-size: 13px; }
+        .wrap { overflow-x: auto; padding: 20px 0 40px; }
+        .page { width: 720px; height: 1040px; position: relative; overflow: hidden; padding: 24px 48px 0; margin: 0 auto 20px; background: #fff; box-shadow: 0 4px 18px rgba(0, 0, 0, .15); }
+        .logo { height: 48px; display: block; }
+        hr { border: 0; border-top: 1px solid #bbb; margin: 6px 0 8px; }
+        .subj { display: flex; justify-content: space-between; gap: 16px; font-size: 12.5px; margin-bottom: 9px; }
+        .meta { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 32px; font-size: 10px; line-height: 1.45; margin-bottom: 8px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #c9d9f0; font-weight: 700; padding: 5px 6px; text-align: left; }
+        th.c, td.c { text-align: center; } th.r, td.r { text-align: right; }
+        td { padding: 0 6px; height: 17px; }
+        tr.it td { background: #f3f5f8; border-bottom: 2px solid #fff; }
+        tr.sec td { font-weight: 700; padding-top: 6px; height: 21px; }
+        tr.tot td { background: #c9d9f0; font-weight: 700; font-size: 12px; padding: 6px; }
+        .note { color: #666; font-size: 8.5px; }
+        .basis { margin-top: 8px; font-size: 9.5px; color: #444; }
+        .cont { position: absolute; right: 48px; bottom: 24px; color: #777; font-size: 9px; }
+        .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px; margin-top: 4px; font-size: 9.5px; line-height: 1.45; }
+        .cols h4 { margin: 8px 0 3px; font-size: 10.5px; }
+        .cols ul { margin: 0; padding-left: 14px; }
+        .pay { border: 1px solid #b8c7dd; background: #f2f5fa; border-radius: 6px; padding: 7px 14px; margin-top: 14px; font-size: 9.5px; line-height: 1.55; }
+        .pay h4 { margin: 0 0 2px; font-size: 11.5px; }
+        .sup { border: 1.5px solid #e6a817; background: #fff8e6; border-radius: 6px; padding: 6px 18px; margin-top: 12px; text-align: center; font-size: 10px; line-height: 1.4; font-style: italic; }
+        .sup b { display: block; font-style: normal; color: #e6a817; font-size: 13px; margin-top: 2px; }
+        .foot { position: absolute; left: 48px; right: 48px; bottom: 62px; display: flex; justify-content: flex-end; font-size: 9.5px; line-height: 1.55; text-align: right; }
+        .foot h4 { margin: 0 0 4px; font-size: 11.5px; }
+        .repro { position: absolute; left: 0; right: 0; bottom: 42px; text-align: center; font-size: 8px; }
+        .band { position: absolute; left: -4px; right: -4px; bottom: -4px; height: 42px; background: #ffd34d; text-align: center; font-size: 9px; line-height: 1.5; padding-top: 8px; }
+        @media print {
+            body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .bar { display: none; }
+            .wrap { padding: 0; overflow: visible; }
+            .page { margin: 0; box-shadow: none; break-after: page; }
+            .page:last-child { break-after: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="bar">
+    <button type="button" id="dl">Download PDF</button>
+    <a href="/packages/{{ $pkg->slug }}">Back to package</a>
+    <span>In the print window, choose “Save as PDF”.</span>
+</div>
+<div class="wrap">
+    <div class="page">
+        <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="JFL Solar &amp; Renewables Corp.">
+        <hr>
+        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}</div><div style="white-space:nowrap">Date:&nbsp; {{ $date->format('m/d/Y') }}</div></div>
+        <div class="meta">
+            <div><b>To:</b> Valued Client<br><b>Reference:</b> {{ $q['reference'] }}</div>
+            <div><b>Quotation No.:</b> {{ $number }}<br><b>Valid until:</b> {{ $validUntil->format('m/d/Y') }} (1 week from the date of issuance)</div>
+        </div>
+        <table data-quotation-items>
+            <tr><th style="width:30px">No.</th><th>Components Description</th><th class="c" style="width:52px">Qty</th><th class="c" style="width:52px">Unit</th></tr>
+            @foreach ($q['sections'] as $section => $items)
+                <tr class="sec"><td>{{ ++$n }}</td><td colspan="3">{{ $section }}</td></tr>
+                @foreach ($items as [$item, $note, $qty, $unit])
+                    <tr class="it"><td></td><td><b>{{ $item }}</b>@if ($note) <span class="note">· {{ $note }}</span>@endif</td><td class="c">{{ $qty }}</td><td class="c">{{ $unit }}</td></tr>
+                @endforeach
+            @endforeach
+            <tr class="tot"><td colspan="3" class="r">PACKAGE PRICE (supply, installation &amp; commissioning):</td><td class="r" style="white-space:nowrap">{{ $money($pkg->price_php) }}</td></tr>
+        </table>
+        @if ($pkg->price_basis)<p class="basis">{{ $pkg->price_basis }}</p>@endif
+        <div class="cont">Continued on page 2</div>
+    </div>
+
+    <div class="page">
+        <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="">
+        <hr>
+        <div class="subj"><div>Quotation No. {{ $number }} · {{ $pkg->name }} (page 2)</div><div style="white-space:nowrap">Date:&nbsp; {{ $date->format('m/d/Y') }}</div></div>
+        <div class="cols">
+            <div>
+                <h4>1. Included in the Package</h4>
+                <ul>@foreach ($inclusions as $line)<li>{{ $line }}</li>@endforeach</ul>
+            </div>
+            <div>
+                <h4>2. Not Included</h4>
+                <ul>@foreach ($exclusions as $line)<li>{{ $line }}</li>@endforeach</ul>
+            </div>
+            <div>
+                <h4>3. Warranty Details</h4>
+                <ul>@foreach ($warranty as $line)<li>{{ $line }}</li>@endforeach<li>FREE technical support on settings and troubleshooting.</li></ul>
+            </div>
+            <div>
+                <h4>4. Validity</h4>
+                This quotation is valid for 1 week from the date of issuance (until {{ $validUntil->format('F j, Y') }}). The final price is confirmed in a project proposal after the site ocular inspection.
+                <h4>5. Options</h4>
+                The price is for the GoodWe inverter and ATE battery. A LuxPower inverter or a GoodWe Lynx A G4 battery can be chosen instead; the price changes accordingly.
+            </div>
+        </div>
+        <div class="pay"><h4>6. Mode of Payment</h4>
+            <div style="display:grid;grid-template-columns:1fr 1.25fr;column-gap:20px"><div>• Bank transfer or deposit</div><div>• Cash or check (payable to JFL Solar &amp; Renewables Corporation)</div><div>• GCash</div><div>• Credit/debit card (additional charges apply)</div></div>
+            <span style="display:block;margin-top:3px">Payment details and the payment schedule are given in the final project proposal. No cash on delivery (COD). Please send a photo of the deposit slip or transfer confirmation to our Sales team at 0969 471 2098.</span>
+        </div>
+        <div class="sup">“We offer free comprehensive and unparalleled technical support, from installation, commissioning, and to troubleshooting, for all clients who purchase their supplies from us.”<b>Sagot ka namin!</b></div>
+        <div class="foot"><div><h4>Contact Details:</h4>Sales:<br>0969 471 2098</div></div>
+        <div class="repro">This document should not be reproduced without the company's consent.</div>
+        <div class="band">Unit-12 Garnet Building, Metro Gate Estate, Sampaloc 2, Dasmariñas, Cavite<br>www.jflsolar.ph</div>
+    </div>
+</div>
+<script>
+    document.getElementById('dl').addEventListener('click', function () { window.print(); });
+</script>
+</body>
+</html>

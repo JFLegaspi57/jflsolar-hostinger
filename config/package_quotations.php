@@ -1,0 +1,56 @@
+<?php
+
+/*
+ * Downloadable quotations for complete packages, by package slug.
+ * The package price, inclusions, exclusions and warranty come live from the package;
+ * this file only lists the itemized materials (quantity and unit, no unit prices).
+ * Counts follow JF's BOM rules: railings 1.5 per panel, L-feet 3 per railing,
+ * mid clamps 3 per panel, end clamps 4 per string, MC4 2 pairs per string plus spares,
+ * 1 DC MCB + 1 DC SPD per string, 1 battery MCCB and 1 enclosure for 6–10kW.
+ */
+return [
+    '6kw-hybrid-pv-system' => [
+        'subject' => '6kW Hybrid Solar PV System with 16.5kWh Battery ESS (Complete Package)',
+        'reference' => '6kW GoodWe hybrid inverter · 14 × Jinko 650W (9.1kWp) · 1 × ATE 16.5kWh battery · supply, installation & commissioning',
+        'sections' => [
+            'Main Components' => [
+                ['GoodWe 6kW Single Phase Hybrid Inverter (GW6000-ES-C10)', 'with FREE CT sensor', 1, 'unit'],
+                ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '14 panels = 9.1kWp', 14, 'pcs'],
+                ['Alltopelec (ATE) 16.5kWh LiFePO4 Battery (324Ah, 51.2V)', '', 1, 'unit'],
+            ],
+            'Safety Devices' => [
+                ['Projoy Rapid Shutdown Device (RSD), 2 strings', 'with push button', 1, 'set'],
+                ['DC MCB, 2-pole', '1 per string', 2, 'pcs'],
+                ['DC SPD', '1 per string', 2, 'pcs'],
+                ['DC MCCB for the battery', '', 1, 'pc'],
+                ['AC MCB, grid input', '', 1, 'pc'],
+                ['AC SPD, grid input', '', 1, 'pc'],
+                ['AC MCB, backup output', '', 1, 'pc'],
+                ['Automatic Transfer Switch (ATS)', '', 1, 'pc'],
+            ],
+            'Mounting System (Jinlai)' => [
+                ['Railing', '1.5 per panel', 21, 'pcs'],
+                ['L-Foot', '3 per railing', 63, 'pcs'],
+                ['Mid Clamp', '3 per panel', 42, 'pcs'],
+                ['End Clamp', '4 per string', 8, 'pcs'],
+                ['Splice connectors and ground lugs', '', 1, 'lot'],
+            ],
+            'Cables & Wires' => [
+                ['PV Cable 6mm², red and black', '', 1, 'lot'],
+                ['MC4 Connector', '2 pairs per string + spares', 6, 'pairs'],
+                ['Battery Cables with lugs', '', 1, 'set'],
+                ['AC Wires (THHN) and grounding wire', '', 1, 'lot'],
+            ],
+            'Accessories' => [
+                ['Powder-Coated Metal Enclosure Box', 'for all DC and AC safety devices and the ATS', 1, 'pc'],
+                ['Hinged-Type Cable Tray, 1.4m', '', 1, 'pc'],
+                ['Grounding Rod with clamp', '', 1, 'set'],
+                ['Conduits, cable glands, DIN rail and fittings', '', 1, 'lot'],
+            ],
+            'Services' => [
+                ['Installation, testing and commissioning', '', 1, 'lot'],
+            ],
+        ],
+        'number' => 'W06',
+    ],
+];
