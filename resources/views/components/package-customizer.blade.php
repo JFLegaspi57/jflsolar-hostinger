@@ -10,7 +10,11 @@
     $label = fn ($o) => trim(($o->brand && $o->brand !== 'Generic' && ! str_starts_with($o->name, $o->brand) ? $o->brand.' ' : '').$o->name);
 @endphp
 {{-- Hidden until the visitor clicks "Customize This Package" (link to #customize); stays open after that. --}}
-<style>#customize:not(:target):not(.is-open) { display: none; }</style>
+<style>
+    #customize:not(:target):not(.is-open) { display: none; }
+    body:has(#customize:target) [data-aside-price], body:has(#customize.is-open) [data-aside-price] { display: none; }
+    body:has(#customize:target) [data-ask-package], body:has(#customize.is-open) [data-ask-package] { margin-top: 0; }
+</style>
 <section id="customize" aria-labelledby="customize-title" style="scroll-margin-top: 7rem" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-5 sm:p-6">
     <h2 id="customize-title" class="text-xl font-bold text-steel-950">Customize this package</h2>
     <p class="mt-1 text-steel-700">Change the quantity of any part, set it to 0 to remove it, or add other parts we have available. You'll see the estimated price of your own setup.</p>
