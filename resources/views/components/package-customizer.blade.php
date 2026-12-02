@@ -11,7 +11,7 @@
 @endphp
 <section id="customize" aria-labelledby="customize-title" style="scroll-margin-top: 7rem" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-5 sm:p-6">
     <h2 id="customize-title" class="text-xl font-bold text-steel-950">Customize this package</h2>
-    <p class="mt-1 text-steel-700">Change the quantity of any part, set it to 0 to remove it, or add other parts we have available. You'll see the estimated price of your own setup, then ask us about it.</p>
+    <p class="mt-1 text-steel-700">Change the quantity of any part, set it to 0 to remove it, or add other parts we have available. You'll see the estimated price of your own setup.</p>
     <form method="get" action="/contact" class="mt-4" data-pkg-custom data-base="{{ $base }}">
         <input type="hidden" name="package" value="{{ $pkg->slug }}">
         <input type="hidden" name="custom" value="1">
@@ -84,9 +84,6 @@
             <div class="flex justify-between gap-4 border-t border-steel-300 text-lg font-extrabold text-steel-950" style="padding-top: .5rem; margin-top: .5rem"><dt>Estimated price</dt><dd class="tabular" data-total>{{ Pricing::formatPhp($base) }}</dd></div>
         </dl>
         <p class="mt-2 text-sm text-steel-600">Parts are added or taken away at our current prices; installation stays included. Availability of each part is confirmed by our Sales staff, and the final price after the site ocular inspection.</p>
-        <div class="mt-4 flex flex-wrap gap-3">
-            <button type="submit" class="{{ Ui::button('primary', 'lg', 'w-full sm:w-auto') }}">Ask About This Setup</button>
-        </div>
     </form>
     <script>
         (() => {
