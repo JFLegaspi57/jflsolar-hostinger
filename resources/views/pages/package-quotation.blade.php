@@ -70,23 +70,24 @@
     <div class="page">
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="JFL Solar &amp; Renewables Corp.">
         <hr>
-        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}</div></div>
+        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}{{ $customized ? ' – Customized' : '' }}</div></div>
         <div class="meta">
             <div><b>To:</b> Valued Client<br><b>Reference:</b> {{ $q['reference'] }}</div>
             <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Validity:</b> 1 week from the date of issuance</div>
         </div>
         <table data-quotation-items>
             <tr><th style="width:30px">No.</th><th>Components Description</th><th class="c" style="width:52px">Qty</th><th class="c" style="width:52px">Unit</th></tr>
-            @foreach ($q['sections'] as $section => $items)
+            @foreach ($sections as $section => $items)
                 <tr class="sec"><td>{{ ++$n }}</td><td colspan="3">{{ $section }}</td></tr>
                 @foreach ($items as [$item, $note, $qty, $unit])
                     <tr class="it"><td></td><td><b>{{ $item }}</b>@if ($note) <span class="note">· {{ $note }}</span>@endif</td><td class="c">{{ $qty }}</td><td class="c">{{ $unit }}</td></tr>
                 @endforeach
             @endforeach
-            <tr class="tot"><td colspan="3" class="r">PACKAGE PRICE (supply, installation &amp; commissioning, VAT exclusive):</td><td class="r" style="white-space:nowrap">{{ $money($pkg->price_php) }}</td></tr>
+            <tr class="tot"><td colspan="3" class="r">{{ $customized ? 'ESTIMATED PRICE, CUSTOMIZED SETUP' : 'PACKAGE PRICE' }} (supply, installation &amp; commissioning, VAT exclusive):</td><td class="r" style="white-space:nowrap">{{ $money($price) }}</td></tr>
         </table>
         @if ($pkg->price_basis)<p class="basis">{{ $pkg->price_basis }}</p>@endif
-        <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">The package price includes installation and is VAT exclusive.</p>
+        @if ($customized)<p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Customized setup: the package price of {{ $money($pkg->price_php) }} with the parts changed, removed or added at our current prices.</p>@endif
+        <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">The {{ $customized ? 'estimated' : 'package' }} price includes installation and is VAT exclusive.</p>
         <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Please confirm the availability of this package with our JFL Solar Sales Staff at 0969 471 2098.</p>
         <div class="cont">Continued on page 2</div>
     </div>

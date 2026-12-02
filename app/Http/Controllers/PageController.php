@@ -144,6 +144,58 @@ class PageController extends Controller
         return view('pages.package', ['pkg' => $pkg, 'settings' => PublicContent::settings()]);
     }
 
+    /**
+     * The BOM of a package quotation: from the package's components and the visitor's
+     * Customize choices (q, p, a in the query), or from config when the package has no linked parts.
+     *
+     * @return array{0: array<string, list<array{0: string, 1: string, 2: int|string, 3: string}>>, 1: float, 2: bool}
+     */
+    private function quotationItems($pkg, array $q, array $query): array
+    {
+        $lines = \App\Support\PackageCustomizer::lines($pkg);
+        if (! $lines) {
+            return [$q['sections'], (float) $pkg->price_php, false];
+        }
+        $choice = \App\Support\PackageCustomizer::choose($pkg, $lines, $query);
+        $byIndex = [];
+        foreach ($lines as $n => $line) {
+            $byIndex[$line['index']] = $choice['lines'][$n];
+        }
+        $group = function (string $label): string {
+            $l = mb_strtolower($label);
+
+            return match (true) {
+                (bool) preg_match('/inverter|solar panel|battery$|^battery/', $l) => 'Main Components',
+                (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/', $l) => 'Safety Devices',
+                (bool) preg_match('/railing|l-foot|clamp|splice|mount/', $l) => 'Mounting System (Jinlai)',
+                (bool) preg_match('/cable|wire|mc4/', $l) => 'Cables & Wires',
+                default => 'Accessories',
+            };
+        };
+        $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
+        $sections = ['Main Components' => [], 'Safety Devices' => [], 'Mounting System (Jinlai)' => [], 'Cables & Wires' => [], 'Accessories' => []];
+        foreach (array_values($pkg->components) as $i => $c) {
+            $label = (string) ($c['label'] ?? '');
+            if (isset($byIndex[$i])) {
+                $l = $byIndex[$i];
+                if ($l['quantity'] === 0) {
+                    continue;
+                }
+                $sections[$group($label)][] = [$name($l['product']), $label, $l['quantity'], $l['quantity'] === 1 ? 'pc' : 'pcs'];
+            } else {
+                $qty = trim((string) ($c['quantity'] ?? ''));
+                $isNum = preg_match('/^\d+$/', $qty);
+                $sections[$group($label)][] = [$label, (string) ($c['detail'] ?? ''), $isNum ? (int) $qty : 1, $isNum ? ((int) $qty === 1 ? 'pc' : 'pcs') : ($qty !== '' ? $qty : 'lot')];
+            }
+        }
+        foreach ($choice['added'] as $a) {
+            $sections['Added Parts'][] = [$name($a['product']), 'added by the client', $a['quantity'], $a['quantity'] === 1 ? 'pc' : 'pcs'];
+        }
+        $sections['Services'] = [['Installation, testing and commissioning', '', 1, 'lot']];
+
+        return [array_filter($sections), $choice['total'], $choice['changed']];
+    }
+
     /** Printable quotation for a complete package (Download PDF = the browser's Save as PDF). */
     public function packageQuotation(string $slug): View
     {
@@ -153,11 +205,13 @@ class PageController extends Controller
             abort(404);
         }
         $today = now('Asia/Manila');
+        [$sections, $price, $customized] = $this->quotationItems($pkg, $q, request()->query());
 
         return view('pages.package-quotation', [
             'pkg' => $pkg, 'q' => $q, 'settings' => PublicContent::settings(),
+            'sections' => $sections, 'price' => $price, 'customized' => $customized,
             'date' => $today, 'validUntil' => $today->copy()->addWeek(),
-            'number' => 'JFL-Q-'.$today->format('Ymd').'-'.$q['number'],
+            'number' => 'JFL-Q-'.$today->format('Ymd').'-'.$q['number'].($customized ? 'C' : ''),
             'pay' => \App\Support\QuotationPayment::get(),
         ]);
     }
