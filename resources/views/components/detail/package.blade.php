@@ -12,6 +12,8 @@
     $datasheets = \App\Support\PackageDatasheets::for($pkg);
     $poster = $pkg->posterImage();
     $banner = $pkg->bannerImage();
+    // Complete packages and Duo/Trio combos: About, Included, Not included and Installation in boxes in the side column.
+    $boxed = $pkg->hasPosterLayout();
     // With a banner, the product photo (cover) is already shown at the top, so the gallery skips it too.
     $gallery = $pkg->images->reject(fn ($m) => ($poster && $m->id === $poster->id) || ($banner && ($m->id === $banner->id || $m->is_cover)))->values();
 @endphp
@@ -49,7 +51,7 @@
                         <picture>
                             <source media="(min-width: 640px)" srcset="{{ $banner->srcset($admin) }}" sizes="(min-width: 1216px) 1152px, 100vw" width="{{ $banner->width }}" height="{{ $banner->height }}">
                             <img src="{{ $phone->url($phone->bestWidth(1280), $admin) }}" srcset="{{ $phone->srcset($admin) }}" sizes="(min-width: 480px) 416px, 100vw"
-                                alt="{{ $pkg->name }}: the complete package materials" width="{{ $phone->width }}" height="{{ $phone->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
+                                alt="{{ $pkg->name }}: {{ $pkg->package_type === 'installed_system' ? 'the complete package materials' : 'the package equipment' }}" width="{{ $phone->width }}" height="{{ $phone->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
                         </picture>
                         <span class="sr-only"> (opens full-size image in a new tab)</span>
                     </a>
@@ -88,7 +90,7 @@
     </div>
 
     <x-container class="grid gap-10 py-10 lg:grid-cols-[1fr_22rem] lg:py-14">
-        <aside aria-label="Price and inquiry" class="{{ $datasheets || ($pkg->description && $pkg->package_type === 'installed_system') ? '' : 'lg:sticky lg:top-28' }} lg:col-start-2 lg:row-start-1 lg:self-start">
+        <aside aria-label="Price and inquiry" class="{{ $datasheets || ($pkg->description && $boxed) ? '' : 'lg:sticky lg:top-28' }} lg:col-start-2 lg:row-start-1 lg:self-start">
             <div class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
                 {{-- The package price; hidden once the visitor opens Customize This Package (the estimate is shown there). --}}
                 <div data-aside-price>
@@ -139,14 +141,14 @@
                     </section>
                 @endif
                 {{-- Complete packages: "About this package" in its own box under the datasheets. --}}
-                @if ($pkg->description && $pkg->package_type === 'installed_system')
+                @if ($pkg->description && $boxed)
                     <section aria-labelledby="about-title" data-about-package class="mt-5 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
                         <h2 id="about-title" class="mb-2 text-lg font-bold text-steel-950">About this package</h2>
                         <x-paragraphs :text="$pkg->description" class="text-[0.95rem] text-steel-700" />
                     </section>
                 @endif
                 {{-- Complete packages: Included and Not included, each in its own box under "About this package". --}}
-                @if ($pkg->package_type === 'installed_system')
+                @if ($boxed)
                     @foreach ([['incl', 'Included', $pkg->inclusions ?? [], 'check', 'text-ok-700'], ['excl', 'Not included', $pkg->exclusions ?? [], 'x', 'text-danger-700']] as [$id, $label, $items, $icon, $tone])
                         <section aria-labelledby="{{ $id }}-title" data-{{ $id }}-box class="mt-5 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
                             <h2 id="{{ $id }}-title" class="text-lg font-bold text-steel-950">{{ $label }}</h2>
@@ -284,7 +286,7 @@
             @endif
 
 
-            @if ($pkg->package_type !== 'installed_system')
+            @if (! $boxed)
             <div class="grid gap-6 sm:grid-cols-2">
                 @foreach ([['incl', 'Included', $pkg->inclusions ?? [], 'check', 'text-ok-700'], ['excl', 'Not included', $pkg->exclusions ?? [], 'x', 'text-danger-700']] as [$id, $label, $items, $icon, $tone])
                     <section aria-labelledby="{{ $id }}-title" class="rounded-[var(--radius-panel)] border border-steel-200 p-5">
@@ -303,7 +305,7 @@
             </div>
             @endif
 
-            @if ($pkg->description && $pkg->package_type !== 'installed_system')
+            @if ($pkg->description && ! $boxed)
                 <section aria-labelledby="about-title">
                     <h2 id="about-title" class="mb-2 text-xl font-bold text-steel-950">About this package</h2>
                     <x-paragraphs :text="$pkg->description" class="max-w-2xl text-steel-700" />
@@ -311,7 +313,7 @@
             @endif
 
             <dl class="grid gap-x-8 gap-y-5 border-t border-steel-200 pt-8 sm:grid-cols-2">
-                @if ($pkg->package_type !== 'installed_system')
+                @if (! $boxed)
                 <div>
                     <dt class="text-sm font-bold tracking-wide text-steel-950 uppercase">Installation</dt>
                     <dd class="mt-1 text-steel-700">{{ $pkg->installation_terms ?: 'Confirmed during quotation.' }}</dd>

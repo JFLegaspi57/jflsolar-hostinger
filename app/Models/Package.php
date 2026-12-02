@@ -39,13 +39,19 @@ class Package extends Model
     }
 
     /**
-     * A complete package's poster: its first portrait (taller than wide) image, from the
+     * A complete package's or combo's poster: its first portrait (taller than wide) image, from the
      * loaded `images`. When there is one, the package card shows only the poster.
      */
+    /** Complete packages and the Duo/Trio combos use the poster, banner and boxed side-column layout. */
+    public function hasPosterLayout(): bool
+    {
+        return in_array($this->package_type, ['installed_system', 'equipment_bundle'], true);
+    }
+
     public function posterImage(): ?MediaAsset
     {
         $images = $this->getAttribute('images');
-        if ($this->package_type !== 'installed_system' || ! $images) {
+        if (! $this->hasPosterLayout() || ! $images) {
             return null;
         }
 
@@ -53,13 +59,13 @@ class Package extends Model
     }
 
     /**
-     * A complete package's wide banner: its first image at least 2.5 times wider than tall,
+     * A complete package's or combo's wide banner: its first image at least 2.5 times wider than tall,
      * from the loaded `images`. Shown across the top of the package page on wider screens.
      */
     public function bannerImage(): ?MediaAsset
     {
         $images = $this->getAttribute('images');
-        if ($this->package_type !== 'installed_system' || ! $images) {
+        if (! $this->hasPosterLayout() || ! $images) {
             return null;
         }
 
