@@ -279,6 +279,7 @@ Route::prefix('admin')->group(function () {
 
         Route::get('inventory', [Admin\InventoryController::class, 'index']);
         Route::post('inventory/link', [Admin\InventoryController::class, 'link']);
+        Route::post('inventory/sync-now', [Admin\InventoryController::class, 'syncNow']);
         Route::get('course', [Admin\CourseController::class, 'index']);
         Route::post('course/price', [Admin\CourseController::class, 'price']);
         Route::post('course/banner', [Admin\CourseController::class, 'banner']);

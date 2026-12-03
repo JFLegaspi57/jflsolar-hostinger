@@ -37,6 +37,28 @@ class InventoryController extends Controller
         return redirect('/admin/inventory')->with('status', 'Sync link removed. The sheet can no longer change the website.');
     }
 
+    /**
+     * "Sync stock now": the staff member's browser reads the newest month tab of the Google Sheet with
+     * their own Google sign-in and posts item names and on-hand quantities here (no prices).
+     */
+    public function syncNow(Request $request): RedirectResponse|\Illuminate\Http\JsonResponse
+    {
+        $items = [];
+        foreach (array_slice((array) $request->input('items', []), 0, 3000) as $it) {
+            $name = is_array($it) ? trim(mb_substr((string) ($it['name'] ?? ''), 0, 200)) : '';
+            $qty = is_array($it) ? ($it['qty'] ?? null) : null;
+            if ($name !== '' && is_numeric($qty)) {
+                $items[] = ['name' => $name, 'qty' => (float) $qty];
+            }
+        }
+        if (! $items) {
+            return response()->json(['ok' => false, 'error' => 'No items with an on-hand quantity were found in the sheet.'], 422);
+        }
+        $report = InventorySync::apply($items, mb_substr((string) $request->input('sheet'), 0, 60));
+
+        return response()->json(['ok' => true, 'report' => $report]);
+    }
+
     /** Link a sheet item to a product ("-" = not sold on the website; empty = undo). */
     public function link(Request $request): RedirectResponse
     {
