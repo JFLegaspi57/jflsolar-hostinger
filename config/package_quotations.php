@@ -148,7 +148,7 @@ return [
         'reference' => '8kW hybrid inverter · 12 × Jinko 650W (7.8kWp) · 1 × 16kWh battery · equipment only, pickup',
         'sections' => [
             'Main Components' => [
-                ['8kW Hybrid Inverter: GoodWe GW8000-ES-C10, LuxPower SNA PRO-EU 6.5K (off-grid) or LuxPower GEN3-LB-EU-8K', '', 1, 'unit'],
+                ['8kW Hybrid Inverter: GoodWe GW8000-ES-C10 or LuxPower GEN3-LB-EU-8K', '', 1, 'unit'],
                 ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '12 panels = 7.8kWp', 12, 'pcs'],
                 ['AllTopElec 324Ah / 16.5kWh or GoodWe Lynx A G4 16kWh LiFePO4 Battery', '', 1, 'unit'],
             ],
@@ -160,7 +160,7 @@ return [
         'reference' => '10kW hybrid inverter · 16 × Jinko 650W (10.4kWp) · 1 × 16kWh battery · equipment only, pickup',
         'sections' => [
             'Main Components' => [
-                ['10kW Hybrid Inverter: GoodWe GW10000-ES-C10, LuxPower SNA PRO-EU 6.5K (off-grid) or LuxPower GEN-LB-EU-10K', '', 1, 'unit'],
+                ['10kW Hybrid Inverter: GoodWe GW10000-ES-C10 or LuxPower GEN-LB-EU-10K', '', 1, 'unit'],
                 ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '16 panels = 10.4kWp', 16, 'pcs'],
                 ['AllTopElec 324Ah / 16.5kWh or GoodWe Lynx A G4 16kWh LiFePO4 Battery', '', 1, 'unit'],
             ],
@@ -172,7 +172,7 @@ return [
         'reference' => '12kW hybrid inverter · 20 × Jinko 650W (13kWp) · 2 × 16kWh battery · equipment only, pickup',
         'sections' => [
             'Main Components' => [
-                ['12kW Hybrid Inverter: LuxPower SNA PRO-EU 6.5K (off-grid), GoodWe GW12000-ES-C10 or LuxPower GEN2-LB-EU-12K', '', 1, 'unit'],
+                ['12kW Hybrid Inverter: GoodWe GW12000-ES-C10 or LuxPower GEN2-LB-EU-12K', '', 1, 'unit'],
                 ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '20 panels = 13kWp', 20, 'pcs'],
                 ['AllTopElec 324Ah / 16.5kWh or GoodWe Lynx A G4 16kWh LiFePO4 Battery', '2 units', 2, 'units'],
             ],
