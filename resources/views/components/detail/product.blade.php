@@ -39,7 +39,7 @@
                     @else
                         <x-price-block :price="$product->price()" size="lg" />
                     @endif
-                    <p class="mt-3"><x-badge :tone="$product->availability === 'unavailable' ? 'ended' : 'neutral'">{{ Labels::AVAILABILITY[$product->availability] }}</x-badge></p>
+                    <p class="mt-3"><x-badge :tone="$product->availability === 'unavailable' ? 'ended' : 'neutral'"><span class="inline-flex items-center gap-1.5">@if (in_array($product->availability, ['available', 'preorder', 'unavailable'], true)){{-- Same dot as on the product cards: green = available, yellow = pre-order, red = unavailable. --}}<span aria-hidden="true" data-availability-dot="{{ $product->availability }}" style="display: inline-block; width: .5rem; height: .5rem; border-radius: 999px; flex: none; background: {{ ['available' => '#16a34a', 'preorder' => '#ffaf00', 'unavailable' => '#dc2626'][$product->availability] }}"></span>@endif{{ Labels::AVAILABILITY[$product->availability] }}</span></x-badge></p>
                     <p class="mt-2 text-xs text-steel-600">{{ $buyable ? 'We do not show live stock levels. After you order, we contact you to confirm your pickup.' : 'Availability is confirmed when we quote. We do not show live stock levels.' }}</p>
                     @if ($buyable)
                         @if (\App\Support\Shop::previewing())
