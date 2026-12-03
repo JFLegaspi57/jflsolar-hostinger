@@ -244,7 +244,11 @@ final class StaffQuotes
                 $amount = $free ? 0.0 : (($l['price'] ?? null) === null ? null : round((float) $l['price'] * $qty, 2));
                 $costAmount = ($l['cost'] ?? null) === null ? null : round((float) $l['cost'] * $qty, 2);
                 $amount === null ? $unpriced++ : $sub += $amount;
-                $costAmount === null ? $uncosted++ : $costSub += $costAmount;
+                if ($costAmount === null && ! $free) {
+                    $uncosted++;
+                } elseif ($costAmount !== null) {
+                    $costSub += $costAmount;
+                }
                 $lines[] = $l + ['amount' => $amount, 'cost_amount' => $costAmount];
             }
             $sections[] = ['title' => (string) $s['title'], 'lines' => $lines, 'subtotal' => round($sub, 2), 'cost_subtotal' => round($costSub, 2)];
