@@ -35,8 +35,14 @@
             var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Manila' }));
             for (var back = 0; back < 2; back++) {
                 var d = new Date(now.getFullYear(), now.getMonth() - back, 1), y = d.getFullYear();
-                for (var name of MONTHS[d.getMonth()]) for (var tab of [name + ' ' + y, name + ' ' + y + ' ']) {
-                    var data = await load(tab); if (data) return { tab: tab.trim(), data: data };
+                var full = MONTHS[d.getMonth()][0];
+                for (var name of MONTHS[d.getMonth()].slice().reverse()) for (var tab of [name + ' ' + y, name + ' ' + y + ' ', name + '. ' + y]) {
+                    // Google returns the FIRST tab when a name is not found, so only accept a tab whose
+                    // top rows show an ON-HAND column and the month's own name (e.g. "December").
+                    var data = await load(tab); if (!data) continue;
+                    var top = data.table.rows.slice(0, 8).map(function (r) { return r.c.map(function (c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : '')).trim() : ''; }); });
+                    var flat = [].concat.apply([], top);
+                    if (flat.some(function (v) { return /on-?\s*hand/i.test(v); }) && flat.some(function (v) { return v.toLowerCase() === full.toLowerCase(); })) return { tab: tab.trim(), data: data };
                 }
             }
             return null;
