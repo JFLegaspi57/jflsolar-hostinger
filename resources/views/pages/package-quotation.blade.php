@@ -80,7 +80,7 @@
         <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}{{ $customized ? ' – Customized' : '' }}</div></div>
         <div class="meta">
             <div><b>To:</b> <span data-q-client>Valued Client</span><br><span data-q-client-date-row hidden><b>Date:</b> <span data-q-client-date></span><br></span><b>Reference:</b> {{ $q['reference'] }}</div>
-            <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Validity:</b> 1 week from the date of issuance</div>
+            <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Validity:</b> <span data-q-client-valid>1 week from the date of issuance</span></div>
         </div>
         <table data-quotation-items>
             <tr><th style="width:30px">No.</th><th>Components Description</th><th class="c" style="width:52px">Qty</th><th class="c" style="width:52px">Unit</th></tr>
@@ -125,11 +125,11 @@
             <div>
                 <h4>4. Validity</h4>
                 @if ($bundle)
-                    This quotation is valid for 1 week from the date of issuance. Please confirm the availability of the package with our JFL Solar Sales Staff at 0969 471 2098.
+                    This quotation is valid for 1 week from the date of issuance<span data-q-client-valid-until></span>. Please confirm the availability of the package with our JFL Solar Sales Staff at 0969 471 2098.
                     <h4>5. Pickup and Delivery</h4>
                     {{ $pkg->fulfillment_notes ?: 'Pickup at our Dasmariñas, Cavite warehouse.' }}@if ($pkg->installation_terms) {{ $pkg->installation_terms }}@endif
                 @else
-                    This quotation is valid for 1 week from the date of issuance. Please confirm the availability of the package with our JFL Solar Sales Staff at 0969 471 2098. The final price is confirmed in a project proposal after the site ocular inspection.
+                    This quotation is valid for 1 week from the date of issuance<span data-q-client-valid-until></span>. Please confirm the availability of the package with our JFL Solar Sales Staff at 0969 471 2098. The final price is confirmed in a project proposal after the site ocular inspection.
                     <h4>5. Options</h4>
                     The price is for the GoodWe inverter and ATE battery. A LuxPower inverter or a GoodWe Lynx A G4 battery can be chosen instead; the price changes accordingly.
                 @endif
@@ -204,6 +204,9 @@
             var d = new Date(c.date + 'T00:00:00Z');
             document.querySelectorAll('[data-q-client-date]').forEach(function (e) { e.textContent = d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }); });
             document.querySelectorAll('[data-q-client-date-row]').forEach(function (e) { e.hidden = false; });
+            var u = new Date(d.getTime() + 7 * 86400000).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+            document.querySelectorAll('[data-q-client-valid]').forEach(function (e) { e.textContent = 'until ' + u + ' (1 week)'; });
+            document.querySelectorAll('[data-q-client-valid-until]').forEach(function (e) { e.textContent = ', until ' + u; });
         }
     } catch (e) {}
     window.addEventListener('beforeprint', stamp);
