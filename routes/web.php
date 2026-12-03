@@ -302,6 +302,14 @@ Route::prefix('admin')->group(function () {
         Route::post('chats/{id}/takeover', [Admin\ChatLogController::class, 'takeOver'])->whereNumber('id');
         Route::post('chats/{id}/reply', [Admin\ChatLogController::class, 'reply'])->whereNumber('id');
         Route::post('chats/{id}/release', [Admin\ChatLogController::class, 'release'])->whereNumber('id');
+        Route::get('quotations', [Admin\StaffQuoteController::class, 'index']);
+        Route::get('quotations/new', [Admin\StaffQuoteController::class, 'create']);
+        Route::post('quotations', [Admin\StaffQuoteController::class, 'store']);
+        Route::get('quotations/{id}', [Admin\StaffQuoteController::class, 'edit'])->whereNumber('id');
+        Route::post('quotations/{id}', [Admin\StaffQuoteController::class, 'update'])->whereNumber('id');
+        Route::get('quotations/{id}/print', [Admin\StaffQuoteController::class, 'print'])->whereNumber('id');
+        Route::post('quotations/{id}/duplicate', [Admin\StaffQuoteController::class, 'duplicate'])->whereNumber('id');
+        Route::post('quotations/{id}/delete', [Admin\StaffQuoteController::class, 'destroy'])->whereNumber('id');
         Route::get('inquiries', [Admin\InquiryController::class, 'index']);
         Route::post('inquiries/delete', [Admin\InquiryController::class, 'destroyMany']);
         Route::post('inquiries/email-link', [Admin\InquiryController::class, 'emailLink']);

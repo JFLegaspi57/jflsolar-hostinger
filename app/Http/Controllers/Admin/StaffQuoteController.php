@@ -1,0 +1,201 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\MemberQuote;
+use App\Models\Package;
+use App\Models\StaffQuote;
+use App\Support\Inquiries;
+use App\Support\Quotations;
+use App\Support\StaffQuotes;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+/** Admin → Quotations: staff make, keep and print any kind of quotation in the standard template. */
+class StaffQuoteController extends Controller
+{
+    public function index(Request $request): View
+    {
+        StaffQuotes::ensureTables();
+        $search = trim(mb_substr((string) $request->query('q'), 0, 80));
+        $quotes = StaffQuote::query()
+            ->when($search !== '', fn ($w) => $w->where(fn ($x) => $x->where('number', 'like', "%{$search}%")->orWhere('client_name', 'like', "%{$search}%")->orWhere('title', 'like', "%{$search}%")))
+            ->orderByDesc('quote_date')->orderByDesc('id')->paginate(30)->withQueryString();
+
+        return view('admin.quotations.index', [
+            'quotes' => $quotes, 'search' => $search,
+            'packages' => Package::query()->orderBy('package_type')->orderBy('sort_order')->orderBy('name')->get(['id', 'name', 'slug', 'package_type', 'status']),
+        ]);
+    }
+
+    /** A new, unsaved quotation: blank, from a package, or from a member's "Make a Quotation" list. */
+    public function create(Request $request): View|RedirectResponse
+    {
+        StaffQuotes::ensureTables();
+        $kind = array_key_exists((string) $request->query('kind'), StaffQuotes::KINDS) ? (string) $request->query('kind') : 'supply';
+        $q = new StaffQuote(['kind' => $kind, 'title' => '', 'quote_date' => now('Asia/Manila')->startOfDay(), 'price_mode' => 'itemized', 'sections' => [['title' => 'Main Components', 'lines' => []]]]);
+
+        if ($slug = (string) $request->query('package')) {
+            $pkg = Package::query()->where('slug', $slug)->first();
+            if (! $pkg) {
+                return redirect('/admin/quotations')->with('status_error', 'That package was not found.');
+            }
+            $from = StaffQuotes::fromPackage($pkg);
+            $q->fill(['kind' => $from['kind'], 'title' => $from['title'], 'reference' => $from['reference'], 'sections' => $from['sections'],
+                'price_mode' => 'lump', 'package_price' => $from['package_price']]);
+            $notes = StaffQuotes::defaultNotes($from['kind']);
+            if ($exc = array_values(array_filter((array) $pkg->exclusions))) {
+                $notes['not_included'] = implode("\n", $exc)."\nVAT (prices are VAT exclusive)";
+            }
+            if ($w = array_values(array_filter(array_map('trim', preg_split('/;\s*/', (string) $pkg->warranty_terms))))) {
+                $notes['warranty'] = implode("\n", $w)."\nFREE technical support on settings and troubleshooting";
+            }
+            $q->notes = $notes;
+        } elseif ($ref = (string) $request->query('member_quote')) {
+            Quotations::ensureTables();
+            $id = (int) preg_replace('/\D/', '', $ref);
+            $mq = $id ? MemberQuote::query()->find($id) : null;
+            if (! $mq) {
+                return redirect('/admin/quotations')->with('status_error', 'Member quotation '.$ref.' was not found.');
+            }
+            $sum = Quotations::lines($mq);
+            $sections = [];
+            foreach ($sum['lines'] as $l) {
+                $sections[$l['category']][] = ['product_id' => null, 'desc' => $l['name'], 'note' => Quotations::brandModel($l), 'qty' => $l['qty'],
+                    'unit' => ['piece' => 'pc', 'pieces' => 'pcs', 'metre' => 'm', 'metres' => 'm'][$l['unit']] ?? $l['unit'], 'price' => $l['price'], 'cost' => null];
+            }
+            $member = $mq->member;
+            $q->fill(['kind' => 'supply', 'title' => $mq->title, 'client_name' => $member?->name, 'client_contact' => trim(implode(' · ', array_filter([$mq->phone, $member?->email]))),
+                'client_location' => $mq->location, 'reference' => 'Member quotation '.$mq->reference(),
+                'sections' => array_map(fn ($t, $lines) => ['title' => $t === Quotations::OWN_ITEMS ? 'Other items' : $t, 'lines' => $lines], array_keys($sections), $sections)]);
+            $q->notes = StaffQuotes::defaultNotes('supply');
+        } else {
+            $q->notes = StaffQuotes::defaultNotes($kind);
+        }
+
+        return $this->editor($q);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        StaffQuotes::ensureTables();
+        $q = new StaffQuote(['created_by' => StaffQuotes::staffName()]);
+        $error = $this->fillFrom($q, $request);
+        if ($error) {
+            return back()->withInput()->with('status_error', $error);
+        }
+        $q->number = StaffQuotes::nextNumber($q->quote_date);
+        $q->save();
+
+        return redirect('/admin/quotations/'.$q->id)->with('status', 'Quotation '.$q->number.' saved.');
+    }
+
+    public function edit(int $id): View
+    {
+        StaffQuotes::ensureTables();
+
+        return $this->editor(StaffQuote::query()->findOrFail($id));
+    }
+
+    public function update(Request $request, int $id): RedirectResponse
+    {
+        StaffQuotes::ensureTables();
+        $q = StaffQuote::query()->findOrFail($id);
+        $error = $this->fillFrom($q, $request);
+        if ($error) {
+            return back()->withInput()->with('status_error', $error);
+        }
+        $q->save();
+        $then = $request->input('then');
+
+        return redirect('/admin/quotations/'.$q->id.($then === 'print' ? '/print' : ($then === 'office' ? '/print?copy=office' : '')))
+            ->with('status', 'Quotation '.$q->number.' saved.');
+    }
+
+    public function duplicate(int $id): RedirectResponse
+    {
+        StaffQuotes::ensureTables();
+        $q = StaffQuote::query()->findOrFail($id)->replicate(['number', 'created_at', 'updated_at']);
+        $q->quote_date = now('Asia/Manila')->startOfDay();
+        $q->number = StaffQuotes::nextNumber($q->quote_date);
+        $q->created_by = StaffQuotes::staffName();
+        $q->updated_by = null;
+        $q->save();
+
+        return redirect('/admin/quotations/'.$q->id)->with('status', 'Copied as a new quotation, '.$q->number.', dated today. Change the client and items as needed.');
+    }
+
+    public function destroy(int $id): RedirectResponse
+    {
+        StaffQuotes::ensureTables();
+        $q = StaffQuote::query()->findOrFail($id);
+        $q->delete();
+
+        return redirect('/admin/quotations')->with('status', 'Quotation '.$q->number.' deleted.');
+    }
+
+    public function print(Request $request, int $id): View
+    {
+        StaffQuotes::ensureTables();
+        $q = StaffQuote::query()->findOrFail($id);
+
+        return view('admin.quotations.print', [
+            'q' => $q, 'sum' => StaffQuotes::totals($q), 'office' => $request->query('copy') === 'office',
+            'pay' => \App\Support\QuotationPayment::get(), 'notes' => (array) $q->notes + StaffQuotes::defaultNotes($q->kind),
+        ]);
+    }
+
+    private function editor(StaffQuote $q): View
+    {
+        return view('admin.quotations.edit', [
+            'q' => $q, 'notes' => (array) $q->notes + StaffQuotes::defaultNotes($q->kind ?: 'supply'),
+            'products' => StaffQuotes::productChoices(), 'defaults' => array_map([StaffQuotes::class, 'defaultNotes'], array_combine(array_keys(StaffQuotes::KINDS), array_keys(StaffQuotes::KINDS))),
+        ]);
+    }
+
+    /** Copies the editor's fields onto the quotation; returns a message when something must be fixed. */
+    private function fillFrom(StaffQuote $q, Request $request): ?string
+    {
+        $c = fn ($k, $max, $multi = false) => Inquiries::clean($request->input($k), $max, $multi);
+        $money = fn ($k) => is_numeric($request->input($k)) && (float) $request->input($k) >= 0 ? round(min(1e10, (float) $request->input($k)), 2) : null;
+        $kind = array_key_exists((string) $request->input('kind'), StaffQuotes::KINDS) ? (string) $request->input('kind') : 'supply';
+        $date = \DateTime::createFromFormat('!Y-m-d', (string) $request->input('quote_date'));
+        $sections = StaffQuotes::cleanSections((string) $request->input('sections_json'));
+        $q->fill([
+            'kind' => $kind,
+            'title' => $c('title', 200),
+            'client_name' => $c('client_name', 160) ?: null,
+            'client_contact' => $c('client_contact', 200) ?: null,
+            'client_location' => $c('client_location', 200) ?: null,
+            'reference' => $c('reference', 300) ?: null,
+            'quote_date' => $date ?: now('Asia/Manila')->startOfDay(),
+            'sections' => $sections,
+            'price_mode' => $request->input('price_mode') === 'lump' ? 'lump' : 'itemized',
+            'package_price' => $money('package_price'),
+            'discount' => $money('discount') ?: null,
+            'add_vat' => $request->boolean('add_vat'),
+            'notes' => [
+                'not_included' => $c('not_included', 2000, true),
+                'warranty' => $c('warranty', 2000, true),
+                'availability_title' => $c('availability_title', 60) ?: StaffQuotes::defaultNotes($kind)['availability_title'],
+                'availability' => $c('availability', 1500, true),
+                'payment' => $c('payment', 600, true),
+                'remarks' => $c('remarks', 2000, true),
+            ],
+            'updated_by' => StaffQuotes::staffName(),
+        ]);
+        if ($q->title === '') {
+            return 'Enter the subject of the quotation (for example “12kW Hybrid PV System (Supply Only)”).';
+        }
+        if (! $sections || ! array_sum(array_map(fn ($s) => count($s['lines']), $sections))) {
+            return 'Add at least one item.';
+        }
+        if ($q->price_mode === 'lump' && ! $q->package_price) {
+            return 'Enter the package price, or choose “Price each item”.';
+        }
+
+        return null;
+    }
+}
