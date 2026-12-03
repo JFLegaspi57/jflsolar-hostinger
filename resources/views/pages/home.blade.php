@@ -72,10 +72,11 @@
     @include('partials.hero-tilt')
 
     {{-- What's Hot: the current featured promo poster, just before the customer reviews. --}}
-    {{-- Full-width desktop (1240px+): the poster and the text are the same height (badge level with the poster's top, buttons
-         level with its bottom). Narrower screens: text above, whole poster below. The poster is never cropped. --}}
+    {{-- Side by side (900px and wider): the text is scaled to the poster's height at every width, so the badge is level with
+         the poster's top and the buttons with its bottom. Phones and small tablets: text above, whole poster below.
+         The poster is never cropped. --}}
     <style>
-        @media (min-width: 1240px) { .whats-hot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: stretch; } .whats-hot-text { display: flex; flex-direction: column; justify-content: space-between; } }
+        @media (min-width: 900px) { .whats-hot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; } .whats-hot-text { display: flex; flex-direction: column; justify-content: space-between; } }
         .whats-hot-poster { position: relative; display: block; }
         .whats-hot-poster::before { content: ""; display: block; padding-top: 62.5%; } /* the poster's 16:10 shape sets the minimum height */
         .whats-hot-poster picture, .whats-hot-poster img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -107,6 +108,29 @@
             </a>
         </x-container>
     </section>
+
+    <script>
+    (() => {
+        const sec = document.querySelector('[data-whats-hot]'); if (!sec) return;
+        const text = sec.querySelector('.whats-hot-text'), poster = sec.querySelector('.whats-hot-poster');
+        const side = matchMedia('(min-width: 900px)');
+        const fit = () => {
+            text.style.zoom = ''; text.style.height = '';
+            if (!side.matches) return;                       // stacked: nothing to match
+            const ph = poster.getBoundingClientRect().height; // the poster keeps its own 16:10 shape
+            const top = text.firstElementChild, btns = text.lastElementChild;
+            const need = top.getBoundingClientRect().height + btns.getBoundingClientRect().height + 16;
+            const z = Math.max(0.7, Math.min(1, ph / need));
+            if (z < 1) text.style.zoom = String(z);
+            text.style.height = (ph / (z < 1 ? z : 1)) + 'px';  // spread over the poster's height: badge at top, buttons at bottom
+        };
+        let raf = 0; const again = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+        addEventListener('resize', again); side.addEventListener('change', again);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+        new ResizeObserver(again).observe(poster);
+        again();
+    })();
+    </script>
 
     {{-- Customer reviews right under the banner (on other pages they sit above the footer). --}}
     @include('partials.reviews')
