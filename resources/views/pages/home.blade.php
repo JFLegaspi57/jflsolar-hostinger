@@ -74,7 +74,7 @@
     {{-- What's Hot: the current featured promo poster, just before the customer reviews. --}}
     {{-- Desktop: the poster and the text are the same height (badge level with the poster's top, buttons level with its bottom). --}}
     <style>
-        @media (min-width: 768px) { .whats-hot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: stretch; } .whats-hot-text { display: flex; flex-direction: column; justify-content: space-between; } }
+        @media (min-width: 1100px) { .whats-hot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: stretch; } .whats-hot-text { display: flex; flex-direction: column; justify-content: space-between; } }
         .whats-hot-poster { position: relative; display: block; }
         .whats-hot-poster::before { content: ""; display: block; padding-top: 62.5%; } /* the poster's 16:10 shape sets the minimum height */
         .whats-hot-poster picture, .whats-hot-poster img { position: absolute; inset: 0; width: 100%; height: 100%; }
