@@ -22,12 +22,12 @@
         var SHEET = '12azfr__4sjk_N-Gv2IWJ9hNzfAjtqxZKSxLZGUFU5iQ';
         var btn = document.getElementById('sync-now-btn'), note = document.getElementById('sync-now-note');
         var MONTHS = [['January', 'Jan'], ['February', 'Feb'], ['March', 'Mar'], ['April', 'Apr'], ['May', 'May'], ['June', 'Jun'], ['July', 'Jul'], ['August', 'Aug'], ['September', 'Sept', 'Sep'], ['October', 'Oct'], ['November', 'Nov'], ['December', 'Dec']];
-        function load(tab) {   // Google Sheets "gviz" read as a script tag: uses this browser's Google sign-in
+        function load(tab, range) {   // Google Sheets "gviz" read as a script tag: uses this browser's Google sign-in
             return new Promise(function (ok) {
                 var cb = '__jflInv' + Math.random().toString(36).slice(2), s = document.createElement('script'), done = false;
                 window[cb] = function (d) { done = true; ok(d && d.status === 'ok' ? d : null); };
                 s.onerror = function () { ok(null); };
-                s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=responseHandler:' + cb + '&headers=0&sheet=' + encodeURIComponent(tab);
+                s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=responseHandler:' + cb + '&headers=0' + (range ? '&range=' + range : '') + '&sheet=' + encodeURIComponent(tab);
                 document.head.appendChild(s); setTimeout(function () { if (!done) ok(null); }, 20000);
             });
         }
@@ -39,10 +39,16 @@
                 for (var name of MONTHS[d.getMonth()].slice().reverse()) for (var tab of [name + ' ' + y, name + ' ' + y + ' ', name + '. ' + y]) {
                     // Google returns the FIRST tab when a name is not found, so only accept a tab whose
                     // top rows show an ON-HAND column and the month's own name (e.g. "December").
-                    var data = await load(tab); if (!data) continue;
-                    var top = data.table.rows.slice(0, 8).map(function (r) { return r.c.map(function (c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : '')).trim() : ''; }); });
-                    var flat = [].concat.apply([], top);
-                    if (flat.some(function (v) { return /on-?\s*hand/i.test(v); }) && flat.some(function (v) { return v.toLowerCase() === full.toLowerCase(); })) return { tab: tab.trim(), data: data };
+                    // Read the top rows on their own: a whole-tab read drops text headings in number columns.
+                    // One row per read, so every cell keeps its own text.
+                    var heads = await Promise.all([1, 2, 3, 4, 5, 6].map(function (n) { return load(tab, 'A' + n + ':BZ' + n); }));
+                    if (!heads[0]) continue;
+                    var top = heads.filter(Boolean).map(function (h) { var r = h.table.rows[0]; return r ? r.c.map(function (c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : '')).trim() : ''; }) : []; });
+                    var col = -1;
+                    top.forEach(function (r) { if (col < 0) col = r.findIndex(function (v) { return /on-?\s*hand/i.test(v); }); });
+                    var hasMonth = top.some(function (r) { return r.some(function (v) { return v.toLowerCase() === full.toLowerCase(); }); });
+                    if (col < 0 || !hasMonth) continue;
+                    var data = await load(tab); if (data) return { tab: tab.trim(), data: data, col: col };
                 }
             }
             return null;
@@ -51,11 +57,9 @@
             btn.disabled = true; note.textContent = 'Reading the inventory sheet…';
             try {
                 var got = await newestTab();
-                if (!got) { note.textContent = 'Could not read the sheet. Sign in to Google on this browser with an account that can open the inventory sheet, then try again.'; return; }
+                if (!got) { note.textContent = 'Could not find this month’s tab with an ON-HAND column. Check that you are signed in to Google on this browser with an account that can open the inventory sheet, then try again.'; return; }
                 var rows = got.data.table.rows.map(function (r) { return r.c.map(function (c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : '')) : ''; }); });
-                var col = -1;
-                for (var i = 0; i < Math.min(8, rows.length) && col < 0; i++) col = rows[i].findIndex(function (v) { return /on-?\s*hand/i.test(v); });
-                if (col < 0) { note.textContent = 'No ON-HAND column found in ' + got.tab + '.'; return; }
+                var col = got.col;
                 var items = [];
                 rows.forEach(function (r) { var name = (r[2] || '').trim(), q = (r[col] || '').replace(/[,\s]/g, ''); if (name && q !== '' && !isNaN(Number(q))) items.push({ name: name, qty: Number(q) }); });
                 note.textContent = 'Sending ' + items.length + ' items from ' + got.tab + '…';
