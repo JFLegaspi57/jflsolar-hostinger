@@ -120,7 +120,7 @@
     @if ($latestPosts->isNotEmpty())
         <x-section labelledby="blog-title" data-latest-blog>
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <x-section-heading id="blog-title" eyebrow="Blog" title="Latest from our blog" intro="News, seminars and projects from JFL Solar." />
+                <x-section-heading id="blog-title" eyebrow="Blog" title="Latest from our blog" intro="Notes, lessons and stories from the field: solar PV systems, projects and operations." />
                 <a href="/blog" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All blog posts</a>
             </div>
             @php $post = $latestPosts->first(); @endphp
