@@ -72,24 +72,33 @@
     @include('partials.hero-tilt')
 
     {{-- What's Hot: the current featured promo poster, just before the customer reviews. --}}
-    <style>@media (min-width: 768px) { .whats-hot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); } }</style>
+    {{-- Desktop: the poster and the text are the same height (badge level with the poster's top, buttons level with its bottom). --}}
+    <style>
+        @media (min-width: 768px) { .whats-hot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: stretch; } .whats-hot-text { display: flex; flex-direction: column; justify-content: space-between; } }
+        .whats-hot-poster { position: relative; display: block; }
+        .whats-hot-poster::before { content: ""; display: block; padding-top: 62.5%; } /* the poster's 16:10 shape sets the minimum height */
+        .whats-hot-poster picture, .whats-hot-poster img { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .whats-hot-poster img { object-fit: cover; object-position: center; }
+    </style>
     <section aria-labelledby="hot-title" data-whats-hot class="bg-white">
-        <x-container class="whats-hot-grid grid items-center gap-8 py-12 sm:py-14">
-            <div>
+        <x-container class="whats-hot-grid grid gap-8 py-12 sm:py-14">
+            <div class="whats-hot-text">
+                <div>
                 <p class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold tracking-wide text-steel-950 uppercase" style="background: #ffaf00">🔥 What's Hot</p>
                 <h2 id="hot-title" class="mt-4 text-3xl font-extrabold text-steel-950">Perfect Pair! GoodWe Inverter + GoodWe Battery</h2>
-                <p class="mt-4 max-w-xl text-lg text-steel-700">Pair a GoodWe ES-C10 hybrid inverter (6, 8, 10 or 12kW) with the GoodWe Lynx A G4 16kWh LiFePO4 battery and get a <strong>10-year replacement warranty on both</strong>.</p>
-                <ul class="mt-4 text-steel-700" style="display: grid; gap: .25rem">
+                <p class="mt-3 max-w-xl text-steel-700">Pair a GoodWe ES-C10 hybrid inverter (6, 8, 10 or 12kW) with the GoodWe Lynx A G4 16kWh LiFePO4 battery and get a <strong>10-year replacement warranty on both</strong>.</p>
+                <ul class="mt-3 text-steel-700" style="display: grid; gap: .15rem">
                     <li>Duo Package Combos from <strong>₱162,000</strong> (inverter + battery, pickup price)</li>
                     <li>Backup switching under 4 ms · battery expandable up to 30 units</li>
                     <li>Free technical support · Sagot ka namin!</li>
                 </ul>
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="/packages?type=materials" class="{{ \App\Support\Ui::button('primary', 'lg') }}">See the Duo Package Combos</a>
-                    <a href="/products/goodwe-lynx-a-g4-16kwh-battery" class="{{ \App\Support\Ui::button('secondary', 'lg') }}">GoodWe Lynx A G4 Battery</a>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-3">
+                    <a href="/packages?type=materials" class="{{ \App\Support\Ui::button('primary', 'md') }}">See the Duo Package Combos</a>
+                    <a href="/products/goodwe-lynx-a-g4-16kwh-battery" class="{{ \App\Support\Ui::button('secondary', 'md') }}">GoodWe Lynx A G4 Battery</a>
                 </div>
             </div>
-            <a href="/packages?type=materials" class="block overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
+            <a href="/packages?type=materials" class="whats-hot-poster overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
                 <picture>
                     <source type="image/webp" srcset="/images/whats-hot-perfect-pair-web9-960.webp 960w, /images/whats-hot-perfect-pair-web9-1600.webp 1600w" sizes="(min-width: 768px) 46rem, 100vw">
                     <img src="/images/whats-hot-perfect-pair-web9-1600.jpg" srcset="/images/whats-hot-perfect-pair-web9-960.jpg 960w, /images/whats-hot-perfect-pair-web9-1600.jpg 1600w" sizes="(min-width: 768px) 46rem, 100vw" width="1600" height="1000" loading="lazy" decoding="async" class="h-auto w-full" alt="Perfect Pair! Duo Package Combo: GoodWe ES-C10 hybrid inverter plus GoodWe Lynx A G4 16kWh LiFePO4 battery, with a 10-year replacement warranty on both when installed together. 6kW Duo ₱162,000, 8kW Duo ₱177,000, 10kW Duo ₱188,000 (inverter + battery), 12kW Duo ₱194,000 (inverter + battery). Free technical support, from installation to troubleshooting. Sagot ka namin! Call Sales 0969 471 2098.">
