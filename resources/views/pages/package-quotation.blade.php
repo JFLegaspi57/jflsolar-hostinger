@@ -234,6 +234,21 @@
         document.querySelectorAll('[data-q-number]').forEach(function (e) { e.textContent = e.textContent.replace(/JFL-Q-\d{8}-/, 'JFL-Q-' + ymd + '-'); });
     }
     stamp();
+    // Each visitor's quotation gets its own short code after the number (e.g. JFL-Q-20261203-D08-K7P3).
+    // Made in the browser and nothing is saved on the website; the same browser keeps the same code for
+    // the same quotation on the same day, so reopening or refreshing does not change it.
+    (function () {
+        var el = document.querySelector('[data-q-number]'); if (!el) return;
+        var base = el.textContent.trim(), key = 'jflQuoteCode:' + base + ':' + location.search, code = '';
+        try { code = localStorage.getItem(key) || ''; } catch (e) {}
+        if (!/^[A-Z2-9]{4}$/.test(code)) {
+            var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint32Array(4);
+            (window.crypto || window.msCrypto).getRandomValues(r);
+            code = ''; for (var i = 0; i < 4; i++) code += abc[r[i] % abc.length];
+            try { localStorage.setItem(key, code); } catch (e) {}
+        }
+        document.querySelectorAll('[data-q-number]').forEach(function (e) { e.textContent = e.textContent.trim() + '-' + code; });
+    })();
     // Name and date the visitor entered on the package page (kept in their browser only).
     try {
         var c = JSON.parse(localStorage.getItem('jflQuoteClient') || '{}') || {};
