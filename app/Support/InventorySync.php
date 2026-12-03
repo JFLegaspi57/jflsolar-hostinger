@@ -10,7 +10,9 @@ use Illuminate\Support\Facades\DB;
  *
  * A small Apps Script inside the sheet (shown once in Admin → Inventory sync) sends the latest
  * month tab's item names and ON-HAND quantities to POST /webhooks/inventory, with
- * "Authorization: Bearer <secret>". No prices leave the sheet. For each website product linked
+ * "Authorization: Bearer <secret>". The script also sends each row's unit, Unit Price (cost) and
+ * Selling Price: these are kept privately (app_secrets, never on public pages) and only fill in the
+ * prices in Admin → Quotations (owner decision, Dec 2026). For each website product linked
  * to one or more sheet rows: on hand above 0 → "Available to order"; 0 or below → "Ask about
  * availability" (a product on pre-order stays on pre-order). Products with no sheet row are
  * left alone. Only the secret's SHA-256 hash is stored.
@@ -22,6 +24,8 @@ final class InventorySync
     private const LINKS = 'inventory_links';
 
     private const LAST = 'inventory_last';
+
+    private const PRICES = 'inventory_prices';
 
     /** Website product slug => inventory sheet item names (matched ignoring case and extra spaces). */
     public const MAP = [
@@ -237,6 +241,8 @@ final class InventorySync
     {
         $qty = [];
         $shown = [];
+        $price = [];
+        $money = fn ($v) => is_numeric($v) && (float) $v > 0 ? round((float) $v, 2) : null;
         foreach (array_slice($items, 0, 3000) as $it) {
             if (! is_array($it) || ! is_string($it['name'] ?? null) || ! is_numeric($it['qty'] ?? null)) {
                 continue;
@@ -247,6 +253,11 @@ final class InventorySync
             }
             $qty[$key] = ($qty[$key] ?? 0) + (float) $it['qty'];
             $shown[$key] ??= trim((string) preg_replace('/\s+/u', ' ', $it['name']));
+            $cost = $money($it['cost'] ?? null);
+            $selling = $money($it['selling'] ?? null);
+            if (($cost !== null || $selling !== null) && ! isset($price[$key])) {
+                $price[$key] = ['name' => $shown[$key], 'unit' => mb_substr(trim((string) ($it['unit'] ?? '')), 0, 20), 'cost' => $cost, 'selling' => $selling];
+            }
         }
 
         $links = self::links();
@@ -280,8 +291,26 @@ final class InventorySync
         if ($changed) {
             PublicContent::flush();
         }
+        // Prices (only when the sheet sent them): every sheet item, and per linked website product.
+        if ($price) {
+            $byProduct = [];
+            foreach ($links as $slug => $names) {
+                foreach ($names as $n) {
+                    if (isset($price[$n], $products[$slug])) {
+                        $byProduct[$products[$slug]->id] = $price[$n] + ['qty' => $qty[$n]];
+                        break;
+                    }
+                }
+            }
+            $list = [];
+            foreach ($price as $key => $row) {
+                $list[] = $row + ['qty' => $qty[$key]];
+            }
+            self::put(self::PRICES, json_encode(['at' => now()->toIso8601String(), 'sheet' => mb_substr($sheet, 0, 60), 'items' => $list, 'products' => $byProduct], JSON_UNESCAPED_UNICODE));
+        }
         $report = [
             'at' => now()->toIso8601String(),
+            'prices' => count($price),
             'sheet' => mb_substr($sheet, 0, 60),
             'rows' => count($qty),
             'changed' => $changed,
@@ -291,6 +320,18 @@ final class InventorySync
         self::put(self::LAST, json_encode($report, JSON_UNESCAPED_UNICODE));
 
         return $report;
+    }
+
+    /**
+     * Inventory prices from the last sync that sent them (staff only).
+     *
+     * @return array{at?: string, sheet?: string, items: list<array{name: string, unit: string, cost: ?float, selling: ?float, qty: float}>, products: array<string, array>}
+     */
+    public static function prices(): array
+    {
+        $r = json_decode((string) self::get(self::PRICES), true);
+
+        return is_array($r) ? $r + ['items' => [], 'products' => []] : ['items' => [], 'products' => []];
     }
 
     public static function last(): ?array
@@ -306,7 +347,8 @@ final class InventorySync
         $url = Site::url('/webhooks/inventory');
 
         return <<<JS
-// JFL Solar: sends the stock on hand (item name + quantity only, no prices) to the website.
+// JFL Solar: sends the stock on hand, unit, Unit Price and Selling Price of each item to the website.
+// The prices are only seen by JFL Solar staff (Admin → Quotations); the public website shows stock status only.
 // Paste into Extensions → Apps Script, save, then run "setup" once and click Allow.
 const JFL_URL = '{$url}';
 const JFL_SECRET = '{$secret}';
@@ -347,10 +389,15 @@ function syncWebsite() {
     col = values[r].findIndex(function (v) { return /on-?\s*hand/i.test(v); });
   }
   if (col < 0) throw new Error('No ON-HAND column in ' + sh.getName());
+  // "Unit Price" (cost) and "Selling Price" columns: found by their headings, else columns E and F.
+  var find = function (re) { for (var r = 0; r < Math.min(8, values.length); r++) { var c = values[r].findIndex(function (v) { return re.test(v); }); if (c >= 0) return c; } return -1; };
+  var costCol = find(/unit\s*price/i), sellCol = find(/selling\s*price/i);
+  if (costCol < 0) costCol = 4; if (sellCol < 0) sellCol = 5;
+  var num = function (v) { var n = String(v || '').replace(/[₱,\s]/g, ''); return n !== '' && !isNaN(Number(n)) ? Number(n) : null; };
   var items = [];
   values.forEach(function (row) {
     var name = String(row[2] || '').trim(), q = String(row[col] || '').replace(/[,\s]/g, '');
-    if (name && q !== '' && !isNaN(Number(q))) items.push({ name: name, qty: Number(q) });
+    if (name && q !== '' && !isNaN(Number(q))) items.push({ name: name, qty: Number(q), unit: String(row[3] || '').trim(), cost: num(row[costCol]), selling: num(row[sellCol]) });
   });
   PropertiesService.getScriptProperties().setProperty('jflLast', String(Date.now()));
   var res = UrlFetchApp.fetch(JFL_URL, {

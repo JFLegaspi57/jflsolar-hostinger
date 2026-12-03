@@ -187,3 +187,10 @@ Owner request: customers can buy priced products online. Choices:
   has its own Delete button (confirm dialog; returns to the same list page).
 
 - 2026-12-02: Complete package images. A portrait image (taller than wide) is the package poster: it becomes the whole card on /packages. A wide image (at least 2.5:1) is the package banner: shown under the title on the package page on screens 640px+, with the poster in its place on phones. Detected from image size, no extra admin field.
+
+## Inventory prices for staff quotations (Dec 2026)
+
+Owner request: the Unit Price (cost) and Selling Price in Admin → Quotations fill in from the
+inventory sheet. The sheet's Apps Script now also sends each row's unit, Unit Price and Selling
+Price. They are stored privately (app_secrets, key inventory_prices) and used only in the staff
+quotation editor; public pages still show stock status only, and website prices are unchanged.

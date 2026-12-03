@@ -151,7 +151,7 @@ class StaffQuoteController extends Controller
     {
         return view('admin.quotations.edit', [
             'q' => $q, 'notes' => (array) $q->notes + StaffQuotes::defaultNotes($q->kind ?: 'supply'),
-            'products' => StaffQuotes::productChoices(), 'defaults' => array_map([StaffQuotes::class, 'defaultNotes'], array_combine(array_keys(StaffQuotes::KINDS), array_keys(StaffQuotes::KINDS))),
+            'products' => StaffQuotes::productChoices(), 'pricesAt' => StaffQuotes::pricesAt(), 'autofill' => ! $q->exists, 'defaults' => array_map([StaffQuotes::class, 'defaultNotes'], array_combine(array_keys(StaffQuotes::KINDS), array_keys(StaffQuotes::KINDS))),
         ]);
     }
 

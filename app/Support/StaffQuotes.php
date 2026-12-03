@@ -106,17 +106,44 @@ final class StaffQuotes
         return $prefix.str_pad((string) ($used + 1), 2, '0', STR_PAD_LEFT);
     }
 
-    /** Products staff can pick from (every product, also drafts and items on request). */
+    /**
+     * What staff can pick in the editor: every website product (selling price and cost from the inventory
+     * sheet when the product is linked to a sheet row, else the website price), then the inventory items
+     * that are not website products (e.g. breakers, cables, mounting parts).
+     */
     public static function productChoices(): array
     {
-        return Product::query()->orderBy('name')->get(['id', 'name', 'brand', 'model', 'price_php', 'pricing_mode', 'price_is_sample', 'availability', 'status'])
-            ->map(fn (Product $p) => [
-                'id' => $p->id,
-                'name' => self::productName($p),
-                'price' => $p->price_php !== null && (float) $p->price_php > 0 ? round((float) $p->price_php, 2) : null,
-                'unit' => Shop::perMetre($p) ? 'm' : 'pc',
-                'note' => $p->availability === 'available' ? '' : 'not in stock',
-            ])->values()->all();
+        $inv = InventorySync::prices();
+        $byProduct = (array) ($inv['products'] ?? []);
+        $out = [];
+        $linkedNames = [];
+        foreach (Product::query()->orderBy('name')->get(['id', 'name', 'brand', 'model', 'price_php', 'availability']) as $p) {
+            $i = $byProduct[$p->id] ?? null;
+            if ($i) {
+                $linkedNames[mb_strtolower($i['name'])] = true;
+            }
+            $web = $p->price_php !== null && (float) $p->price_php > 0 ? round((float) $p->price_php, 2) : null;
+            $out[] = [
+                'id' => $p->id, 'name' => self::productName($p), 'model' => trim((string) $p->model),
+                'price' => $i['selling'] ?? $web, 'cost' => $i['cost'] ?? null,
+                'unit' => Shop::perMetre($p) ? 'm' : 'pc', 'stock' => $i['qty'] ?? null,
+                'src' => $i ? 'inventory' : 'website',
+            ];
+        }
+        foreach ((array) ($inv['items'] ?? []) as $i) {
+            if (isset($linkedNames[mb_strtolower($i['name'])])) {
+                continue;
+            }
+            $out[] = ['id' => null, 'name' => $i['name'], 'model' => '', 'price' => $i['selling'], 'cost' => $i['cost'], 'unit' => $i['unit'] !== '' ? $i['unit'] : 'pc', 'stock' => $i['qty'], 'src' => 'inventory'];
+        }
+
+        return $out;
+    }
+
+    /** When the inventory prices were last received (null = the sheet has not sent prices yet). */
+    public static function pricesAt(): ?string
+    {
+        return InventorySync::prices()['at'] ?? null;
     }
 
     public static function productName(Product $p): string
