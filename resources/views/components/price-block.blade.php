@@ -8,6 +8,10 @@
     @if ($price['basis'])
         <p class="text-sm text-steel-600">{{ $price['basis'] }}</p>
     @endif
+    {{-- All prices on the website are VAT exclusive. --}}
+    @if ($price['hasAmount'])
+        <p class="text-xs font-semibold tracking-wide text-steel-600 uppercase" data-vat-note>VAT exclusive</p>
+    @endif
     @if ($price['isSample'] || $promo !== 'none')
         <div class="flex flex-wrap gap-1.5 pt-0.5">
             @if ($price['isSample'])<x-badge tone="sample">Sample price — not a confirmed offer</x-badge>@endif

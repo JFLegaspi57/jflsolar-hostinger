@@ -101,7 +101,7 @@
                     {{-- Adds the package to the basket straight away, with the parts and quantities currently chosen in "Build your package". --}}
                     <button type="submit" form="pkg-build-form" class="{{ Ui::button('primary', 'lg', 'mt-6 w-full') }}"><x-icon name="cart" class="size-5" /> Add to Cart</button>
                     @if (! $admin && $pkg->price_php && config('package_quotations.'.$pkg->slug))
-                        @include('partials.quotation-download', ['pkg' => $pkg, 'note' => 'Equipment only · pickup price'])
+                        @include('partials.quotation-download', ['pkg' => $pkg, 'note' => 'Equipment only · pickup price · VAT exclusive'])
                     @endif
                 @else
                     <a href="{{ $askHref }}" class="{{ Ui::button('primary', 'lg', 'mt-6 w-full') }}" data-ask-package>Ask About This Package</a>

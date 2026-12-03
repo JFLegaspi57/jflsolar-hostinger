@@ -144,12 +144,12 @@
                     <tr class="it"><td></td><td><b>{{ $item }}</b>@if ($note) <span class="note">· {{ $note }}</span>@endif</td><td class="c">{{ $qty }}</td><td class="c">{{ $unit }}</td></tr>
                 @endforeach
             @endforeach
-            <tr class="tot"><td colspan="3" class="r">@if ($bundle)PICKUP PRICE (equipment only):@else {{ $customized ? 'ESTIMATED PRICE, CUSTOMIZED SETUP' : 'PACKAGE PRICE' }} (supply, installation &amp; commissioning, VAT exclusive):@endif</td><td class="r" style="white-space:nowrap">{{ $money($price) }}</td></tr>
+            <tr class="tot"><td colspan="3" class="r">@if ($bundle)PICKUP PRICE (equipment only, VAT exclusive):@else {{ $customized ? 'ESTIMATED PRICE, CUSTOMIZED SETUP' : 'PACKAGE PRICE' }} (supply, installation &amp; commissioning, VAT exclusive):@endif</td><td class="r" style="white-space:nowrap">{{ $money($price) }}</td></tr>
         </table>
         @if ($pkg->price_basis)<p class="basis">{{ $pkg->price_basis }}</p>@endif
         @if ($customized)<p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Customized setup: the package price of {{ $money($pkg->price_php) }} with the parts changed, removed or added at our current prices.</p>@endif
         @if ($bundle)
-            <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Equipment only: installation and delivery are not included. Pickup at our Dasmariñas, Cavite warehouse.</p>
+            <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">The pickup price is for the equipment only and is VAT exclusive. Installation and delivery are not included. Pickup at our Dasmariñas, Cavite warehouse.</p>
         @else
             <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">The {{ $customized ? 'estimated' : 'package' }} price includes installation and is VAT exclusive.</p>
         @endif
@@ -298,7 +298,7 @@
             document.getElementById('sendmsg').value = (IS_BUNDLE ? 'Please prepare this quotation for pickup.\n' : 'Please contact me about this quotation: availability and site ocular inspection.\n')
                 + 'Quotation No.: ' + no + '\n'
                 + 'Package: ' + PKG_NAME + '\n'
-                + (IS_BUNDLE ? 'Pickup price: ' + @json($money($price)) + ' (equipment only)\n' : (@json($customized) ? 'Estimated price (customized): ' : 'Package price: ') + @json($money($price)) + ' (supply, installation & commissioning, VAT exclusive)\n')
+                + (IS_BUNDLE ? 'Pickup price: ' + @json($money($price)) + ' (equipment only, VAT exclusive)\n' : (@json($customized) ? 'Estimated price (customized): ' : 'Package price: ') + @json($money($price)) + ' (supply, installation & commissioning, VAT exclusive)\n')
                 + 'Quotation date: ' + dt + ' · Valid until: ' + vu
                 + (note ? '\nClient note: ' + note : '');
         });
