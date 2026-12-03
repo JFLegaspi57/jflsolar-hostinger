@@ -77,10 +77,10 @@
     <div class="page">
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="JFL Solar &amp; Renewables Corp.">
         <hr>
-        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}{{ $customized ? ' – Customized' : '' }}</div></div>
+        <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}{{ $customized ? ' – Customized' : '' }}</div><div style="white-space:nowrap">Date: <span data-q-date data-q-client-mdy>{{ $date->format('m/d/Y') }}</span></div></div>
         <div class="meta">
-            <div><b>To:</b> <span data-q-client>Valued Client</span><br><span data-q-client-date-row hidden><b>Date:</b> <span data-q-client-date></span><br></span><b>Reference:</b> {{ $q['reference'] }}</div>
-            <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Validity:</b> <span data-q-client-valid>1 week from the date of issuance</span></div>
+            <div><b>To:</b> <span data-q-client>Valued Client</span><br><b>Reference:</b> {{ $q['reference'] }}</div>
+            <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Valid until:</b> <span data-q-valid data-q-client-valid-mdy>{{ $validUntil->format('m/d/Y') }}</span> (1 week from the date of issuance)</div>
         </div>
         <table data-quotation-items>
             <tr><th style="width:30px">No.</th><th>Components Description</th><th class="c" style="width:52px">Qty</th><th class="c" style="width:52px">Unit</th></tr>
@@ -165,12 +165,12 @@
         @endif
         <div class="pay"><h4>{{ $est ? 7 : 6 }}. Mode of Payment</h4>
             <div style="display:grid;grid-template-columns:1fr 1.25fr;column-gap:20px"><div>• Bank transfer or deposit{{ $hasBank ? ' (see Bank Details below)' : '' }}</div><div>• Cash or check (payable to JFL Solar &amp; Renewables Corporation)</div><div>• GCash{{ $hasGcash ? ' (see GCash Details below)' : '' }}</div><div>• Credit/debit card (additional charges apply)</div></div>
-            <span style="display:block;margin-top:3px">The payment schedule is given in the final project proposal. No cash on delivery (COD). Please send a photo of the deposit slip or transfer confirmation to our Sales team at 0969 471 2098.</span>
+            <span style="display:block;margin-top:3px">{{ $bundle ? 'Full payment before release/delivery.' : 'The payment schedule is given in the final project proposal.' }} No cash on delivery (COD). Please send a photo of the deposit slip or transfer confirmation to our Sales team at 0969 471 2098.</span>
         </div>
         <div class="sup">“We offer free comprehensive and unparalleled technical support, from installation, commissioning, and to troubleshooting, for all clients who purchase their supplies from us.”<b>Sagot ka namin!</b></div>
         <div class="foot">
-            @if ($hasBank)<div style="text-align:left"><h4>Bank Details:</h4>@if ($pay['quote_bank_name'])Bank: {{ $pay['quote_bank_name'] }}<br>@endif @if ($pay['quote_bank_account_name'])Account Name: {{ $pay['quote_bank_account_name'] }}<br>@endif @if ($pay['quote_bank_account_number'])Account Number: {{ $pay['quote_bank_account_number'] }}@endif</div>@endif
-            @if ($hasGcash)<div style="text-align:left"><h4>GCash Details:</h4>@if ($pay['quote_gcash_name'])Account Name: {{ $pay['quote_gcash_name'] }}<br>@endif @if ($pay['quote_gcash_number'])GCash Number: {{ $pay['quote_gcash_number'] }}@endif</div>@endif
+            @if ($hasBank)<div style="text-align:left"><h4>Bank Details:</h4>@if ($pay['quote_bank_name'])Bank: {{ $pay['quote_bank_name'] }}<br>@endif @if ($pay['quote_bank_account_name'])Account Name: {{ $pay['quote_bank_account_name'] }}<br>@endif @if ($pay['quote_bank_account_number'])Account No: {{ $pay['quote_bank_account_number'] }}@endif</div>@endif
+            @if ($hasGcash)<div style="text-align:left"><h4>GCash Details:</h4>@if ($pay['quote_gcash_number'])GCash No: {{ $pay['quote_gcash_number'] }}<br>@endif @if ($pay['quote_gcash_name'])Account Name: {{ $pay['quote_gcash_name'] }}@endif</div>@endif
             <div><h4>Contact Details:</h4>Sales:<br>0969 471 2098</div>
         </div>
         <div class="repro">This document should not be reproduced without the company's consent.</div>
@@ -190,8 +190,10 @@
         var mdy = function (d) { return pad(d.getUTCMonth() + 1) + '/' + pad(d.getUTCDate()) + '/' + d.getUTCFullYear(); };
         var long = until.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
         var ymd = parts.year + parts.month + parts.day;
-        document.querySelectorAll('[data-q-date]').forEach(function (e) { e.textContent = mdy(today); });
-        document.querySelectorAll('[data-q-valid]').forEach(function (e) { e.textContent = mdy(until); });
+        // A date the visitor entered on the package page wins over today's date.
+        var own = window.__jflClient && window.__jflClient.date;
+        document.querySelectorAll('[data-q-date]').forEach(function (e) { if (!(own && e.hasAttribute('data-q-client-mdy'))) e.textContent = mdy(today); });
+        document.querySelectorAll('[data-q-valid]').forEach(function (e) { if (!(own && e.hasAttribute('data-q-client-valid-mdy'))) e.textContent = mdy(until); });
         document.querySelectorAll('[data-q-valid-long]').forEach(function (e) { e.textContent = long; });
         document.querySelectorAll('[data-q-number]').forEach(function (e) { e.textContent = e.textContent.replace(/JFL-Q-\d{8}-/, 'JFL-Q-' + ymd + '-'); });
     }
@@ -199,13 +201,15 @@
     // Name and date the visitor entered on the package page (kept in their browser only).
     try {
         var c = JSON.parse(localStorage.getItem('jflQuoteClient') || '{}') || {};
+        window.__jflClient = c;
         if (c.name) document.querySelectorAll('[data-q-client]').forEach(function (e) { e.textContent = c.name; });
         if (c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
             var d = new Date(c.date + 'T00:00:00Z');
             document.querySelectorAll('[data-q-client-date]').forEach(function (e) { e.textContent = d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }); });
-            document.querySelectorAll('[data-q-client-date-row]').forEach(function (e) { e.hidden = false; });
+            var mdy2 = function (x) { return String(x.getUTCMonth() + 1).padStart(2, '0') + '/' + String(x.getUTCDate()).padStart(2, '0') + '/' + x.getUTCFullYear(); };
+            document.querySelectorAll('[data-q-client-mdy]').forEach(function (e) { e.textContent = mdy2(d); });
+            document.querySelectorAll('[data-q-client-valid-mdy]').forEach(function (e) { e.textContent = mdy2(new Date(d.getTime() + 7 * 86400000)); });
             var u = new Date(d.getTime() + 7 * 86400000).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
-            document.querySelectorAll('[data-q-client-valid]').forEach(function (e) { e.textContent = 'until ' + u + ' (1 week)'; });
             document.querySelectorAll('[data-q-client-valid-until]').forEach(function (e) { e.textContent = ', until ' + u; });
         }
     } catch (e) {}
