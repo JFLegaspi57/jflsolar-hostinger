@@ -132,8 +132,8 @@
                     <style>
                         @keyframes cartGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 176, 4, 0); background: transparent; } 15%, 60% { box-shadow: 0 0 0 4px rgba(255, 176, 4, .35), 0 0 18px 6px rgba(255, 176, 4, .55); background: #fff4d6; } }
                         @keyframes cartTag { 0% { opacity: 0; transform: translate(-50%, -4px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
-                        a[href="/account/cart"].relative { animation: cartGlow 1.2s ease-in-out 3; }
-                        .cart-added-tag { position: absolute; left: 50%; top: 100%; margin-top: 2px; white-space: nowrap; border-radius: 9999px; background: #ffb004; color: #1f2a3c; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 7px; pointer-events: none; animation: cartTag 4s ease forwards; }
+                        a[href="/account/cart"].relative { animation: cartGlow 1.4s ease-in-out 6; }
+                        .cart-added-tag { position: absolute; left: 50%; top: 100%; margin-top: 2px; white-space: nowrap; border-radius: 9999px; background: #ffb004; color: #1f2a3c; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 7px; pointer-events: none; animation: cartTag 8.5s ease forwards; }
                         @media (prefers-reduced-motion: reduce) { a[href="/account/cart"].relative { animation: none; box-shadow: 0 0 0 3px rgba(255, 176, 4, .6); } .cart-added-tag { animation: none; transform: translateX(-50%); } }
                     </style>
                 @endif
