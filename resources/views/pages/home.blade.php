@@ -182,7 +182,8 @@
                 .pj-slide.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease; }
                 .pj-slide.is-on .pj-photo img { animation: pjZoom 7s ease-out both; }
                 @keyframes pjZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
-                .pj-photo { aspect-ratio: 3 / 2; } @media (min-width: 768px) { .pj-photo { aspect-ratio: auto; min-height: 20rem; } }
+                .pj-photo { position: relative; aspect-ratio: 3 / 2; } @media (min-width: 768px) { .pj-photo { aspect-ratio: auto; min-height: 22rem; } }
+                .pj-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
                 .pj-nav { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 1.25rem; }
                 .pj-btn { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #c9ced6; background: #fff; color: #1f2733; font-size: 1.25rem; }
                 .pj-btn:hover { background: #fff4d6; border-color: #ffb004; }
