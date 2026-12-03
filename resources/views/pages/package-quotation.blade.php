@@ -79,7 +79,7 @@
         <hr>
         <div class="subj"><div>Subject : Quotation – {{ $q['subject'] }}{{ $customized ? ' – Customized' : '' }}</div></div>
         <div class="meta">
-            <div><b>To:</b> Valued Client<br><b>Reference:</b> {{ $q['reference'] }}</div>
+            <div><b>To:</b> <span data-q-client>Valued Client</span><br><span data-q-client-date-row hidden><b>Date:</b> <span data-q-client-date></span><br></span><b>Reference:</b> {{ $q['reference'] }}</div>
             <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Validity:</b> 1 week from the date of issuance</div>
         </div>
         <table data-quotation-items>
@@ -196,6 +196,16 @@
         document.querySelectorAll('[data-q-number]').forEach(function (e) { e.textContent = e.textContent.replace(/JFL-Q-\d{8}-/, 'JFL-Q-' + ymd + '-'); });
     }
     stamp();
+    // Name and date the visitor entered on the package page (kept in their browser only).
+    try {
+        var c = JSON.parse(localStorage.getItem('jflQuoteClient') || '{}') || {};
+        if (c.name) document.querySelectorAll('[data-q-client]').forEach(function (e) { e.textContent = c.name; });
+        if (c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
+            var d = new Date(c.date + 'T00:00:00Z');
+            document.querySelectorAll('[data-q-client-date]').forEach(function (e) { e.textContent = d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }); });
+            document.querySelectorAll('[data-q-client-date-row]').forEach(function (e) { e.hidden = false; });
+        }
+    } catch (e) {}
     window.addEventListener('beforeprint', stamp);
     document.getElementById('dl').addEventListener('click', function () { stamp(); window.print(); });
     document.getElementById('close').addEventListener('click', function (e) {
