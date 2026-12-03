@@ -15,8 +15,27 @@
         imageAlt="Aerial view of a JFL Solar installation covering the roofs of a fenced commercial building" focus="45% 40%" />
     <x-container class="grid gap-12 py-10 sm:py-14 lg:grid-cols-[1.25fr_1fr]">
         <section id="quote" aria-labelledby="quote-title" class="scroll-mt-28">
-            <h2 id="quote-title" class="text-2xl font-bold text-steel-950">Send an inquiry</h2>
-            @if (session('inquiry_sent'))
+            <h2 id="quote-title" class="text-2xl font-bold text-steel-950">{{ session('quotation_sent') ? 'Quotation sent' : 'Send an inquiry' }}</h2>
+            @if (session('quotation_sent'))
+                {{-- Sent from a package quotation ("Send to JFL Solar"). --}}
+                @php $pickup = session('quotation_sent') === 'pickup'; $qno = session('quotation_no'); $qpkg = session('quotation_pkg'); @endphp
+                <div tabindex="-1" role="status" data-focus-on-load data-quotation-sent class="mt-6 rounded-[var(--radius-panel)] border border-[#b7e2c6] bg-ok-50 p-6 focus:outline-none">
+                    <h3 class="flex items-center gap-2 text-xl font-bold text-ok-700"><x-icon name="check" class="size-6" /> Thank you — your quotation was sent to JFL Solar.</h3>
+                    @if ($qno || session('quotation_pkg_name'))
+                        <p class="mt-2 font-semibold text-steel-900">@if ($qno)Quotation No. {{ $qno }}@endif @if ($qno && session('quotation_pkg_name'))·@endif {{ session('quotation_pkg_name') }}</p>
+                    @endif
+                    @if ($pickup)
+                        <p class="mt-2 text-steel-800">Our Sales team will check stock, prepare the items on your quotation and contact you to confirm your pickup at our Dasmariñas, Cavite warehouse. Full payment is made before release; no cash on delivery.</p>
+                    @else
+                        <p class="mt-2 text-steel-800">Our Sales team will contact you to confirm the availability of the package and schedule the site ocular inspection. The final price is confirmed in a project proposal after the inspection.</p>
+                    @endif
+                    <p class="mt-2 text-steel-800">Please keep your PDF copy of the quotation{{ $qno ? ' and mention its number' : '' }} when we get in touch. For urgent concerns, call our Sales team at 0969 471 2098.</p>
+                    <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                        @if ($qpkg)<a href="/packages/{{ $qpkg }}" class="font-semibold text-steel-900 underline">Back to the package</a>@endif
+                        <a href="/packages" class="font-semibold text-steel-900 underline">View all packages</a>
+                    </p>
+                </div>
+            @elseif (session('inquiry_sent'))
                 <div tabindex="-1" role="status" data-focus-on-load class="mt-6 rounded-[var(--radius-panel)] border border-[#b7e2c6] bg-ok-50 p-6 focus:outline-none">
                     <h3 class="flex items-center gap-2 text-xl font-bold text-ok-700"><x-icon name="check" class="size-6" /> Thank you — your inquiry was received.</h3>
                     <p class="mt-2 text-steel-800">We will reply using the contact details you gave. If it is urgent, call or message us.</p>
