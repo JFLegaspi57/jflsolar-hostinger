@@ -21,23 +21,23 @@
         $subtotal = 0; $priced = 0;
         foreach ($lines as $l) {
             $desc = $l['name'].' '.Quotations::brandModel($l);
-            $rows[] = ['t' => 'it', 'l' => $l, 'h' => 17 + (max(1, (int) ceil(mb_strlen($desc) / 72)) - 1) * 12];
+            $rows[] = ['t' => 'it', 'l' => $l, 'h' => 17 + (max(1, (int) ceil(mb_strlen($desc) / 70)) - 1) * 13];
             if ($l['total'] !== null) { $subtotal += $l['total']; $priced++; }
         }
         $rows[] = ['t' => 'sub', 'name' => $category, 'amount' => $priced ? $subtotal : null, 'h' => 18];
     }
-    $rows[] = ['t' => 'tot', 'h' => 28];
+    $rows[] = ['t' => 'tot', 'h' => 24];
 
     // Pages: the table flows over as many pages as it needs; the notes, payment box and footer follow the
     // table on the last page (a new page when they do not fit under it). Heights are in page pixels.
     $notesText = trim((string) $q->notes);
     $tail = 372 + ($sum['unpriced'] ? 16 : 0) + ($notesText !== '' ? 16 + 12 * (int) ceil(mb_strlen($notesText) / 120) : 0);
-    $pages = [[]]; $y = 176;
+    $pages = [[]]; $y = 168;
     foreach ($rows as $r) {
-        if ($y + $r['h'] > 985 && $pages[count($pages) - 1]) { $pages[] = []; $y = 128; }
+        if ($y + $r['h'] > 972 && $pages[count($pages) - 1]) { $pages[] = []; $y = 131; }
         $pages[count($pages) - 1][] = $r; $y += $r['h'];
     }
-    $tailOwnPage = $y + $tail > 905;
+    $tailOwnPage = $y + $tail > 900;
     if ($tailOwnPage) { $pages[] = []; }
     $last = count($pages) - 1;
 @endphp
