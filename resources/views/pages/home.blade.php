@@ -72,13 +72,14 @@
     @include('partials.hero-tilt')
 
     {{-- What's Hot: the current featured promo poster, just before the customer reviews. --}}
-    {{-- Desktop: the poster and the text are the same height (badge level with the poster's top, buttons level with its bottom). --}}
+    {{-- Full-width desktop (1240px+): the poster and the text are the same height (badge level with the poster's top, buttons
+         level with its bottom). Narrower screens: text above, whole poster below. The poster is never cropped. --}}
     <style>
-        @media (min-width: 1100px) { .whats-hot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: stretch; } .whats-hot-text { display: flex; flex-direction: column; justify-content: space-between; } }
+        @media (min-width: 1240px) { .whats-hot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: stretch; } .whats-hot-text { display: flex; flex-direction: column; justify-content: space-between; } }
         .whats-hot-poster { position: relative; display: block; }
         .whats-hot-poster::before { content: ""; display: block; padding-top: 62.5%; } /* the poster's 16:10 shape sets the minimum height */
         .whats-hot-poster picture, .whats-hot-poster img { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .whats-hot-poster img { object-fit: cover; object-position: center; }
+        .whats-hot-poster img { object-fit: contain; object-position: center; } /* never cropped */
     </style>
     <section aria-labelledby="hot-title" data-whats-hot class="bg-white">
         <x-container class="whats-hot-grid grid gap-8 py-12 sm:py-14">
