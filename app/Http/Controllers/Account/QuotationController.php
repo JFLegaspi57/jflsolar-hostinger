@@ -297,7 +297,7 @@ class QuotationController extends Controller
     {
         $q = $this->find($id);
 
-        return view('pages.quotation.print', ['q' => $q, 'sum' => Quotations::lines($q), 'member' => Members::current(), 'settings' => PublicContent::settings()]);
+        return view('pages.quotation.print', ['q' => $q, 'sum' => Quotations::lines($q), 'member' => Members::current(), 'settings' => PublicContent::settings(), 'pay' => \App\Support\QuotationPayment::get()]);
     }
 
     private function send(MemberQuote $q): RedirectResponse
