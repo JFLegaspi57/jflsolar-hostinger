@@ -98,7 +98,8 @@
                 </div>
                 @if ($build)
                     {{-- Buyable online: one action only (no inquiry or call buttons). --}}
-                    <a href="#build" class="{{ Ui::button('primary', 'lg', 'mt-6 w-full') }}"><x-icon name="cart" class="size-5" /> Add to Basket</a>
+                    {{-- Adds the package to the basket straight away, with the parts and quantities currently chosen in "Build your package". --}}
+                    <button type="submit" form="pkg-build-form" class="{{ Ui::button('primary', 'lg', 'mt-6 w-full') }}"><x-icon name="cart" class="size-5" /> Add to Basket</button>
                     @if (! $admin && $pkg->price_php && config('package_quotations.'.$pkg->slug))
                         <a href="/packages/{{ $pkg->slug }}/quotation" target="_blank" rel="noopener" onclick="var w = window.open(this.href, 'jflQuotation', 'popup,width=820,height=1000'); if (w) { w.focus(); return false; }" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}" data-quotation-link><x-icon name="file" class="size-5" /> Download Quotation (PDF)</a>
                         <p class="mt-1 text-center text-sm text-steel-600">Equipment only · pickup price</p>

@@ -24,7 +24,7 @@
     @if (session('pkg_error'))
         <p role="alert" class="mt-4 rounded-[var(--radius-control)] border border-[#f3c3be] bg-danger-50 p-3 font-semibold text-danger-700">{{ session('pkg_error') }}</p>
     @endif
-    <form method="post" action="{{ $action }}" class="mt-4" data-pkg-builder>
+    <form id="pkg-build-form" method="post" action="{{ $action }}" class="mt-4" data-pkg-builder>
         @csrf
         <div class="overflow-x-auto">
             <table class="w-full text-left text-[0.95rem]">
