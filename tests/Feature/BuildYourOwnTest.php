@@ -54,7 +54,7 @@ class BuildYourOwnTest extends TestCase
     {
         $this->seed();
         config(['shop.enabled' => false]);
-        $this->get('/packages/build-your-own')->assertOk()->assertSee('Online ordering is not available right now')->assertDontSee('Add to Basket');
+        $this->get('/packages/build-your-own')->assertOk()->assertSee('Online ordering is not available right now')->assertDontSee('Add to Cart');
     }
 
     public function test_make_a_quotation_turns_the_build_into_a_quotation(): void

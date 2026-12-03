@@ -46,7 +46,7 @@ class PackageCustomizeTest extends TestCase
         $this->get('/packages/t-12kw')->assertOk()
             ->assertSee('Customize this package')->assertSee('Customize This Package')->assertSee('Ask About This Package')
             ->assertSee('name="q[1]"', false)->assertSee('name="q[2]"', false)->assertDontSee('name="q[0]"', false)
-            ->assertDontSee('Add to Basket');
+            ->assertDontSee('Add to Cart');
         $this->post('/packages/t-12kw/basket', ['quantity' => [1 => 1]])->assertSessionHas('pkg_error');
         $this->assertSame([], Shop::raw());
     }
