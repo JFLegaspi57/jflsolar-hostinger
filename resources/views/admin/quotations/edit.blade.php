@@ -101,8 +101,12 @@
 
         <section class="sq-box">
             <h2>Items</h2>
-            <p class="sq-hint mb-3">Type in the description to pick a product from the website (its website price is filled in), or type any item. <b>Cost</b> is the inventory Unit Price: it shows only on the Office Copy. Tick <b>Free</b> for items given free (e.g. CT sensor).</p>
-            <datalist id="sq-products">@foreach ($products as $p)<option value="{{ $p['name'] }}">{{ $p['price'] !== null ? '₱'.number_format($p['price'], 2) : 'no price' }}{{ $p['note'] ? ' · '.$p['note'] : '' }}</option>@endforeach</datalist>
+            <p class="sq-hint mb-2">Type in the description to pick a website product or an inventory item: the <b>Unit price</b> (Selling Price) and <b>Cost</b> (Unit Price) are filled in from the inventory sheet. Items not in the inventory get the website price. <b>Cost</b> shows only on the Office Copy. Tick <b>Free</b> for items given free (e.g. CT sensor).</p>
+            <div class="mb-3 flex flex-wrap items-center gap-2">
+                <button type="button" id="sq-fill" class="{{ $btn2 }}">Fill empty prices from the inventory</button>
+                <span class="sq-hint" id="sq-fill-note">@if ($pricesAt)Inventory prices received {{ \Illuminate\Support\Carbon::parse($pricesAt)->timezone('Asia/Manila')->format('M j, Y g:i A') }}.@else<b style="color:#b42318">The inventory sheet has not sent its prices yet</b>: an owner updates the sheet's script in Admin → Inventory sync (Make a new link).@endif</span>
+            </div>
+            <datalist id="sq-products">@foreach ($products as $p)<option value="{{ $p['name'] }}">{{ $p['src'] === 'inventory' ? 'Inventory' : 'Website' }}{{ $p['price'] !== null ? ' · ₱'.number_format($p['price'], 2) : ' · no price' }}{{ $p['stock'] !== null ? ' · stock '.rtrim(rtrim(number_format($p['stock'], 2, '.', ''), '0'), '.') : '' }}</option>@endforeach</datalist>
             <div id="sq-sections"></div>
             <button type="button" id="sq-add-sec" class="{{ $btn2 }}">+ Add section</button>
         </section>
@@ -172,7 +176,7 @@
         </div>
     @endunless
 
-    <script type="application/json" id="sq-data">@json(['sections' => $sections, 'products' => $products, 'defaults' => $defaults])</script>
+    <script type="application/json" id="sq-data">{!! json_encode(['sections' => $sections, 'products' => $products, 'defaults' => $defaults, 'autofill' => $autofill], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) !!}</script>
     <script>
     (function () {
         var data = JSON.parse(document.getElementById('sq-data').textContent);
@@ -239,8 +243,12 @@
             l[f] = f === 'free' ? e.target.checked : e.target.value;
             if (f === 'desc') {
                 var p = byName[e.target.value.trim().toLowerCase()];
-                if (p && p.id !== l.product_id) { l.product_id = p.id; l.price = p.price; l.unit = p.unit; row.querySelector('[data-f=price]').value = p.price === null ? '' : p.price; row.querySelector('[data-f=unit]').value = p.unit; }
-                else if (!p) l.product_id = null;
+                if (p && (p.id !== l.product_id || !p.id)) {
+                    l.product_id = p.id; l.price = p.price; l.cost = p.cost; l.unit = p.unit;
+                    row.querySelector('[data-f=price]').value = p.price === null ? '' : p.price;
+                    row.querySelector('[data-f=cost]').value = p.cost === null ? '' : p.cost;
+                    row.querySelector('[data-f=unit]').value = p.unit;
+                } else if (!p) l.product_id = null;
             }
             var a = lineAmount(l); row.querySelector('[data-amt]').textContent = l.free ? 'FREE' : a === null ? '—' : peso(a);
             totals();
@@ -259,6 +267,31 @@
             render();
             if (focus) { var r = box.querySelector('[data-si="' + focus[0] + '"] [data-li="' + focus[1] + '"]'); if (r) (act === 'add' ? r.querySelector('[data-f=desc]') : r.querySelector('[data-act=' + act + ']')).focus(); }
         });
+        // Fill empty Unit price / Cost from the inventory: by the picked product, the exact item name,
+        // or a model code in the description (e.g. "GW6000-ES-C10", "JKM650N-66QL6-BDV").
+        var byId = {}; data.products.forEach(function (p) { if (p.id) byId[p.id] = p; });
+        var models = data.products.filter(function (p) { return p.model && p.model.length >= 5; });
+        function match(l) {
+            if (l.product_id && byId[l.product_id]) return byId[l.product_id];
+            var d = String(l.desc || '').trim().toLowerCase(); if (!d) return null;
+            if (byName[d]) return byName[d];
+            var D = d.toUpperCase(), best = null;
+            models.forEach(function (p) { if (D.indexOf(p.model.toUpperCase()) >= 0 && (!best || p.model.length > best.model.length)) best = p; });
+            return best;
+        }
+        function fill() {
+            var n = 0;
+            sections.forEach(function (s) { s.lines.forEach(function (l) {
+                var p = match(l); if (!p) return;
+                if (num(l.price) === null && p.price !== null && !l.free) { l.price = p.price; n++; }
+                if (num(l.cost) === null && p.cost !== null) { l.cost = p.cost; n++; }
+                if (p.id && !l.product_id) l.product_id = p.id;
+            }); });
+            render(); return n;
+        }
+        document.getElementById('sq-fill').addEventListener('click', function () {
+            var n = fill(); document.getElementById('sq-fill-note').textContent = n ? n + ' price(s) filled in. Items the inventory does not know keep their empty prices.' : 'No empty prices could be matched to the inventory. Pick the item in the description to fill its prices.';
+        });
         document.getElementById('sq-add-sec').addEventListener('click', function () { sections.push({ title: '', lines: [{ product_id: null, desc: '', note: '', qty: 1, unit: 'pc', price: null, cost: null, free: false }] }); render(); var all = box.querySelectorAll('.sq-sec-h input'); all[all.length - 1].focus(); });
         ['sq-pp', 'sq-disc', 'sq-vat'].forEach(function (id) { document.getElementById(id).addEventListener('input', totals); document.getElementById(id).addEventListener('change', totals); });
         document.querySelectorAll('[name=price_mode]').forEach(function (r) { r.addEventListener('change', totals); });
@@ -271,6 +304,7 @@
         });
         document.getElementById('sq-form').addEventListener('submit', function () { document.getElementById('sq-json').value = JSON.stringify(sections); });
         render();
+        if (data.autofill) fill();   // a new quotation (e.g. from a package) gets the inventory prices it can match
     })();
     </script>
 </x-admin.layout>
