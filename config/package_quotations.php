@@ -98,4 +98,85 @@ return [
         ],
         'number' => 'D06',
     ],
+    '8kw-duo-package-combo' => [
+        'subject' => '8kW Duo Package Combo: GoodWe Hybrid Inverter and GoodWe Battery (Equipment Only)',
+        'reference' => 'GoodWe GW8000-ES-C10 8kW hybrid inverter · GoodWe Lynx A G4 16.1kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['GoodWe 8kW Single Phase Hybrid Inverter (GW8000-ES-C10)', '', 1, 'unit'],
+                ['GoodWe Lynx A G4 16kWh LiFePO4 Battery (GW16.1-BAT-LV-G10)', '16.1kWh', 1, 'unit'],
+            ],
+        ],
+        'number' => 'D08',
+    ],
+    '10kw-duo-package-combo' => [
+        'subject' => '10kW Duo Package Combo: GoodWe Hybrid Inverter and GoodWe Battery (Equipment Only)',
+        'reference' => 'GoodWe GW10000-ES-C10 10kW hybrid inverter · GoodWe Lynx A G4 16.1kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['GoodWe 10kW Single Phase Hybrid Inverter (GW10000-ES-C10)', '', 1, 'unit'],
+                ['GoodWe Lynx A G4 16kWh LiFePO4 Battery (GW16.1-BAT-LV-G10)', '16.1kWh', 1, 'unit'],
+            ],
+        ],
+        'number' => 'D10',
+    ],
+    '12kw-duo-package-combo' => [
+        'subject' => '12kW Duo Package Combo: GoodWe Hybrid Inverter and GoodWe Battery (Equipment Only)',
+        'reference' => 'GoodWe GW12000-ES-C10 12kW hybrid inverter · GoodWe Lynx A G4 16.1kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['GoodWe 12kW Single Phase Hybrid Inverter (GW12000-ES-C10)', '', 1, 'unit'],
+                ['GoodWe Lynx A G4 16kWh LiFePO4 Battery (GW16.1-BAT-LV-G10)', '16.1kWh', 1, 'unit'],
+            ],
+        ],
+        'number' => 'D12',
+    ],
+    '6kw-trio-package-combo' => [
+        'subject' => '6kW Trio Package Combo: Hybrid Inverter, Battery and Solar Panels (Equipment Only)',
+        'reference' => '6kW hybrid inverter · 10 × Jinko 650W (6.5kWp) · 1 × 16kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['6kW Hybrid Inverter: LuxPower SNA PRO-EU 6.5K (off-grid), GoodWe GW6000-ES-C10 or LuxPower GEN2-LB-EU-6K', '', 1, 'unit'],
+                ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '10 panels = 6.5kWp', 10, 'pcs'],
+                ['AllTopElec 324Ah / 16.5kWh or GoodWe Lynx A G4 16kWh LiFePO4 Battery', '', 1, 'unit'],
+            ],
+        ],
+        'number' => 'T06',
+    ],
+    '8kw-trio-package-combo' => [
+        'subject' => '8kW Trio Package Combo: Hybrid Inverter, Battery and Solar Panels (Equipment Only)',
+        'reference' => '8kW hybrid inverter · 12 × Jinko 650W (7.8kWp) · 1 × 16kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['8kW Hybrid Inverter: GoodWe GW8000-ES-C10, LuxPower SNA PRO-EU 6.5K (off-grid) or LuxPower GEN3-LB-EU-8K', '', 1, 'unit'],
+                ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '12 panels = 7.8kWp', 12, 'pcs'],
+                ['AllTopElec 324Ah / 16.5kWh or GoodWe Lynx A G4 16kWh LiFePO4 Battery', '', 1, 'unit'],
+            ],
+        ],
+        'number' => 'T08',
+    ],
+    '10kw-trio-package-combo' => [
+        'subject' => '10kW Trio Package Combo: Hybrid Inverter, Battery and Solar Panels (Equipment Only)',
+        'reference' => '10kW hybrid inverter · 16 × Jinko 650W (10.4kWp) · 1 × 16kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['10kW Hybrid Inverter: GoodWe GW10000-ES-C10, LuxPower SNA PRO-EU 6.5K (off-grid) or LuxPower GEN-LB-EU-10K', '', 1, 'unit'],
+                ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '16 panels = 10.4kWp', 16, 'pcs'],
+                ['AllTopElec 324Ah / 16.5kWh or GoodWe Lynx A G4 16kWh LiFePO4 Battery', '', 1, 'unit'],
+            ],
+        ],
+        'number' => 'T10',
+    ],
+    '12kw-trio-package-combo' => [
+        'subject' => '12kW Trio Package Combo: Hybrid Inverter, Battery and Solar Panels (Equipment Only)',
+        'reference' => '12kW hybrid inverter · 20 × Jinko 650W (13kWp) · 2 × 16kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['12kW Hybrid Inverter: LuxPower SNA PRO-EU 6.5K (off-grid), GoodWe GW12000-ES-C10 or LuxPower GEN2-LB-EU-12K', '', 1, 'unit'],
+                ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '20 panels = 13kWp', 20, 'pcs'],
+                ['AllTopElec 324Ah / 16.5kWh or GoodWe Lynx A G4 16kWh LiFePO4 Battery', '2 units', 2, 'units'],
+            ],
+        ],
+        'number' => 'T12',
+    ],
 ];
