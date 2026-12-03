@@ -83,11 +83,12 @@
 <div class="bar">
     <button type="button" id="dl">Download PDF</button>
     <a href="/packages/{{ $pkg->slug }}" id="close">Close</a>
-    @if ($bundle)<button type="button" class="send" id="sendbtn" aria-expanded="false" aria-controls="sendbox">Send to JFL Solar for pickup</button>@endif
+    <button type="button" class="send" id="sendbtn" aria-expanded="false" aria-controls="sendbox">{{ $bundle ? 'Send to JFL Solar for pickup' : 'Send to JFL Solar' }}</button>
     <span id="dlnote">Saves the quotation as a PDF file.</span>
 </div>
-@if ($bundle)
-    {{-- Send to JFL Solar: the client sends this quotation to our Sales team, who prepare the items for pickup.
+@if (true)
+    {{-- Send to JFL Solar: the client sends this quotation to our Sales team. Equipment bundles: we prepare the
+         items for pickup. Complete packages: we confirm availability and schedule the site ocular inspection.
          It goes through the website's inquiry form (anti-spam token, rate limits, admin Inquiries list, email alert). --}}
     <form class="sendbox" id="sendbox" method="post" action="/contact" hidden>
         @csrf
@@ -97,15 +98,20 @@
         <input type="hidden" name="item_slug" value="{{ $pkg->slug }}">
         <input type="hidden" name="message" id="sendmsg" value="">
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <h3>Send to JFL Solar for pickup preparation</h3>
-        <p>We will check stock, prepare the items of this quotation and contact you to confirm your pickup at our Dasmariñas, Cavite warehouse.</p>
+        @if ($bundle)
+            <h3>Send to JFL Solar for pickup preparation</h3>
+            <p>We will check stock, prepare the items of this quotation and contact you to confirm your pickup at our Dasmariñas, Cavite warehouse.</p>
+        @else
+            <h3>Send to JFL Solar</h3>
+            <p>Our Sales team will contact you to confirm the availability of this package and schedule the site ocular inspection.</p>
+        @endif
         <div class="g">
             <label>Name<input type="text" name="name" id="sendname" required maxlength="100" autocomplete="name"></label>
             <label>Mobile number<input type="tel" name="phone" required maxlength="30" autocomplete="tel" placeholder="0917 123 4567"></label>
             <label>Email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
             <label>City or province<input type="text" name="location" required maxlength="120" autocomplete="address-level2"></label>
         </div>
-        <label style="margin-top:10px">Preferred pickup date or note (optional)<textarea id="sendnote" maxlength="600"></textarea></label>
+        <label style="margin-top:10px">{{ $bundle ? 'Preferred pickup date or note (optional)' : 'Preferred site visit date or note (optional)' }}<textarea id="sendnote" maxlength="600"></textarea></label>
         <div class="acts"><button type="submit">Send to JFL Solar</button><button type="button" class="cancel" id="sendcancel">Cancel</button></div>
     </form>
 @endif
@@ -265,6 +271,7 @@
         }
     } catch (e) {}
     window.addEventListener('beforeprint', stamp);
+    var IS_BUNDLE = @json((bool) $bundle);
     (function () {
         var btn = document.getElementById('sendbtn'), box = document.getElementById('sendbox');
         if (!btn || !box) return;
@@ -276,10 +283,10 @@
             var dt = (document.querySelector('[data-q-client-mdy]') || {}).textContent || '';
             var vu = (document.querySelector('[data-q-client-valid-mdy]') || {}).textContent || '';
             var note = document.getElementById('sendnote').value.trim();
-            document.getElementById('sendmsg').value = 'Please prepare this quotation for pickup.\n'
+            document.getElementById('sendmsg').value = (IS_BUNDLE ? 'Please prepare this quotation for pickup.\n' : 'Please contact me about this quotation: availability and site ocular inspection.\n')
                 + 'Quotation No.: ' + no + '\n'
                 + 'Package: ' + PKG_NAME + '\n'
-                + 'Pickup price: ' + @json($money($price)) + ' (equipment only)\n'
+                + (IS_BUNDLE ? 'Pickup price: ' + @json($money($price)) + ' (equipment only)\n' : (@json($customized) ? 'Estimated price (customized): ' : 'Package price: ') + @json($money($price)) + ' (supply, installation & commissioning, VAT exclusive)\n')
                 + 'Quotation date: ' + dt + ' · Valid until: ' + vu
                 + (note ? '\nClient note: ' + note : '');
         });
