@@ -62,8 +62,14 @@
             </form>
             <div class="mt-6 flex flex-col gap-2 sm:flex-row justify-end">
                 <a href="/products" class="{{ Ui::button('ghost', 'lg') }}">Continue shopping</a>
+                {{-- Turns the cart into a member quotation (kept, printed as a PDF and sent to JFL Solar from the account). --}}
+                <form method="post" action="/account/cart/quotation" style="display: contents">
+                    @csrf
+                    <button type="submit" class="{{ Ui::button('secondary', 'lg') }}" data-cart-quotation><x-icon name="file" class="size-5" /> {{ \App\Support\Quotations::NAME }}</button>
+                </form>
                 <a href="/checkout" class="{{ Ui::button('primary', 'lg') }}">Check out <x-icon name="arrow" class="size-5" /></a>
             </div>
+            <p class="mt-2 text-right text-sm text-steel-600">{{ \App\Support\Quotations::NAME }} saves your cart as a quotation in your account, to print as a PDF or send to us. Free account needed.</p>
         @endif
     </x-container>
 </x-site-layout>
