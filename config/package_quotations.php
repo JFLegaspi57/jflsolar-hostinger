@@ -86,4 +86,16 @@ return [
         'sections' => [],
         'number' => 'W18',
     ],
+    // Equipment bundles (supply only, pickup price): the items listed here are the whole quotation.
+    '6kw-duo-package-combo' => [
+        'subject' => '6kW Duo Package Combo: GoodWe Hybrid Inverter and GoodWe Battery (Equipment Only)',
+        'reference' => 'GoodWe GW6000-ES-C10 6kW hybrid inverter · GoodWe Lynx A G4 16.1kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['GoodWe 6kW Single Phase Hybrid Inverter (GW6000-ES-C10)', '', 1, 'unit'],
+                ['GoodWe Lynx A G4 16kWh LiFePO4 Battery (GW16.1-BAT-LV-G10)', '16.1kWh', 1, 'unit'],
+            ],
+        ],
+        'number' => 'D06',
+    ],
 ];

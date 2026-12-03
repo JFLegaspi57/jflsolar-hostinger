@@ -217,11 +217,15 @@ class PageController extends Controller
     {
         $pkg = PublicContent::package($slug) ?? abort(404);
         $q = config('package_quotations.'.$slug) ?? abort(404);
-        if ($pkg->package_type !== 'installed_system' || ! $pkg->price_php) {
+        $bundle = $pkg->package_type === 'equipment_bundle';
+        if (! in_array($pkg->package_type, ['installed_system', 'equipment_bundle'], true) || ! $pkg->price_php) {
             abort(404);
         }
         $today = now('Asia/Manila');
-        [$sections, $price, $customized] = $this->quotationItems($pkg, $q, request()->query());
+        // An equipment bundle (Duo/Trio) is quoted exactly as listed in the config, at its pickup price.
+        [$sections, $price, $customized] = $bundle
+            ? [$q['sections'], (float) $pkg->price_php, false]
+            : $this->quotationItems($pkg, $q, request()->query());
 
         return view('pages.package-quotation', [
             'pkg' => $pkg, 'q' => $q, 'settings' => PublicContent::settings(),
@@ -229,7 +233,8 @@ class PageController extends Controller
             'date' => $today, 'validUntil' => $today->copy()->addWeek(),
             'number' => 'JFL-Q-'.$today->format('Ymd').'-'.$q['number'].($customized ? 'C' : ''),
             'pay' => \App\Support\QuotationPayment::get(),
-            'est' => \App\Support\SolarEstimate::for($pkg, (float) $price),
+            'est' => $bundle ? null : \App\Support\SolarEstimate::for($pkg, (float) $price),
+            'bundle' => $bundle,
         ]);
     }
 

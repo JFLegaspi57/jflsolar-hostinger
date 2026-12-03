@@ -90,11 +90,15 @@
                     <tr class="it"><td></td><td><b>{{ $item }}</b>@if ($note) <span class="note">· {{ $note }}</span>@endif</td><td class="c">{{ $qty }}</td><td class="c">{{ $unit }}</td></tr>
                 @endforeach
             @endforeach
-            <tr class="tot"><td colspan="3" class="r">{{ $customized ? 'ESTIMATED PRICE, CUSTOMIZED SETUP' : 'PACKAGE PRICE' }} (supply, installation &amp; commissioning, VAT exclusive):</td><td class="r" style="white-space:nowrap">{{ $money($price) }}</td></tr>
+            <tr class="tot"><td colspan="3" class="r">@if ($bundle)PICKUP PRICE (equipment only):@else {{ $customized ? 'ESTIMATED PRICE, CUSTOMIZED SETUP' : 'PACKAGE PRICE' }} (supply, installation &amp; commissioning, VAT exclusive):@endif</td><td class="r" style="white-space:nowrap">{{ $money($price) }}</td></tr>
         </table>
         @if ($pkg->price_basis)<p class="basis">{{ $pkg->price_basis }}</p>@endif
         @if ($customized)<p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Customized setup: the package price of {{ $money($pkg->price_php) }} with the parts changed, removed or added at our current prices.</p>@endif
-        <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">The {{ $customized ? 'estimated' : 'package' }} price includes installation and is VAT exclusive.</p>
+        @if ($bundle)
+            <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Equipment only: installation and delivery are not included. Pickup at our Dasmariñas, Cavite warehouse.</p>
+        @else
+            <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">The {{ $customized ? 'estimated' : 'package' }} price includes installation and is VAT exclusive.</p>
+        @endif
         <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Please confirm the availability of this package with our JFL Solar Sales Staff at 0969 471 2098.</p>
         <div class="cont">Continued on page 2</div>
     </div>
@@ -118,9 +122,15 @@
             </div>
             <div>
                 <h4>4. Validity</h4>
-                This quotation is valid for 1 week from the date of issuance. Please confirm the availability of the package with our JFL Solar Sales Staff at 0969 471 2098. The final price is confirmed in a project proposal after the site ocular inspection.
-                <h4>5. Options</h4>
-                The price is for the GoodWe inverter and ATE battery. A LuxPower inverter or a GoodWe Lynx A G4 battery can be chosen instead; the price changes accordingly.
+                @if ($bundle)
+                    This quotation is valid for 1 week from the date of issuance. Please confirm the availability of the package with our JFL Solar Sales Staff at 0969 471 2098.
+                    <h4>5. Pickup and Delivery</h4>
+                    {{ $pkg->fulfillment_notes ?: 'Pickup at our Dasmariñas, Cavite warehouse.' }}@if ($pkg->installation_terms) {{ $pkg->installation_terms }}@endif
+                @else
+                    This quotation is valid for 1 week from the date of issuance. Please confirm the availability of the package with our JFL Solar Sales Staff at 0969 471 2098. The final price is confirmed in a project proposal after the site ocular inspection.
+                    <h4>5. Options</h4>
+                    The price is for the GoodWe inverter and ATE battery. A LuxPower inverter or a GoodWe Lynx A G4 battery can be chosen instead; the price changes accordingly.
+                @endif
             </div>
         </div>
         @if ($est)
