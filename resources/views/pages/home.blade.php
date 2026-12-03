@@ -168,6 +168,37 @@
         </x-container>
     </section>
 
+    {{-- Latest project (the one added most recently), right under the two pathways. --}}
+    @if ($latestProject)
+        @php $lp = $latestProject; $lpSize = $lp->system_size_confirmed ? \App\Support\Pricing::formatCapacity($lp->system_size_kwp, 'kWp') : null; @endphp
+        <x-section labelledby="latest-project-title" data-latest-project>
+            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <x-section-heading id="latest-project-title" eyebrow="Projects" title="Our latest project" />
+                <a href="/projects" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All projects</a>
+            </div>
+            <style>.project-latest-photo { aspect-ratio: 3 / 2; } @media (min-width: 768px) { .project-latest-photo { aspect-ratio: auto; min-height: 20rem; } }</style>
+            <article class="group relative mt-10 grid overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white md:grid-cols-2">
+                <div class="project-latest-photo overflow-hidden bg-steel-100">
+                    @if ($lp->cover)
+                        <x-media-image :asset="$lp->cover" sizes="(min-width: 768px) 600px, 100vw" class="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]" />
+                    @else
+                        <x-placeholder-image label="Project photo pending" />
+                    @endif
+                </div>
+                <div class="flex flex-col justify-center p-6 sm:p-8">
+                    <p class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide text-steel-600 uppercase">
+                        <span>{{ \App\Support\Labels::PROJECT_TYPE[$lp->project_type] ?? '' }}</span>
+                        @if ($lp->location)<span aria-hidden="true">·</span><span class="normal-case tracking-normal">{{ $lp->location }}</span>@endif
+                        @if ($lpSize)<span aria-hidden="true">·</span><span class="tabular">{{ $lpSize }}</span>@endif
+                    </p>
+                    <h3 class="mt-2 text-2xl font-bold text-steel-950"><a href="/projects/{{ $lp->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $lp->title }}</a></h3>
+                    @if ($lp->summary)<p class="mt-3 text-steel-600">{{ $lp->summary }}</p>@endif
+                    <p class="mt-5 text-sm font-semibold text-steel-900">View project <span aria-hidden="true">→</span></p>
+                </div>
+            </article>
+        </x-section>
+    @endif
+
     {{-- Services --}}
     <x-section labelledby="services-title">
         <x-section-heading id="services-title" :eyebrow="PageText::get('home.services.eyebrow')" :title="PageText::get('home.services.title')" />
