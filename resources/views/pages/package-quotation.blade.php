@@ -25,6 +25,17 @@
         .bar a { color: #fff; border: 1px solid rgba(255, 255, 255, .5); }
         .bar span { color: #cbd5e1; font-size: 13px; }
         .bar button.send { background: #fff; color: #1f2a3c; }
+        /* Hover: buttons lift a little and brighten. */
+        .bar button, .bar a, .sendbox .acts button { transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease, border-color .15s ease; }
+        .bar button:hover, .bar a:hover, .sendbox .acts button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, .28); }
+        .bar button:active, .bar a:active, .sendbox .acts button:active { transform: translateY(0); box-shadow: none; }
+        .bar #dl:hover { background: #ffc23d; }
+        .bar a:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
+        .bar button.send:hover { background: #fff4d6; }
+        .sendbox .acts button[type=submit]:hover { background: #ffc23d; }
+        .sendbox .acts button.cancel:hover { background: #d5dae1; }
+        .bar button:disabled { cursor: wait; transform: none; box-shadow: none; opacity: .75; }
+        @media (prefers-reduced-motion: reduce) { .bar button:hover, .bar a:hover, .sendbox .acts button:hover { transform: none; } }
         .sendbox { position: sticky; top: 64px; z-index: 2; max-width: 720px; margin: 0 auto 16px; background: #fff; border: 2px solid #f5a800; border-radius: 12px; padding: 16px 18px; font: 14px Arial, sans-serif; color: #1f2a3c; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
         .sendbox h3 { margin: 0 0 4px; font-size: 17px; }
         .sendbox p { margin: 0 0 10px; color: #475262; font-size: 13px; }
