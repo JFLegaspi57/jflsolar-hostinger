@@ -7,7 +7,61 @@
     $qty = fn ($q) => rtrim(rtrim(number_format((float) $q, 2), '0'), '.');
 @endphp
 <x-admin.layout title="Inventory sync">
-    <x-admin.page-title title="Inventory sync" intro="Website stock follows the JFL Solar Inventory List in Google Sheets. On hand above 0 → “Available to order”; 0 or less → “Ask about availability” (pre-order items stay on pre-order). Only item names and quantities are sent, never prices." />
+    <x-admin.page-title title="Inventory sync" intro="Website stock follows the JFL Solar Inventory List in Google Sheets. On hand above 0 → “Available to order”; 0 or less → “Ask about availability” (pre-order items stay on pre-order). Only item names and quantities change the public website; prices sent by the latest sheet script are used only in Admin → Quotations." />
+
+    <section class="mb-6 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4" id="sync-now">
+        <h2 class="text-lg font-bold text-steel-950">Sync stock now</h2>
+        <p class="mt-1 text-steel-700">Reads the newest month tab of the inventory sheet with the Google account signed in on this browser (it needs access to the sheet) and updates the website stock right away. Only item names and on-hand quantities are sent.</p>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" id="sync-now-btn" class="{{ $btn }} bg-steel-900 text-white">Sync stock now</button>
+            <span id="sync-now-note" class="text-sm text-steel-700" aria-live="polite"></span>
+        </div>
+    </section>
+    <script>
+    (function () {
+        var SHEET = '12azfr__4sjk_N-Gv2IWJ9hNzfAjtqxZKSxLZGUFU5iQ';
+        var btn = document.getElementById('sync-now-btn'), note = document.getElementById('sync-now-note');
+        var MONTHS = [['January', 'Jan'], ['February', 'Feb'], ['March', 'Mar'], ['April', 'Apr'], ['May', 'May'], ['June', 'Jun'], ['July', 'Jul'], ['August', 'Aug'], ['September', 'Sept', 'Sep'], ['October', 'Oct'], ['November', 'Nov'], ['December', 'Dec']];
+        function load(tab) {   // Google Sheets "gviz" read as a script tag: uses this browser's Google sign-in
+            return new Promise(function (ok) {
+                var cb = '__jflInv' + Math.random().toString(36).slice(2), s = document.createElement('script'), done = false;
+                window[cb] = function (d) { done = true; ok(d && d.status === 'ok' ? d : null); };
+                s.onerror = function () { ok(null); };
+                s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=responseHandler:' + cb + '&headers=0&sheet=' + encodeURIComponent(tab);
+                document.head.appendChild(s); setTimeout(function () { if (!done) ok(null); }, 20000);
+            });
+        }
+        async function newestTab() {   // this month, else last month, in the sheet's tab naming ("Dec 2026", "Sept 2026", "January 2026 ")
+            var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Manila' }));
+            for (var back = 0; back < 2; back++) {
+                var d = new Date(now.getFullYear(), now.getMonth() - back, 1), y = d.getFullYear();
+                for (var name of MONTHS[d.getMonth()]) for (var tab of [name + ' ' + y, name + ' ' + y + ' ']) {
+                    var data = await load(tab); if (data) return { tab: tab.trim(), data: data };
+                }
+            }
+            return null;
+        }
+        btn.addEventListener('click', async function () {
+            btn.disabled = true; note.textContent = 'Reading the inventory sheet…';
+            try {
+                var got = await newestTab();
+                if (!got) { note.textContent = 'Could not read the sheet. Sign in to Google on this browser with an account that can open the inventory sheet, then try again.'; return; }
+                var rows = got.data.table.rows.map(function (r) { return r.c.map(function (c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : '')) : ''; }); });
+                var col = -1;
+                for (var i = 0; i < Math.min(8, rows.length) && col < 0; i++) col = rows[i].findIndex(function (v) { return /on-?\s*hand/i.test(v); });
+                if (col < 0) { note.textContent = 'No ON-HAND column found in ' + got.tab + '.'; return; }
+                var items = [];
+                rows.forEach(function (r) { var name = (r[2] || '').trim(), q = (r[col] || '').replace(/[,\s]/g, ''); if (name && q !== '' && !isNaN(Number(q))) items.push({ name: name, qty: Number(q) }); });
+                note.textContent = 'Sending ' + items.length + ' items from ' + got.tab + '…';
+                var res = await fetch('/admin/inventory/sync-now', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' }, body: JSON.stringify({ sheet: got.tab, items: items }) });
+                var j = await res.json().catch(function () { return {}; });
+                if (!res.ok || !j.ok) { note.textContent = (j && j.error) || ('The website answered ' + res.status + '.'); return; }
+                note.textContent = 'Synced ' + items.length + ' items from ' + got.tab + '. Reloading…';
+                setTimeout(function () { location.reload(); }, 900);
+            } finally { btn.disabled = false; }
+        });
+    })();
+    </script>
 
     <section class="mb-6 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4">
         <h2 class="text-lg font-bold text-steel-950">Google Sheet link:
