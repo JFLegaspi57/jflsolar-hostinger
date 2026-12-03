@@ -173,7 +173,7 @@
         @php $lp = $latestProject; $lpSize = $lp->system_size_confirmed ? \App\Support\Pricing::formatCapacity($lp->system_size_kwp, 'kWp') : null; @endphp
         <x-section labelledby="latest-project-title" data-latest-project>
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <x-section-heading id="latest-project-title" eyebrow="Projects" title="Our latest project" />
+                <x-section-heading id="latest-project-title" eyebrow="Projects" title="Project installations" />
                 <a href="/projects" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All projects</a>
             </div>
             <style>.project-latest-photo { aspect-ratio: 3 / 2; } @media (min-width: 768px) { .project-latest-photo { aspect-ratio: auto; min-height: 20rem; } }</style>

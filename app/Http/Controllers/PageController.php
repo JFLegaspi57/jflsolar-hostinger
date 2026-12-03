@@ -29,8 +29,10 @@ class PageController extends Controller
             'products' => $s['products'],
             'featuredPackages' => ($featured->isNotEmpty() ? $featured : $s['packages'])->take(3),
             'featuredProjects' => $s['projects']->where('featured', true)->take(3),
-            // The project added most recently, shown right under the two pathways.
-            'latestProject' => $s['projects']->sortByDesc(fn ($p) => $p->created_at?->getTimestamp() ?? 0)->first(),
+            // "Project installations" under the two pathways: the project JF picks (projects have no completion
+            // date), else the one added most recently.
+            'latestProject' => $s['projects']->firstWhere('slug', '12kw-hybrid-pv-system-santa-rosa-laguna')
+                ?? $s['projects']->sortByDesc(fn ($p) => $p->created_at?->getTimestamp() ?? 0)->first(),
             // The newest blog post, shown under "Start from a package"; a new post replaces it automatically.
             'latestPosts' => rescue(fn () => \App\Support\Blog::published()->take(1), collect(), false),
             'why' => $s['blocks']->where('section', 'why')->values(),
