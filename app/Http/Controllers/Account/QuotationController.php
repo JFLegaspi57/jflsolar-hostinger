@@ -81,29 +81,59 @@ class QuotationController extends Controller
         return $this->finishFromBuild($request);
     }
 
+    /** "Make a Quotation" on the cart page: the items in the cart become a member quotation (sign-in first if needed). */
+    public function fromCart(Request $request): RedirectResponse
+    {
+        $cart = \App\Support\Shop::raw();
+        $catalog = \App\Support\Shop::catalog();
+        $items = [];
+        foreach ($cart as $id => $qty) {
+            $p = $catalog->get((string) $id);
+            if ($p && (int) $qty > 0) {
+                $items[] = ['kind' => 'product', 'product_id' => $p->id, 'name' => $p->name, 'qty' => Quotations::qty((int) $qty)];
+            }
+        }
+        if (! $items) {
+            return redirect('/account/cart')->with('cart_error', 'Your cart is empty. Add items first, then make a quotation.');
+        }
+        $request->session()->put('quote_from_build', $items);
+        $request->session()->put('quote_from_title', 'Cart quotation');
+        $request->session()->put('quote_from_back', '/account/cart');
+        if (! Members::current()) {
+            return redirect('/login?next='.rawurlencode('/account/quotation/from-build'))
+                ->with('account_status', 'Sign in or create a free account, and the items in your cart become a quotation you can keep, print and send.');
+        }
+
+        return $this->finishFromBuild($request);
+    }
+
     /** Creates the quotation once the member is signed in (also the "next" page after signing in or up). */
     public function finishFromBuild(Request $request): RedirectResponse
     {
         $member = $this->member();
         Quotations::ensureTables();
         $items = (array) $request->session()->pull('quote_from_build', []);
+        $title = (string) $request->session()->pull('quote_from_title', 'Build Your Own package');
+        $backTo = (string) $request->session()->pull('quote_from_back', '/packages/build-your-own#build');
+        $fromCart = $title === 'Cart quotation';
         if (! $items) {
             return redirect('/account/quotation');
         }
         if (MemberQuote::query()->where('member_id', $member->id)->count() >= Quotations::MAX_QUOTES) {
-            return redirect('/account/quotation')->with('quote_error', 'You have '.Quotations::MAX_QUOTES.' quotations, the most you can keep. Please delete one you no longer need, then use Make a Quotation on Build Your Own again.');
+            return redirect('/account/quotation')->with('quote_error', 'You have '.Quotations::MAX_QUOTES.' quotations, the most you can keep. Please delete one you no longer need, then use Make a Quotation on '.($fromCart ? 'your cart' : 'Build Your Own').' again.');
         }
         $available = Quotations::available();
         $items = array_slice(array_values(array_filter($items, fn ($it) => $available->has((string) ($it['product_id'] ?? '')))), 0, Quotations::MAX_LINES);
         if (! $items) {
-            return redirect('/packages/build-your-own#build')->with('pkg_error', 'Those parts are not available to order right now. Please choose others.');
+            return redirect($backTo)->with($fromCart ? 'cart_error' : 'pkg_error', 'Those '.($fromCart ? 'items' : 'parts').' are not available to order right now. Please choose others.');
         }
-        $n = MemberQuote::query()->where('member_id', $member->id)->where('title', 'like', 'Build Your Own%')->count() + 1;
+        $base = $fromCart ? 'Cart quotation' : 'Build Your Own package';
+        $n = MemberQuote::query()->where('member_id', $member->id)->where('title', 'like', ($fromCart ? 'Cart quotation' : 'Build Your Own').'%')->count() + 1;
         $q = MemberQuote::query()->create([
-            'member_id' => $member->id, 'title' => 'Build Your Own package'.($n > 1 ? ' '.$n : ''), 'phone' => $member->phone, 'items' => $items,
+            'member_id' => $member->id, 'title' => $base.($n > 1 ? ' '.$n : ''), 'phone' => $member->phone, 'items' => $items,
         ]);
 
-        return redirect('/account/quotation/'.$q->id)->with('quote_status', 'Your Build Your Own parts are now a quotation ('.count($items).' '.(count($items) === 1 ? 'item' : 'items').'). Change anything you like, then print it or send it to us.');
+        return redirect('/account/quotation/'.$q->id)->with('quote_status', ($fromCart ? 'The items in your cart are now a quotation (' : 'Your Build Your Own parts are now a quotation (').count($items).' '.(count($items) === 1 ? 'item' : 'items').'). Change anything you like, then print it or send it to us.');
     }
 
     public function edit(int $id): View

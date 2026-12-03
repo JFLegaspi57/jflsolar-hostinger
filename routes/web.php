@@ -110,6 +110,7 @@ Route::get('/account/photo/{member}/{file}', [Account\AccountController::class, 
 Route::get('/account/quotation', [Account\QuotationController::class, 'index']);
 Route::post('/account/quotation', [Account\QuotationController::class, 'store'])->middleware('throttle:account');
 Route::post('/packages/build-your-own/quotation', [Account\QuotationController::class, 'fromBuild'])->middleware('throttle:account');
+Route::post('/account/cart/quotation', [Account\QuotationController::class, 'fromCart'])->middleware('throttle:account');
 Route::get('/account/quotation/from-build', [Account\QuotationController::class, 'finishFromBuild']);
 Route::get('/account/quotation/{id}', [Account\QuotationController::class, 'edit'])->whereNumber('id');
 Route::post('/account/quotation/{id}', [Account\QuotationController::class, 'update'])->whereNumber('id')->middleware('throttle:quotation');
