@@ -1,5 +1,5 @@
 {{-- "Build your package": main parts with their own prices + optional add-ons, live total, Add to Basket. Used on package pages and /packages/build-your-own. --}}
-@props(['lines', 'quoteAction' => null, 'heading' => 'Build your package', 'intro' => 'Each part has its own price. Choose the options you want, change the quantities (set 0 to leave a part out), add any mounting, cables, protection devices or accessories you need, then add everything to your basket.', 'action'])
+@props(['lines', 'quoteAction' => null, 'heading' => 'Build your package', 'intro' => 'Each part has its own price. Choose the options you want, change the quantities (set 0 to leave a part out), add any mounting, cables, protection devices or accessories you need, then add everything to your cart.', 'action'])
 @php
     use App\Support\Pricing;
     use App\Support\Ui;
@@ -16,7 +16,7 @@
     <p class="mt-1 text-steel-700">{{ $intro }}</p>
     @if (session('pkg_added'))
         <div role="status" class="mt-4 rounded-[var(--radius-control)] border border-[#b7e2c6] bg-ok-50 p-3 text-ok-700">
-            <p class="flex items-center gap-2 font-semibold"><x-icon name="check" class="size-5" /> Added to your basket:</p>
+            <p class="flex items-center gap-2 font-semibold"><x-icon name="check" class="size-5" /> Added to your cart:</p>
             <ul class="mt-1 text-sm">@foreach ((array) session('pkg_added') as $line)<li>{{ $line }}</li>@endforeach</ul>
             <p class="mt-1 text-sm"><a href="/account/cart" class="font-semibold underline">View basket and check out</a></p>
         </div>
@@ -160,7 +160,7 @@
             @if ($addons)<div class="flex justify-between gap-4 text-steel-700"><dt>Add-ons</dt><dd class="tabular" data-addon-total>{{ Pricing::formatPhp($addonTotal) }}</dd></div>@endif
             <div class="flex justify-between gap-4 border-t border-steel-300 text-lg font-extrabold text-steel-950" style="padding-top: .5rem; margin-top: .5rem"><dt>Total</dt><dd class="tabular" data-total>{{ Pricing::formatPhp($buildTotal + $addonTotal) }}</dd></div>
         </dl>
-        <p class="mt-2 text-sm text-steel-600">Everything is priced at our current pickup prices and added to your basket as separate items. Installation and delivery are not included.</p>
+        <p class="mt-2 text-sm text-steel-600">Everything is priced at our current pickup prices and added to your cart as separate items. Installation and delivery are not included.</p>
         <div class="mt-4 flex flex-wrap gap-3">
             <button type="submit" class="{{ Ui::button('primary', 'lg', 'w-full sm:w-auto') }}"><x-icon name="cart" class="size-5" /> Add to Cart</button>
             @if ($quoteAction)
