@@ -24,6 +24,18 @@
         .bar button { background: #f5a800; color: #1f2a3c; border: 0; }
         .bar a { color: #fff; border: 1px solid rgba(255, 255, 255, .5); }
         .bar span { color: #cbd5e1; font-size: 13px; }
+        .bar button.send { background: #fff; color: #1f2a3c; }
+        .sendbox { position: sticky; top: 64px; z-index: 2; max-width: 720px; margin: 0 auto 16px; background: #fff; border: 2px solid #f5a800; border-radius: 12px; padding: 16px 18px; font: 14px Arial, sans-serif; color: #1f2a3c; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+        .sendbox h3 { margin: 0 0 4px; font-size: 17px; }
+        .sendbox p { margin: 0 0 10px; color: #475262; font-size: 13px; }
+        .sendbox .g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .sendbox label { display: block; font-weight: 700; font-size: 12px; }
+        .sendbox input, .sendbox textarea { display: block; width: 100%; margin-top: 4px; min-height: 40px; padding: 6px 9px; border: 1px solid #8a94a3; border-radius: 6px; font: 14px Arial, sans-serif; box-sizing: border-box; }
+        .sendbox textarea { min-height: 60px; }
+        .sendbox .acts { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+        .sendbox .acts button { min-height: 44px; padding: 0 18px; border-radius: 8px; border: 0; font: 700 15px Arial, sans-serif; cursor: pointer; background: #f5a800; color: #1f2a3c; }
+        .sendbox .acts button.cancel { background: #e6e9ee; }
+        @media (max-width: 560px) { .sendbox .g { grid-template-columns: 1fr; } }
         .wrap { overflow-x: auto; padding: 20px 0 40px; }
         .page { width: 720px; height: 1040px; position: relative; overflow: hidden; padding: 24px 48px 0; margin: 0 auto 20px; background: #fff; box-shadow: 0 4px 18px rgba(0, 0, 0, .15); }
         .logo { height: 48px; display: block; }
@@ -60,7 +72,7 @@
         .band { position: absolute; left: -4px; right: -4px; bottom: -4px; height: 42px; background: #ffd34d; text-align: center; font-size: 9px; line-height: 1.5; padding-top: 8px; }
         @media print {
             body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .bar { display: none; }
+            .bar, .sendbox { display: none !important; }
             .wrap { padding: 0; overflow: visible; }
             .page { margin: 0; box-shadow: none; break-after: page; }
             .page:last-child { break-after: auto; }
@@ -71,8 +83,32 @@
 <div class="bar">
     <button type="button" id="dl">Download PDF</button>
     <a href="/packages/{{ $pkg->slug }}" id="close">Close</a>
+    @if ($bundle)<button type="button" class="send" id="sendbtn" aria-expanded="false" aria-controls="sendbox">Send to JFL Solar for pickup</button>@endif
     <span id="dlnote">Saves the quotation as a PDF file.</span>
 </div>
+@if ($bundle)
+    {{-- Send to JFL Solar: the client sends this quotation to our Sales team, who prepare the items for pickup.
+         It goes through the website's inquiry form (anti-spam token, rate limits, admin Inquiries list, email alert). --}}
+    <form class="sendbox" id="sendbox" method="post" action="/contact" hidden>
+        @csrf
+        <input type="hidden" name="token" value="{{ $inquiryToken }}">
+        <input type="hidden" name="inquiry_type" value="package">
+        <input type="hidden" name="item_type" value="package">
+        <input type="hidden" name="item_slug" value="{{ $pkg->slug }}">
+        <input type="hidden" name="message" id="sendmsg" value="">
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <h3>Send to JFL Solar for pickup preparation</h3>
+        <p>We will check stock, prepare the items of this quotation and contact you to confirm your pickup at our Dasmariñas, Cavite warehouse.</p>
+        <div class="g">
+            <label>Name<input type="text" name="name" id="sendname" required maxlength="100" autocomplete="name"></label>
+            <label>Mobile number<input type="tel" name="phone" required maxlength="30" autocomplete="tel" placeholder="0917 123 4567"></label>
+            <label>Email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+            <label>City or province<input type="text" name="location" required maxlength="120" autocomplete="address-level2"></label>
+        </div>
+        <label style="margin-top:10px">Preferred pickup date or note (optional)<textarea id="sendnote" maxlength="600"></textarea></label>
+        <div class="acts"><button type="submit">Send to JFL Solar</button><button type="button" class="cancel" id="sendcancel">Cancel</button></div>
+    </form>
+@endif
 <div class="wrap">
     <div class="page">
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="JFL Solar &amp; Renewables Corp.">
@@ -214,6 +250,25 @@
         }
     } catch (e) {}
     window.addEventListener('beforeprint', stamp);
+    (function () {
+        var btn = document.getElementById('sendbtn'), box = document.getElementById('sendbox');
+        if (!btn || !box) return;
+        var toggle = function (open) { box.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { var n = document.getElementById('sendname'); if (!n.value && window.__jflClient && window.__jflClient.name) n.value = window.__jflClient.name; (n.value ? box.querySelector('[name=phone]') : n).focus(); } };
+        btn.addEventListener('click', function () { toggle(box.hidden); });
+        document.getElementById('sendcancel').addEventListener('click', function () { toggle(false); });
+        box.addEventListener('submit', function () {
+            var no = (document.querySelector('[data-q-number]') || {}).textContent || '';
+            var dt = (document.querySelector('[data-q-client-mdy]') || {}).textContent || '';
+            var vu = (document.querySelector('[data-q-client-valid-mdy]') || {}).textContent || '';
+            var note = document.getElementById('sendnote').value.trim();
+            document.getElementById('sendmsg').value = 'Please prepare this quotation for pickup.\n'
+                + 'Quotation No.: ' + no + '\n'
+                + 'Package: ' + PKG_NAME + '\n'
+                + 'Pickup price: ' + @json($money($price)) + ' (equipment only)\n'
+                + 'Quotation date: ' + dt + ' · Valid until: ' + vu
+                + (note ? '\nClient note: ' + note : '');
+        });
+    })();
     // Download PDF: each page is captured as a picture (html2canvas, served from this site) and written
     // into a PDF file named "Client's Name - Package Name - Quotation.pdf". If that fails, the print window opens.
     var PKG_NAME = @json($pkg->name);
