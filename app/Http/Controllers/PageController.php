@@ -237,6 +237,8 @@ class PageController extends Controller
             'pay' => \App\Support\QuotationPayment::get(),
             'est' => $bundle ? null : \App\Support\SolarEstimate::for($pkg, (float) $price),
             'bundle' => $bundle,
+            // "Send to JFL Solar" (equipment bundles): posts to the inquiry form, which needs its anti-spam token.
+            'inquiryToken' => $bundle ? \App\Support\Inquiries::issueToken() : null,
         ]);
     }
 
