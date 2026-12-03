@@ -154,6 +154,16 @@ class ContactController extends Controller
             }
         }
 
+        // Sent from a package quotation ("Send to JFL Solar"): show a quotation confirmation instead of the inquiry one.
+        $kind = (string) $request->input('quotation');
+        if (in_array($kind, ['pickup', 'site'], true)) {
+            preg_match('/Quotation No\.: (\S+)/', (string) $inquiry->message, $m);
+
+            return redirect()->to('/contact#quote')->with('inquiry_sent', true)
+                ->with('quotation_sent', $kind)->with('quotation_no', $m[1] ?? null)
+                ->with('quotation_pkg', $values['item_slug'] ?: null)->with('quotation_pkg_name', $values['item_name'] ?: null);
+        }
+
         return redirect()->to('/contact#quote')->with('inquiry_sent', true)->with('inquiry_small', $small);
     }
 }

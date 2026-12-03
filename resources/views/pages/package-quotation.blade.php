@@ -105,6 +105,7 @@
         @csrf
         <input type="hidden" name="token" value="{{ $inquiryToken }}">
         <input type="hidden" name="inquiry_type" value="package">
+        <input type="hidden" name="quotation" value="{{ $bundle ? 'pickup' : 'site' }}">
         <input type="hidden" name="item_type" value="package">
         <input type="hidden" name="item_slug" value="{{ $pkg->slug }}">
         <input type="hidden" name="message" id="sendmsg" value="">
