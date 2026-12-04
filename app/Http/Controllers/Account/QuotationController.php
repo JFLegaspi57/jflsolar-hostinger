@@ -33,6 +33,14 @@ class QuotationController extends Controller
         return view('pages.quotation.index', ['member' => $member, 'quotes' => $quotes]);
     }
 
+    /** Account → Price list: every product on the website in the quotation template, to view and download as a PDF (members only). */
+    public function priceList(): View
+    {
+        $member = Members::current() ?? abort(redirect('/login?next='.rawurlencode('/account/price-list')));
+
+        return view('admin.price-list', \App\Http\Controllers\Admin\StaffQuoteController::priceListData() + ['member' => $member, 'backUrl' => '/account', 'backLabel' => 'My account']);
+    }
+
     /** Start a new, empty quotation (optionally with one product already on it). */
     public function store(Request $request): RedirectResponse
     {

@@ -150,6 +150,12 @@ class StaffQuoteController extends Controller
     /** Admin → Price list: every product on the website, by category, in the quotation template. */
     public function priceList(): View
     {
+        return view('admin.price-list', self::priceListData());
+    }
+
+    /** The price list's data (also used for members in Account → Price list). */
+    public static function priceListData(): array
+    {
         $snap = \App\Support\PublicContent::snapshot();
         $sections = [];
         foreach ($snap['categories'] as $c) {
@@ -159,7 +165,7 @@ class StaffQuoteController extends Controller
             }
         }
 
-        return view('admin.price-list', ['sections' => $sections, 'pay' => \App\Support\QuotationPayment::get(), 'date' => \Illuminate\Support\Carbon::now('Asia/Manila')]);
+        return ['sections' => $sections, 'pay' => \App\Support\QuotationPayment::get(), 'date' => \Illuminate\Support\Carbon::now('Asia/Manila')];
     }
 
     /** The "Production Forecast & Financial Analysis" settings posted by the editor (empty = read from the items / defaults). */
