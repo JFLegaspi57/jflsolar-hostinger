@@ -100,8 +100,12 @@
 <body>
 <div class="bar">
     <button type="button" id="dl">Download PDF</button>
-    <a href="/admin/quotations/{{ $q->id }}">Edit quotation</a>
-    <a href="/admin/quotations/{{ $q->id }}/print{{ $office ? '' : '?copy=office' }}">{{ $office ? 'Client quotation' : 'Office Copy' }}</a>
+    @if (! empty($standalone))
+        <a href="{{ $standalone }}">Back to the package</a>
+    @else
+        <a href="/admin/quotations/{{ $q->id }}">Edit quotation</a>
+        <a href="/admin/quotations/{{ $q->id }}/print{{ $office ? '' : '?copy=office' }}">{{ $office ? 'Client quotation' : 'Office Copy' }}</a>
+    @endif
     <span id="dlnote">Saves “{{ $fileName }}”.</span>
 </div>
 <div class="wrap" id="pages"></div>
