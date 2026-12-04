@@ -8,6 +8,7 @@
     $hasGcash = ($pay['quote_gcash_number'] ?? '') !== '';
     $avail = \App\Support\Labels::AVAILABILITY;
     $count = collect($sections)->sum(fn ($s) => count($s['items']));
+    $isAdmin = empty($member);
 @endphp
 <!DOCTYPE html>
 <html lang="en-PH">
@@ -96,7 +97,7 @@
 <div class="bar">
     <button type="button" id="dl">Download PDF</button>
     <a href="{{ $backUrl ?? '/admin/products' }}">{{ $backLabel ?? 'Products' }}</a>
-    <span id="dlnote">Saves “{{ $fileName }}”.{{ empty($member) ? ' Prices are taken live from the website products.' : '' }}</span>
+    <span id="dlnote">Saves “{{ $fileName }}”. Weekly edition of {{ $date->format('M j, Y') }}; next update Sunday, {{ $nextUpdate->format('M j') }}.@if ($isAdmin) <a href="/admin/price-list?refresh=1" style="min-height:0;padding:2px 8px;font-size:12px">Update now</a>@endif</span>
 </div>
 <div class="wrap" id="pages"></div>
 
@@ -107,7 +108,7 @@
         <div class="subj"><div>Subject : Price List – Solar PV Equipment, Safety Devices &amp; Accessories</div><div style="white-space:nowrap">Date: {{ $date->format('m/d/Y') }}</div></div>
         <div class="meta">
             <div><b>Prices:</b> in Philippine pesos, VAT exclusive, pickup price at our Dasmariñas, Cavite warehouse. Discount applies for bulk orders.</div>
-            <div><b>Items:</b> {{ $count }} products<br><b>Valid until:</b> {{ $date->copy()->addWeek()->format('m/d/Y') }} (1 week from the date of issuance)</div>
+            <div><b>Items:</b> {{ $count }} products<br><b>Valid until:</b> {{ $nextUpdate->format('m/d/Y') }} (1 week from the date of issuance; updated every Sunday)</div>
         </div>
     </div>
     <div data-part="head2">
@@ -121,13 +122,12 @@
             @foreach ($sections as $n => $s)
                 <tr class="sec"><td>{{ $n + 1 }}</td><td colspan="4">{{ $s['title'] }}</td></tr>
                 @foreach ($s['items'] as $i => $p)
-                    @php $price = $p->price(); @endphp
                     <tr class="it">
                         <td class="c note">{{ $i + 1 }}</td>
-                        <td><b>{{ trim(($p->brand && strcasecmp($p->brand, 'Generic') !== 0 ? $p->brand.' ' : '').$p->name) }}</b></td>
-                        <td class="note" style="font-size:9px;color:#444">{{ $p->model }}</td>
-                        <td class="av av-{{ $p->availability }}">{{ $avail[$p->availability] ?? '' }}</td>
-                        <td class="r">@if ($price['hasAmount']){{ $price['headline'] }}@else<span class="tbq">Ask Sales</span>@endif</td>
+                        <td><b>{{ $p['name'] }}</b></td>
+                        <td class="note" style="font-size:9px;color:#444">{{ $p['model'] }}</td>
+                        <td class="av av-{{ $p['availability'] }}">{{ $avail[$p['availability']] ?? '' }}</td>
+                        <td class="r">@if ($p['price'] !== null){{ $p['price'] }}@else<span class="tbq">Ask Sales</span>@endif</td>
                     </tr>
                 @endforeach
             @endforeach
@@ -139,7 +139,7 @@
             <div><h4>1. Not Included</h4><ul><li>Delivery or shipping (Lalamove delivery at the client's cost)</li><li>Installation, testing and commissioning</li><li>VAT (prices are VAT exclusive)</li></ul></div>
             <div><h4>2. Warranty Details</h4><ul><li>Manufacturer's warranty of each item applies</li><li>GoodWe hybrid inverter and GoodWe battery installed as a pair: 10 years replacement warranty on both</li><li>FREE technical support on settings and troubleshooting</li></ul></div>
             <div><h4>3. Availability and Pickup</h4>All items are subject to stock availability. Pickup at our Dasmariñas, Cavite warehouse; please call our Sales team before you come.</div>
-            <div><h4>4. Validity</h4>This price list is valid for 1 week from the date of issuance, until {{ $date->copy()->addWeek()->format('F j, Y') }}. Prices may change without prior notice.</div>
+            <div><h4>4. Validity</h4>This price list is valid for 1 week from the date of issuance, until {{ $nextUpdate->format('F j, Y') }}, when the next weekly edition comes out. Prices may change without prior notice.</div>
         </div>
         <div class="pay"><h4>5. Mode of Payment</h4>
             <div style="display:grid;grid-template-columns:1fr 1.25fr;column-gap:20px"><div>• Bank transfer or deposit{{ $hasBank ? ' (see Bank Details below)' : '' }}</div><div>• Cash or check (payable to JFL Solar &amp; Renewables Corporation)</div><div>• GCash{{ $hasGcash ? ' (see GCash Details below)' : '' }}</div><div>• Credit/debit card (additional charges apply)</div></div>
