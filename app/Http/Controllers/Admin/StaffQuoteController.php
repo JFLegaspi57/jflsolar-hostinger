@@ -147,25 +147,53 @@ class StaffQuoteController extends Controller
         ]);
     }
 
-    /** Admin → Price list: every product on the website, by category, in the quotation template. */
-    public function priceList(): View
+    /** Admin → Price list: every product on the website, by category, in the quotation template. ?refresh=1 rebuilds this week's edition now. */
+    public function priceList(Request $request): View
     {
-        return view('admin.price-list', self::priceListData());
+        return view('admin.price-list', self::priceListData($request->boolean('refresh')));
     }
 
-    /** The price list's data (also used for members in Account → Price list). */
-    public static function priceListData(): array
+    /**
+     * The price list is a weekly edition: built from the website products on Sunday (end of the week, Manila time)
+     * and kept as it is until the next Sunday, so a price changed mid-week shows in the next edition.
+     * Also used for members in Account → Price list.
+     */
+    public static function priceListData(bool $rebuild = false): array
     {
-        $snap = \App\Support\PublicContent::snapshot();
-        $sections = [];
-        foreach ($snap['categories'] as $c) {
-            $items = $snap['products']->where('category_id', $c->id)->values()->all();
-            if ($items) {
-                $sections[] = ['title' => $c->name, 'items' => $items];
+        $now = \Illuminate\Support\Carbon::now('Asia/Manila');
+        $sunday = $now->copy()->startOfDay();
+        if (! $sunday->isSunday()) {
+            $sunday = $sunday->previous(\Illuminate\Support\Carbon::SUNDAY);
+        }
+        $file = storage_path('app/price-list.json');
+        $saved = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+        if ($rebuild || ! is_array($saved) || ($saved['week'] ?? '') !== $sunday->toDateString()) {
+            $snap = \App\Support\PublicContent::snapshot();
+            $sections = [];
+            foreach ($snap['categories'] as $c) {
+                $items = [];
+                foreach ($snap['products']->where('category_id', $c->id) as $p) {
+                    $price = $p->price();
+                    $items[] = [
+                        'name' => trim(($p->brand && strcasecmp($p->brand, 'Generic') !== 0 ? $p->brand.' ' : '').$p->name),
+                        'model' => (string) $p->model, 'availability' => (string) $p->availability,
+                        'price' => $price['hasAmount'] ? $price['headline'] : null,
+                    ];
+                }
+                if ($items) {
+                    $sections[] = ['title' => $c->name, 'items' => $items];
+                }
             }
+            $saved = ['week' => $sunday->toDateString(), 'built_at' => $now->toDateTimeString(), 'sections' => $sections];
+            @file_put_contents($file, json_encode($saved, JSON_UNESCAPED_UNICODE));
         }
 
-        return ['sections' => $sections, 'pay' => \App\Support\QuotationPayment::get(), 'date' => \Illuminate\Support\Carbon::now('Asia/Manila')];
+        return [
+            'sections' => $saved['sections'], 'pay' => \App\Support\QuotationPayment::get(),
+            'date' => \Illuminate\Support\Carbon::parse($saved['week'], 'Asia/Manila'),
+            'nextUpdate' => \Illuminate\Support\Carbon::parse($saved['week'], 'Asia/Manila')->addWeek(),
+            'builtAt' => \Illuminate\Support\Carbon::parse($saved['built_at'], 'Asia/Manila'),
+        ];
     }
 
     /** The "Production Forecast & Financial Analysis" settings posted by the editor (empty = read from the items / defaults). */

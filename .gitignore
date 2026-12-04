@@ -26,3 +26,5 @@ Homestead.yaml
 Thumbs.db
 /storage/app/admin-recovery.txt
 /release
+
+/storage/app/price-list.json
