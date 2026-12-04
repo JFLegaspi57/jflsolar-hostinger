@@ -29,12 +29,24 @@ class PageController extends Controller
             'products' => $s['products'],
             'featuredPackages' => ($featured->isNotEmpty() ? $featured : $s['packages'])->take(3),
             'featuredProjects' => $s['projects']->where('featured', true)->take(3),
-            // "Project installations" under the two pathways: a slideshow of all projects, starting with the one JF picks.
-            'installProjects' => $s['projects']->sortBy(fn ($p) => $p->slug === '12kw-hybrid-pv-system-santa-rosa-laguna' ? 0 : 1, SORT_REGULAR, false)->values(),
+            // "Project installations" under the two pathways: a slideshow of all projects, starting with the latest
+            // one added (a new project leads automatically), then the rest in the Projects page order.
+            'installProjects' => self::latestFirst($s['projects']),
             // The newest blog post, shown under "Start from a package"; a new post replaces it automatically.
             'latestPosts' => rescue(fn () => \App\Support\Blog::published()->take(1), collect(), false),
             'why' => $s['blocks']->where('section', 'why')->values(),
         ]);
+    }
+
+    /** All projects in their usual order, with the most recently added one moved to the front. */
+    private static function latestFirst(\Illuminate\Support\Collection $projects): \Illuminate\Support\Collection
+    {
+        $latest = $projects->sortByDesc(fn ($p) => $p->created_at?->getTimestamp() ?? 0)->first();
+        if (! $latest) {
+            return $projects->values();
+        }
+
+        return collect([$latest])->concat($projects->reject(fn ($p) => $p->getKey() === $latest->getKey()))->values();
     }
 
     public function services(): View
