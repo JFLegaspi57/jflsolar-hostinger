@@ -24,6 +24,7 @@
         }
     </style>
     <x-admin.page-title title="Quotations" intro="Make any kind of quotation in the standard JFL Solar template: supply only, installed PV systems or services. Each quotation keeps its number (JFL-Q-YYYYMMDD-NN) and can be printed or saved as a PDF for the client, plus an Office Copy with the inventory Unit Prices." />
+    <p class="mb-6"><a href="/admin/price-list" class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] border border-steel-400 bg-white px-4 font-semibold text-steel-900 hover:border-steel-900">Price list of all website products (PDF)</a></p>
 
     <h2 class="mb-3 text-xl font-bold text-steel-950">New quotation</h2>
     <div class="sq-start mb-8">
