@@ -48,7 +48,8 @@ class InventoryController extends Controller
             $name = is_array($it) ? trim(mb_substr((string) ($it['name'] ?? ''), 0, 200)) : '';
             $qty = is_array($it) ? ($it['qty'] ?? null) : null;
             if ($name !== '' && is_numeric($qty)) {
-                $items[] = ['name' => $name, 'qty' => (float) $qty];
+                $num = fn ($k) => is_numeric($v = str_replace([',', '₱', ' '], '', (string) ($it[$k] ?? ''))) ? (float) $v : null;
+                $items[] = ['name' => $name, 'qty' => (float) $qty, 'unit' => mb_substr(trim((string) ($it['unit'] ?? '')), 0, 20), 'cost' => $num('cost'), 'selling' => $num('selling')];
             }
         }
         if (! $items) {

@@ -11,7 +11,7 @@
 
     <section class="mb-6 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4" id="sync-now">
         <h2 class="text-lg font-bold text-steel-950">Sync stock now</h2>
-        <p class="mt-1 text-steel-700">Reads the newest month tab of the inventory sheet with the Google account signed in on this browser (it needs access to the sheet) and updates the website stock right away. Only item names and on-hand quantities are sent.</p>
+        <p class="mt-1 text-steel-700">Reads the newest month tab of the inventory sheet with the Google account signed in on this browser (it needs access to the sheet) and updates the website stock right away. Item names and on-hand quantities update the website stock. The Unit Price and Selling Price are sent too, for staff only (Office Copies and Admin → Quotations); they never change the public website prices.</p>
         <div class="mt-3 flex flex-wrap items-center gap-3">
             <button type="button" id="sync-now-btn" class="{{ $btn }} bg-steel-900 text-white">Sync stock now</button>
             <span id="sync-now-note" class="text-sm text-steel-700" aria-live="polite"></span>
@@ -61,7 +61,7 @@
                 var rows = got.data.table.rows.map(function (r) { return r.c.map(function (c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : '')) : ''; }); });
                 var col = got.col;
                 var items = [];
-                rows.forEach(function (r) { var name = (r[2] || '').trim(), q = (r[col] || '').replace(/[,\s]/g, ''); if (name && q !== '' && !isNaN(Number(q))) items.push({ name: name, qty: Number(q) }); });
+                rows.forEach(function (r) { var name = (r[2] || '').trim(), q = (r[col] || '').replace(/[,\s]/g, ''); if (name && q !== '' && !isNaN(Number(q))) items.push({ name: name, qty: Number(q), unit: (r[3] || '').trim(), cost: (r[4] || '').trim(), selling: (r[5] || '').trim() }); });
                 note.textContent = 'Sending ' + items.length + ' items from ' + got.tab + '…';
                 var res = await fetch('/admin/inventory/sync-now', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' }, body: JSON.stringify({ sheet: got.tab, items: items }) });
                 var j = await res.json().catch(function () { return {}; });
