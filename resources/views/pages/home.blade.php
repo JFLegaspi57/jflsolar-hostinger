@@ -202,7 +202,7 @@
         </x-container>
     </section>
 
-    {{-- Project installations: one project at a time, changing every few seconds (Santa Rosa first),
+    {{-- Project installations: one project at a time, changing every few seconds (the latest project first),
          with arrows and dots. Stops while hovered or focused, and for visitors who prefer reduced motion. --}}
     @if ($installProjects->isNotEmpty())
         <x-section labelledby="latest-project-title" data-latest-project>
