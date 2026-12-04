@@ -147,6 +147,21 @@ class StaffQuoteController extends Controller
         ]);
     }
 
+    /** Admin → Price list: every product on the website, by category, in the quotation template. */
+    public function priceList(): View
+    {
+        $snap = \App\Support\PublicContent::snapshot();
+        $sections = [];
+        foreach ($snap['categories'] as $c) {
+            $items = $snap['products']->where('category_id', $c->id)->values()->all();
+            if ($items) {
+                $sections[] = ['title' => $c->name, 'items' => $items];
+            }
+        }
+
+        return view('admin.price-list', ['sections' => $sections, 'pay' => \App\Support\QuotationPayment::get(), 'date' => \Illuminate\Support\Carbon::now('Asia/Manila')]);
+    }
+
     /** The "Production Forecast & Financial Analysis" settings posted by the editor (empty = read from the items / defaults). */
     private function forecastFrom(Request $request): array
     {

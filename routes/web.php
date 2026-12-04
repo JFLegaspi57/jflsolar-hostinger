@@ -303,6 +303,7 @@ Route::prefix('admin')->group(function () {
         Route::post('chats/{id}/takeover', [Admin\ChatLogController::class, 'takeOver'])->whereNumber('id');
         Route::post('chats/{id}/reply', [Admin\ChatLogController::class, 'reply'])->whereNumber('id');
         Route::post('chats/{id}/release', [Admin\ChatLogController::class, 'release'])->whereNumber('id');
+        Route::get('price-list', [Admin\StaffQuoteController::class, 'priceList']);
         Route::get('quotations', [Admin\StaffQuoteController::class, 'index']);
         Route::get('quotations/new', [Admin\StaffQuoteController::class, 'create']);
         Route::post('quotations', [Admin\StaffQuoteController::class, 'store']);
