@@ -133,7 +133,7 @@
         @php $fv = fn ($k) => old('fc_'.$k, $fc[$k] ?? ''); $fd = StaffQuotes::FORECAST_DEFAULTS; @endphp
         <section class="sq-box" id="sq-forecast">
             <h2>Production Forecast &amp; Financial Analysis</h2>
-            <p class="sq-hint mb-3">For installed solar PV systems. Shown on the quotation after the items: yearly production, savings on the electric bill, payback, 25-year savings and CO₂ avoided. The system size and panel count are read from the solar panel lines; type a value to override it.</p>
+            <p class="sq-hint mb-3">On by default for every quotation. Shown on the quotation after the items: yearly production, savings on the electric bill, payback, 25-year savings and CO₂ avoided. The system size and panel count are read from the solar panel lines; type a value to override it.</p>
             <label class="mb-3 inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900"><input type="checkbox" name="fc_on" value="1" class="size-5" @checked(old('fc_on', $fc['on'] ?? false))> Include the production forecast and financial analysis</label>
             <div class="sq-grid">
                 <label class="{{ $lbl }}">System size (kWp) <span class="sq-hint">(blank = from the panels)</span>

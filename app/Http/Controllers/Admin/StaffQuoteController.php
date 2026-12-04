@@ -52,7 +52,7 @@ class StaffQuoteController extends Controller
             if ($w = array_values(array_filter(array_map('trim', preg_split('/;\s*/', (string) $pkg->warranty_terms))))) {
                 $notes['warranty'] = implode("\n", $w)."\nFREE technical support on settings and troubleshooting";
             }
-            $q->notes = $notes + ['forecast' => ['on' => $from['kind'] === 'installed']];
+            $q->notes = $notes + ['forecast' => ['on' => true]];
         } elseif ($ref = (string) $request->query('member_quote')) {
             Quotations::ensureTables();
             $id = (int) preg_replace('/\D/', '', $ref);
@@ -72,7 +72,7 @@ class StaffQuoteController extends Controller
                 'sections' => array_map(fn ($t, $lines) => ['title' => $t === Quotations::OWN_ITEMS ? 'Other items' : $t, 'lines' => $lines], array_keys($sections), $sections)]);
             $q->notes = StaffQuotes::defaultNotes('supply');
         } else {
-            $q->notes = StaffQuotes::defaultNotes($kind) + ['forecast' => ['on' => $kind === 'installed']];
+            $q->notes = StaffQuotes::defaultNotes($kind) + ['forecast' => ['on' => true]];
         }
 
         return $this->editor($q);
