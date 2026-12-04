@@ -156,7 +156,7 @@ class StaffQuoteController extends Controller
             'on' => $request->boolean('fc_on'),
             'kwp' => $n('kwp', 0, 100000), 'panels' => $n('panels', 0, 100000), 'panel_area' => $n('panel_area', 0, 20),
             'yield' => $n('yield', 0, 3000), 'rate' => $n('rate', 0, 1000), 'rate_note' => Inquiries::clean($request->input('fc_rate_note'), 160) ?: null,
-            'ef' => $n('ef', 0, 5), 'deg1' => $n('deg1', 0, 10), 'deg' => $n('deg', 0, 5), 'years' => $n('years', 1, 30),
+            'ef' => $n('ef', 0, 5), 'deg1' => $n('deg1', 0, 10), 'deg' => $n('deg', 0, 5), 'years' => $n('years', 1, 30), 'use' => $n('use', 0, 1000000),
         ];
     }
 

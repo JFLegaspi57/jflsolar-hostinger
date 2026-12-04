@@ -148,6 +148,9 @@
                 <label class="{{ $lbl }}">Yearly production per kWp (kWh/kWp/yr) <span class="sq-hint">(default {{ $fd['yield'] }}: 17.55 kWp ≈ 1,670 kWh/month, Dasmariñas)</span>
                     <input type="number" name="fc_yield" min="0" step="1" value="{{ $fv('yield') }}" class="{{ $in }}">
                 </label>
+                <label class="{{ $lbl }}">Client's electricity use (kWh/month) <span class="sq-hint">(savings are capped at this; blank = all production counted)</span>
+                    <input type="number" name="fc_use" min="0" step="1" value="{{ old('fc_use', ((array) ($q->notes['forecast'] ?? []))['use'] ?? '') }}" class="{{ $in }}">
+                </label>
                 <label class="{{ $lbl }}">Electricity rate (₱/kWh)
                     <input type="number" name="fc_rate" min="0" step="0.0001" value="{{ $fv('rate') }}" class="{{ $in }}">
                 </label>
