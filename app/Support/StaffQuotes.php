@@ -96,6 +96,82 @@ final class StaffQuotes
         };
     }
 
+    /**
+     * Defaults for the "Production Forecast & Financial Analysis" block (installed-system quotations).
+     * Basis (Dec 2026): 1,142 kWh/kWp/yr = JFL Solar's published 12kW package figure (17.55 kWp ≈ 1,670 kWh/month,
+     * Dasmariñas, Cavite); Meralco typical-household rate Nov 2026 ₱15.5510/kWh; DOE Luzon-Visayas grid combined-margin
+     * emission factor for solar projects 0.6836 tCO2/MWh (2015-2017 NGEF); Jinko Tiger Neo 3.0: 1% first-year degradation,
+     * 88.85% after 30 years (≈0.35%/yr); Jinko 650W panel 2382×1134 mm = 2.70 m².
+     */
+    public const FORECAST_DEFAULTS = [
+        'on' => false, 'kwp' => null, 'panels' => null, 'panel_area' => 2.70, 'yield' => 1142, 'rate' => 15.551,
+        'rate_note' => 'Meralco overall rate for a typical household, November 2026', 'ef' => 0.6836,
+        'deg1' => 1.0, 'deg' => 0.35, 'years' => 25,
+    ];
+
+    /** The forecast settings of a quotation, with the panels (count, kWp) read from the items when not entered. */
+    public static function forecastSettings(StaffQuote $q): array
+    {
+        $f = array_merge(self::FORECAST_DEFAULTS, array_filter((array) (((array) $q->notes)['forecast'] ?? []), fn ($v) => $v !== null && $v !== ''));
+        $panels = 0;
+        $watts = 0.0;
+        foreach ((array) $q->sections as $s) {
+            foreach ((array) ($s['lines'] ?? []) as $l) {
+                $text = ($l['desc'] ?? '').' '.($l['note'] ?? '');
+                if (preg_match('/panel|module/i', $text) && preg_match('/(\d{3})\s?W(?:p)?\b/i', (string) ($l['desc'] ?? ''), $m)) {
+                    $panels += (int) round((float) ($l['qty'] ?? 0));
+                    $watts += (float) $m[1] * (float) ($l['qty'] ?? 0);
+                }
+            }
+        }
+        $f['panels'] = $f['panels'] ?: ($panels ?: null);
+        $f['kwp'] = $f['kwp'] ?: ($watts > 0 ? round($watts / 1000, 2) : null);
+
+        return $f;
+    }
+
+    /** Production forecast and simple financial analysis; null when switched off or without a system size. */
+    public static function forecast(StaffQuote $q, array $sum): ?array
+    {
+        $f = self::forecastSettings($q);
+        if (empty($f['on']) || ! $f['kwp'] || ! $f['yield'] || ! $f['rate']) {
+            return null;
+        }
+        $kwp = (float) $f['kwp'];
+        $y1 = $kwp * (float) $f['yield'];
+        $years = max(1, min(30, (int) $f['years']));
+        $rows = [];
+        $cumKwh = 0.0;
+        $cumSave = 0.0;
+        $payback = null;
+        $invest = (float) ($sum['total'] ?? 0);
+        for ($n = 1; $n <= $years; $n++) {
+            $factor = $n === 1 ? 1.0 : max(0, 1 - (float) $f['deg1'] / 100 - (float) $f['deg'] / 100 * ($n - 2));
+            $kwh = $y1 * $factor;
+            $save = $kwh * (float) $f['rate'];
+            $prev = $cumSave;
+            $cumKwh += $kwh;
+            $cumSave += $save;
+            if ($payback === null && $invest > 0 && $cumSave >= $invest) {
+                $payback = $n - 1 + ($invest - $prev) / $save;
+            }
+            $rows[$n] = ['kwh' => $kwh, 'save' => $save, 'cum' => $cumSave];
+        }
+        $show = array_values(array_unique(array_filter([1, 2, 3, 5, 10, 15, 20, 25, 30], fn ($n) => $n <= $years)));
+
+        return [
+            'kwp' => $kwp, 'panels' => $f['panels'], 'area' => $f['panels'] ? $f['panels'] * (float) $f['panel_area'] : null,
+            'yield' => (float) $f['yield'], 'rate' => (float) $f['rate'], 'rate_note' => (string) $f['rate_note'],
+            'y1' => $y1, 'month' => $y1 / 12, 'day' => $y1 / 365, 'save1' => $y1 * (float) $f['rate'],
+            'invest' => $invest, 'simple_payback' => $invest > 0 && $y1 > 0 ? $invest / ($y1 * (float) $f['rate']) : null,
+            'payback' => $payback, 'years' => $years, 'cum_kwh' => $cumKwh, 'cum_save' => $cumSave,
+            'net' => $cumSave - $invest, 'roi' => $invest > 0 ? ($cumSave - $invest) / $invest * 100 : null,
+            'co2_year' => $y1 / 1000 * (float) $f['ef'], 'co2_total' => $cumKwh / 1000 * (float) $f['ef'], 'ef' => (float) $f['ef'],
+            'deg1' => (float) $f['deg1'], 'deg' => (float) $f['deg'], 'rows' => array_map(fn ($n) => ['year' => $n] + $rows[$n], $show),
+            'vat' => (bool) ($sum['vat'] ?? 0),
+        ];
+    }
+
     /** Next running number for the day: JFL-Q-YYYYMMDD-NN (NN counts every quotation of that day). */
     public static function nextNumber(\DateTimeInterface $date): string
     {

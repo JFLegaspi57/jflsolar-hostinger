@@ -52,7 +52,7 @@ class StaffQuoteController extends Controller
             if ($w = array_values(array_filter(array_map('trim', preg_split('/;\s*/', (string) $pkg->warranty_terms))))) {
                 $notes['warranty'] = implode("\n", $w)."\nFREE technical support on settings and troubleshooting";
             }
-            $q->notes = $notes;
+            $q->notes = $notes + ['forecast' => ['on' => $from['kind'] === 'installed']];
         } elseif ($ref = (string) $request->query('member_quote')) {
             Quotations::ensureTables();
             $id = (int) preg_replace('/\D/', '', $ref);
@@ -72,7 +72,7 @@ class StaffQuoteController extends Controller
                 'sections' => array_map(fn ($t, $lines) => ['title' => $t === Quotations::OWN_ITEMS ? 'Other items' : $t, 'lines' => $lines], array_keys($sections), $sections)]);
             $q->notes = StaffQuotes::defaultNotes('supply');
         } else {
-            $q->notes = StaffQuotes::defaultNotes($kind);
+            $q->notes = StaffQuotes::defaultNotes($kind) + ['forecast' => ['on' => $kind === 'installed']];
         }
 
         return $this->editor($q);
@@ -142,15 +142,28 @@ class StaffQuoteController extends Controller
         $q = StaffQuote::query()->findOrFail($id);
 
         return view('admin.quotations.print', [
-            'q' => $q, 'sum' => StaffQuotes::totals($q), 'office' => $request->query('copy') === 'office',
+            'q' => $q, 'sum' => $sum = StaffQuotes::totals($q), 'forecast' => StaffQuotes::forecast($q, $sum), 'office' => $request->query('copy') === 'office',
             'pay' => \App\Support\QuotationPayment::get(), 'notes' => (array) $q->notes + StaffQuotes::defaultNotes($q->kind),
         ]);
+    }
+
+    /** The "Production Forecast & Financial Analysis" settings posted by the editor (empty = read from the items / defaults). */
+    private function forecastFrom(Request $request): array
+    {
+        $n = fn ($k, $min, $max) => is_numeric($request->input('fc_'.$k)) ? max($min, min($max, round((float) $request->input('fc_'.$k), 4))) : null;
+
+        return [
+            'on' => $request->boolean('fc_on'),
+            'kwp' => $n('kwp', 0, 100000), 'panels' => $n('panels', 0, 100000), 'panel_area' => $n('panel_area', 0, 20),
+            'yield' => $n('yield', 0, 3000), 'rate' => $n('rate', 0, 1000), 'rate_note' => Inquiries::clean($request->input('fc_rate_note'), 160) ?: null,
+            'ef' => $n('ef', 0, 5), 'deg1' => $n('deg1', 0, 10), 'deg' => $n('deg', 0, 5), 'years' => $n('years', 1, 30),
+        ];
     }
 
     private function editor(StaffQuote $q): View
     {
         return view('admin.quotations.edit', [
-            'q' => $q, 'notes' => (array) $q->notes + StaffQuotes::defaultNotes($q->kind ?: 'supply'),
+            'q' => $q, 'notes' => (array) $q->notes + StaffQuotes::defaultNotes($q->kind ?: 'supply'), 'fc' => StaffQuotes::forecastSettings($q),
             'products' => StaffQuotes::productChoices(), 'pricesAt' => StaffQuotes::pricesAt(), 'autofill' => ! $q->exists, 'defaults' => array_map([StaffQuotes::class, 'defaultNotes'], array_combine(array_keys(StaffQuotes::KINDS), array_keys(StaffQuotes::KINDS))),
         ]);
     }
@@ -183,6 +196,7 @@ class StaffQuoteController extends Controller
                 'availability' => $c('availability', 1500, true),
                 'payment' => $c('payment', 600, true),
                 'remarks' => $c('remarks', 2000, true),
+                'forecast' => $this->forecastFrom($request),
             ],
             'updated_by' => StaffQuotes::staffName(),
         ]);

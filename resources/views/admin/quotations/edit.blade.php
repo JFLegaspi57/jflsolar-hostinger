@@ -130,6 +130,45 @@
             <div class="sq-sum mt-4" id="sq-sum" aria-live="polite"></div>
         </section>
 
+        @php $fv = fn ($k) => old('fc_'.$k, $fc[$k] ?? ''); $fd = StaffQuotes::FORECAST_DEFAULTS; @endphp
+        <section class="sq-box" id="sq-forecast">
+            <h2>Production Forecast &amp; Financial Analysis</h2>
+            <p class="sq-hint mb-3">For installed solar PV systems. Shown on the quotation after the items: yearly production, savings on the electric bill, payback, 25-year savings and CO₂ avoided. The system size and panel count are read from the solar panel lines; type a value to override it.</p>
+            <label class="mb-3 inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900"><input type="checkbox" name="fc_on" value="1" class="size-5" @checked(old('fc_on', $fc['on'] ?? false))> Include the production forecast and financial analysis</label>
+            <div class="sq-grid">
+                <label class="{{ $lbl }}">System size (kWp) <span class="sq-hint">(blank = from the panels)</span>
+                    <input type="number" name="fc_kwp" min="0" step="0.01" value="{{ old('fc_kwp', ((array) ($q->notes['forecast'] ?? []))['kwp'] ?? '') }}" placeholder="{{ $fc['kwp'] ?? '' }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Number of panels <span class="sq-hint">(blank = from the items)</span>
+                    <input type="number" name="fc_panels" min="0" step="1" value="{{ old('fc_panels', ((array) ($q->notes['forecast'] ?? []))['panels'] ?? '') }}" placeholder="{{ $fc['panels'] ?? '' }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Area per panel (m²)
+                    <input type="number" name="fc_panel_area" min="0" step="0.01" value="{{ $fv('panel_area') }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Yearly production per kWp (kWh/kWp/yr) <span class="sq-hint">(default {{ $fd['yield'] }}: 17.55 kWp ≈ 1,670 kWh/month, Dasmariñas)</span>
+                    <input type="number" name="fc_yield" min="0" step="1" value="{{ $fv('yield') }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Electricity rate (₱/kWh)
+                    <input type="number" name="fc_rate" min="0" step="0.0001" value="{{ $fv('rate') }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Rate source <span class="sq-hint">(shown under the analysis)</span>
+                    <input name="fc_rate_note" maxlength="160" value="{{ $fv('rate_note') }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Grid emission factor (tCO₂/MWh) <span class="sq-hint">(DOE Luzon-Visayas, solar: {{ $fd['ef'] }})</span>
+                    <input type="number" name="fc_ef" min="0" step="0.0001" value="{{ $fv('ef') }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Panel degradation, 1st year (%)
+                    <input type="number" name="fc_deg1" min="0" step="0.01" value="{{ $fv('deg1') }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Panel degradation per year after (%)
+                    <input type="number" name="fc_deg" min="0" step="0.01" value="{{ $fv('deg') }}" class="{{ $in }}">
+                </label>
+                <label class="{{ $lbl }}">Years in the analysis
+                    <input type="number" name="fc_years" min="1" max="30" step="1" value="{{ $fv('years') }}" class="{{ $in }}">
+                </label>
+            </div>
+        </section>
+
         <section class="sq-box">
             <h2>Notes on the quotation</h2>
             <p class="sq-hint mb-3">One point per line. Validity (1 week from the date of issuance), the Mode of Payment box and the footer with the Bank, GCash and contact details are added automatically.</p>
