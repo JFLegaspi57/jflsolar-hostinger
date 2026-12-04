@@ -65,6 +65,16 @@
         .tbq { color: #92400e; font-style: italic; }
         .free { color: #15803d; font-weight: 700; }
         .basis { margin: 6px 0 0; font-size: 9.5px; color: #1f2a3c; font-weight: 700; }
+        .fc { margin-top: 10px; border: 1px solid #c9d6ea; border-radius: 6px; padding: 8px 10px; font-size: 9.5px; color: #1f2a3c; }
+        .fc h4 { margin: 0 0 6px; font-size: 11px; color: #0b3a75; }
+        .fc .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 14px; }
+        .fc .kv div { background: #f3f7fc; border-radius: 4px; padding: 4px 6px; }
+        .fc .kv b { display: block; font-size: 11px; color: #0b3a75; }
+        .fc table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+        .fc th, .fc td { border: 1px solid #dbe3ee; padding: 2px 6px; text-align: right; }
+        .fc th { background: #eaf1fb; font-weight: 700; }
+        .fc td:first-child, .fc th:first-child { text-align: center; }
+        .fc .basisnote { margin-top: 5px; font-size: 8.5px; color: #4b5563; line-height: 1.4; }
         .remarks { margin: 6px 0 0; font-size: 9.5px; color: #333; white-space: pre-line; line-height: 1.45; }
         .cont { position: absolute; right: 48px; bottom: 24px; color: #777; font-size: 9px; }
         .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 36px; margin-top: 8px; font-size: 9.5px; line-height: 1.45; }
@@ -175,6 +185,30 @@
             @endif
         </tbody>
     </table>
+    @if ($forecast)
+    @php $kwh = fn ($v) => number_format($v, 0); $peso = fn ($v) => '₱'.number_format($v, 0); @endphp
+    <div data-part="fc">
+        <div class="fc">
+            <h4>Production Forecast &amp; Financial Analysis</h4>
+            <div class="kv">
+                <div>System size<b>{{ rtrim(rtrim(number_format($forecast['kwp'], 2), '0'), '.') }} kWp{{ $forecast['panels'] ? ' ('.$forecast['panels'].' panels)' : '' }}</b></div>
+                <div>Estimated production, year 1<b>{{ $kwh($forecast['y1']) }} kWh/year</b></div>
+                <div>Average per month / per day<b>{{ $kwh($forecast['month']) }} kWh · {{ number_format($forecast['day'], 1) }} kWh</b></div>
+                <div>Estimated savings, year 1<b>{{ $peso($forecast['save1']) }}/year ({{ $peso($forecast['save1'] / 12) }}/month)</b></div>
+                <div>Payback period<b>{{ $forecast['payback'] !== null ? number_format($forecast['payback'], 1).' years' : 'beyond '.$forecast['years'].' years' }}</b></div>
+                <div>{{ $forecast['years'] }}-year savings<b>{{ $peso($forecast['cum_save']) }}</b></div>
+                <div>Net gain after the investment<b>{{ $peso($forecast['net']) }}{{ $forecast['roi'] !== null ? ' (ROI '.number_format($forecast['roi'], 0).'%)' : '' }}</b></div>
+                <div>CO₂ avoided<b>{{ number_format($forecast['co2_year'], 1) }} t/year · {{ number_format($forecast['co2_total'], 0) }} t in {{ $forecast['years'] }} years</b></div>
+                <div>{{ $forecast['area'] ? 'Array area' : 'Electricity rate used' }}<b>{{ $forecast['area'] ? number_format($forecast['area'], 1).' m²' : '₱'.rtrim(rtrim(number_format($forecast['rate'], 4), '0'), '.').'/kWh' }}</b></div>
+            </div>
+            <table>
+                <thead><tr><th>Year</th><th>Production (kWh)</th><th>Savings (₱)</th><th>Cumulative savings (₱)</th></tr></thead>
+                <tbody>@foreach ($forecast['rows'] as $r)<tr><td>{{ $r['year'] }}</td><td>{{ $kwh($r['kwh']) }}</td><td>{{ number_format($r['save'], 0) }}</td><td>{{ number_format($r['cum'], 0) }}</td></tr>@endforeach</tbody>
+            </table>
+            <div class="basisnote">Estimates only. Basis: {{ number_format($forecast['yield'], 0) }} kWh per kWp per year for Dasmariñas, Cavite; electricity rate ₱{{ rtrim(rtrim(number_format($forecast['rate'], 4), '0'), '.') }}/kWh ({{ $forecast['rate_note'] }}), kept constant (no future rate increases counted); panel output {{ rtrim(rtrim(number_format($forecast['deg1'], 2), '0'), '.') }}% lower after the 1st year, then {{ rtrim(rtrim(number_format($forecast['deg'], 2), '0'), '.') }}% per year; payback against the total amount of ₱{{ number_format($forecast['invest'], 2) }}{{ $forecast['vat'] ? ' (VAT inclusive)' : '' }}; CO₂ at {{ $forecast['ef'] }} t per MWh (DOE Luzon-Visayas grid emission factor). Savings assume all the solar energy produced is used in the home, directly or from the batteries. Actual results depend on the weather, shading, roof orientation and the household's electricity use.</div>
+        </div>
+    </div>
+    @endif
     <div data-part="tail">
         @if (! $office && $sum['unpriced'])<p class="basis" style="color:#92400e">+ {{ $sum['unpriced'] }} {{ $sum['unpriced'] === 1 ? 'item' : 'items' }} to be quoted (not included in the total).</p>@endif
         @if (! $office)<p class="basis">{{ $q->add_vat ? 'The total includes 12% VAT.' : 'All prices are VAT exclusive.' }} Please confirm the availability of the items with our JFL Solar Sales Staff at 0969 471 2098.</p>@endif
@@ -231,6 +265,10 @@
                 move.forEach(function (m) { body.appendChild(m); });
             }
         });
+        if (part('fc')) {   // forecast block: after the items, on a new page when it doesn't fit
+            var fcb = part('fc').cloneNode(true); page.appendChild(fcb);
+            if (bottom(fcb, page) > LIMIT) { fcb.remove(); page = newPage(); page.appendChild(fcb); }
+        }
         var tail = part('tail').cloneNode(true), foot = part('foot').cloneNode(true);
         page.appendChild(tail); page.appendChild(foot);
         var footTop = foot.querySelector('.foot').getBoundingClientRect().top - page.getBoundingClientRect().top;
