@@ -63,6 +63,11 @@
                 </p>
                 <p class="mt-4"><a href="/account/quotation" class="{{ Ui::button('secondary') }}">{{ ($quoteCount ?? 0) > 0 ? 'Open your quotations' : 'Make a quotation' }}</a></p>
             </section>
+            <section id="price-list" aria-labelledby="price-list-h" class="{{ $card }}">
+                <h2 id="price-list-h" class="text-xl font-bold text-steel-950">Price list</h2>
+                <p class="mt-2 text-steel-700">All our products with their current prices and availability, in one document. Open it and download it as a PDF.</p>
+                <p class="mt-4"><a href="/account/price-list" class="{{ Ui::button('secondary') }}">Open the price list</a></p>
+            </section>
             <section id="course" aria-labelledby="course-h" class="{{ $card }}">
                 <p class="text-sm font-semibold tracking-wide text-gold-800 uppercase">Online Course</p>
                 <h2 id="course-h" class="mt-1 text-xl font-bold text-steel-950">The Fundamentals of Solar PV System</h2>

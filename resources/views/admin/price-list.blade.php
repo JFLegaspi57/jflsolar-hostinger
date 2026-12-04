@@ -95,8 +95,8 @@
 <body>
 <div class="bar">
     <button type="button" id="dl">Download PDF</button>
-    <a href="/admin/products">Products</a>
-    <span id="dlnote">Saves “{{ $fileName }}”. Prices are taken live from the website products.</span>
+    <a href="{{ $backUrl ?? '/admin/products' }}">{{ $backLabel ?? 'Products' }}</a>
+    <span id="dlnote">Saves “{{ $fileName }}”.{{ empty($member) ? ' Prices are taken live from the website products.' : '' }}</span>
 </div>
 <div class="wrap" id="pages"></div>
 
