@@ -106,7 +106,7 @@ final class StaffQuotes
     public const FORECAST_DEFAULTS = [
         'on' => false, 'kwp' => null, 'panels' => null, 'panel_area' => 2.70, 'yield' => 1142, 'rate' => 15.551,
         'rate_note' => 'Meralco overall rate for a typical household, November 2026', 'ef' => 0.6836,
-        'deg1' => 1.0, 'deg' => 0.35, 'years' => 25,
+        'deg1' => 1.0, 'deg' => 0.35, 'years' => 25, 'use' => null,
     ];
 
     /** The forecast settings of a quotation, with the panels (count, kWp) read from the items when not entered. */
@@ -148,7 +148,8 @@ final class StaffQuotes
         for ($n = 1; $n <= $years; $n++) {
             $factor = $n === 1 ? 1.0 : max(0, 1 - (float) $f['deg1'] / 100 - (float) $f['deg'] / 100 * ($n - 2));
             $kwh = $y1 * $factor;
-            $save = $kwh * (float) $f['rate'];
+            $useYear = $f['use'] ? (float) $f['use'] * 12 : null;   // savings can't exceed the client's own use
+            $save = ($useYear !== null ? min($kwh, $useYear) : $kwh) * (float) $f['rate'];
             $prev = $cumSave;
             $cumKwh += $kwh;
             $cumSave += $save;
@@ -162,8 +163,8 @@ final class StaffQuotes
         return [
             'kwp' => $kwp, 'panels' => $f['panels'], 'area' => $f['panels'] ? $f['panels'] * (float) $f['panel_area'] : null,
             'yield' => (float) $f['yield'], 'rate' => (float) $f['rate'], 'rate_note' => (string) $f['rate_note'],
-            'y1' => $y1, 'month' => $y1 / 12, 'day' => $y1 / 365, 'save1' => $y1 * (float) $f['rate'],
-            'invest' => $invest, 'simple_payback' => $invest > 0 && $y1 > 0 ? $invest / ($y1 * (float) $f['rate']) : null,
+            'y1' => $y1, 'month' => $y1 / 12, 'day' => $y1 / 365, 'save1' => $rows[1]['save'], 'use' => $f['use'] ? (float) $f['use'] : null,
+            'invest' => $invest, 'simple_payback' => $invest > 0 && $rows[1]['save'] > 0 ? $invest / $rows[1]['save'] : null,
             'payback' => $payback, 'years' => $years, 'cum_kwh' => $cumKwh, 'cum_save' => $cumSave,
             'net' => $cumSave - $invest, 'roi' => $invest > 0 ? ($cumSave - $invest) / $invest * 100 : null,
             'co2_year' => $y1 / 1000 * (float) $f['ef'], 'co2_total' => $cumKwh / 1000 * (float) $f['ef'], 'ef' => (float) $f['ef'],
