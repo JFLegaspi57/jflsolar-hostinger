@@ -39,6 +39,7 @@
     $accountMenu = $member ? array_values(array_filter([
         $cartCount !== null ? ['/account/cart', 'Your Cart'] : null,
         ['/account/quotation', 'Your Quotations'],
+        ['/account/price-list', 'Price List'],
         ['/account/course', 'Online Course'],
         ['/account/orders', 'Your Orders'],
         ['/forum', 'Forum'],
