@@ -3,7 +3,7 @@
      Prices come live from the website products. Needs: $sections (category => products), $pay, $date. --}}
 @php
     $money = fn ($v) => '₱'.number_format((float) $v, 2);
-    $fileName = 'JFL Solar - Price List - '.$date->format('F Y').'.pdf';
+    $fileName = 'JFL Solar - Price List - Week of '.$date->format('M j, Y').'.pdf';
     $hasBank = ($pay['quote_bank_name'] ?? '') !== '' || ($pay['quote_bank_account_number'] ?? '') !== '';
     $hasGcash = ($pay['quote_gcash_number'] ?? '') !== '';
     $avail = \App\Support\Labels::AVAILABILITY;
