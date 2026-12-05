@@ -26,6 +26,7 @@ Route::get('/packages/pricing', [PageController::class, 'packagePricing']);
 Route::get('/packages/{slug}', [PageController::class, 'package'])->where('slug', '[a-z0-9-]+');
 Route::get('/packages/{slug}/quotation', [PageController::class, 'packageQuotation'])->where('slug', '[a-z0-9-]+');
 Route::get('/packages/{slug}/solar-analysis', [PageController::class, 'solarAnalysis'])->where('slug', '[a-z0-9-]+');
+Route::get('/installation-fees', [PageController::class, 'installationFees']);
 Route::get('/products', [PageController::class, 'products']);
 Route::get('/products/{slug}', [PageController::class, 'product'])->where('slug', '[a-z0-9-]+');
 Route::get('/projects', [PageController::class, 'projects']);

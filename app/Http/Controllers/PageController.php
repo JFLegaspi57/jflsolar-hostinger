@@ -222,6 +222,14 @@ class PageController extends Controller
         return [array_filter($sections), $choice['total'], $choice['changed']];
     }
 
+    /** Installation fee per package: a page on the website for staff only (everyone else gets 404). */
+    public function installationFees(): View
+    {
+        auth('web')->check() || abort(404);
+
+        return view('pages.installation-fees', \App\Support\InstallationFees::data());
+    }
+
     /** How the Solar PV System Overview figures of a complete package are calculated. Staff only. */
     public function solarAnalysis(string $slug): View
     {
