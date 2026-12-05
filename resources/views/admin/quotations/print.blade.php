@@ -8,7 +8,9 @@
     $lines = fn ($t) => array_values(array_filter(array_map('trim', explode("\n", (string) $t))));
     $validUntil = $q->quote_date->copy()->addWeek();
     $client = $q->client_name ?: 'Client';
-    $fileName = preg_replace('/[\\\\\/:*?"<>|]+/', ' ', $client.' - '.$q->title.' - '.($office ? 'Office Copy' : 'Quotation')).'.pdf';
+    $dr = $dr ?? null;   // Delivery Receipt: the DR date (Carbon); same template, no validity or payment notes
+    $drNo = $dr ? preg_replace('/^JFL-Q-/', 'JFL-DR-', (string) $q->number) : null;
+    $fileName = preg_replace('/[\\\\\/:*?"<>|]+/', ' ', $client.' - '.$q->title.' - '.($dr ? 'Delivery Receipt' : ($office ? 'Office Copy' : 'Quotation'))).'.pdf';
     $lump = $sum['lump'] && ! $office;
     $vatWord = $q->add_vat ? 'VAT inclusive' : 'VAT exclusive';
     $priceLabel = ['supply' => 'pickup price, ', 'installed' => 'supply, installation & commissioning, '][$q->kind] ?? '';
@@ -87,6 +89,11 @@
         .foot { position: absolute; left: 48px; right: 48px; bottom: 62px; display: flex; justify-content: space-between; gap: 24px; font-size: 9.5px; line-height: 1.55; text-align: right; }
         .foot h4 { margin: 0 0 4px; font-size: 11.5px; }
         .repro { position: absolute; left: 0; right: 0; bottom: 42px; text-align: center; font-size: 8px; }
+        .ack { margin: 12px 0 0; font-size: 10.5px; line-height: 1.5; }
+        .drsig { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 22px; margin-top: 30px; font-size: 9.5px; text-align: center; }
+        .drsig div { border-top: 1px solid #333; padding-top: 4px; margin-top: 34px; font-weight: 700; }
+        .drsig small { display: block; font-weight: 400; color: #555; margin-top: 2px; }
+        .bar form { display: inline-flex; align-items: center; gap: 6px; } .bar label { color: #cbd5e1; font-size: 13px; } .bar input { min-height: 40px; border-radius: 6px; border: 0; padding: 0 8px; font: 14px Arial, sans-serif; }
         .band { position: absolute; left: -4px; right: -4px; bottom: -4px; height: 42px; background: #ffd34d; text-align: center; font-size: 9px; line-height: 1.5; padding-top: 8px; }
         @media print {
             body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -100,7 +107,11 @@
 <body>
 <div class="bar">
     <button type="button" id="dl">Download PDF</button>
-    @if (! empty($standalone))
+    @if ($dr)
+        <form method="get" action="/admin/quotations/{{ $q->id }}/delivery-receipt"><label for="dr-date">DR date</label><input id="dr-date" type="date" name="date" value="{{ $dr->format('Y-m-d') }}" onchange="this.form.submit()"></form>
+        <a href="/admin/quotations/{{ $q->id }}">Edit quotation</a>
+        <a href="/admin/quotations/{{ $q->id }}/print">Client quotation</a>
+    @elseif (! empty($standalone))
         <a href="{{ $standalone }}">Back to the package</a>
     @else
         <a href="/admin/quotations/{{ $q->id }}">Edit quotation</a>
@@ -116,7 +127,7 @@
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="JFL Solar &amp; Renewables Corp.">
         @if ($office)<div class="officetag">OFFICE COPY<small>Internal: not for the client</small></div>@endif
         <hr>
-        <div class="subj"><div>Subject : Quotation – {{ $q->title }}</div><div style="white-space:nowrap">Date: {{ $q->quote_date->format('m/d/Y') }}</div></div>
+        <div class="subj"><div>Subject : {{ $dr ? 'Delivery Receipt' : 'Quotation' }} – {{ $q->title }}</div><div style="white-space:nowrap">Date: {{ ($dr ?: $q->quote_date)->format('m/d/Y') }}</div></div>
         <div class="meta">
             <div>
                 <b>To:</b> {{ $q->client_name ?: 'Valued Client' }}
@@ -124,14 +135,18 @@
                 @if ($q->client_location)<br><b>Location:</b> {{ $q->client_location }}@endif
                 @if ($q->reference)<br><b>Reference:</b> {{ $q->reference }}@endif
             </div>
-            <div><b>Quotation No.:</b> {{ $q->number }}<br><b>Valid until:</b> {{ $validUntil->format('m/d/Y') }} (1 week from the date of issuance)</div>
+            @if ($dr)
+                <div><b>DR No.:</b> {{ $drNo }}<br><b>Quotation No.:</b> {{ $q->number }}</div>
+            @else
+                <div><b>Quotation No.:</b> {{ $q->number }}<br><b>Valid until:</b> {{ $validUntil->format('m/d/Y') }} (1 week from the date of issuance)</div>
+            @endif
         </div>
     </div>
     <div data-part="head2">
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="">
         @if ($office)<div class="officetag">OFFICE COPY<small>Internal: not for the client</small></div>@endif
         <hr>
-        <div class="subj"><div>Quotation No. {{ $q->number }} · {{ $q->title }} (page <span data-pno></span>)</div></div>
+        <div class="subj"><div>{{ $dr ? 'Delivery Receipt No. '.$drNo : 'Quotation No. '.$q->number }} · {{ $q->title }} (page <span data-pno></span>)</div></div>
     </div>
     <table data-part="table">
         <thead>
@@ -189,7 +204,7 @@
             @endif
         </tbody>
     </table>
-    @if ($forecast)
+    @if ($forecast && ! $dr)
     @php $kwh = fn ($v) => number_format($v, 0); $peso = fn ($v) => '₱'.number_format($v, 0); @endphp
     <div data-part="fc">
         <div class="fc">
@@ -227,6 +242,15 @@
             <div style="display:grid;grid-template-columns:1fr 1.25fr;column-gap:20px"><div>• Bank transfer or deposit{{ $hasBank ? ' (see Bank Details below)' : '' }}</div><div>• Cash or check (payable to JFL Solar &amp; Renewables Corporation)</div><div>• GCash{{ $hasGcash ? ' (see GCash Details below)' : '' }}</div><div>• Credit/debit card (additional charges apply)</div></div>
             <span style="display:block;margin-top:3px">{{ $notes['payment'] }} Please send a photo of the deposit slip or transfer confirmation to our Sales team at 0969 471 2098.</span>
         </div>
+        @if ($dr)
+            <p class="ack">Received the above items in good order and condition.</p>
+            <div class="drsig">
+                <div>Prepared by<small>JFL Solar &amp; Renewables Corp.</small></div>
+                <div>Released by<small>JFL Solar &amp; Renewables Corp.</small></div>
+                <div>Delivered by<small>Driver / courier</small></div>
+                <div>Received by<small>Signature over printed name and date</small></div>
+            </div>
+        @endif
         <div class="sup">“We offer free comprehensive and unparalleled technical support, from installation, commissioning, and to troubleshooting, for all clients who purchase their supplies from us.”<b>Sagot ka namin!</b></div>
     </div>
     <div data-part="foot">

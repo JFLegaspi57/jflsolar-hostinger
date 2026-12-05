@@ -147,7 +147,7 @@ class StaffQuoteController extends Controller
         ]);
     }
 
-    /** The Delivery Receipt (DR) for a quotation: items and quantities, no prices. ?date=YYYY-MM-DD sets the DR date (default today). */
+    /** The Delivery Receipt (DR) for a quotation, in the quotation template (same items, prices and footer). ?date=YYYY-MM-DD sets the DR date (default today). */
     public function deliveryReceipt(Request $request, int $id): View
     {
         StaffQuotes::ensureTables();
@@ -161,7 +161,10 @@ class StaffQuoteController extends Controller
             }
         }
 
-        return view('admin.quotations.delivery-receipt', ['q' => $q, 'sum' => StaffQuotes::totals($q), 'date' => $date]);
+        return view('admin.quotations.print', [
+            'q' => $q, 'sum' => StaffQuotes::totals($q), 'forecast' => null, 'office' => false, 'dr' => $date,
+            'pay' => \App\Support\QuotationPayment::get(), 'notes' => (array) $q->notes + StaffQuotes::defaultNotes($q->kind),
+        ]);
     }
 
     /**
