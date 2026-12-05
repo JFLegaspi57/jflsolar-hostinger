@@ -1,4 +1,4 @@
-{{-- Welcome email to a new member (HTML). Same text as the welcome newsletter sent on 17 Nov 2026. --}}
+{{-- Welcome email to a new member (HTML). Same text as the welcome newsletter sent on 17 Nov 2026, with the "what our website can do" poster (Dec 2026). --}}
 @php
     $a = 'color:#1d4ed8;';
     $h = 'margin:22px 0 4px;font-size:17px;color:#111827;';
@@ -12,10 +12,12 @@
 <p>Hello{{ $name !== '' ? ' '.$name : '' }},</p>
 <p>On behalf of the whole JFL Solar team, <b>thank you</b> for signing up and for being part of our growing community.</p>
 <p>When we started JFL Solar, our goal was simple: to help Filipinos build solar PV systems the right way, with quality materials, honest advice and real technical support. Seeing so many of you join us, ask questions and learn with us means more to us than we can say. You are the reason we keep going.</p>
+<p>Here is what our website can do for you, at a glance:</p>
+<p style="margin:12px 0 18px;"><a href="{{ $u('/') }}"><img src="{{ $u('/images/welcome-website-features-1080.jpg') }}" width="680" style="display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:8px;" alt="Your solar PV system starts at jflsolar.ph, open 24/7 online. Shop Online: add solar panels, inverters, batteries and parts to your cart, order online and pay at pickup. Instant quotation: pick a solar PV package, customize it and download your quotation (PDF) in seconds. Build Your Own: choose your inverter, panels and battery, every part shows its price as you go. Make your own quotation (members): list the materials you need at today's website prices and send it for a formal quotation. Price list (members): all our products in one PDF, updated every Sunday. Free online course (members): The Fundamentals of Solar PV System, with JF Legaspi. And more: solar forum, delivery rates, our installed projects, and training and seminars. Sign up free at www.jflsolar.ph. Sales: 0969 471 2098. Sagot ka namin!"></a></p>
 <p>To help you get the most out of your membership, here is a quick tour of everything you can do on {!! $link('/', 'jflsolar.ph') !!}.</p>
 
 <h3 style="{{ $h }}">1. Your account</h3>
-<p style="margin-top:0">Sign in and open the <b>Account</b> menu at the top of the page. From there you can go straight to <b>Your Cart</b>, <b>Your Quotations</b>, <b>Online Course</b>, <b>Your Orders</b> and the <b>Forum</b>. On your account page you can also add a profile photo, update your details and choose whether you receive our promos and news.<br>{!! $link('/account') !!}</p>
+<p style="margin-top:0">Sign in and open the <b>Account</b> menu at the top of the page. From there you can go straight to <b>Your Cart</b>, <b>Your Quotations</b>, <b>Price List</b>, <b>Online Course</b>, <b>Your Orders</b> and the <b>Forum</b>. On your account page you can also add a profile photo, update your details and choose whether you receive our promos and news.<br>{!! $link('/account') !!}</p>
 
 <h3 style="{{ $h }}">2. Learn</h3>
 <ul style="margin-top:0;padding-left:20px;">
@@ -28,14 +30,17 @@
 <h3 style="{{ $h }}">3. Plan your solar PV system</h3>
 <ul style="margin-top:0;padding-left:20px;">
 <li><b>PV Calculator</b>: get an idea of how much solar you need.<br>{!! $link('/pv-calculator') !!}</li>
-<li><b>Packages</b>: Materials Only bundles, <b>Build Your Own</b> with a price for every part, and Complete packages with installation. You can also compare packages side by side.<br>{!! $link('/packages') !!}</li>
-<li><b>Make a Quotation</b>: put together a quotation for your own solar PV system and keep it in your account.<br>{!! $link('/account/quotation') !!}</li>
+<li><b>Packages</b>: Materials Only bundles (Duo and Trio Package Combos), <b>Build Your Own</b> with a price for every part, and Complete packages with installation. You can also compare packages side by side.<br>{!! $link('/packages') !!}</li>
+<li><b>Instant quotation</b>: pick a solar PV package, customize it and download your quotation (PDF) in seconds.<br>{!! $link('/packages') !!}</li>
+<li><b>Build Your Own</b>: choose your inverter, panels and battery. Every part shows its price as you go.<br>{!! $link('/packages/build-your-own') !!}</li>
+<li><b>Make your own quotation</b> (members): list the materials you need at today's website prices and send it to us for a formal quotation. It stays in your account.<br>{!! $link('/account/quotation') !!}</li>
 <li><b>Services</b>: what JFL Solar can do for you.<br>{!! $link('/services') !!}</li>
 </ul>
 
 <h3 style="{{ $h }}">4. Buy</h3>
 <ul style="margin-top:0;padding-left:20px;">
-<li><b>Products</b>: our online shop. Add items to your cart and check out for pickup.<br>{!! $link('/products') !!}</li>
+<li><b>Shop Online</b>: add solar panels, inverters, batteries and parts to your cart. Order online, pay at pickup.<br>{!! $link('/products') !!}</li>
+<li><b>Price list</b> (members): all our products in one PDF, updated every Sunday. Sign in to download.<br>{!! $link('/account/price-list') !!}</li>
 <li><b>Our Brands</b>: the brands we have tested and trust.<br>{!! $link('/brands') !!}</li>
 <li><b>Payment Methods</b>: cash, GCash, bank transfer, check (it must clear before pickup) and card at our warehouse (credit card payments have additional charges). We do not offer cash on delivery (COD).<br>{!! $link('/payment-methods') !!}</li>
 <li><b>Delivery Rates</b>: besides pickup, we also deliver via Lalamove. See the estimated delivery fees from our warehouse in Dasmariñas, Cavite.<br>{!! $link('/delivery-rates') !!}</li>
@@ -49,6 +54,10 @@
 <li><b>Contact us</b>: send an inquiry, or call or text our Sales team at <b>{{ $phone }}</b>.<br>{!! $link('/contact') !!}</li>
 </ul>
 
+<div style="margin:24px 0;padding:14px 18px;border:2px solid #ffb004;border-radius:10px;background:#fffaf0;text-align:center;">
+<p style="margin:0;font-style:italic;color:#1f2a3c;">&ldquo;We offer free comprehensive and unparalleled technical support, from installation, commissioning, and to troubleshooting, for all clients who purchase their supplies from us.&rdquo;</p>
+<p style="margin:8px 0 0;font-size:18px;font-weight:bold;color:#b57800;">Sagot ka namin!</p>
+</div>
 <p>Once again, maraming salamat po! We are truly grateful for your trust and support.</p>
 <p>Learn from the best... learn it the right way!</p>
 <p>Warm regards,<br><b>JF Legaspi</b><br>and the whole JFL Solar team<br>{!! $link('/', 'www.jflsolar.ph') !!}</p>
