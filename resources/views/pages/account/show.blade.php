@@ -40,7 +40,7 @@
         .acct-avatar { width: 6rem; height: 6rem; border-radius: 9999px; border: 4px solid #fff; background: var(--color-steel-100); object-fit: cover; box-shadow: 0 4px 14px rgba(15, 23, 42, .2); display: inline-flex; align-items: center; justify-content: center; color: var(--color-steel-600); flex-shrink: 0; }
         .acct-page { padding-top: 1rem; padding-bottom: 2.5rem; }
         .acct-pb, .acct-name { padding-bottom: .25rem; }
-        .acct-hello { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.65rem); line-height: 1.2; }
+        .acct-hello { font-size: clamp(1.15rem, 1rem + .8vw, 1.4rem); line-height: 1.2; }
         .acct-name > p:first-child { font-size: .75rem; }
         .acct-name > p:last-child { font-size: .9rem; }
         .acct-id { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
