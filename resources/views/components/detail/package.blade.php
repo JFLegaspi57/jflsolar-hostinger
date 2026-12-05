@@ -224,10 +224,10 @@
                             <div>
                                 <h3 class="mb-2 text-sm font-bold tracking-wide text-steel-600 uppercase">{{ $title }}</h3>
                                 <dl class="divide-y divide-steel-200 rounded-[var(--radius-panel)] border border-steel-200 bg-white">
-                                    @foreach ($rows as [$icon, $label, $value, $anchor])
+                                    @foreach ($rows as [$icon, $label, $value])
                                         <div class="ov-row flex items-center gap-3 px-3 py-2.5">
                                             <x-icon :name="$icon" class="size-5 text-gold-800" />
-                                            <dt class="min-w-0 flex-1 text-[0.95rem] text-steel-700">@if ($anchor)<a href="{{ $analysis }}#{{ $anchor }}" class="hover:underline" title="How this is calculated">{{ $label }}</a>@else{{ $label }}@endif</dt>
+                                            <dt class="min-w-0 flex-1 text-[0.95rem] text-steel-700">{{ $label }}</dt>
                                             <dd class="text-right text-[0.95rem] font-semibold text-steel-950 tabular">{{ $value }}</dd>
                                         </div>
                                     @endforeach
@@ -236,7 +236,10 @@
                         @endforeach
                     </div>
                     <p class="mt-2 text-sm text-steel-600">Based on {{ config('solar_estimate.sun_hours') }} peak sun hours a day, an {{ round(config('solar_estimate.performance_ratio', 1) * 100) }}% performance ratio (weather, temperature and losses), the inverter's own consumption and a {{ config('solar_estimate.years') }}-year assessment period. Actual results depend on your roof, consumption and tariff.</p>
-                    <p class="mt-2"><a href="{{ $analysis }}" class="font-semibold text-steel-900 underline">How these figures are calculated →</a></p>
+                    @auth
+                        {{-- Staff only (signed in to the admin): the formulas and worked figures. --}}
+                        <p class="mt-2"><a href="{{ $analysis }}" class="font-semibold underline" style="color:#b42318">How these figures are calculated → (staff only)</a></p>
+                    @endauth
                 </section>
             @endif
 
