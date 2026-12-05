@@ -137,4 +137,32 @@
             </div>
         @endif
     </x-container>
+{{-- Loading motion: the product cards fade and slide up one after another (row by row) as the page loads
+         and as they scroll into view; category headings slide in first. Each plays once. Off for visitors who
+         prefer reduced motion; without JavaScript everything just shows. --}}
+    <style>
+        .js-pr [data-pr] { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--pr-delay, 0s); }
+        .js-pr [data-pr="head"] { transform: translateX(-24px); }
+        .js-pr [data-pr].is-in { opacity: 1; transform: none; }
+        .js-pr [data-pr].is-in img { animation: prImg .9s ease backwards; animation-delay: var(--pr-delay, 0s); }
+        @keyframes prImg { from { transform: scale(1.08); } to { transform: scale(1); } }
+        @media (prefers-reduced-motion: reduce) { .js-pr [data-pr] { opacity: 1; transform: none; transition: none; } .js-pr [data-pr].is-in img { animation: none; } }
+    </style>
+    <script>
+    (() => {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const lists = document.querySelectorAll('#main ul.grid');
+        if (!lists.length) return;
+        document.documentElement.classList.add('js-pr');
+        const targets = [];
+        document.querySelectorAll('#main section[aria-labelledby^="cat-"] > div:first-child, #main section[aria-labelledby^="cat-"] > h3').forEach((h) => { h.dataset.pr = 'head'; targets.push(h); });
+        lists.forEach((ul) => [...ul.children].forEach((li) => { li.dataset.pr = ''; targets.push(li); }));
+        const io = new IntersectionObserver((entries) => {
+            // Cards entering together come in one after another, left to right.
+            entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+                .forEach((e, i) => { e.target.style.setProperty('--pr-delay', Math.min(i * 0.07, 0.6) + 's'); e.target.classList.add('is-in'); io.unobserve(e.target); });
+        }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+        targets.forEach((t) => io.observe(t));
+    })();
+    </script>
 </x-site-layout>
