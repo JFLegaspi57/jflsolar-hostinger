@@ -9,7 +9,7 @@
             </p>
         @endif
         @if ($projects->isNotEmpty())
-            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-card-grid>
                 @foreach ($projects as $p)
                     <x-project-card :project="$p" heading="h2" />
                 @endforeach
@@ -21,4 +21,5 @@
             </div>
         @endif
     </x-container>
+    @include('partials.card-motion', ['grids' => '[data-card-grid]'])
 </x-site-layout>
