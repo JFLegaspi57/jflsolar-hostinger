@@ -77,9 +77,9 @@
 
     <section aria-labelledby="if-upgrade" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5 sm:p-6" style="border-left: 6px solid #ffb004">
         <h2 id="if-upgrade" class="text-xl font-bold text-steel-950">Battery upgrade</h2>
-        <p class="mt-1 text-steel-700">Adding a battery to a solar PV system that is already installed.</p>
-        <p class="mt-3"><span class="if-up-fee">{{ $php($batteryUpgrade ?? 25000) }}</span> <span class="font-semibold text-steel-900">installation fee per additional battery</span></p>
-        <p class="mt-2 text-sm text-steel-600">Covers placing and mounting the battery, the battery cables and lugs to the existing battery bus, inverter and BMS settings, and testing. The battery itself and any extra battery breaker are quoted separately; transportation outside Cavite and Metro Manila is to be quoted.</p>
+        <p class="mt-1 text-steel-700">Adding 1 or 2 batteries to a solar PV system that is already installed: one fee for the job, not per battery.</p>
+        <p class="mt-3"><span class="if-up-fee">{{ $php($batteryUpgrade ?? 25000) }}</span> <span class="font-semibold text-steel-900">installation fee for adding 1 or 2 batteries</span></p>
+        <p class="mt-2 text-sm text-steel-600">Covers placing and mounting the batteries, the battery cables and lugs to the existing battery bus, inverter and BMS settings, and testing. The batteries themselves and any extra battery breaker are quoted separately; transportation outside Cavite and Metro Manila is to be quoted.</p>
     </section>
 
     <section aria-labelledby="if-not" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5 sm:p-6">
