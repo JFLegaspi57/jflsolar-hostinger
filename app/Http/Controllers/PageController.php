@@ -108,9 +108,14 @@ class PageController extends Controller
         if (in_array($type, ['installed', 'equipment'], true)) {
             return redirect('/packages?type='.($type === 'installed' ? 'complete' : 'materials'), 301);
         }
-        $active = in_array($type, ['complete', 'materials'], true) ? $type : 'all';
-        $shown = PublicContent::snapshot()['packages']->filter(fn ($p) => $active === 'all'
-            || ($active === 'complete' ? $p->package_type === 'installed_system' : $p->package_type === 'equipment_bundle'))->values();
+        // Duo and Trio are the two kinds of Materials Only bundle (sub-menu under Materials Only).
+        $active = in_array($type, ['complete', 'materials', 'duo', 'trio'], true) ? $type : 'all';
+        $shown = PublicContent::snapshot()['packages']->filter(fn ($p) => match ($active) {
+            'all' => true,
+            'complete' => $p->package_type === 'installed_system',
+            'materials' => $p->package_type === 'equipment_bundle',
+            default => $p->package_type === 'equipment_bundle' && str_contains((string) $p->slug, '-'.$active.'-package'),
+        })->values();
 
         return view('pages.packages', ['active' => $active, 'shown' => $shown]);
     }
