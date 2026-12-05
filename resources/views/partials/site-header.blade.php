@@ -26,7 +26,10 @@
     ]];
     $subMenus['/about'] = ['About JFL Solar', null, array_map(fn ($i) => [$i['href'], $i['label'], request()->is(ltrim($i['href'], '/'), ltrim($i['href'], '/').'/*')], Site::ABOUT_MENU)];
     $subMenus['/packages'] = ['Package types', ['/packages', 'All Packages', request()->is('packages') && $currentPackageType === ''], [
-        ['/packages?type=materials', 'Materials Only', $currentPackageType === 'materials'],
+        ['/packages?type=materials', 'Materials Only', $currentPackageType === 'materials', [
+            ['/packages?type=duo', 'Duo Package', $currentPackageType === 'duo'],
+            ['/packages?type=trio', 'Trio Package', $currentPackageType === 'trio'],
+        ]],
         ['/packages/build-your-own', 'Build Your Own', request()->is('packages/build-your-own')],
         ['/packages?type=complete', 'Complete Packages', $currentPackageType === 'complete'],
     ]];
@@ -55,6 +58,8 @@
                     .nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu { display: block; }
                     .nav-dd-link { display: block; padding: .55rem .75rem; border-radius: var(--radius-control); color: var(--color-steel-800); white-space: nowrap; font-size: .95rem; }
                     .nav-dd-link:hover, .nav-dd-link:focus-visible { background: var(--color-steel-50); color: var(--color-steel-950); }
+                    .nav-dd-kids { margin: 0 0 .15rem .75rem; padding-left: .4rem; border-left: 2px solid var(--color-gold-400); }
+                    .nav-dd-kids .nav-dd-link { padding-block: .4rem; font-size: .9rem; }
                     .nav-dd-link[aria-current=page] { background: var(--color-gold-50); color: var(--color-steel-950); font-weight: 600; }
                     @media (max-width: 1279.98px) { .site-nav a { padding-inline: .45rem; font-size: .9rem; } .site-nav a > span { left: .45rem; right: .45rem; } }
                     @media (min-width: 1024px) and (max-width: 1359.98px) { .site-nav a { padding-inline: .3rem; font-size: .86rem; } .site-nav a > span { left: .3rem; right: .3rem; } .hdr-actions { gap: .2rem !important; } }
@@ -75,8 +80,17 @@
                                 <div class="nav-dd-menu">
                                     <ul aria-label="{{ $sub[0] }}" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-2 shadow-2xl">
                                         @if ($sub[1])<li><a href="{{ $sub[1][0] }}" @if ($sub[1][2] ?? false) aria-current="page" @endif class="nav-dd-link font-semibold">{{ $sub[1][1] }}</a></li>@endif
-                                        @foreach ($sub[2] as [$subHref, $subLabel, $subCurrent])
-                                            <li><a href="{{ $subHref }}" @if ($subCurrent) aria-current="page" @endif class="nav-dd-link">{{ $subLabel }}</a></li>
+                                        @foreach ($sub[2] as $subItem)
+                                            @php [$subHref, $subLabel, $subCurrent] = $subItem; $kids = $subItem[3] ?? []; @endphp
+                                            <li><a href="{{ $subHref }}" @if ($subCurrent) aria-current="page" @endif class="nav-dd-link">{{ $subLabel }}</a>
+                                                @if ($kids)
+                                                    <ul aria-label="{{ $subLabel }}" class="nav-dd-kids">
+                                                        @foreach ($kids as [$kidHref, $kidLabel, $kidCurrent])
+                                                            <li><a href="{{ $kidHref }}" @if ($kidCurrent) aria-current="page" @endif class="nav-dd-link">{{ $kidLabel }}</a></li>
+                                                        @endforeach
+                                                    </ul>
+                                                @endif
+                                            </li>
                                         @endforeach
                                     </ul>
                                 </div>
@@ -179,9 +193,19 @@
                                                 <li><a href="{{ $sub[1][0] }}" data-close-dialog @if ($sub[1][2] ?? false) aria-current="page" @endif
                                                     class="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 font-semibold text-steel-800 hover:bg-steel-50 aria-[current=page]:bg-gold-50">{{ $sub[1][1] }}</a></li>
                                             @endif
-                                            @foreach ($sub[2] as [$subHref, $subLabel, $subCurrent])
+                                            @foreach ($sub[2] as $subItem)
+                                                @php [$subHref, $subLabel, $subCurrent] = $subItem; $kids = $subItem[3] ?? []; @endphp
                                                 <li><a href="{{ $subHref }}" data-close-dialog @if ($subCurrent) aria-current="page" @endif
-                                                    class="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-steel-800 hover:bg-steel-50 aria-[current=page]:bg-gold-50">{{ $subLabel }}</a></li>
+                                                    class="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-steel-800 hover:bg-steel-50 aria-[current=page]:bg-gold-50">{{ $subLabel }}</a>
+                                                    @if ($kids)
+                                                        <ul aria-label="{{ $subLabel }}" class="border-l-2 border-gold-400" style="margin-left: .75rem; padding-left: .5rem">
+                                                            @foreach ($kids as [$kidHref, $kidLabel, $kidCurrent])
+                                                                <li><a href="{{ $kidHref }}" data-close-dialog @if ($kidCurrent) aria-current="page" @endif
+                                                                    class="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-steel-700 hover:bg-steel-50 aria-[current=page]:bg-gold-50">{{ $kidLabel }}</a></li>
+                                                            @endforeach
+                                                        </ul>
+                                                    @endif
+                                                </li>
                                             @endforeach
                                         </ul>
                                     @endif
