@@ -6,6 +6,7 @@
         ['/admin/visitors', 'Visitors', false],
         ['/admin/inquiries', 'Inquiries', false],
         ['/admin/quotations', 'Quotations', false],
+        ['/admin/installation-fees', 'Installation fees', false],
         ['/admin/chats', 'Buckny chats', false],
         ['/admin/orders', 'Orders', false],
         ['/admin/forum', 'Forum', false],
