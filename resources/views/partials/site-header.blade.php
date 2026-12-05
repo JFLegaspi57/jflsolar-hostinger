@@ -46,6 +46,8 @@
         ['/account/course', 'Online Course'],
         ['/account/orders', 'Your Orders'],
         ['/forum', 'Forum'],
+        // Staff only (signed in to the admin as well): the staff Installation fees page.
+        auth('web')->check() ? ['/admin/installation-fees', 'Installation Fees (staff)'] : null,
     ])) : [];
 @endphp
 <header class="sticky top-0 z-40 border-b border-steel-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
