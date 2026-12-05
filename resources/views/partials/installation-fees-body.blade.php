@@ -4,19 +4,36 @@
     $signed = fn ($v) => ($v > 0 ? '+' : ($v < 0 ? '−' : '')).'₱'.number_format(abs((float) $v));
 @endphp
 <style>
-    .if-wrap { overflow-x: auto; border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; }
-    .if-table { width: 100%; min-width: 56rem; border-collapse: collapse; font-size: .95rem; }
-    .if-table th, .if-table td { padding: .7rem .9rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-steel-200); }
-    .if-table th:first-child, .if-table td:first-child { text-align: left; position: sticky; left: 0; background: inherit; }
-    .if-table thead th, .if-table thead th:first-child { background: var(--color-steel-950); color: #fff; font-weight: 700; font-size: .85rem; }
+    /* Fits the screen without sideways scrolling: a compact table on wide screens, one card per package on phones. */
+    .if-wrap { border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; overflow: hidden; }
+    .if-table { width: 100%; border-collapse: collapse; font-size: .9rem; table-layout: auto; }
+    .if-table th, .if-table td { padding: .6rem .55rem; text-align: right; border-bottom: 1px solid var(--color-steel-200); vertical-align: middle; }
+    .if-table td { white-space: nowrap; }
+    .if-table th:first-child, .if-table td:first-child { text-align: left; }
+    .if-table thead th { background: var(--color-steel-950); color: #fff; font-weight: 700; font-size: .8rem; line-height: 1.25; white-space: normal; }
     .if-table tbody th { font-weight: 600; }
     .if-table tbody tr { background: #fff; }
     .if-table tbody tr:nth-child(even) { background: var(--color-steel-50); }
-    .if-table tbody tr:last-child td { border-bottom: 0; }
+    .if-table tbody tr:last-child > * { border-bottom: 0; }
     .if-fee { font-weight: 800; color: var(--color-steel-950); background: #fff4d6; }
     .if-up { color: #b42318; font-weight: 700; }
     .if-down { color: #067647; font-weight: 700; }
-    .if-note { font-weight: 400; font-size: .8rem; color: var(--color-steel-600); white-space: normal; max-width: 16rem; margin-top: .2rem; }
+    .if-note { font-weight: 400; font-size: .78rem; color: var(--color-steel-600); margin-top: .2rem; max-width: 13rem; }
+    .if-sub { display: block; font-size: .78rem; color: var(--color-steel-600); }
+    .if-cq { container: if-cq / inline-size; }
+    @container if-cq (max-width: 899.98px) {
+        .if-wrap { border: 0; background: transparent; overflow: visible; }
+        .if-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        .if-table, .if-table tbody, .if-table tr, .if-table th, .if-table td { display: block; width: 100%; }
+        .if-table tbody tr, .if-table tbody tr:nth-child(even) { background: #fff; border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); margin-bottom: .9rem; overflow: hidden; }
+        .if-table tbody th { padding: .8rem 1rem; background: var(--color-steel-950); border: 0; }
+        .if-table tbody th a { color: #fff; }
+        .if-table tbody th .if-note { color: #cbd5e1; max-width: none; }
+        .if-table td { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; white-space: normal; text-align: right; }
+        .if-table td::before { content: attr(data-label); text-align: left; color: var(--color-steel-600); font-weight: 600; }
+        .if-table tbody tr:last-child > * { border-bottom: 1px solid var(--color-steel-200); }
+        .if-table tbody tr > :last-child { border-bottom: 0; }
+    }
     .if-rule { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
     .if-rule div { border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; padding: 1rem; }
     .if-rule b { display: block; font-size: 1.4rem; color: var(--color-steel-950); }
@@ -25,32 +42,32 @@
 <div class="space-y-8">
     <section aria-labelledby="if-table">
         <h2 id="if-table" class="text-xl font-bold text-steel-950">Fee per package</h2>
-        <p class="mt-1 mb-3 text-sm text-steel-600">As of {{ \Illuminate\Support\Carbon::parse($asOf)->format('j M Y') }}. Swipe sideways on a phone to see every column.</p>
-        <div class="if-wrap">
+        <p class="mt-1 mb-3 text-sm text-steel-600">As of {{ \Illuminate\Support\Carbon::parse($asOf)->format('j M Y') }}.</p>
+        <div class="if-cq"><div class="if-wrap">
             <table class="if-table">
                 <thead><tr>
-                    <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries (ATE 16.5kWh)</th><th scope="col">Installation fee</th>
-                    <th scope="col">Fee per kWp</th><th scope="col">Materials (selling prices)</th><th scope="col">Package price with this fee</th>
-                    <th scope="col">Current price, same set-up</th><th scope="col">Difference</th>
+                    <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th><th scope="col">Installation fee</th>
+                    <th scope="col">Fee per kWp</th><th scope="col">Materials<span class="if-sub" style="color:#cbd5e1">selling prices</span></th><th scope="col">Package price with fee</th>
+                    <th scope="col">Current price<span class="if-sub" style="color:#cbd5e1">same set-up</span></th><th scope="col">Difference</th>
                 </tr></thead>
                 <tbody>
                     @foreach ($rows as $r)
                         <tr>
                             <th scope="row"><a href="/admin/packages/{{ $r['slug'] }}/office-copy" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System</a>
                                 @if (! empty($r['note']))<div class="if-note">{{ $r['note'] }}</div>@endif</th>
-                            <td>{{ $r['panels'] }} ({{ rtrim(rtrim(number_format($r['kwp'], 2), '0'), '.') }}kWp)</td>
-                            <td>{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
-                            <td class="if-fee">{{ $php($r['fee']) }}</td>
-                            <td>{{ $php(round($r['per_kwp'], -2)) }}</td>
-                            <td>{{ $php($r['materials']) }}</td>
-                            <td>{{ $php($r['price']) }}</td>
-                            <td>{{ $php($r['current']) }}</td>
-                            <td class="{{ $r['diff'] > 0 ? 'if-up' : ($r['diff'] < 0 ? 'if-down' : '') }}">{{ $signed($r['diff']) }}</td>
+                            <td data-label="Solar panels">{{ $r['panels'] }} ({{ rtrim(rtrim(number_format($r['kwp'], 2), '0'), '.') }}kWp)</td>
+                            <td data-label="Batteries">{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
+                            <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
+                            <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
+                            <td data-label="Materials">{{ $php($r['materials']) }}</td>
+                            <td data-label="Package price with fee">{{ $php($r['price']) }}</td>
+                            <td data-label="Current price, same set-up">{{ $php($r['current']) }}</td>
+                            <td data-label="Difference" class="{{ $r['diff'] > 0 ? 'if-up' : ($r['diff'] < 0 ? 'if-down' : '') }}">{{ $signed($r['diff']) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
-        </div>
+        </div></div>
         <p class="mt-3 max-w-3xl text-sm text-steel-600">Materials are the Office Copy selling prices; the "1 lot" items (splices and ground lugs, PV and battery cables, AC wire, cable tray, conduits and fittings) are estimated the way Ayop's 8kW quotation (JFL-Q-20261204-03) lists them. The 8kW uses ₱57,500 for the GoodWe 8kW inverter (product list price); its package lists ₱55,000.</p>
     </section>
 
