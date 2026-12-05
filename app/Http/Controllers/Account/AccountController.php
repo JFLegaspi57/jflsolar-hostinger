@@ -253,6 +253,34 @@ class AccountController extends Controller
         return $back->with('account_status', 'Your profile was saved.');
     }
 
+    /** Profile photo only (edited from the picture under the cover photo): upload a new one or remove it. */
+    public function photoUpdate(Request $request): RedirectResponse
+    {
+        $member = Members::current() ?? abort(redirect('/login?next=%2Faccount'));
+        Members::ensureTables();
+        $back = redirect('/account');
+        $photo = $old = $member->photo;
+        if ($request->hasFile('photo')) {
+            $name = Str::random(24).'.webp';
+            $result = \App\Support\ImageProcessor::avatar($request->file('photo'), Members::photoDir($member).'/'.$name, fullFile: Members::photoDir($member).'/'.Members::fullName($name));
+            if (isset($result['error'])) {
+                return $back->withErrors(['photo' => $result['error']]);
+            }
+            $photo = $name;
+        } elseif ($request->input('remove_photo') === '1') {
+            $photo = null;
+        } else {
+            return $back->withErrors(['photo' => 'Choose a photo first.']);
+        }
+        $member->forceFill(['photo' => $photo])->save();
+        if (! empty($old) && $old !== $photo) {
+            @unlink(Members::photoDir($member).'/'.basename($old));
+            @unlink(Members::photoDir($member).'/'.basename(Members::fullName($old)));
+        }
+
+        return $back->with('account_status', $photo === null ? 'Your photo was removed.' : 'Your photo was saved.');
+    }
+
     /** Cover photo (banner) of the account page: upload any photo, or pick one of ours; and its position. */
     public function banner(Request $request): RedirectResponse
     {
