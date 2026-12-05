@@ -202,10 +202,11 @@
                     @if ($sum['discount'])<tr class="disc"><td colspan="{{ $c }}" class="r">Less special discount:</td><td class="r">−{{ $money($sum['discount']) }}</td></tr>@endif
                     @if ($sum['vat'])<tr class="pre"><td colspan="{{ $c }}" class="r">Add 12% VAT:</td><td class="r">{{ $money($sum['vat']) }}</td></tr>@endif
                     <tr class="tot"><td colspan="{{ $c }}" class="r">{{ $sum['discount'] && ! $sum['vat'] ? 'TOTAL AFTER DISCOUNT ('.$priceLabel.'VAT exclusive)' : 'TOTAL AMOUNT ('.$priceLabel.$vatWord.')' }}:</td><td class="r">{{ $money($sum['total']) }}</td></tr>
-                    @if ($paid !== '')<tr class="paidrow"><td colspan="{{ $c }}" class="r">PAID IN FULL · BALANCE DUE:</td><td class="r">{{ $money(0) }}</td></tr>@endif
                 @else
                     <tr class="tot"><td colspan="{{ $c }}" class="r">{{ $mainLabel }}:</td><td class="r">{{ $money($sum['total']) }}</td></tr>
                 @endif
+                @if ($paid !== '')<tr class="paidrow"><td colspan="{{ $c }}" class="r">PAID IN FULL · BALANCE DUE:</td><td class="r">{{ $money(0) }}</td></tr>@endif
+
             @endif
         </tbody>
     </table>
