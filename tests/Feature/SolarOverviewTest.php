@@ -36,7 +36,14 @@ class SolarOverviewTest extends TestCase
     public function test_analysis_page_shows_formulas_and_this_packages_numbers(): void
     {
         $this->test_complete_package_shows_production_and_payback();
-        $this->get('/packages/t-overview')->assertSee('href="/packages/t-overview/solar-analysis#production"', false);
+        // Visitors and members: no links to the analysis, and the page itself is staff only.
+        $this->get('/packages/t-overview')->assertDontSee('/packages/t-overview/solar-analysis', false)->assertDontSee('How these figures are calculated');
+        $this->get('/packages/t-overview/solar-analysis')->assertNotFound();
+        $this->get('/packages/t-overview/quotation')->assertDontSee('solar-analysis');
+        $staff = \App\Models\User::query()->create(['name' => 'Staff', 'email' => 'staff@jflsolar.test', 'password' => 'a long test password', 'role' => 'editor', 'active' => true, 'must_change_password' => false]);
+        $this->actingAs($staff, 'web');
+        $this->get('/packages/t-overview')->assertSee('href="/packages/t-overview/solar-analysis"', false)->assertSee('(staff only)')
+            ->assertDontSee('/packages/t-overview/solar-analysis#', false);
         $this->get('/packages/t-overview/solar-analysis')->assertOk()
             ->assertSee('production forecast and financial analysis')
             ->assertSee('9.1 kWp × 4 hrs × 365 days = 13,286 kWh')

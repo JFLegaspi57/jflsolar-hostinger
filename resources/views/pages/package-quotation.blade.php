@@ -214,7 +214,7 @@
                     <table><tr><th colspan="2">Production Forecast</th></tr>@foreach ($forecast as [$k, $v])<tr><td>{{ $k }}</td><td class="r">{{ $v }}</td></tr>@endforeach</table>
                     <table><tr><th colspan="2">Financial Analysis</th></tr>@foreach ($finance as [$k, $v])<tr><td>{{ $k }}</td><td class="r">{{ $v }}</td></tr>@endforeach</table>
                 </div>
-                <p>Estimates based on {{ $c['sun_hours'] }} peak sun hours a day, an {{ round(($c['performance_ratio'] ?? 1) * 100) }}% performance ratio (weather, temperature, rainy season and losses), the inverter's own consumption of {{ $c['inverter_w'] }} W, and Meralco's rate of ₱{{ $nf($c['tariff'], 2) }}/kWh ({{ $c['tariff_label'] }}). Actual results depend on the roof, the household's consumption and the tariff. Formulas and worked figures: www.jflsolar.ph/packages/{{ $pkg->slug }}/solar-analysis</p>
+                <p>Estimates based on {{ $c['sun_hours'] }} peak sun hours a day, an {{ round(($c['performance_ratio'] ?? 1) * 100) }}% performance ratio (weather, temperature, rainy season and losses), the inverter's own consumption of {{ $c['inverter_w'] }} W, and Meralco's rate of ₱{{ $nf($c['tariff'], 2) }}/kWh ({{ $c['tariff_label'] }}). Actual results depend on the roof, the household's consumption and the tariff.</p>
             </div>
         @endif
         <div class="pay"><h4>{{ $est ? 7 : 6 }}. Mode of Payment</h4>

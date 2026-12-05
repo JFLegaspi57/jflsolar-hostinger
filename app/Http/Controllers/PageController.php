@@ -217,9 +217,10 @@ class PageController extends Controller
         return [array_filter($sections), $choice['total'], $choice['changed']];
     }
 
-    /** How the Solar PV System Overview figures of a complete package are calculated. */
+    /** How the Solar PV System Overview figures of a complete package are calculated. Staff only. */
     public function solarAnalysis(string $slug): View
     {
+        auth('web')->check() || abort(404);
         $pkg = PublicContent::package($slug) ?? abort(404);
         $est = \App\Support\SolarEstimate::for($pkg) ?? abort(404);
 
