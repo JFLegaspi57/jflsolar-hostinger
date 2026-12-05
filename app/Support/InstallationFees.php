@@ -11,7 +11,7 @@ class InstallationFees
             + ($p['kw'] >= $rule['large_from_kw'] ? $rule['large_extra'] : 0);
     }
 
-    /** @return array{rule: array, rows: list<array>, asOf: string} */
+    /** @return array{rule: array, rows: list<array>, asOf: string, batteryUpgrade: int} */
     public static function data(): array
     {
         $rule = config('installation_fees.rule');
@@ -23,6 +23,6 @@ class InstallationFees
             return $p + ['fee' => $fee, 'price' => $price ? (int) $price : null, 'materials' => $price ? (int) $price - $fee : null, 'per_kwp' => $fee / $p['kwp']];
         }, config('installation_fees.packages'));
 
-        return ['rule' => $rule, 'rows' => $rows, 'asOf' => (string) config('installation_fees.effective')];
+        return ['rule' => $rule, 'rows' => $rows, 'asOf' => (string) config('installation_fees.effective'), 'batteryUpgrade' => (int) config('installation_fees.battery_upgrade')];
     }
 }

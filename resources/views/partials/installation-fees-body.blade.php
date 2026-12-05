@@ -31,6 +31,7 @@
     }
     .if-rule { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
     .if-rule div { border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; padding: 1rem; }
+    .if-up-fee { font-size: 1.6rem; font-weight: 800; color: var(--color-steel-950); background: #fff4d6; padding: .1rem .5rem; border-radius: .4rem; }
     .if-rule b { display: block; font-size: 1.4rem; color: var(--color-steel-950); }
 </style>
 
@@ -72,6 +73,13 @@
             <div><b>{{ $php($rule['large_extra']) }}</b><span class="font-semibold text-steel-900">{{ $rule['large_from_kw'] }}kW and up</span><p class="mt-1 text-sm text-steel-600">Two enclosures, two battery MCCBs, heavier cables and the 2m cable tray.</p></div>
         </div>
         <p class="mt-3 text-sm text-steel-700">Example, 12kW: ₱100,000 + 27 panels × ₱5,000 + 2 extra batteries × ₱5,000 + ₱20,000 = ₱265,000.</p>
+    </section>
+
+    <section aria-labelledby="if-upgrade" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5 sm:p-6" style="border-left: 6px solid #ffb004">
+        <h2 id="if-upgrade" class="text-xl font-bold text-steel-950">Battery upgrade</h2>
+        <p class="mt-1 text-steel-700">Adding a battery to a solar PV system that is already installed.</p>
+        <p class="mt-3"><span class="if-up-fee">{{ $php($batteryUpgrade ?? 25000) }}</span> <span class="font-semibold text-steel-900">installation fee per additional battery</span></p>
+        <p class="mt-2 text-sm text-steel-600">Covers placing and mounting the battery, the battery cables and lugs to the existing battery bus, inverter and BMS settings, and testing. The battery itself and any extra battery breaker are quoted separately; transportation outside Cavite and Metro Manila is to be quoted.</p>
     </section>
 
     <section aria-labelledby="if-not" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5 sm:p-6">

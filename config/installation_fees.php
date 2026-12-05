@@ -14,6 +14,8 @@ return [
         'large_extra' => 20000,    // 12kW and up: two enclosures, two battery MCCBs, heavier cables, 2m cable tray
         'large_from_kw' => 12,
     ],
+    // Adding a battery to a system that is already installed (battery upgrade), per battery.
+    'battery_upgrade' => 25000,
     'packages' => [
         ['kw' => 6, 'slug' => '6kw-hybrid-pv-system', 'panels' => 14, 'kwp' => 9.1, 'batteries' => 1],
         ['kw' => 8, 'slug' => '8kw-hybrid-pv-system', 'panels' => 16, 'kwp' => 10.4, 'batteries' => 1],
