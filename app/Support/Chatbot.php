@@ -299,7 +299,7 @@ TXT;
         $lines[] = 'Ordering online:';
         if (Shop::visible()) {
             $lines[] = '- '.Shop::howToBuy($settings).' Online orders are for pickup; customers who want delivery call our Sales team (see Delivery below).';
-            $lines[] = '- Basket: [Your basket](/account/cart). Build a custom system with prices per part: [Build Your Own](/packages/build-your-own).';
+            $lines[] = '- Cart: [Your Cart](/account/cart). Build a custom system with prices per part: [Build Your Own](/packages/build-your-own).';
         } else {
             $lines[] = '- Online ordering is not available right now; customers request a quote or call.';
         }

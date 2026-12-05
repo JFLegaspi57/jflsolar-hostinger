@@ -25,11 +25,11 @@
             @if ($basket)
                 <section id="basket" aria-labelledby="basket-h" class="{{ $card }}">
                     <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 id="basket-h" class="text-xl font-bold text-steel-950">Your basket</h2>
+                        <h2 id="basket-h" class="text-xl font-bold text-steel-950">Your Cart</h2>
                         @if ($basket['count'])<span class="text-sm text-steel-600">{{ $basket['count'] }} {{ $basket['count'] === 1 ? 'item' : 'items' }}</span>@endif
                     </div>
                     @if (! $basket['lines'])
-                        <p class="mt-3 text-steel-700">Your basket is empty.</p>
+                        <p class="mt-3 text-steel-700">Your cart is empty.</p>
                         <p class="mt-4"><a href="/products" class="{{ Ui::button('secondary') }}">Browse products</a></p>
                     @else
                         <ul class="mt-3 divide-y divide-steel-200">
@@ -46,7 +46,7 @@
                         <p class="mt-2 flex justify-between border-t border-steel-300 pt-3 text-lg font-bold text-steel-950"><span>Total</span><span class="tabular">{{ Pricing::formatPhp($basket['total']) }}</span></p>
                         <div class="mt-4 flex flex-wrap gap-2">
                             <a href="/checkout" class="{{ Ui::button('primary') }}">Check out</a>
-                            <a href="/account/cart" class="{{ Ui::button('secondary') }}">Edit basket</a>
+                            <a href="/account/cart" class="{{ Ui::button('secondary') }}">Edit cart</a>
                         </div>
                     @endif
                 </section>

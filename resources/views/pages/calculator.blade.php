@@ -257,7 +257,7 @@
                     <div class="calc-noprint mt-6 space-y-3">
                         @if ($buildUrl)
                             <a href="{{ $buildUrl }}" class="{{ Ui::button('primary', 'md', 'w-full') }}"><x-icon name="cart" class="size-5" /> Build This System</a>
-                            <p class="text-sm text-steel-300">Opens <strong class="text-white">Build Your Own</strong> with matching products we sell and the quantities above, priced per part. Change anything, then add it to your basket.</p>
+                            <p class="text-sm text-steel-300">Opens <strong class="text-white">Build Your Own</strong> with matching products we sell and the quantities above, priced per part. Change anything, then add it to your cart.</p>
                             <a href="{{ $quoteHref }}" class="{{ Ui::button('light', 'md', 'w-full') }}">Talk to Us About This</a>
                         @else
                             <a href="{{ $quoteHref }}" class="{{ Ui::button('primary', 'md', 'w-full') }}">Talk to Us About This</a>
