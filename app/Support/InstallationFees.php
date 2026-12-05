@@ -7,6 +7,10 @@ class InstallationFees
 {
     public static function fee(array $p, array $rule): int
     {
+        if (isset($p['fee'])) {
+            return (int) $p['fee'];   // a package whose fee JF set by hand
+        }
+
         return $rule['base'] + $p['panels'] * $rule['per_panel'] + max(0, $p['batteries'] - 1) * $rule['per_extra_battery']
             + ($p['kw'] >= $rule['large_from_kw'] ? $rule['large_extra'] : 0);
     }

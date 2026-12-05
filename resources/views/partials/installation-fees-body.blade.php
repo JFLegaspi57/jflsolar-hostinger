@@ -48,7 +48,7 @@
                 <tbody>
                     @foreach ($rows as $r)
                         <tr>
-                            <th scope="row"><a href="/packages/{{ $r['slug'] }}" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System</a></th>
+                            <th scope="row"><a href="/packages/{{ $r['slug'] }}" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System</a>@if (! empty($r['note']))<span class="if-sub" style="font-weight:400">{{ $r['note'] }}</span>@endif</th>
                             <td data-label="Solar panels">{{ $r['panels'] }} ({{ rtrim(rtrim(number_format($r['kwp'], 2), '0'), '.') }}kWp)</td>
                             <td data-label="Batteries">{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
                             <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
@@ -65,7 +65,7 @@
 
     <section aria-labelledby="if-rule">
         <h2 id="if-rule" class="text-xl font-bold text-steel-950">How the fee is worked out</h2>
-        <p class="mt-1 mb-3 text-sm text-steel-600">One rule for every package, so a bigger system always costs more to install, at a lower rate per kWp.</p>
+        <p class="mt-1 mb-3 text-sm text-steel-600">One rule for every package, so a bigger system always costs more to install, at a lower rate per kWp. Exception: the 16kW fee is set from its ₱1,150,000 package price.</p>
         <div class="if-rule">
             <div><b>{{ $php($rule['base']) }}</b><span class="font-semibold text-steel-900">Base fee, per site</span><p class="mt-1 text-sm text-steel-600">Site assessment, system design, enclosure and AC wiring, ATS, testing and commissioning, app set-up and handover briefing.</p></div>
             <div><b>{{ $php($rule['per_panel']) }}</b><span class="font-semibold text-steel-900">Per solar panel</span><p class="mt-1 text-sm text-steel-600">Roof work: railings, L-feet, clamps, string wiring, PV cable runs, rapid shutdown device.</p></div>
