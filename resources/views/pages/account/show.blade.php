@@ -43,6 +43,16 @@
         .acct-id { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
         @media (min-width: 640px) { .acct-id { align-items: flex-start; gap: 1.25rem; } .acct-name { padding-top: 4.4rem; } details[open] + .acct-who .acct-name { padding-top: .5rem; } .acct-page { padding-top: 1.5rem; padding-bottom: 3.5rem; } .acct-avatar { width: 8.5rem; height: 8.5rem; } .acct-who { margin-top: -3.75rem; padding: 0 1.5rem; } }
         details[open] + .acct-who .acct-avatar { box-shadow: none; }
+        .acct-photo { position: relative; flex-shrink: 0; }
+        .acct-photo > summary { list-style: none; cursor: pointer; display: block; position: relative; border-radius: 9999px; }
+        .acct-photo > summary::-webkit-details-marker { display: none; }
+        .acct-photo > summary:focus-visible { outline: 3px solid #ffb004; outline-offset: 3px; }
+        .acct-photo-cam { position: absolute; right: .1rem; bottom: .35rem; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: #ffb004; color: #0b2545; display: inline-flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(15, 23, 42, .25); transition: transform .15s ease; }
+        .acct-photo > summary:hover .acct-photo-cam { transform: scale(1.08); }
+        .acct-photo-panel { position: absolute; left: 0; top: calc(100% + .6rem); z-index: 30; width: min(22rem, calc(100vw - 2rem)); padding: 1.1rem; border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; box-shadow: 0 18px 40px -12px rgba(15, 23, 42, .35); }
+        .acct-photo-prev { width: 5rem; height: 5rem; border-radius: 9999px; object-fit: cover; flex-shrink: 0; background: var(--color-steel-100); color: var(--color-steel-600); display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-steel-200); }
+        .acct-photo-prev[hidden] { display: none; }
+        @media (prefers-reduced-motion: reduce) { .acct-photo-cam { transition: none; } }
     </style>
     <x-container class="acct-page">
         <div class="acct-cover">
@@ -91,11 +101,44 @@
         </details>
         <div class="acct-who">
             <div class="acct-id">
-                @if ($avatar)
-                    <img src="{{ $avatar }}" alt="Your profile photo" width="136" height="136" class="acct-avatar">
-                @else
-                    <a href="#profile" class="acct-avatar" aria-label="Add a profile photo"><x-icon name="user" class="size-10" /></a>
-                @endif
+                <details class="acct-photo" id="photo" @if ($err('photo')) open @endif>
+                    <summary aria-label="{{ $avatar ? 'Change your profile photo' : 'Add a profile photo' }}">
+                        @if ($avatar)
+                            <img src="{{ $avatar }}" alt="Your profile photo" width="136" height="136" class="acct-avatar">
+                        @else
+                            <span class="acct-avatar"><x-icon name="user" class="size-10" /></span>
+                        @endif
+                        <span class="acct-photo-cam" aria-hidden="true"><x-icon name="camera" class="size-5" /></span>
+                    </summary>
+                    <form method="post" action="/account/photo" enctype="multipart/form-data" class="acct-photo-panel space-y-4" data-photo-form>
+                        @csrf
+                        <div class="flex items-center gap-4">
+                            @if ($avatar)
+                                <img src="{{ $avatar }}" alt="" width="80" height="80" class="acct-photo-prev" data-photo-prev>
+                            @else
+                                <span class="acct-photo-prev" data-photo-prev-empty><x-icon name="user" class="size-10" /></span>
+                                <img src="" alt="" width="80" height="80" class="acct-photo-prev" data-photo-prev hidden>
+                            @endif
+                            <div class="min-w-0">
+                                <h2 class="text-lg font-bold text-steel-950">{{ $avatar ? 'Change your photo' : 'Add a photo' }}</h2>
+                                <p class="text-sm text-steel-600">Only you and the JFL Solar team can see it.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="p-photo" class="sr-only">Choose a photo</label>
+                            <input id="p-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" @if ($err('photo')) aria-invalid="true" aria-describedby="p-photo-error" @endif class="block w-full" data-photo-file>
+                            <p class="mt-1 text-sm text-steel-600">JPEG, PNG or WebP, up to 8 MB.</p>
+                            @if ($err('photo'))<p id="p-photo-error" class="mt-1 text-sm font-semibold text-danger-700">{{ $err('photo') }}</p>@endif
+                        </div>
+                        @if ($avatar)
+                            <div class="flex flex-wrap items-center gap-3 text-sm">
+                                <x-photo-zoom :full="\App\Support\Members::photoFullUrl($member)" :small="$avatar" alt="Your profile photo" label="View your full photo" class="font-semibold text-steel-900 underline" style="cursor: zoom-in; line-height: 1.4; border-radius: 0">View full photo</x-photo-zoom>
+                                <label class="flex cursor-pointer items-center gap-2 text-steel-800"><input type="checkbox" name="remove_photo" value="1" class="size-4 rounded border-steel-500"> Remove my photo</label>
+                            </div>
+                        @endif
+                        <button type="submit" class="{{ Ui::button('primary') }}">Save photo</button>
+                    </form>
+                </details>
                 <div class="acct-name">
                     <p class="text-sm font-semibold tracking-wide text-steel-600 uppercase">Your account</p>
                     <h1 class="mt-1 text-3xl font-extrabold text-steel-950 sm:text-4xl">Hello, {{ $member->name }}</h1>
@@ -104,6 +147,20 @@
             </div>
             <form method="post" action="/logout" class="acct-pb">@csrf<button type="submit" class="{{ Ui::button('secondary') }}">Sign out</button></form>
         </div>
+        <script>
+        (() => {
+            const box = document.getElementById('photo');
+            if (!box) return;
+            const file = box.querySelector('[data-photo-file]'), prev = box.querySelector('[data-photo-prev]'), empty = box.querySelector('[data-photo-prev-empty]');
+            file.addEventListener('change', () => {
+                const f = file.files && file.files[0];
+                if (!f) return;
+                prev.src = URL.createObjectURL(f); prev.hidden = false; if (empty) empty.hidden = true;
+            });
+            document.addEventListener('click', (e) => { if (box.open && !box.contains(e.target)) box.open = false; });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { box.open = false; box.querySelector('summary').focus(); } });
+        })();
+        </script>
         <script>
         (() => {
             const form = document.querySelector('[data-cover-form]');
@@ -251,24 +308,9 @@
             <div class="space-y-8">
                 <section id="profile" aria-labelledby="profile-h" class="{{ $card }}">
                     <h2 id="profile-h" class="text-xl font-bold text-steel-950">Profile</h2>
-                    <p class="mt-1 text-sm text-steel-600">Only you and the JFL Solar team can see your photo and links.</p>
+                    <p class="mt-1 text-sm text-steel-600">Only you and the JFL Solar team can see your photo and links. To change your photo, tap your picture at the top of this page.</p>
                     <form method="post" action="/account/profile" enctype="multipart/form-data" class="mt-4 space-y-4">
                         @csrf
-                        <div class="flex items-center gap-4">
-                            @if ($photo = \App\Support\Members::photoUrl($member))
-                                <x-photo-zoom :full="\App\Support\Members::photoFullUrl($member)" :small="$photo" alt="Your profile photo" label="View your full photo"><img src="{{ $photo }}" alt="Your profile photo" width="80" height="80" style="width: 5rem; height: 5rem" class="shrink-0 rounded-full border border-steel-200 object-cover"></x-photo-zoom>
-                            @else
-                                <span style="width: 5rem; height: 5rem" class="inline-flex shrink-0 items-center justify-center rounded-full bg-steel-100 text-steel-600"><x-icon name="user" class="size-10" /></span>
-                            @endif
-                            <div class="min-w-0 flex-1">
-                                <label for="p-photo" class="mb-1 block font-semibold text-steel-950">{{ $member->photo ? 'Change photo' : 'Add a photo' }}</label>
-                                <input id="p-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" @if ($err('photo')) aria-invalid="true" aria-describedby="p-photo-error" @endif class="block w-full text-sm text-steel-800">
-                                @if ($err('photo'))<p id="p-photo-error" class="mt-1 text-sm font-semibold text-danger-700">{{ $err('photo') }}</p>@endif
-                                @if ($member->photo)
-                                    <label class="mt-2 flex cursor-pointer items-center gap-2 text-sm text-steel-800"><input type="checkbox" name="remove_photo" value="1" class="size-4 rounded border-steel-500"> Remove my photo</label>
-                                @endif
-                            </div>
-                        </div>
                         @foreach (\App\Support\Members::SOCIALS as $field => [$label, , $pattern])
                             @php $icon = ['facebook_url' => 'facebook', 'youtube_url' => 'youtube', 'instagram_url' => 'instagram', 'tiktok_url' => 'tiktok'][$field]; @endphp
                             <x-form-field :id="'p-'.$field" :label="$label" :error="$err($field)">
