@@ -65,14 +65,16 @@
 
     <section aria-labelledby="if-rule">
         <h2 id="if-rule" class="text-xl font-bold text-steel-950">How the fee is worked out</h2>
-        <p class="mt-1 mb-3 text-sm text-steel-600">One rule for every package, so a bigger system always costs more to install, at a lower rate per kWp. Exception: the 16kW fee is set from its ₱1,150,000 package price.</p>
+        <p class="mt-1 mb-3 text-sm text-steel-600">One rule for every system: a fee per watt of solar panels (kWp), in brackets like a tax table. Each rate applies only to the kWp inside its bracket, so a bigger system always costs more to install, at a lower rate per watt. Package price = materials + fee, rounded to the nearest ₱1,000.</p>
+        @php $prev = 0; @endphp
         <div class="if-rule">
-            <div><b>{{ $php($rule['base']) }}</b><span class="font-semibold text-steel-900">Base fee, per site</span><p class="mt-1 text-sm text-steel-600">Site assessment, system design, enclosure and AC wiring, ATS, testing and commissioning, app set-up and handover briefing.</p></div>
-            <div><b>{{ $php($rule['per_panel']) }}</b><span class="font-semibold text-steel-900">Per solar panel</span><p class="mt-1 text-sm text-steel-600">Roof work: railings, L-feet, clamps, string wiring, PV cable runs, rapid shutdown device.</p></div>
-            <div><b>{{ $php($rule['per_extra_battery']) }}</b><span class="font-semibold text-steel-900">Per battery after the first</span><p class="mt-1 text-sm text-steel-600">Placing, wiring and setting up each added battery.</p></div>
-            <div><b>{{ $php($rule['large_extra']) }}</b><span class="font-semibold text-steel-900">{{ $rule['large_from_kw'] }}kW and up</span><p class="mt-1 text-sm text-steel-600">Two enclosures, two battery MCCBs, heavier cables and the 2m cable tray.</p></div>
+            @foreach ($rule['brackets'] as [$upTo, $perWatt])
+                <div><b>₱{{ number_format($perWatt, 2) }} per watt</b><span class="font-semibold text-steel-900">@if ($upTo === null)Above {{ $prev }} kWp @elseif ($prev === 0)First {{ $upTo }} kWp @else{{ $prev }} to {{ $upTo }} kWp @endif</span><p class="mt-1 text-sm text-steel-600">₱{{ number_format($perWatt * 1000) }} per kWp @if ($upTo !== null)(up to {{ $php(($upTo - $prev) * 1000 * $perWatt) }} for this bracket)@else for the rest of the system @endif</p></div>
+                @php $prev = $upTo ?? $prev; @endphp
+            @endforeach
         </div>
-        <p class="mt-3 text-sm text-steel-700">Example, 12kW: ₱100,000 + 27 panels × ₱5,000 + 2 extra batteries × ₱5,000 + ₱20,000 = ₱265,000.</p>
+        <p class="mt-3 text-sm text-steel-700">The fee covers site assessment, system design, roof work (railings, L-feet, clamps, string wiring, PV cable runs, rapid shutdown device), enclosures and AC wiring, ATS, battery set-up, testing and commissioning, app set-up and the handover briefing.</p>
+        <p class="mt-2 text-sm text-steel-700">Example, 12kW (17.55kWp): 13 kWp × ₱19,000 + 4.55 kWp × ₱16,500 = ₱322,100. Custom 15kWp system: 13 × ₱19,000 + 2 × ₱16,500 = ₱280,000.</p>
     </section>
 
     <section aria-labelledby="if-upgrade" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5 sm:p-6" style="border-left: 6px solid #ffb004">
@@ -87,7 +89,7 @@
         <ul class="mt-3 list-disc space-y-1 pl-5 text-steel-800">
             <li>Transportation and accommodation of the installation team outside Cavite and Metro Manila: a separate line, to be quoted.</li>
             <li>Electrical upgrades, a new main panel or meter base work, structural roof repairs, net-metering application fees, VAT.</li>
-            <li>A system that differs from the package: same rule. Add or remove ₱5,000 per solar panel and per extra battery; the final fee is confirmed after the site ocular inspection.</li>
+            <li>A system that differs from the package: same per-watt rule on its kWp; the final fee is confirmed after the site ocular inspection.</li>
         </ul>
     </section>
 </div>

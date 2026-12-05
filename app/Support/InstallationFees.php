@@ -11,8 +11,27 @@ class InstallationFees
             return (int) $p['fee'];   // a package whose fee JF set by hand
         }
 
-        return $rule['base'] + $p['panels'] * $rule['per_panel'] + max(0, $p['batteries'] - 1) * $rule['per_extra_battery']
-            + ($p['kw'] >= $rule['large_from_kw'] ? $rule['large_extra'] : 0);
+        return self::forKwp((float) $p['kwp'], $rule);
+    }
+
+    /** Fee for any system size: each bracket's ₱/watt applies only to the kWp inside that bracket. */
+    public static function forKwp(float $kwp, array $rule): int
+    {
+        $fee = 0.0;
+        $from = 0.0;
+        foreach ($rule['brackets'] as [$upTo, $perWatt]) {
+            $top = $upTo === null ? $kwp : min($kwp, (float) $upTo);
+            if ($top > $from) {
+                $fee += ($top - $from) * 1000 * $perWatt;
+            }
+            if ($upTo === null || $kwp <= $upTo) {
+                break;
+            }
+            $from = (float) $upTo;
+        }
+        $step = max(1, (int) ($rule['round_to'] ?? 100));
+
+        return (int) (round($fee / $step) * $step);
     }
 
     /** @return array{rule: array, rows: list<array>, asOf: string, batteryUpgrade: int} */
