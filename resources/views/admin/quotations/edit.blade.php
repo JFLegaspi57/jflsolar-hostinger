@@ -197,6 +197,9 @@
                 <label class="{{ $lbl }}">Remarks <span class="sq-hint">(optional, shown under the table)</span>
                     <textarea name="remarks" data-note="remarks" rows="3" maxlength="2000" class="{{ $ta }}">{{ $val('remarks', $notes['remarks']) }}</textarea>
                 </label>
+                <label class="{{ $lbl }}">Payment received <span class="sq-hint">(Delivery Receipt only: when filled, the DR shows PAID IN FULL, balance ₱0.00, and these details instead of the Mode of Payment box)</span>
+                    <textarea name="paid" rows="2" maxlength="600" placeholder="e.g. ₱62,885.00 by BDO bank transfer on 1 Dec 2026, reference no. …" class="{{ $ta }}">{{ old('paid', (string) ($q->notes['paid'] ?? '')) }}</textarea>
+                </label>
             </div>
         </section>
 
