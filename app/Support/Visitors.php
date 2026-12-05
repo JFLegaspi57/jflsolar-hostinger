@@ -329,6 +329,49 @@ final class Visitors
         return ['countries' => $countries, 'cities' => $cities];
     }
 
+    /**
+     * Staff check: how the visitors from one city behaved between two days (to tell people from robots).
+     * Per visitor: pages, seconds on screen, the pages in order; plus per-day counts, top pages and hours.
+     */
+    public static function cityProfile(string $city, CarbonImmutable $from, CarbonImmutable $to): array
+    {
+        self::ensureTables();
+        $range = [$from->toDateString(), $to->toDateString()];
+        $q = DB::table('visitor_days')->whereBetween('day', $range);
+        $city === 'Unknown' ? $q->whereNull('city') : $q->where('city', $city);
+        $days = (clone $q)->get(['day', 'id_hash']);
+        $hashes = $days->pluck('id_hash')->unique()->values();
+        $perDay = $days->groupBy('day')->map->count()->sortKeys()->all();
+        $returning = $hashes->isEmpty() ? 0 : DB::table('visitor_ids')->whereIn('id_hash', $hashes)->where('days', '>', 1)->count();
+        $views = $hashes->isEmpty() ? collect() : DB::table('page_views')->whereIn('id_hash', $hashes)->whereBetween('day', $range)
+            ->orderBy('id')->get(['id_hash', 'day', 'hour', 'path', 'duration_s', 'created_at']);
+        $byVisitor = $views->groupBy('id_hash');
+        $visitors = $byVisitor->map(function ($rows, $h) {
+            $secs = $rows->sum(fn ($r) => (int) $r->duration_s);
+
+            return ['id' => substr($h, 0, 8), 'pages' => $rows->count(), 'seconds' => $secs, 'measured' => $rows->whereNotNull('duration_s')->count(),
+                'first' => (string) $rows->first()->created_at, 'path' => $rows->pluck('path')->take(8)->implode(' → ')];
+        })->values();
+        $durations = $views->whereNotNull('duration_s')->pluck('duration_s')->map(fn ($v) => (int) $v)->sort()->values();
+        $hours = array_fill(0, 24, 0);
+        foreach ($views as $v) {
+            $hours[(int) $v->hour]++;
+        }
+
+        return [
+            'city' => $city, 'visitors' => $hashes->count(), 'returning' => $returning, 'perDay' => $perDay,
+            'views' => $views->count(), 'withViews' => $byVisitor->count(),
+            'onePage' => $visitors->where('pages', 1)->count(),
+            'measured' => $durations->count(), 'noTime' => $views->whereNull('duration_s')->count(),
+            'under5' => $durations->filter(fn ($d) => $d < 5)->count(),
+            'median' => $durations->isEmpty() ? null : $durations[intdiv($durations->count(), 2)],
+            'average' => $durations->isEmpty() ? null : (int) round($durations->avg()),
+            'pages' => $views->groupBy('path')->map->count()->sortDesc()->take(12)->all(),
+            'hours' => $hours,
+            'sample' => $visitors->sortByDesc('first')->take(25)->values()->all(),
+        ];
+    }
+
     /** Total distinct visitors ever recorded. */
     public static function allTime(): int
     {

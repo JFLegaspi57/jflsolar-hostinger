@@ -25,6 +25,7 @@ class VisitorsController extends Controller
             'places' => Visitors::places($placesPeriod['from'], $placesPeriod['to']),
             'activity' => Visitors::activity($placesPeriod['from'], $placesPeriod['to']),
             'geo' => ['ready' => GeoIp::ready()] + GeoIp::status(),
+            'cityProfile' => ($city = trim((string) $request->query('city'))) !== '' ? Visitors::cityProfile(mb_substr($city, 0, 80), $placesPeriod['from'], $placesPeriod['to']) : null,
         ]);
     }
 }

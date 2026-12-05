@@ -47,7 +47,7 @@
                         <ul class="mt-3 space-y-2">
                             @foreach ($rows as $r)
                                 <li class="text-sm">
-                                    <div class="flex justify-between gap-3"><span class="text-steel-900">{{ $label($r) }}</span><span class="font-semibold text-steel-950 tabular">{{ $fmt($r['visitors']) }}</span></div>
+                                    <div class="flex justify-between gap-3"><span class="text-steel-900">@if ($title === 'Cities')<a class="underline" href="/admin/visitors?period={{ $placesPeriod['key'] }}&city={{ urlencode($r['city']) }}#city-check">{{ $label($r) }}</a>@else{{ $label($r) }}@endif</span><span class="font-semibold text-steel-950 tabular">{{ $fmt($r['visitors']) }}</span></div>
                                     <div class="mt-1 overflow-hidden rounded bg-steel-100" style="height: 6px"><div class="bg-gold-500" style="height: 100%; width: {{ round($r['visitors'] / $top * 100, 1) }}%"></div></div>
                                 </li>
                             @endforeach
@@ -179,4 +179,25 @@
             <span class="inline-flex items-center gap-1.5"><span class="inline-block rounded bg-gold-500" style="width: 12px; height: 12px"></span> Returning</span>
         </p>
     </section>
+@if ($cityProfile)
+    @php $cp = $cityProfile; $fs = fn ($v) => $v === null ? '—' : \App\Support\Visitors::duration($v); @endphp
+    <section id="city-check" class="mt-8 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5" style="overflow-wrap:anywhere">
+        <h2 class="text-xl font-bold text-steel-950">Visitors from {{ $cp['city'] }} · {{ $placesPeriod['label'] ?? '' }}</h2>
+        <p class="mt-1 text-sm text-steel-600">For checking whether these are people or robots. Visitors are only counted when the page's script runs in a real browser.</p>
+        <ul class="mt-3 space-y-1 text-sm text-steel-900">
+            <li>Visitors: <b>{{ $cp['visitors'] }}</b> ({{ $cp['returning'] }} came back on another day)</li>
+            <li>Page views: <b>{{ $cp['views'] }}</b> · visitors who opened only 1 page: <b>{{ $cp['onePage'] }}</b> of {{ $cp['withViews'] }}</li>
+            <li>Time on page: average {{ $fs($cp['average']) }}, typical {{ $fs($cp['median']) }} · under 5 sec: {{ $cp['under5'] }} of {{ $cp['measured'] }} · no time reported: {{ $cp['noTime'] }}</li>
+            <li>Per day: @foreach ($cp['perDay'] as $d => $n){{ \Illuminate\Support\Carbon::parse($d)->format('M j') }}: {{ $n }}@if (! $loop->last), @endif @endforeach</li>
+            <li>Pages: @foreach ($cp['pages'] as $pth => $n){{ $pth }} ({{ $n }})@if (! $loop->last), @endif @endforeach</li>
+            <li>Hour (PH time) → views: @foreach ($cp['hours'] as $h => $n)@if ($n){{ $h }}:00 ({{ $n }}) @endif @endforeach</li>
+        </ul>
+        <h3 class="mt-4 text-sm font-semibold uppercase text-steel-600">Latest visitors</h3>
+        <ul class="mt-2 space-y-1 text-xs text-steel-800">
+            @foreach ($cp['sample'] as $v)
+                <li>{{ $v['first'] }} · {{ $v['id'] }} · {{ $v['pages'] }} page(s) · {{ $fs($v['seconds']) }} · {{ $v['path'] }}</li>
+            @endforeach
+        </ul>
+    </section>
+@endif
 </x-admin.layout>
