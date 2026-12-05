@@ -47,8 +47,8 @@
             <table class="if-table">
                 <thead><tr>
                     <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th><th scope="col">Installation fee</th>
-                    <th scope="col">Fee per kWp</th><th scope="col">Materials<span class="if-sub" style="color:#cbd5e1">selling prices</span></th><th scope="col">Package price with fee</th>
-                    <th scope="col">Current price<span class="if-sub" style="color:#cbd5e1">same set-up</span></th><th scope="col">Difference</th>
+                    <th scope="col">Fee per kWp</th><th scope="col">Materials<span class="if-sub" style="color:#cbd5e1">selling prices</span></th><th scope="col">Materials + fee</th>
+                    <th scope="col">Website price<span class="if-sub" style="color:#cbd5e1">rounded</span></th><th scope="col">Difference</th>
                 </tr></thead>
                 <tbody>
                     @foreach ($rows as $r)
@@ -60,15 +60,15 @@
                             <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
                             <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
                             <td data-label="Materials">{{ $php($r['materials']) }}</td>
-                            <td data-label="Package price with fee">{{ $php($r['price']) }}</td>
-                            <td data-label="Current price, same set-up">{{ $php($r['current']) }}</td>
+                            <td data-label="Materials + fee">{{ $php($r['price']) }}</td>
+                            <td data-label="Website price">{{ $php($r['current']) }}</td>
                             <td data-label="Difference" class="{{ $r['diff'] > 0 ? 'if-up' : ($r['diff'] < 0 ? 'if-down' : '') }}">{{ $signed($r['diff']) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
         </div></div>
-        <p class="mt-3 max-w-3xl text-sm text-steel-600">Materials are the Office Copy selling prices; the "1 lot" items (splices and ground lugs, PV and battery cables, AC wire, cable tray, conduits and fittings) are estimated the way Ayop's 8kW quotation (JFL-Q-20261204-03) lists them. The 8kW uses ₱57,500 for the GoodWe 8kW inverter (product list price); its package lists ₱55,000.</p>
+        <p class="mt-3 max-w-3xl text-sm text-steel-600">Materials are the Office Copy selling prices; the "1 lot" items (splices and ground lugs, PV and battery cables, AC wire, cable tray, conduits and fittings) are estimated the way Ayop's 8kW quotation (JFL-Q-20261204-03) lists them. Website package prices = materials + installation fee, rounded to the nearest ₱1,000 (applied 5 Dec 2026).</p>
     </section>
 
     <section aria-labelledby="if-rule">
