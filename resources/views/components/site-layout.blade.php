@@ -36,6 +36,15 @@
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
     @vite(['resources/css/app.css', 'resources/js/site.js'])
+    {{-- "Choose file" on every upload field is a clear gold button (not the browser's small grey one). --}}
+    <style>
+        input[type=file] { font-size: .95rem; color: var(--color-steel-700); max-width: 100%; }
+        input[type=file]::file-selector-button { margin-right: .85rem; padding: .7rem 1.15rem; min-height: 2.75rem; border: 0; border-radius: var(--radius-control); background: #ffb004; color: #0b2545; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(15, 23, 42, .15); transition: background-color .15s ease, transform .15s ease; }
+        input[type=file]:hover::file-selector-button { background: #ffc233; }
+        input[type=file]:active::file-selector-button { transform: translateY(1px); }
+        input[type=file]:focus-visible { outline: 3px solid #0b2545; outline-offset: 3px; border-radius: var(--radius-control); }
+        @media (prefers-reduced-motion: reduce) { input[type=file]::file-selector-button { transition: none; } }
+    </style>
     <script type="application/ld+json">{!! \App\Support\Seo::organizationJsonLd(\App\Support\PublicContent::settings()) !!}</script>
     {{ $head ?? '' }}
     @isset($pageviewId)
