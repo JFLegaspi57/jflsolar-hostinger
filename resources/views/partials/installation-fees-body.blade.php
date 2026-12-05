@@ -1,7 +1,6 @@
 {{-- Installation fees table, rule and notes (staff only): used on Admin → Installation fees and the staff page /installation-fees. Needs $rule, $rows, $asOf. --}}
 @php
     $php = fn ($v) => '₱'.number_format((float) $v);
-    $signed = fn ($v) => ($v > 0 ? '+' : ($v < 0 ? '−' : '')).'₱'.number_format(abs((float) $v));
 @endphp
 <style>
     /* Fits the screen without sideways scrolling: a compact table on wide screens, one card per package on phones. */
@@ -16,9 +15,6 @@
     .if-table tbody tr:nth-child(even) { background: var(--color-steel-50); }
     .if-table tbody tr:last-child > * { border-bottom: 0; }
     .if-fee { font-weight: 800; color: var(--color-steel-950); background: #fff4d6; }
-    .if-up { color: #b42318; font-weight: 700; }
-    .if-down { color: #067647; font-weight: 700; }
-    .if-note { font-weight: 400; font-size: .78rem; color: var(--color-steel-600); margin-top: .2rem; max-width: 13rem; }
     .if-sub { display: block; font-size: .78rem; color: var(--color-steel-600); }
     .if-cq { container: if-cq / inline-size; }
     @container if-cq (max-width: 899.98px) {
@@ -28,7 +24,6 @@
         .if-table tbody tr, .if-table tbody tr:nth-child(even) { background: #fff; border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); margin-bottom: .9rem; overflow: hidden; }
         .if-table tbody th { padding: .8rem 1rem; background: var(--color-steel-950); border: 0; }
         .if-table tbody th a { color: #fff; }
-        .if-table tbody th .if-note { color: #cbd5e1; max-width: none; }
         .if-table td { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; white-space: normal; text-align: right; }
         .if-table td::before { content: attr(data-label); text-align: left; color: var(--color-steel-600); font-weight: 600; }
         .if-table tbody tr:last-child > * { border-bottom: 1px solid var(--color-steel-200); }
@@ -42,33 +37,29 @@
 <div class="space-y-8">
     <section aria-labelledby="if-table">
         <h2 id="if-table" class="text-xl font-bold text-steel-950">Fee per package</h2>
-        <p class="mt-1 mb-3 text-sm text-steel-600">As of {{ \Illuminate\Support\Carbon::parse($asOf)->format('j M Y') }}.</p>
+        <p class="mt-1 mb-3 text-sm text-steel-600">Effective {{ \Illuminate\Support\Carbon::parse($asOf)->format('j M Y') }}.</p>
         <div class="if-cq"><div class="if-wrap">
             <table class="if-table">
                 <thead><tr>
-                    <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th><th scope="col">Installation fee</th>
-                    <th scope="col">Fee per kWp</th><th scope="col">Materials<span class="if-sub" style="color:#cbd5e1">selling prices</span></th><th scope="col">Materials + fee</th>
-                    <th scope="col">Website price<span class="if-sub" style="color:#cbd5e1">rounded</span></th><th scope="col">Difference</th>
+                    <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th>
+                    <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials</th><th scope="col">Package price</th>
                 </tr></thead>
                 <tbody>
                     @foreach ($rows as $r)
                         <tr>
-                            <th scope="row"><a href="/admin/packages/{{ $r['slug'] }}/office-copy" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System</a>
-                                @if (! empty($r['note']))<div class="if-note">{{ $r['note'] }}</div>@endif</th>
+                            <th scope="row"><a href="/packages/{{ $r['slug'] }}" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System</a></th>
                             <td data-label="Solar panels">{{ $r['panels'] }} ({{ rtrim(rtrim(number_format($r['kwp'], 2), '0'), '.') }}kWp)</td>
                             <td data-label="Batteries">{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
                             <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
                             <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
-                            <td data-label="Materials">{{ $php($r['materials']) }}</td>
-                            <td data-label="Materials + fee">{{ $php($r['price']) }}</td>
-                            <td data-label="Website price">{{ $php($r['current']) }}</td>
-                            <td data-label="Difference" class="{{ $r['diff'] > 0 ? 'if-up' : ($r['diff'] < 0 ? 'if-down' : '') }}">{{ $signed($r['diff']) }}</td>
+                            <td data-label="Materials">{{ $r['materials'] !== null ? $php($r['materials']) : '—' }}</td>
+                            <td data-label="Package price" class="font-semibold">{{ $r['price'] !== null ? $php($r['price']) : '—' }}</td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
         </div></div>
-        <p class="mt-3 max-w-3xl text-sm text-steel-600">Materials are the Office Copy selling prices; the "1 lot" items (splices and ground lugs, PV and battery cables, AC wire, cable tray, conduits and fittings) are estimated the way Ayop's 8kW quotation (JFL-Q-20261204-03) lists them. Website package prices = materials + installation fee, rounded to the nearest ₱1,000 (applied 5 Dec 2026).</p>
+        <p class="mt-3 max-w-3xl text-sm text-steel-600">Package price = the website price of the complete package (supply, installation and commissioning, VAT exclusive). Materials = package price minus the installation fee. On itemized quotations, the "Installation, testing and commissioning" line is the fee above.</p>
     </section>
 
     <section aria-labelledby="if-rule">
