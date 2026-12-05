@@ -4,10 +4,19 @@ On behalf of the whole JFL Solar team, thank you for signing up and for being pa
 
 When we started JFL Solar, our goal was simple: to help Filipinos build solar PV systems the right way, with quality materials, honest advice and real technical support. Seeing so many of you join us, ask questions and learn with us means more to us than we can say. You are the reason we keep going.
 
+What our website can do for you, at a glance:
+- Shop Online: add solar panels, inverters, batteries and parts to your cart. Order online, pay at pickup.
+- Instant quotation: pick a solar PV package, customize it and download your quotation (PDF) in seconds.
+- Build Your Own: choose your inverter, panels and battery. Every part shows its price as you go.
+- Make your own quotation (members): list the materials you need at today's website prices and send it for a formal quotation.
+- Price list (members): all our products in one PDF, updated every Sunday.
+- Free online course (members): The Fundamentals of Solar PV System, with JF Legaspi.
+- And more: solar forum, delivery rates, our installed projects, and training & seminars.
+
 To help you get the most out of your membership, here is a quick tour of everything you can do on jflsolar.ph.
 
 1. YOUR ACCOUNT
-Sign in and open the Account menu at the top of the page. From there you can go straight to Your Cart, Your Quotations, Online Course, Your Orders and the Forum. On your account page you can also add a profile photo, update your details and choose whether you receive our promos and news.
+Sign in and open the Account menu at the top of the page. From there you can go straight to Your Cart, Your Quotations, Price List, Online Course, Your Orders and the Forum. On your account page you can also add a profile photo, update your details and choose whether you receive our promos and news.
 {{ $u('/account') }}
 
 2. LEARN
@@ -25,16 +34,22 @@ Sign in and open the Account menu at the top of the page. From there you can go 
 3. PLAN YOUR SOLAR PV SYSTEM
 - PV Calculator: get an idea of how much solar you need.
   {{ $u('/pv-calculator') }}
-- Packages: Materials Only bundles, Build Your Own with a price for every part, and Complete packages with installation. You can also compare packages side by side.
+- Packages: Materials Only bundles (Duo and Trio Package Combos), Build Your Own with a price for every part, and Complete packages with installation. You can also compare packages side by side.
   {{ $u('/packages') }}
-- Make a Quotation: put together a quotation for your own solar PV system and keep it in your account.
+- Instant quotation: pick a solar PV package, customize it and download your quotation (PDF) in seconds.
+  {{ $u('/packages') }}
+- Build Your Own: choose your inverter, panels and battery. Every part shows its price as you go.
+  {{ $u('/packages/build-your-own') }}
+- Make your own quotation (members): list the materials you need at today's website prices and send it to us for a formal quotation. It stays in your account.
   {{ $u('/account/quotation') }}
 - Services: what JFL Solar can do for you.
   {{ $u('/services') }}
 
 4. BUY
-- Products: our online shop. Add items to your cart and check out for pickup.
+- Shop Online: add solar panels, inverters, batteries and parts to your cart. Order online, pay at pickup.
   {{ $u('/products') }}
+- Price list (members): all our products in one PDF, updated every Sunday. Sign in to download.
+  {{ $u('/account/price-list') }}
 - Our Brands: the brands we have tested and trust.
   {{ $u('/brands') }}
 - Payment Methods: cash, GCash, bank transfer, check (it must clear before pickup) and card at our warehouse (credit card payments have additional charges). We do not offer cash on delivery (COD).
@@ -50,6 +65,9 @@ Sign in and open the Account menu at the top of the page. From there you can go 
   {{ $u('/projects') }}
 - Contact us: send an inquiry, or call or text our Sales team at {{ $phone }}.
   {{ $u('/contact') }}
+
+"We offer free comprehensive and unparalleled technical support, from installation, commissioning, and to troubleshooting, for all clients who purchase their supplies from us."
+Sagot ka namin!
 
 Once again, maraming salamat po! We are truly grateful for your trust and support.
 
