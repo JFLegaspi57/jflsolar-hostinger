@@ -253,6 +253,50 @@ class AccountController extends Controller
         return $back->with('account_status', 'Your profile was saved.');
     }
 
+    /** Cover photo (banner) of the account page: upload any photo, or pick one of ours; and its position. */
+    public function banner(Request $request): RedirectResponse
+    {
+        $member = Members::current() ?? abort(redirect('/login?next=%2Faccount'));
+        Members::ensureTables();
+        $back = redirect('/account');
+        $old = (string) ($member->banner ?? '');
+        $banner = $old;
+        $y = max(0, min(100, (int) $request->input('banner_y', Members::bannerY($member))));
+        if ($request->hasFile('banner')) {
+            $name = 'banner-'.Str::random(20).'.webp';
+            $result = \App\Support\ImageProcessor::banner($request->file('banner'), Members::photoDir($member).'/'.$name);
+            if (isset($result['error'])) {
+                return $back->withErrors(['banner' => $result['error']]);
+            }
+            $banner = $name;
+        } elseif ($request->input('banner_action') === 'remove') {
+            $banner = null;
+            $y = 50;
+        } elseif (is_string($key = $request->input('preset')) && isset(Members::BANNER_PRESETS[$key])) {   // "" = keep the uploaded photo
+            $banner = 'preset:'.$key;
+        }
+        $member->forceFill(['banner' => $banner, 'banner_y' => $y])->save();
+        if (str_starts_with($old, 'banner-') && $old !== $banner) {
+            @unlink(Members::photoDir($member).'/'.basename($old));
+        }
+
+        return $back->with('account_status', $banner === null ? 'Your cover photo was reset.' : 'Your cover photo was saved.');
+    }
+
+    /** The member's uploaded cover photo: shown to the member themselves and to staff only. */
+    public function bannerFile(int $member, string $file): \Symfony\Component\HttpFoundation\BinaryFileResponse
+    {
+        $me = Members::current();
+        $staff = auth('web')->user();
+        abort_unless(($me && $me->id === $member) || ($staff && $staff->active), 404);
+        $m = $me && $me->id === $member ? $me : \App\Models\Member::query()->find($member);
+        abort_unless($m && $m->banner === $file, 404);
+        $path = Members::photoDir($m).'/'.basename($file);
+        abort_unless(is_file($path), 404);
+
+        return response()->file($path, ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, max-age=86400', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
     /** The profile photo: shown to the member themselves and to staff only. */
     public function photo(int $member, string $file): \Symfony\Component\HttpFoundation\BinaryFileResponse
     {

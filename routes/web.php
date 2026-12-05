@@ -104,6 +104,8 @@ Route::get('/account/certificate/gcash-qr.jpg', [Account\AccountController::clas
 Route::get('/account/certificate/download', [Account\AccountController::class, 'certificateDownload']);
 Route::post('/account/certificate/reference', [Account\AccountController::class, 'certificateReference'])->middleware('throttle:account');
 Route::post('/account/certificate/warning-seen', [Account\AccountController::class, 'certificateWarningSeen']);
+Route::post('/account/banner', [Account\AccountController::class, 'banner'])->middleware('throttle:account');
+Route::get('/account/banner/{member}/{file}', [Account\AccountController::class, 'bannerFile'])->whereNumber('member')->where('file', 'banner-[A-Za-z0-9]{20}\.webp');
 Route::get('/account/photo/{member}/{file}', [Account\AccountController::class, 'photo'])->whereNumber('member')->where('file', '[A-Za-z0-9]{24}(-full)?\.webp');
 
 // Make a Quotation: members build quote requests from the catalogue and their own items.

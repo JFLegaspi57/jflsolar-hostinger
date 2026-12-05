@@ -198,7 +198,7 @@
                                                 <li><a href="{{ $subHref }}" data-close-dialog @if ($subCurrent) aria-current="page" @endif
                                                     class="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-steel-800 hover:bg-steel-50 aria-[current=page]:bg-gold-50">{{ $subLabel }}</a>
                                                     @if ($kids)
-                                                        <ul aria-label="{{ $subLabel }}" class="border-l-2 border-gold-400" style="margin-left: .75rem; padding-left: .5rem">
+                                                        <ul aria-label="{{ $subLabel }}" style="margin-left: .75rem; padding-left: .5rem; border-left: 2px solid #ffb004">
                                                             @foreach ($kids as [$kidHref, $kidLabel, $kidCurrent])
                                                                 <li><a href="{{ $kidHref }}" data-close-dialog @if ($kidCurrent) aria-current="page" @endif
                                                                     class="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-steel-700 hover:bg-steel-50 aria-[current=page]:bg-gold-50">{{ $kidLabel }}</a></li>

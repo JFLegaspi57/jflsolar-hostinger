@@ -150,6 +150,51 @@ final class ImageProcessor
     }
 
     /**
+     * A member's cover photo (banner): any photo, kept whole (not cropped), downscaled to at most
+     * $maxWidth × $maxHeight and saved as WebP. The page crops it to the banner shape on screen.
+     */
+    public static function banner(?UploadedFile $file, string $outFile, int $maxWidth = 2000, int $maxHeight = 1500): array
+    {
+        if (! $file || ! $file->isValid() || $file->getSize() === 0) {
+            return ['error' => 'Choose a photo.'];
+        }
+        if ($file->getSize() > self::MAX_BYTES) {
+            return ['error' => 'This photo is larger than 8 MB. Please choose a smaller one.'];
+        }
+        $path = $file->getRealPath();
+        $info = @getimagesize($path);
+        if (! $info || ! in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_AVIF], true)) {
+            return ['error' => 'This file is not a supported photo. Use JPEG, PNG or WebP.'];
+        }
+        if ($info[0] * $info[1] > self::MAX_PIXELS) {
+            return ['error' => 'This photo is too large to process. Please choose a smaller one.'];
+        }
+        $img = @imagecreatefromstring((string) file_get_contents($path));
+        if (! $img) {
+            return ['error' => 'This photo could not be processed. Try another one.'];
+        }
+        if ($info[2] === IMAGETYPE_JPEG) {
+            $img = self::orient($img, $path);
+        }
+        imagepalettetotruecolor($img);
+        $w = imagesx($img);
+        $h = imagesy($img);
+        $scale = min(1, $maxWidth / $w, $maxHeight / $h);
+        $out = $scale < 1 ? self::resize($img, max(1, (int) round($w * $scale)), max(1, (int) round($h * $scale))) : $img;
+        $dir = dirname($outFile);
+        $ok = $out && (is_dir($dir) || @mkdir($dir, 0775, true)) && imagewebp($out, $outFile, self::QUALITY);
+        if ($out && $out !== $img) {
+            imagedestroy($out);
+        }
+        imagedestroy($img);
+        if (! $ok) {
+            return ['error' => 'The photo could not be saved. Please try again.'];
+        }
+
+        return ['bytes' => (int) filesize($outFile)];
+    }
+
+    /**
      * Downscale with imagecopyresampled. imagescale() returns false on some hosts'
      * GD builds (seen on Hostinger), which broke uploads; this works everywhere.
      */
