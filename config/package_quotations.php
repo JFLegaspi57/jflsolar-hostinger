@@ -63,8 +63,8 @@ return [
         'number' => 'W08',
     ],
     '10kw-hybrid-pv-system' => [
-        'subject' => '10kW Hybrid Solar PV System with 16.5kWh Battery ESS (Complete Package)',
-        'reference' => '10kW GoodWe hybrid inverter · 20 × Jinko 650W (13kWp) · 1 × ATE 16.5kWh battery · supply, installation & commissioning',
+        'subject' => '10kW Hybrid Solar PV System with 33kWh Battery ESS (Complete Package)',
+        'reference' => '10kW GoodWe hybrid inverter · 20 × Jinko 650W (13kWp) · 2 × ATE 16.5kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W10',
     ],
