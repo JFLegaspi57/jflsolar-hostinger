@@ -6,15 +6,140 @@
     $err = fn ($k) => $errors->first($k) ?: null;
 @endphp
 <x-site-layout title="Your account" path="/account" :noindex="true" :reviews-above-footer="false">
-    <x-container class="py-10 sm:py-14">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-                <p class="text-sm font-semibold tracking-wide text-steel-600 uppercase">Your account</p>
-                <h1 class="mt-1 text-3xl font-extrabold text-steel-950 sm:text-4xl">Hello, {{ $member->name }}</h1>
-                <p class="mt-1 text-steel-700">{{ $member->email }}</p>
-            </div>
-            <form method="post" action="/logout">@csrf<button type="submit" class="{{ Ui::button('secondary') }}">Sign out</button></form>
+    @php
+        $bannerUrl = \App\Support\Members::bannerUrl($member);
+        $bannerY = \App\Support\Members::bannerY($member);
+        $bannerPreset = \App\Support\Members::bannerPreset($member);
+        $avatar = \App\Support\Members::photoUrl($member);
+    @endphp
+    {{-- Cover photo (banner), like on Facebook: each member puts any picture they want, or one of ours, and moves it up or down.
+         The editor is a <details> panel, so it works without JavaScript; the script adds a live preview and drag to reposition. --}}
+    <style>
+        .acct-cover { position: relative; height: clamp(9.5rem, 26vw, 20rem); overflow: hidden; background: #1f2a3c; border-radius: 0 0 var(--radius-panel) var(--radius-panel); }
+        .acct-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .acct-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0) 55%, rgba(15, 23, 42, .35)); pointer-events: none; }
+        .acct-cover-edit-wrap { position: relative; }
+        .acct-cover-edit { position: absolute; right: .75rem; top: -3.4rem; z-index: 2; display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 .9rem; border-radius: 9999px; background: rgba(255, 255, 255, .94); color: #0b2545; font-weight: 700; font-size: .9rem; cursor: pointer; list-style: none; box-shadow: 0 4px 14px rgba(15, 23, 42, .25); }
+        .acct-cover-edit::-webkit-details-marker { display: none; }
+        .acct-cover-edit:hover, .acct-cover-edit:focus-visible { background: #fff; outline: 3px solid #ffb004; outline-offset: 2px; }
+        .acct-cover-panel { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; box-shadow: 0 12px 30px -12px rgba(15, 23, 42, .25); }
+        .acct-cover-preview { position: relative; height: clamp(7rem, 20vw, 13rem); overflow: hidden; border-radius: var(--radius-control); background: #1f2a3c; cursor: grab; touch-action: none; user-select: none; }
+        .acct-cover-preview.is-dragging { cursor: grabbing; }
+        .acct-cover-preview img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+        .acct-cover-hint { position: absolute; left: 50%; bottom: .6rem; transform: translateX(-50%); padding: .2rem .7rem; border-radius: 9999px; background: rgba(15, 23, 42, .65); color: #fff; font-size: .8rem; white-space: nowrap; pointer-events: none; }
+        .acct-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .6rem; }
+        .acct-presets label { position: relative; display: block; cursor: pointer; border-radius: var(--radius-control); overflow: hidden; border: 2px solid transparent; }
+        .acct-presets img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+        .acct-presets span { display: block; padding: .3rem .45rem; font-size: .78rem; line-height: 1.25; color: var(--color-steel-800); background: var(--color-steel-50); }
+        .acct-presets input { position: absolute; opacity: 0; }
+        .acct-presets input:checked + img { box-shadow: inset 0 0 0 3px #ffb004; }
+        .acct-presets label:has(input:checked) { border-color: #ffb004; }
+        .acct-presets label:has(input:focus-visible) { outline: 3px solid #0b2545; outline-offset: 2px; }
+        .acct-who { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: -2.75rem; padding: 0 .75rem; position: relative; z-index: 1; }
+        details[open] + .acct-who { margin-top: 1.5rem; }
+        .acct-avatar { width: 6rem; height: 6rem; border-radius: 9999px; border: 4px solid #fff; background: var(--color-steel-100); object-fit: cover; box-shadow: 0 4px 14px rgba(15, 23, 42, .2); display: inline-flex; align-items: center; justify-content: center; color: var(--color-steel-600); flex-shrink: 0; }
+        .acct-page { padding-top: 1rem; padding-bottom: 2.5rem; }
+        .acct-pb, .acct-name { padding-bottom: .25rem; }
+        .acct-id { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
+        @media (min-width: 640px) { .acct-id { align-items: flex-start; gap: 1.25rem; } .acct-name { padding-top: 4.4rem; } details[open] + .acct-who .acct-name { padding-top: .5rem; } .acct-page { padding-top: 1.5rem; padding-bottom: 3.5rem; } .acct-avatar { width: 8.5rem; height: 8.5rem; } .acct-who { margin-top: -3.75rem; padding: 0 1.5rem; } }
+        details[open] + .acct-who .acct-avatar { box-shadow: none; }
+    </style>
+    <x-container class="acct-page">
+        <div class="acct-cover">
+            <img src="{{ $bannerUrl }}" alt="Your cover photo" style="object-position: 50% {{ $bannerY }}%" data-cover-img>
         </div>
+        <details class="acct-cover-edit-wrap" id="cover" @if ($errors->has('banner')) open @endif>
+            <summary class="acct-cover-edit"><x-icon name="camera" class="size-5" /> <span>Edit cover photo</span></summary>
+            <form method="post" action="/account/banner" enctype="multipart/form-data" class="acct-cover-panel space-y-5" data-cover-form>
+                @csrf
+                <div>
+                    <h2 class="text-xl font-bold text-steel-950">Your cover photo</h2>
+                    <p class="mt-1 text-sm text-steel-600">Put any picture you like, like on Facebook: your solar PV system, your home, your team, your family. Only you and the JFL Solar team see it.</p>
+                </div>
+                <div>
+                    <div class="acct-cover-preview" data-cover-preview>
+                        <img src="{{ $bannerUrl }}" alt="Preview of your cover photo" style="object-position: 50% {{ $bannerY }}%" data-cover-preview-img>
+                        <span class="acct-cover-hint" data-cover-hint hidden>Drag the picture up or down</span>
+                    </div>
+                    <label for="cover-y" class="mt-3 block text-sm font-semibold text-steel-900">Move the picture up or down</label>
+                    <input id="cover-y" name="banner_y" type="range" min="0" max="100" step="1" value="{{ $bannerY }}" class="w-full" style="accent-color: #ffb004" data-cover-y>
+                </div>
+                <div>
+                    <label for="cover-file" class="mb-1 block font-semibold text-steel-950">Upload your own picture</label>
+                    <input id="cover-file" name="banner" type="file" accept="image/jpeg,image/png,image/webp" @if ($errors->has('banner')) aria-invalid="true" aria-describedby="cover-file-error" @endif class="block w-full text-sm text-steel-800" data-cover-file>
+                    <p class="mt-1 text-sm text-steel-600">JPEG, PNG or WebP, up to 8 MB. A wide picture looks best.</p>
+                    @if ($errors->has('banner'))<p id="cover-file-error" class="mt-1 text-sm font-semibold text-danger-700">{{ $errors->first('banner') }}</p>@endif
+                </div>
+                <fieldset>
+                    <legend class="mb-2 font-semibold text-steel-950">Or pick one of ours</legend>
+                    <div class="acct-presets">
+                        @if ($bannerPreset === null)
+                            <label><input type="radio" name="preset" value="" checked data-cover-preset="{{ $bannerUrl }}"><img src="{{ $bannerUrl }}" alt="" loading="lazy"><span>Your photo</span></label>
+                        @endif
+                        @foreach (\App\Support\Members::BANNER_PRESETS as $key => [$label, $img])
+                            <label><input type="radio" name="preset" value="{{ $key }}" @checked($bannerPreset === $key) data-cover-preset="{{ $img }}"><img src="{{ $img }}" alt="" loading="lazy"><span>{{ $label }}</span></label>
+                        @endforeach
+                    </div>
+                </fieldset>
+                <div class="flex flex-wrap gap-3">
+                    <button type="submit" class="{{ Ui::button('primary') }}">Save cover photo</button>
+                    @if ($member->banner)
+                        <button type="submit" name="banner_action" value="remove" class="{{ Ui::button('secondary') }}">Reset to default</button>
+                    @endif
+                </div>
+            </form>
+        </details>
+        <div class="acct-who">
+            <div class="acct-id">
+                @if ($avatar)
+                    <img src="{{ $avatar }}" alt="Your profile photo" width="136" height="136" class="acct-avatar">
+                @else
+                    <a href="#profile" class="acct-avatar" aria-label="Add a profile photo"><x-icon name="user" class="size-10" /></a>
+                @endif
+                <div class="acct-name">
+                    <p class="text-sm font-semibold tracking-wide text-steel-600 uppercase">Your account</p>
+                    <h1 class="mt-1 text-3xl font-extrabold text-steel-950 sm:text-4xl">Hello, {{ $member->name }}</h1>
+                    <p class="mt-1 text-steel-700">{{ $member->email }}</p>
+                </div>
+            </div>
+            <form method="post" action="/logout" class="acct-pb">@csrf<button type="submit" class="{{ Ui::button('secondary') }}">Sign out</button></form>
+        </div>
+        <script>
+        (() => {
+            const form = document.querySelector('[data-cover-form]');
+            if (!form) return;
+            const box = form.querySelector('[data-cover-preview]'), img = form.querySelector('[data-cover-preview-img]');
+            const range = form.querySelector('[data-cover-y]'), file = form.querySelector('[data-cover-file]'), hint = form.querySelector('[data-cover-hint]');
+            const setY = (y) => { y = Math.max(0, Math.min(100, Math.round(y))); range.value = y; img.style.objectPosition = '50% ' + y + '%'; };
+            range.addEventListener('input', () => setY(+range.value));
+            hint.hidden = false;
+            // A new upload shows at once in the preview (and unticks the presets).
+            file.addEventListener('change', () => {
+                const f = file.files && file.files[0];
+                if (!f) return;
+                img.src = URL.createObjectURL(f);
+                form.querySelectorAll('[data-cover-preset]').forEach((r) => { r.checked = false; });
+                setY(50);
+            });
+            form.querySelectorAll('[data-cover-preset]').forEach((r) => r.addEventListener('change', () => {
+                if (!r.checked) return;
+                img.src = r.dataset.coverPreset;
+                file.value = '';
+                setY(50);
+            }));
+            // Drag the picture up or down, like repositioning a Facebook cover.
+            let startY = null, startVal = 50;
+            box.addEventListener('pointerdown', (e) => { startY = e.clientY; startVal = +range.value; box.setPointerCapture(e.pointerId); box.classList.add('is-dragging'); });
+            box.addEventListener('pointermove', (e) => {
+                if (startY === null) return;
+                const ratio = img.naturalWidth ? (box.clientWidth / img.naturalWidth) * img.naturalHeight : box.clientHeight * 2;
+                const extra = Math.max(1, ratio - box.clientHeight);   // how far the picture can move
+                setY(startVal - ((e.clientY - startY) / extra) * 100);
+            });
+            const end = () => { startY = null; box.classList.remove('is-dragging'); };
+            box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+        })();
+        </script>
         <div class="mt-6 space-y-4">@include('partials.account-flash')</div>
         @include('partials.account-messages')
         @include('partials.account-own-words')

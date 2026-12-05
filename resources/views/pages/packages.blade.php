@@ -41,7 +41,7 @@
             <nav aria-label="Materials Only bundles" class="-mx-1 mt-3 flex flex-wrap gap-2">
                 @foreach (['materials' => 'All Materials Only', 'duo' => 'Duo Package', 'trio' => 'Trio Package'] as $key => $label)
                     <a href="/packages?type={{ $key }}" @if ($active === $key) aria-current="page" @endif
-                        class="inline-flex min-h-10 items-center rounded-full border border-gold-500 px-3.5 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:bg-gold-500 aria-[current=page]:text-steel-950">{{ $label }}</a>
+                        style="min-height: 2.5rem; padding-inline: .875rem" class="inline-flex items-center rounded-full border border-gold-500 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:bg-gold-500 aria-[current=page]:text-steel-950">{{ $label }}</a>
                 @endforeach
             </nav>
         @endif

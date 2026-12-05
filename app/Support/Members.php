@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Schema;
 /** Customer / forum member accounts: tables and the signed-in member. */
 final class Members
 {
-    private const TABLES_KEY = 'member-tables-v5';
+    private const TABLES_KEY = 'member-tables-v6';
 
     private static ?bool $hasTables = null;
 
@@ -130,6 +130,13 @@ final class Members
                 $t->text('cart')->nullable();
             });
         }
+        // v6: the member's own cover photo (banner) on their account page, like a Facebook cover.
+        if (! Schema::hasColumn('members', 'banner')) {
+            Schema::table('members', function (Blueprint $t) {
+                $t->string('banner', 80)->nullable();               // "preset:<key>" or "banner-<random>.webp" (an upload)
+                $t->unsignedTinyInteger('banner_y')->default(50);   // vertical position of the picture, 0 (top) to 100 (bottom)
+            });
+        }
         if (! Schema::hasTable('member_password_resets')) {
             Schema::create('member_password_resets', function (Blueprint $t) {
                 $t->string('email', 254)->primary();
@@ -203,6 +210,45 @@ final class Members
     public static function fullName(string $photo): string
     {
         return preg_replace('/\.webp$/', '-full.webp', $photo);
+    }
+
+    /** Our pictures a member can choose as their cover; the first is the default. key => [label, image]. */
+    public const BANNER_PRESETS = [
+        'crew' => ['Our team on a rooftop', '/images/home-rooftop-1280.jpg'],
+        'sky' => ['Blue sky and solar panels', '/images/projects-roofvents-1280.jpg'],
+        'sun' => ['Morning sun on a solar roof', '/images/packages-roof2-1280.jpg'],
+        'vents' => ['Solar roof with roof vents', '/images/packages-vents-1280.jpg'],
+        'aerial' => ['Solar roofs from above', '/images/projects-aerial-1280.jpg'],
+        'house' => ['A home with solar panels', '/images/contact-site-1280.jpg'],
+    ];
+
+    /** The cover picture's web address: the member's upload, the preset they chose, or the default. */
+    public static function bannerUrl(Member $member): string
+    {
+        $b = (string) ($member->banner ?? '');
+        if (preg_match('/^banner-[A-Za-z0-9]{20}\.webp$/', $b)) {
+            return '/account/banner/'.$member->id.'/'.$b;
+        }
+        $key = str_starts_with($b, 'preset:') ? substr($b, 7) : '';
+
+        return (self::BANNER_PRESETS[$key] ?? self::BANNER_PRESETS[array_key_first(self::BANNER_PRESETS)])[1];
+    }
+
+    /** The chosen preset key, or null for an upload. */
+    public static function bannerPreset(Member $member): ?string
+    {
+        $b = (string) ($member->banner ?? '');
+        if (str_starts_with($b, 'banner-')) {
+            return null;
+        }
+        $key = str_starts_with($b, 'preset:') ? substr($b, 7) : '';
+
+        return isset(self::BANNER_PRESETS[$key]) ? $key : array_key_first(self::BANNER_PRESETS);
+    }
+
+    public static function bannerY(Member $member): int
+    {
+        return max(0, min(100, (int) ($member->banner_y ?? 50)));
     }
 
     /** Removes the member's photo files (all of them). */
