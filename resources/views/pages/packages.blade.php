@@ -66,7 +66,7 @@
             </div>
         @endif
         @if ($shown->isNotEmpty())
-            <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-card-grid>
                 @foreach ($shown as $pkg)
                     <x-package-card :pkg="$pkg" heading="h2" compare-form="compare-form" show-image />
                 @endforeach
@@ -79,4 +79,5 @@
         @endif
         <p class="mt-8 max-w-3xl text-sm text-steel-600">Prices marked as samples are for demonstration only. Final pricing, delivery charges and installation scheduling are confirmed in a written quotation.</p>
     </x-container>
+    @include('partials.card-motion', ['grids' => '[data-card-grid]'])
 </x-site-layout>
