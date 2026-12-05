@@ -312,6 +312,7 @@ Route::prefix('admin')->group(function () {
         Route::get('quotations/{id}', [Admin\StaffQuoteController::class, 'edit'])->whereNumber('id');
         Route::post('quotations/{id}', [Admin\StaffQuoteController::class, 'update'])->whereNumber('id');
         Route::get('quotations/{id}/print', [Admin\StaffQuoteController::class, 'print'])->whereNumber('id');
+        Route::get('quotations/{id}/delivery-receipt', [Admin\StaffQuoteController::class, 'deliveryReceipt'])->whereNumber('id');
         Route::post('quotations/{id}/duplicate', [Admin\StaffQuoteController::class, 'duplicate'])->whereNumber('id');
         Route::post('quotations/{id}/delete', [Admin\StaffQuoteController::class, 'destroy'])->whereNumber('id');
         Route::get('inquiries', [Admin\InquiryController::class, 'index']);

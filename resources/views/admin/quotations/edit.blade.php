@@ -65,6 +65,7 @@
                 <div class="flex flex-wrap gap-2">
                     <a href="/admin/quotations/{{ $q->id }}/print" target="_blank" rel="noopener" class="{{ $btn }}">Open quotation</a>
                     <a href="/admin/quotations/{{ $q->id }}/print?copy=office" target="_blank" rel="noopener" class="{{ $btn2 }}">Office Copy</a>
+                    <a href="/admin/quotations/{{ $q->id }}/delivery-receipt" target="_blank" rel="noopener" class="{{ $btn2 }}">Delivery Receipt</a>
                 </div>
             </x-slot:action>
         @endunless

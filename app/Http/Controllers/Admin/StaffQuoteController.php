@@ -147,6 +147,23 @@ class StaffQuoteController extends Controller
         ]);
     }
 
+    /** The Delivery Receipt (DR) for a quotation: items and quantities, no prices. ?date=YYYY-MM-DD sets the DR date (default today). */
+    public function deliveryReceipt(Request $request, int $id): View
+    {
+        StaffQuotes::ensureTables();
+        $q = StaffQuote::query()->findOrFail($id);
+        $date = now('Asia/Manila')->startOfDay();
+        $d = (string) $request->query('date', '');
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) {
+            try {
+                $date = \Illuminate\Support\Carbon::createFromFormat('Y-m-d', $d, 'Asia/Manila')->startOfDay();
+            } catch (\Throwable) {
+            }
+        }
+
+        return view('admin.quotations.delivery-receipt', ['q' => $q, 'sum' => StaffQuotes::totals($q), 'date' => $date]);
+    }
+
     /**
      * Staff only: the Office Copy of a complete package's quotation (Packages → "Office Copy"), built from the
      * package's own parts (and a customization, from the same query as the package page), with each website
