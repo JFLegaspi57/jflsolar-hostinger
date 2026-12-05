@@ -9,6 +9,7 @@
     $validUntil = $q->quote_date->copy()->addWeek();
     $client = $q->client_name ?: 'Client';
     $dr = $dr ?? null;   // Delivery Receipt: the DR date (Carbon); same template, no validity or payment notes
+    $paid = $dr ? trim((string) ($notes['paid'] ?? '')) : '';   // DR of a fully paid order
     $drNo = $dr ? preg_replace('/^JFL-Q-/', 'JFL-DR-', (string) $q->number) : null;
     $fileName = preg_replace('/[\\\\\/:*?"<>|]+/', ' ', $client.' - '.$q->title.' - '.($dr ? 'Delivery Receipt' : ($office ? 'Office Copy' : 'Quotation'))).'.pdf';
     $lump = $sum['lump'] && ! $office;
@@ -89,6 +90,9 @@
         .foot { position: absolute; left: 48px; right: 48px; bottom: 62px; display: flex; justify-content: space-between; gap: 24px; font-size: 9.5px; line-height: 1.55; text-align: right; }
         .foot h4 { margin: 0 0 4px; font-size: 11.5px; }
         .repro { position: absolute; left: 0; right: 0; bottom: 42px; text-align: center; font-size: 8px; }
+        .paidrow td { background: #e7f6ec; color: #067647; font-weight: 700; font-size: 11px; }
+        .pay.paid { border-color: #9fd8b3; background: #eefaf2; }
+        .paidtag { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1.5px solid #067647; color: #067647; border-radius: 3px; font-size: 10px; letter-spacing: .5px; }
         .ack { margin: 12px 0 0; font-size: 10.5px; line-height: 1.5; }
         .drsig { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 22px; margin-top: 30px; font-size: 9.5px; text-align: center; }
         .drsig div { border-top: 1px solid #333; padding-top: 4px; margin-top: 34px; font-weight: 700; }
@@ -198,6 +202,7 @@
                     @if ($sum['discount'])<tr class="disc"><td colspan="{{ $c }}" class="r">Less special discount:</td><td class="r">−{{ $money($sum['discount']) }}</td></tr>@endif
                     @if ($sum['vat'])<tr class="pre"><td colspan="{{ $c }}" class="r">Add 12% VAT:</td><td class="r">{{ $money($sum['vat']) }}</td></tr>@endif
                     <tr class="tot"><td colspan="{{ $c }}" class="r">{{ $sum['discount'] && ! $sum['vat'] ? 'TOTAL AFTER DISCOUNT ('.$priceLabel.'VAT exclusive)' : 'TOTAL AMOUNT ('.$priceLabel.$vatWord.')' }}:</td><td class="r">{{ $money($sum['total']) }}</td></tr>
+                    @if ($paid !== '')<tr class="paidrow"><td colspan="{{ $c }}" class="r">PAID IN FULL · BALANCE DUE:</td><td class="r">{{ $money(0) }}</td></tr>@endif
                 @else
                     <tr class="tot"><td colspan="{{ $c }}" class="r">{{ $mainLabel }}:</td><td class="r">{{ $money($sum['total']) }}</td></tr>
                 @endif
@@ -230,18 +235,25 @@
     @endif
     <div data-part="tail">
         @if (! $office && $sum['unpriced'])<p class="basis" style="color:#92400e">+ {{ $sum['unpriced'] }} {{ $sum['unpriced'] === 1 ? 'item' : 'items' }} to be quoted (not included in the total).</p>@endif
-        @if (! $office)<p class="basis">{{ $q->add_vat ? 'The total includes 12% VAT.' : 'All prices are VAT exclusive.' }} Please confirm the availability of the items with our JFL Solar Sales Staff at 0969 471 2098.</p>@endif
+        @if (! $office)<p class="basis">{{ $q->add_vat ? 'The total includes 12% VAT.' : 'All prices are VAT exclusive.' }}@unless ($dr) Please confirm the availability of the items with our JFL Solar Sales Staff at 0969 471 2098.@endunless</p>@endif
         @if (trim((string) ($notes['remarks'] ?? '')) !== '')<p class="remarks"><b>Remarks:</b> {{ $notes['remarks'] }}</p>@endif
         <div class="cols">
             <div><h4>1. Not Included</h4><ul>@foreach ($lines($notes['not_included']) as $x)<li>{{ $x }}</li>@endforeach</ul></div>
             <div><h4>2. Warranty Details</h4><ul>@foreach ($lines($notes['warranty']) as $x)<li>{{ $x }}</li>@endforeach</ul></div>
             <div><h4>3. {{ $notes['availability_title'] }}</h4><span style="white-space:pre-line">{{ $notes['availability'] }}</span></div>
-            <div><h4>4. Validity</h4>This quotation is valid for 1 week from the date of issuance, until {{ $validUntil->format('F j, Y') }}. Please confirm the availability with our JFL Solar Sales Staff at 0969 471 2098.</div>
+            @unless ($dr)<div><h4>4. Validity</h4>This quotation is valid for 1 week from the date of issuance, until {{ $validUntil->format('F j, Y') }}. Please confirm the availability with our JFL Solar Sales Staff at 0969 471 2098.</div>@endunless
         </div>
-        <div class="pay"><h4>5. Mode of Payment</h4>
+        @if ($paid !== '')
+        <div class="pay paid"><h4>{{ $dr ? 4 : 5 }}. Payment <span class="paidtag">PAID IN FULL</span></h4>
+            <span style="display:block">Paid in full: {{ $paid }}</span>
+            <span style="display:block;margin-top:2px">Balance due: {{ $money(0) }}. Thank you for your payment.</span>
+        </div>
+        @else
+        <div class="pay"><h4>{{ $dr ? 4 : 5 }}. Mode of Payment</h4>
             <div style="display:grid;grid-template-columns:1fr 1.25fr;column-gap:20px"><div>• Bank transfer or deposit{{ $hasBank ? ' (see Bank Details below)' : '' }}</div><div>• Cash or check (payable to JFL Solar &amp; Renewables Corporation)</div><div>• GCash{{ $hasGcash ? ' (see GCash Details below)' : '' }}</div><div>• Credit/debit card (additional charges apply)</div></div>
             <span style="display:block;margin-top:3px">{{ $notes['payment'] }} Please send a photo of the deposit slip or transfer confirmation to our Sales team at 0969 471 2098.</span>
         </div>
+        @endif
         @if ($dr)
             <p class="ack">Received the above items in good order and condition.</p>
             <div class="drsig">

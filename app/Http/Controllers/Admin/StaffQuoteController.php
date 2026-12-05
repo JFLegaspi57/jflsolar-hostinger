@@ -335,6 +335,7 @@ class StaffQuoteController extends Controller
                 'availability' => $c('availability', 1500, true),
                 'payment' => $c('payment', 600, true),
                 'remarks' => $c('remarks', 2000, true),
+                'paid' => $c('paid', 600, true),   // payment received: shown on the Delivery Receipt as PAID IN FULL
                 'forecast' => $this->forecastFrom($request),
             ],
             'updated_by' => StaffQuotes::staffName(),
