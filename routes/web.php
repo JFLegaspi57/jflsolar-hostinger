@@ -309,6 +309,7 @@ Route::prefix('admin')->group(function () {
         Route::post('chats/{id}/release', [Admin\ChatLogController::class, 'release'])->whereNumber('id');
         Route::get('price-list', [Admin\StaffQuoteController::class, 'priceList']);
         Route::get('packages/{slug}/office-copy', [Admin\StaffQuoteController::class, 'packageOffice'])->where('slug', '[a-z0-9-]+');
+        Route::get('installation-fees', [Admin\InstallationFeeController::class, 'index']);
         Route::get('quotations', [Admin\StaffQuoteController::class, 'index']);
         Route::get('quotations/new', [Admin\StaffQuoteController::class, 'create']);
         Route::post('quotations', [Admin\StaffQuoteController::class, 'store']);
