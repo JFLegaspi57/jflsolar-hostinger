@@ -65,6 +65,21 @@
                 </div>
             </div>
         @endif
+        @auth
+            @php $installedShown = $shown->filter(fn ($p) => $p->package_type === 'installed_system' && $p->price_php); @endphp
+            @if ($installedShown->isNotEmpty())
+                {{-- Staff only (signed in to the admin): a materials-only quotation of each complete package. --}}
+                <div class="mt-6 p-4" style="border:1px dashed #b42318;border-radius:var(--radius-panel);background:#fff">
+                    <p class="font-semibold" style="color:#b42318">Materials Only Quotation (staff only)</p>
+                    <p class="mt-1 text-sm text-steel-600">Every item of the package with its price, without installation. Opens in Admin → Quotations: add the client's name, save, then download the PDF.</p>
+                    <div class="mt-3" style="display:flex;flex-wrap:wrap;gap:.5rem">
+                        @foreach ($installedShown as $p)
+                            <a href="/admin/quotations/new?package={{ $p->slug }}&amp;materials=1" style="display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .9rem;border-radius:var(--radius-control);border:1px solid #b42318;color:#b42318;font-weight:600;font-size:.9rem">{{ $p->name }}</a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        @endauth
         @if ($shown->isNotEmpty())
             <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-card-grid>
                 @foreach ($shown as $pkg)

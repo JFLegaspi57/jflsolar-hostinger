@@ -42,6 +42,14 @@ class StaffQuoteController extends Controller
             if (! $pkg) {
                 return redirect('/admin/quotations')->with('status_error', 'That package was not found.');
             }
+            if ($request->boolean('materials')) {
+                // Materials only (staff): every item of the complete package with its selling price, no installation.
+                $m = StaffQuotes::materialsFromPackage($pkg);
+                $q->fill(['kind' => 'supply', 'title' => $m['title'], 'reference' => $m['reference'], 'sections' => $m['sections'], 'price_mode' => 'itemized']);
+                $q->notes = StaffQuotes::defaultNotes('supply') + ['forecast' => ['on' => true, 'kwp' => $m['kwp'], 'panels' => $m['panels']]];
+
+                return $this->editor($q);
+            }
             $from = StaffQuotes::fromPackage($pkg);
             $q->fill(['kind' => $from['kind'], 'title' => $from['title'], 'reference' => $from['reference'], 'sections' => $from['sections'],
                 'price_mode' => 'lump', 'package_price' => $from['package_price']]);
@@ -179,46 +187,7 @@ class StaffQuoteController extends Controller
         if (! $pkg->price_php) {
             abort(404);
         }
-        $lines = \App\Support\PackageCustomizer::lines($pkg);
-        $choice = $lines ? \App\Support\PackageCustomizer::choose($pkg, $lines, $request->query()) : ['lines' => [], 'added' => [], 'total' => (float) $pkg->price_php];
-        $byIndex = [];
-        foreach ($lines as $n => $line) {
-            $byIndex[$line['index']] = $choice['lines'][$n];
-        }
-        $costs = (array) (\App\Support\InventorySync::prices()['products'] ?? []);
-        $group = fn (string $l) => match (true) {
-            (bool) preg_match('/inverter|solar panel|battery$|^battery/i', $l) => 'Main Components',
-            (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/i', $l) => 'Safety Devices',
-            (bool) preg_match('/railing|l-foot|clamp|splice|mount/i', $l) => 'Mounting System (Jinlai)',
-            (bool) preg_match('/cable|wire|mc4/i', $l) => 'Cables & Wires',
-            default => 'Accessories',
-        };
-        $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
-        $line = fn ($p, $note, $qty) => ['product_id' => $p->id, 'desc' => $name($p), 'note' => $note, 'qty' => $qty, 'unit' => $qty === 1 ? 'pc' : 'pcs', 'price' => (float) $p->price_php ?: null, 'cost' => $costs[$p->id]['cost'] ?? null, 'free' => false];
-        $sections = [];
-        foreach (array_values((array) $pkg->components) as $i => $c) {
-            $label = (string) ($c['label'] ?? '');
-            if (isset($byIndex[$i])) {
-                $l = $byIndex[$i];
-                if ($l['quantity'] > 0) {
-                    $sections[$group($label)][] = $line($l['product'], $label, $l['quantity']);
-                }
-            } else {
-                $qty = trim((string) ($c['quantity'] ?? ''));
-                $isNum = (bool) preg_match('/^\d+$/', $qty);
-                $sections[$group($label)][] = ['product_id' => null, 'desc' => $label, 'note' => (string) ($c['detail'] ?? ''), 'qty' => $isNum ? (int) $qty : 1, 'unit' => $isNum ? ((int) $qty === 1 ? 'pc' : 'pcs') : ($qty !== '' ? $qty : 'lot'), 'price' => null, 'cost' => null, 'free' => false];
-            }
-        }
-        foreach ($choice['added'] as $a) {
-            $sections['Added Parts'][] = $line($a['product'], 'added by the client', $a['quantity']);
-        }
-        $order = ['Main Components', 'Safety Devices', 'Mounting System (Jinlai)', 'Cables & Wires', 'Accessories', 'Added Parts'];
-        $secs = [];
-        foreach ($order as $t) {
-            if (! empty($sections[$t])) {
-                $secs[] = ['title' => $t, 'lines' => $sections[$t]];
-            }
-        }
+        ['sections' => $secs, 'choice' => $choice] = StaffQuotes::packageSections($pkg, $request->query());
         $today = \Illuminate\Support\Carbon::now('Asia/Manila');
         $q = new StaffQuote();
         $q->forceFill([

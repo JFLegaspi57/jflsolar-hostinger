@@ -261,6 +261,144 @@ final class StaffQuotes
         ];
     }
 
+    /**
+     * The items of a website package as quotation sections (as on its Office Copy): parts the package
+     * links to a product get that product's selling price and inventory cost; the other parts ("1 lot")
+     * have no price. $query = the visitor's choices from "Customize This Package".
+     */
+    public static function packageSections(Package $pkg, array $query = []): array
+    {
+        $lines = PackageCustomizer::lines($pkg);
+        $choice = $lines ? PackageCustomizer::choose($pkg, $lines, $query) : ['lines' => [], 'added' => [], 'total' => (float) $pkg->price_php];
+        $byIndex = [];
+        foreach ($lines as $n => $line) {
+            $byIndex[$line['index']] = $choice['lines'][$n];
+        }
+        $costs = (array) (InventorySync::prices()['products'] ?? []);
+        $group = fn (string $l) => match (true) {
+            (bool) preg_match('/inverter|solar panel|battery$|^battery/i', $l) => 'Main Components',
+            (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/i', $l) => 'Safety Devices',
+            (bool) preg_match('/railing|l-foot|clamp|splice|mount/i', $l) => 'Mounting System (Jinlai)',
+            (bool) preg_match('/cable|wire|mc4/i', $l) => 'Cables & Wires',
+            default => 'Accessories',
+        };
+        $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
+        $line = fn ($p, $note, $qty) => ['product_id' => $p->id, 'desc' => $name($p), 'note' => $note, 'qty' => $qty, 'unit' => $qty === 1 ? 'pc' : 'pcs', 'price' => (float) $p->price_php ?: null, 'cost' => $costs[$p->id]['cost'] ?? null, 'free' => false];
+        $sections = [];
+        foreach (array_values((array) $pkg->components) as $i => $c) {
+            $label = (string) ($c['label'] ?? '');
+            if (isset($byIndex[$i])) {
+                $l = $byIndex[$i];
+                if ($l['quantity'] > 0) {
+                    $sections[$group($label)][] = $line($l['product'], $label, $l['quantity']);
+                }
+            } else {
+                $qty = trim((string) ($c['quantity'] ?? ''));
+                $isNum = (bool) preg_match('/^\d+$/', $qty);
+                $sections[$group($label)][] = ['product_id' => null, 'desc' => $label, 'note' => (string) ($c['detail'] ?? ''), 'qty' => $isNum ? (int) $qty : 1, 'unit' => $isNum ? ((int) $qty === 1 ? 'pc' : 'pcs') : ($qty !== '' ? $qty : 'lot'), 'price' => null, 'cost' => null, 'free' => false];
+            }
+        }
+        foreach ($choice['added'] as $a) {
+            $sections['Added Parts'][] = $line($a['product'], 'added by the client', $a['quantity']);
+        }
+        $secs = [];
+        foreach (['Main Components', 'Safety Devices', 'Mounting System (Jinlai)', 'Cables & Wires', 'Accessories', 'Added Parts'] as $t) {
+            if (! empty($sections[$t])) {
+                $secs[] = ['title' => $t, 'lines' => $sections[$t]];
+            }
+        }
+
+        return ['sections' => $secs, 'choice' => $choice];
+    }
+
+    /**
+     * Materials-only quotation of a complete package (staff): the package's items with selling prices and
+     * no installation. The "1 lot" parts are listed item by item (as on the 8kW quotation JFL-Q-20261204-03),
+     * with quantities from the package (panels, strings, batteries, railings, enclosures) and the inventory
+     * selling price and cost of each item (the fallback prices are the ones used on 4 Dec 2026).
+     */
+    public static function materialsFromPackage(Package $pkg): array
+    {
+        $secs = self::packageSections($pkg)['sections'];
+        $all = array_merge(...array_map(fn ($s) => $s['lines'], $secs));
+        $count = function (string $re) use ($all): int {
+            foreach ($all as $l) {
+                if (preg_match($re, trim($l['note'].' '.$l['desc']))) {
+                    return (int) $l['qty'];
+                }
+            }
+
+            return 0;
+        };
+        $panels = $count('/solar panel/i');
+        $strings = max(1, $count('/dc (breaker|mcb)/i'));
+        $batteries = max(1, $count('/^battery(?!\s*breaker)\b|lifepo4 battery/i'));
+        $rails = $count('/railing/i');
+        $enclosures = max(1, $count('/enclosure/i'));
+        $choices = self::productChoices();
+        $find = function (string $re, string $desc, float $price, float $cost) use ($choices): array {
+            foreach ($choices as $c) {
+                if (preg_match($re, $c['name']) && ($c['price'] ?? 0) > 0) {
+                    return ['product_id' => $c['id'], 'price' => (float) $c['price'], 'cost' => $c['cost'] !== null ? (float) $c['cost'] : $cost, 'desc' => $desc];
+                }
+            }
+
+            return ['product_id' => null, 'price' => $price, 'cost' => $cost, 'desc' => $desc];
+        };
+        $item = function (array $f, string $note, float $qty, string $unit) {
+            return ['product_id' => $f['product_id'], 'desc' => $f['desc'], 'note' => $note, 'qty' => $qty, 'unit' => $unit, 'price' => $f['price'], 'cost' => $f['cost'], 'free' => false];
+        };
+        $est = 'estimated length; may need more, depending on the site';
+        $expand = [
+            '/splice|ground lug/i' => fn () => array_values(array_filter([
+                max(0, $rails - 3 * $strings) ? $item($find('/jinlai splice/i', 'Splice Connector', 65, 40), 'joins the railings', max(0, $rails - 3 * $strings), 'pcs') : null,
+                $item($find('/jinlai ground lug/i', 'Ground Lugs', 55, 36), '1 per panel', $panels, 'pcs'),
+            ])),
+            '/pv cables?, battery cables?|cables and (ac )?wires/i' => fn () => [
+                $item($find('/^pv cable.*6\s*mm.*red|6\s*mm.*pv cable.*red/i', 'PV Cable 1×6mm², red', 70, 55), $est, 25 * $strings, 'm'),
+                $item($find('/^pv cable.*6\s*mm.*black|6\s*mm.*pv cable.*black/i', 'PV Cable 1×6mm², black', 70, 55), $est, 25 * $strings, 'm'),
+                $item($find('/battery cable.*50\s*mm|50\s*mm.*battery cable/i', 'Battery Cable 50mm²', 800, 680), '', 4 * $batteries, 'm'),
+                $item($find('/battery lug.*sc\s?50/i', 'Battery Lugs SC50', 60, 30), '', 4 * $batteries, 'pcs'),
+                $item($find('/thhn.*14\s*mm|14\s*mm.*thhn/i', 'AC Wire THHN 14mm²', 235, 193), $est, 20, 'm'),
+            ],
+            '/conduit/i' => fn () => [
+                $item($find('/^flexible conduit.*25\s*mm(?!.*adapter)/i', 'Flexible Conduit 25mm', 85, 62), '', 10 * $enclosures, 'm'),
+                $item($find('/conduit.*25\s*mm.*adapter/i', 'Flexible Conduit HDPE 25mm Male Adapter', 65, 37), '', 4 * $enclosures, 'pcs'),
+                $item($find('/cable gland pg\s?19/i', 'Cable Gland PG19', 35, 17), '', 8 * $enclosures, 'pcs'),
+                $item($find('/din rail(?!.*stopper)/i', 'Metal DIN Rail (1m)', 160, 100), '', $enclosures, 'pc'),
+                $item($find('/din rail stopper/i', 'DIN Rail Stopper', 15, 5), '', 4 * $enclosures, 'pcs'),
+            ],
+        ];
+        foreach ($secs as &$s) {
+            $out = [];
+            foreach ($s['lines'] as $l) {
+                $done = false;
+                if ($l['price'] === null) {
+                    foreach ($expand as $re => $fn) {
+                        if (preg_match($re, $l['desc'].' '.$l['note'])) {
+                            array_push($out, ...$fn());
+                            $done = true;
+                            break;
+                        }
+                    }
+                }
+                if (! $done) {
+                    $out[] = $l;
+                }
+            }
+            $s['lines'] = $out;
+        }
+        unset($s);
+        $q = config('package_quotations.'.$pkg->slug);
+        $title = preg_replace('/\s*\((complete package|supply,? installation[^)]*)\)\s*$/i', '', (string) ($q['subject'] ?? $pkg->name));
+
+        return [
+            'title' => $title.' (Materials Only)',
+            'reference' => 'Materials of the website package '.$pkg->name.' · supply only, without installation',
+            'sections' => $secs, 'panels' => $panels, 'kwp' => round($panels * 0.65, 2),
+        ];
+    }
+
     /** Cleans the sections posted by the editor (JSON). */
     public static function cleanSections(mixed $json): array
     {
