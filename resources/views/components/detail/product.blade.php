@@ -73,14 +73,26 @@
                     @endif
                 </div>
 
+                @if ($product->datasheet || $product->manual)
+                    @once
+                        {{-- Datasheet / user manual links react to hover and keyboard focus. --}}
+                        <style>
+                            .doc-link { padding: 0 .75rem; margin-left: -.75rem; border-radius: .5rem; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+                            .doc-link svg { transition: transform .15s ease; }
+                            .doc-link:hover, .doc-link:focus-visible { background-color: var(--color-gold-100, #fff1d1); color: var(--color-steel-950, #1f2733); text-decoration-thickness: 2px; box-shadow: 0 0 0 1px var(--color-gold-400, #ffc23d); }
+                            .doc-link:hover svg, .doc-link:focus-visible svg { transform: translateY(2px); }
+                            @media (prefers-reduced-motion: reduce) { .doc-link, .doc-link svg { transition: none; } .doc-link:hover svg { transform: none; } }
+                        </style>
+                    @endonce
+                @endif
                 @if ($product->datasheet)
-                    <a href="{{ $product->datasheet->url(null, $admin) }}" download class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
+                    <a href="{{ $product->datasheet->url(null, $admin) }}" download class="doc-link mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
                         <x-icon name="file" class="size-5 text-gold-800" />
                         Download datasheet (PDF{{ $product->datasheet->bytes ? ', '.max(1, round($product->datasheet->bytes / 1024)).' KB' : '' }})
                     </a>
                 @endif
                 @if ($product->manual)
-                    <a href="{{ $product->manual->url(null, $admin) }}" @if ($product->manual->externalUrl()) target="_blank" rel="noopener" @else download @endif class="{{ $product->datasheet ? 'mt-1' : 'mt-4' }} flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline" style="width: fit-content">
+                    <a href="{{ $product->manual->url(null, $admin) }}" @if ($product->manual->externalUrl()) target="_blank" rel="noopener" @else download @endif class="doc-link {{ $product->datasheet ? 'mt-1' : 'mt-4' }} flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline" style="width: fit-content">
                         <x-icon name="file" class="size-5 text-gold-800" />
                         Download user manual (PDF{{ $product->manual->bytes ? ', '.max(1, round($product->manual->bytes / 1024)).' KB' : '' }})
                     </a>
