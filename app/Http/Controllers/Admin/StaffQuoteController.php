@@ -46,15 +46,13 @@ class StaffQuoteController extends Controller
             $sets = max(1, min(10, (int) $request->query('sets', 1)));
             if ($request->boolean('materials') || $request->boolean('itemized')) {
                 // Materials only (staff): every item of the complete package with its selling price, no installation.
-                // ?itemized=1: the full package (supply & installation) with every item priced plus an installation
-                // line, so the total is the website package price (× sets).
+                // ?itemized=1: the full package (supply & installation) with every item priced plus the website
+                // installation fee (per-watt rule, × sets) as its own line.
                 $m = StaffQuotes::materialsFromPackage($pkg);
                 $secs = $m['sections'];
-                $matTotal = 0.0;
                 foreach ($secs as &$s) {
                     foreach ($s['lines'] as &$l) {
                         $l['qty'] = (float) $l['qty'] * $sets;
-                        $matTotal += ! empty($l['free']) ? 0 : (float) $l['qty'] * (float) ($l['price'] ?? 0);
                     }
                     unset($l);
                 }
@@ -65,10 +63,15 @@ class StaffQuoteController extends Controller
                 if ($request->boolean('itemized') && ! $request->boolean('materials')) {
                     $kind = 'installed';
                     $title = preg_replace('/\s*\(Materials Only\)$/', '', $title).' (Supply & Installation)';
-                    $fee = (float) $pkg->price_php * $sets - $matTotal;
+                    // The website installation fee (Admin → Installation fees) for this package, once per system.
+                    $rule = (array) config('installation_fees.rule');
+                    $feeRow = collect((array) config('installation_fees.packages'))->firstWhere('slug', $pkg->slug);
+                    $perSystem = $feeRow ? \App\Support\InstallationFees::fee($feeRow, $rule)
+                        : \App\Support\InstallationFees::forKwp((float) $m['kwp'], $rule);
+                    $fee = (float) $perSystem * $sets;
                     $secs[] = ['title' => 'Installation', 'lines' => [[
                         'product_id' => null, 'desc' => 'Installation, Testing and Commissioning',
-                        'note' => 'labor, mounting, wiring, settings and commissioning'.($sets > 1 ? ' of '.$sets.' systems' : ''),
+                        'note' => 'labor, mounting, wiring, settings and commissioning'.($sets > 1 ? ' of '.$sets.' systems, ₱'.number_format($perSystem).' per system' : ''),
                         'qty' => 1, 'unit' => 'lot', 'price' => round(max(0, $fee), 2), 'cost' => null, 'free' => false,
                     ]]];
                     $notes = StaffQuotes::defaultNotes('installed');
