@@ -49,7 +49,9 @@ class AuthController extends Controller
         }
 
         RateLimiter::clear($key);
-        Auth::login($user);
+        // Stay signed in until "Sign out" (JF, 7 Dec 2026): a remember-me cookie keeps staff signed in
+        // after the session's idle time runs out.
+        Auth::login($user, true);
         $request->session()->regenerate();
         $user->forceFill(['last_login_at' => now()])->save();
 
