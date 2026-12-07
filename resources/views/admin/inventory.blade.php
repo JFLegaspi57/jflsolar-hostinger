@@ -156,4 +156,30 @@
             <p class="mt-2 text-sm text-steel-600">Products not in the sheet (e.g. Trina, Sungrow, GoodWe Lynx) keep the availability set in Products.</p>
         </details>
     @endif
+
+    @if (! empty($stock))
+        <section id="stock" aria-labelledby="stock-h" class="mt-8">
+            <h2 id="stock-h" class="text-xl font-bold text-steel-950">Stock on hand</h2>
+            <p class="mt-1 text-sm text-steel-600">Every item of the inventory sheet with its on-hand quantity and selling price, as of the last sync{{ ! empty($last['at']) ? ' ('.\Illuminate\Support\Carbon::parse($last['at'])->timezone('Asia/Manila')->format('j M Y, g:i A').')' : '' }}. Staff only.</p>
+            <label class="mt-3 block text-sm font-semibold text-steel-900" for="stock-q">Search</label>
+            <input id="stock-q" type="search" autocomplete="off" placeholder="e.g. MCB 63A, SPD, ATS 125A, MCCB 250A" class="mt-1 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-3 py-2 text-base text-steel-950" style="max-width:32rem">
+            <ul class="mt-3" style="border:1px solid #e2e8f0;border-radius:var(--radius-panel);background:#fff">
+                @foreach ($stock as $it)
+                    <li data-stock-row data-q="{{ mb_strtolower($it['name'].' '.$it['model']) }}" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding:.55rem .8rem;border-top:1px solid #eef2f6">
+                        <span class="text-steel-900" style="flex:1 1 16rem;overflow-wrap:anywhere">{{ $it['name'] }}</span>
+                        <span style="white-space:nowrap"><b style="color:{{ $it['stock'] > 0 ? '#166534' : '#b42318' }}">{{ $it['stock'] }} on hand</b>@if ($it['price']) <span class="text-steel-600"> · ₱{{ number_format((float) $it['price'], 2) }}</span>@endif</span>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+        <script>
+            (function () {
+                var q = document.getElementById('stock-q'), rows = document.querySelectorAll('[data-stock-row]');
+                q.addEventListener('input', function () {
+                    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+                    rows.forEach(function (r) { var t = r.getAttribute('data-q'); r.style.display = words.every(function (w) { return t.indexOf(w) !== -1; }) ? 'flex' : 'none'; });
+                });
+            })();
+        </script>
+    @endif
 </x-admin.layout>
