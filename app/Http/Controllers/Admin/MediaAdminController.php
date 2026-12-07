@@ -94,56 +94,87 @@ class MediaAdminController extends Controller
         return $this->done($edit, 'Image uploaded.');
     }
 
-    /** Folder of photos for a project that came with the website code (resources/project-photos/<slug>/photos.json). */
-    public static function bundledPhotoDir(Project $project): ?string
+    /**
+     * Files that came with the website code for one project or product: resources/project-photos/<slug>/ or
+     * resources/product-files/<slug>/, with photos.json (file, alt, caption, in order) and, for a product,
+     * an optional *.pdf datasheet.
+     */
+    public static function bundledDir(Project|Product $owner): ?string
     {
-        $dir = resource_path('project-photos/'.$project->slug);
+        $dir = resource_path(($owner instanceof Project ? 'project-photos/' : 'product-files/').$owner->slug);
 
         return is_file($dir.'/photos.json') ? $dir : null;
     }
 
-    /** How many of a project's bundled photos are not on the project yet. */
-    public static function bundledPhotosPending(Project $project): int
+    /** @return array{photos: list<array>, datasheet: ?string} what in the bundle is not on the record yet */
+    private static function bundledMissing(Project|Product $owner, string $dir): array
     {
-        $dir = self::bundledPhotoDir($project);
+        $column = $owner instanceof Project ? 'project_id' : 'product_id';
+        $have = MediaAsset::query()->where($column, $owner->getKey())->where('kind', 'image')->pluck('file_name')->all();
+        $photos = array_values(array_filter((array) json_decode((string) file_get_contents($dir.'/photos.json'), true),
+            fn ($p) => ! in_array(basename((string) ($p['file'] ?? '')), $have, true)));
+        $sheet = null;
+        if ($owner instanceof Product && ! MediaAsset::query()->where('product_id', $owner->getKey())->where('kind', 'datasheet')->exists()) {
+            $sheet = collect(glob($dir.'/*.pdf') ?: [])->first();
+        }
+
+        return ['photos' => $photos, 'datasheet' => $sheet];
+    }
+
+    /** How many bundled files (photos, datasheet) are not on the project or product yet. */
+    public static function bundledPhotosPending(Project|Product $owner): int
+    {
+        $dir = self::bundledDir($owner);
         if (! $dir) {
             return 0;
         }
-        $have = MediaAsset::query()->where('project_id', $project->getKey())->pluck('file_name')->all();
-        $list = (array) json_decode((string) file_get_contents($dir.'/photos.json'), true);
+        $m = self::bundledMissing($owner, $dir);
 
-        return count(array_filter($list, fn ($p) => ! in_array($p['file'] ?? '', $have, true)));
+        return count($m['photos']) + ($m['datasheet'] ? 1 : 0);
+    }
+
+    /** Staff only: add a project's bundled photos. */
+    public function importBundled(string $id): RedirectResponse
+    {
+        return $this->importBundle(Project::query()->find($id) ?? abort(404), '/admin/projects/');
+    }
+
+    /** Staff only: add a product's bundled photos and datasheet. */
+    public function importBundledProduct(string $id): RedirectResponse
+    {
+        return $this->importBundle(Product::query()->find($id) ?? abort(404), '/admin/products/');
     }
 
     /**
-     * Staff only: add a project's bundled photos (with their alt text and captions), in order, the same way
-     * as an upload. Photos already on the project (same file name) are skipped, so pressing it twice is safe.
+     * Adds the bundled files the same way as an upload (photos in order, with alt text and captions; the first
+     * becomes the cover if there is none). Files already on the record are skipped, so pressing it twice is safe.
      */
-    public function importBundled(string $id): RedirectResponse
+    private function importBundle(Project|Product $owner, string $editBase): RedirectResponse
     {
-        $project = Project::query()->find($id) ?? abort(404);
-        $edit = '/admin/projects/'.$project->getKey();
-        $dir = self::bundledPhotoDir($project) ?? abort(404);
-        $list = (array) json_decode((string) file_get_contents($dir.'/photos.json'), true);
+        $edit = $editBase.$owner->getKey();
+        $dir = self::bundledDir($owner) ?? abort(404);
+        $isProject = $owner instanceof Project;
+        $column = $isProject ? 'project_id' : 'product_id';
+        $folder = $isProject ? 'projects' : 'products';
+        $missing = self::bundledMissing($owner, $dir);
         $added = 0;
-        foreach ($list as $p) {
+        foreach ($missing['photos'] as $p) {
             $file = basename((string) ($p['file'] ?? ''));
             $path = $dir.'/'.$file;
-            if ($file === '' || ! is_file($path)
-                || MediaAsset::query()->where('project_id', $project->getKey())->where('file_name', $file)->exists()) {
+            if ($file === '' || ! is_file($path)) {
                 continue;
             }
             $assetId = (string) Str::uuid();
-            $key = 'projects/'.$project->getKey().'/'.$assetId;
-            $img = ImageProcessor::process(new \Illuminate\Http\UploadedFile($path, $file, 'image/jpeg', null, true), MediaStore::path($key));
+            $key = $folder.'/'.$owner->getKey().'/'.$assetId;
+            $img = ImageProcessor::process(new \Illuminate\Http\UploadedFile($path, $file, null, null, true), MediaStore::path($key));
             if (isset($img['error'])) {
-                return $this->done($edit, $file.': '.$img['error'].($added ? " ({$added} photo(s) were added before it.)" : ''), true);
+                return $this->done($edit, $file.': '.$img['error'].($added ? " ({$added} file(s) were added before it.)" : ''), true);
             }
-            DB::transaction(function () use ($project, $assetId, $key, $p, $file, $img) {
-                $existing = MediaAsset::query()->where('project_id', $project->getKey())->where('kind', 'image')->lockForUpdate()->get(['sort_order', 'is_cover']);
+            DB::transaction(function () use ($owner, $column, $assetId, $key, $p, $file, $img) {
+                $existing = MediaAsset::query()->where($column, $owner->getKey())->where('kind', 'image')->lockForUpdate()->get(['sort_order', 'is_cover']);
                 MediaAsset::query()->create([
-                    'id' => $assetId, 'kind' => 'image', 'storage_key' => $key, 'project_id' => $project->getKey(),
-                    'alt' => mb_substr(trim((string) ($p['alt'] ?? '')), 0, 300) ?: $project->title,
+                    'id' => $assetId, 'kind' => 'image', 'storage_key' => $key, $column => $owner->getKey(),
+                    'alt' => mb_substr(trim((string) ($p['alt'] ?? '')), 0, 300) ?: ($owner->title ?? $owner->name),
                     'caption' => mb_substr(trim((string) ($p['caption'] ?? '')), 0, 300) ?: null, 'file_name' => $file,
                     'widths' => $img['widths'], 'width' => $img['width'], 'height' => $img['height'], 'bytes' => $img['bytes'],
                     'is_cover' => ! $existing->contains('is_cover', true),
@@ -152,8 +183,22 @@ class MediaAdminController extends Controller
             });
             $added++;
         }
+        if ($sheet = $missing['datasheet']) {
+            $name = basename($sheet);
+            $check = ImageProcessor::checkPdf(new \Illuminate\Http\UploadedFile($sheet, $name, 'application/pdf', null, true));
+            if (isset($check['error'])) {
+                return $this->done($edit, $name.': '.$check['error'], true);
+            }
+            $key = 'products/'.$owner->getKey().'/'.Str::uuid();
+            $target = MediaStore::path($key);
+            if (! @mkdir($target, 0775, true) || ! @copy($sheet, $target.'/'.MediaAsset::PDF_FILES['datasheet'])) {
+                return $this->done($edit, 'The datasheet could not be stored. Please try again.', true);
+            }
+            MediaAsset::query()->create(['kind' => 'datasheet', 'storage_key' => $key, 'product_id' => $owner->getKey(), 'alt' => '', 'file_name' => mb_substr($name, 0, 200), 'bytes' => $check['bytes'], 'widths' => []]);
+            $added++;
+        }
 
-        return $this->done($edit, $added ? "{$added} photo(s) added." : 'All the photos are already on this project.');
+        return $this->done($edit, $added ? "{$added} file(s) added." : 'All the files are already on this '.($isProject ? 'project' : 'product').'.');
     }
 
     /** Replace the file, keeping alt text, caption, order and cover. New key, so caches of the old file are not reused. */
