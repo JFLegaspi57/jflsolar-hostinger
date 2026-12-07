@@ -117,6 +117,10 @@
         <a href="/admin/quotations/{{ $q->id }}/print">Client quotation</a>
     @elseif (! empty($standalone))
         <a href="{{ $standalone }}">Back to the package</a>
+        @if (! empty($materialsUrl))
+            <a href="{{ $materialsUrl }}{{ $office ? '' : '?copy=office' }}">{{ $office ? 'Client quotation' : 'Office Copy' }}</a>
+            <a href="{{ $editable }}">Save as a numbered quotation</a>
+        @endif
     @else
         <a href="/admin/quotations/{{ $q->id }}">Edit quotation</a>
         <a href="/admin/quotations/{{ $q->id }}/print{{ $office ? '' : '?copy=office' }}">{{ $office ? 'Client quotation' : 'Office Copy' }}</a>
@@ -131,10 +135,10 @@
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="JFL Solar &amp; Renewables Corp.">
         @if ($office)<div class="officetag">OFFICE COPY<small>Internal: not for the client</small></div>@endif
         <hr>
-        <div class="subj"><div>Subject : {{ $dr ? 'Delivery Receipt' : 'Quotation' }} – {{ $q->title }}</div><div style="white-space:nowrap">Date: {{ ($dr ?: $q->quote_date)->format('m/d/Y') }}</div></div>
+        <div class="subj"><div>Subject : {{ $dr ? 'Delivery Receipt' : 'Quotation' }} – {{ $q->title }}</div><div style="white-space:nowrap">Date: <span data-q-mdy>{{ ($dr ?: $q->quote_date)->format('m/d/Y') }}</span></div></div>
         <div class="meta">
             <div>
-                <b>To:</b> {{ $q->client_name ?: 'Valued Client' }}
+                <b>To:</b> <span data-q-client>{{ $q->client_name ?: 'Valued Client' }}</span>
                 @if ($q->client_contact)<br><b>Contact:</b> {{ $q->client_contact }}@endif
                 @if ($q->client_location)<br><b>Location:</b> {{ $q->client_location }}@endif
                 @if ($q->reference)<br><b>Reference:</b> {{ $q->reference }}@endif
@@ -142,7 +146,7 @@
             @if ($dr)
                 <div><b>DR No.:</b> {{ $drNo }}<br><b>Quotation No.:</b> {{ $q->number }}</div>
             @else
-                <div><b>Quotation No.:</b> {{ $q->number }}<br><b>Valid until:</b> {{ $validUntil->format('m/d/Y') }} (1 week from the date of issuance)</div>
+                <div><b>Quotation No.:</b> {{ $q->number }}<br><b>Valid until:</b> <span data-q-valid-mdy>{{ $validUntil->format('m/d/Y') }}</span> (1 week from the date of issuance)</div>
             @endif
         </div>
     </div>
@@ -242,7 +246,7 @@
             <div><h4>1. Not Included</h4><ul>@foreach ($lines($notes['not_included']) as $x)<li>{{ $x }}</li>@endforeach</ul></div>
             <div><h4>2. Warranty Details</h4><ul>@foreach ($lines($notes['warranty']) as $x)<li>{{ $x }}</li>@endforeach</ul></div>
             <div><h4>3. {{ $notes['availability_title'] }}</h4><span style="white-space:pre-line">{{ $notes['availability'] }}</span></div>
-            @unless ($dr)<div><h4>4. Validity</h4>This quotation is valid for 1 week from the date of issuance, until {{ $validUntil->format('F j, Y') }}. Please confirm the availability with our JFL Solar Sales Staff at 0969 471 2098.</div>@endunless
+            @unless ($dr)<div><h4>4. Validity</h4>This quotation is valid for 1 week from the date of issuance, until <span data-q-valid-long>{{ $validUntil->format('F j, Y') }}</span>. Please confirm the availability with our JFL Solar Sales Staff at 0969 471 2098.</div>@endunless
         </div>
         @if ($paid !== '')
         <div class="pay paid"><h4>{{ $dr ? 4 : 5 }}. Payment <span class="paidtag">PAID IN FULL</span></h4>
@@ -280,6 +284,21 @@
 <script>
 (function () {
     var src = document.getElementById('src'), wrap = document.getElementById('pages');
+    var FILE = @json($fileName);
+    @if (! empty($standalone))
+    // Package Office Copy / Materials Only Quotation (staff): the client's name and date entered on the package page (kept in this browser only).
+    try {
+        var c = JSON.parse(localStorage.getItem('jflQuoteClient') || '{}') || {};
+        var set = function (sel, v) { src.querySelectorAll(sel).forEach(function (e) { e.textContent = v; }); };
+        if (c.name) { set('[data-q-client]', c.name); FILE = FILE.replace(/^Client - /, c.name.replace(/[\\\/:*?"<>|]+/g, ' ') + ' - '); document.title = FILE.replace(/\.pdf$/, ''); var dn = document.getElementById('dlnote'); if (dn) dn.textContent = 'Saves “' + FILE + '”.'; }
+        if (c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
+            var d = new Date(c.date + 'T00:00:00Z'), v = new Date(d.getTime() + 7 * 86400000);
+            var mdy = function (x) { return String(x.getUTCMonth() + 1).padStart(2, '0') + '/' + String(x.getUTCDate()).padStart(2, '0') + '/' + x.getUTCFullYear(); };
+            set('[data-q-mdy]', mdy(d)); set('[data-q-valid-mdy]', mdy(v));
+            set('[data-q-valid-long]', v.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }));
+        }
+    } catch (e) {}
+    @endif
     var part = function (n) { return src.querySelector('[data-part="' + n + '"]'); };
     var LIMIT = 995;   // lowest point for content on a page that continues (the "Continued on page" line is below)
     var pages = [];
@@ -322,7 +341,6 @@
     window.addEventListener('resize', fit);
     var imgs = [].slice.call(src.querySelectorAll('img'));
     Promise.all(imgs.map(function (i) { return i.complete ? 0 : new Promise(function (ok) { i.onload = i.onerror = ok; }); })).then(layout);
-    var FILE = @json($fileName);
     document.getElementById('dl').addEventListener('click', function () {
         var btn = this, note = document.getElementById('dlnote'), old = btn.textContent;
         btn.disabled = true; btn.textContent = 'Preparing PDF…';

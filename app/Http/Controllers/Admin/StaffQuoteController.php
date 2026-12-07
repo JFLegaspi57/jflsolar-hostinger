@@ -206,6 +206,35 @@ class StaffQuoteController extends Controller
         ]);
     }
 
+    /**
+     * Staff only: the Materials Only Quotation of a complete package, ready to print like the Office Copy
+     * (every item with its selling price, no installation). ?copy=office = its Office Copy.
+     */
+    public function packageMaterials(Request $request, string $slug): View
+    {
+        $pkg = \App\Support\PublicContent::package($slug) ?? abort(404);
+        if ($pkg->package_type !== 'installed_system' || ! $pkg->price_php) {
+            abort(404);
+        }
+        $cfg = (array) (config('package_quotations.'.$slug) ?? []);
+        $m = StaffQuotes::materialsFromPackage($pkg);
+        $today = \Illuminate\Support\Carbon::now('Asia/Manila')->startOfDay();
+        $q = new StaffQuote();
+        $q->forceFill([
+            'number' => 'JFL-Q-'.$today->format('Ymd').'-'.($cfg['number'] ?? '00').'M',
+            'kind' => 'supply', 'title' => $m['title'], 'client_name' => '', 'client_contact' => '', 'client_location' => '',
+            'reference' => $m['reference'], 'quote_date' => $today, 'price_mode' => 'itemized', 'package_price' => null, 'discount' => 0, 'add_vat' => false,
+            'sections' => $m['sections'], 'notes' => StaffQuotes::defaultNotes('supply') + ['forecast' => ['on' => true, 'kwp' => $m['kwp'], 'panels' => $m['panels']]],
+        ]);
+        $office = $request->query('copy') === 'office';
+
+        return view('admin.quotations.print', [
+            'q' => $q, 'sum' => $sum = StaffQuotes::totals($q), 'forecast' => StaffQuotes::forecast($q, $sum), 'office' => $office, 'standalone' => '/packages/'.$pkg->slug,
+            'editable' => '/admin/quotations/new?package='.$pkg->slug.'&materials=1', 'materialsUrl' => '/admin/packages/'.$pkg->slug.'/materials-quotation',
+            'pay' => \App\Support\QuotationPayment::get(), 'notes' => (array) $q->notes,
+        ]);
+    }
+
     /** Admin → Price list: every product on the website, by category, in the quotation template. ?refresh=1 rebuilds this week's edition now. */
     public function priceList(Request $request): View
     {

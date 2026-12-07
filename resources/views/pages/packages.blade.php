@@ -71,10 +71,10 @@
                 {{-- Staff only (signed in to the admin): a materials-only quotation of each complete package. --}}
                 <div class="mt-6 p-4" style="border:1px dashed #b42318;border-radius:var(--radius-panel);background:#fff">
                     <p class="font-semibold" style="color:#b42318">Materials Only Quotation (staff only)</p>
-                    <p class="mt-1 text-sm text-steel-600">Every item of the package with its price, without installation. Opens in Admin → Quotations: add the client's name, save, then download the PDF.</p>
+                    <p class="mt-1 text-sm text-steel-600">Every item of the package with its price, without installation. Opens the quotation, ready to download as PDF (with its Office Copy).</p>
                     <div class="mt-3" style="display:flex;flex-wrap:wrap;gap:.5rem">
                         @foreach ($installedShown as $p)
-                            <a href="/admin/quotations/new?package={{ $p->slug }}&amp;materials=1" style="display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .9rem;border-radius:var(--radius-control);border:1px solid #b42318;color:#b42318;font-weight:600;font-size:.9rem">{{ $p->name }}</a>
+                            <a href="/admin/packages/{{ $p->slug }}/materials-quotation" target="_blank" rel="noopener" onclick="var w = window.open(this.href, 'jflMaterials', 'popup,width=820,height=1000'); if (w) { w.focus(); return false; }" style="display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .9rem;border-radius:var(--radius-control);border:1px solid #b42318;color:#b42318;font-weight:600;font-size:.9rem">{{ $p->name }}</a>
                         @endforeach
                     </div>
                 </div>
