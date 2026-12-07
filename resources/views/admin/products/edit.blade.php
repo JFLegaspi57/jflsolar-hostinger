@@ -49,6 +49,26 @@
                 @php $card = clone $product; $card->setRelation('category', $categories->firstWhere('id', $product->category_id)); @endphp
                 <div class="mt-3 max-w-xs"><x-product-card :product="$card" admin /></div>
             </details>
+            @php
+                $siblings = \App\Models\Product::query()->where('category_id', $product->category_id)->whereKeyNot($product->id)
+                    ->where('status', '!=', 'archived')->orderBy('sort_order')->orderBy('created_at')->get(['id', 'name', 'brand', 'model']);
+            @endphp
+            @if ($siblings->isNotEmpty())
+                <form method="POST" action="/admin/products/{{ $product->id }}/move" class="rounded-md border border-steel-200 bg-white p-4">
+                    @csrf
+                    <input type="hidden" name="back" value="/admin/products/{{ $product->id }}">
+                    <label for="place-after" class="block font-semibold text-steel-900">Place in the list right after</label>
+                    <p class="text-sm text-steel-700">Products in the same category, in the order the website shows them.</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-3">
+                        <select id="place-after" name="after" class="min-h-11 w-full min-w-0 flex-1 rounded-md border border-steel-500 bg-white px-3 text-base">
+                            @foreach ($siblings as $sib)
+                                <option value="{{ $sib->id }}">{{ $sib->name }}{{ $sib->brand ? ' · '.$sib->brand : '' }}{{ $sib->model ? ' · '.$sib->model : '' }}</option>
+                            @endforeach
+                        </select>
+                        <button type="submit" class="min-h-11 rounded-md bg-steel-900 px-4 text-sm font-semibold text-white">Move here</button>
+                    </div>
+                </form>
+            @endif
             @if ($product && ($bundled = \App\Http\Controllers\Admin\MediaAdminController::bundledPhotosPending($product)))
                 <form method="POST" action="/admin/products/{{ $product->id }}/import-files" class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-gold-500 bg-gold-50 p-4">
                     @csrf
