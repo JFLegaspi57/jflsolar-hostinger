@@ -24,6 +24,26 @@ class InventoryController extends Controller
         ]);
     }
 
+    /** Staff: stock on hand only (fast to open on a phone), optionally filtered: ?q=mcb 63a */
+    public function stock(\Illuminate\Http\Request $request): View
+    {
+        $q = mb_strtolower(trim((string) $request->query('q', '')));
+        $words = array_filter(preg_split('/\s+/', $q) ?: []);
+        $stock = collect(\App\Support\StaffQuotes::productChoices())->filter(fn ($c) => $c['stock'] !== null)
+            ->filter(function ($c) use ($words) {
+                $t = mb_strtolower($c['name'].' '.$c['model']);
+                foreach ($words as $w) {
+                    if (! str_contains($t, $w)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            })->sortBy(fn ($c) => mb_strtolower($c['name']))->values()->all();
+
+        return view('admin.inventory-stock', ['stock' => $stock, 'q' => $q, 'last' => InventorySync::last()]);
+    }
+
     /** Owner: make a new secret and show the script once. */
     public function connect(): RedirectResponse
     {
