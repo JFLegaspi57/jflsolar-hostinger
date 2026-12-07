@@ -283,6 +283,7 @@ Route::prefix('admin')->group(function () {
         Route::post('orders/{order}', [Admin\OrderController::class, 'update'])->whereNumber('order');
 
         Route::get('inventory', [Admin\InventoryController::class, 'index']);
+        Route::get('inventory/stock', [Admin\InventoryController::class, 'stock']);
         Route::post('inventory/link', [Admin\InventoryController::class, 'link']);
         Route::post('inventory/sync-now', [Admin\InventoryController::class, 'syncNow']);
         Route::get('course', [Admin\CourseController::class, 'index']);
