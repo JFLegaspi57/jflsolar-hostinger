@@ -1,0 +1,57 @@
+[
+ {
+  "file": "01-array-street-side.jpg",
+  "alt": "16 AE 590W bifacial solar panels in two rows on the metal roof of a home in Dasmariñas, Cavite",
+  "caption": "16 AE 590W bifacial modules (9.44 kWp) in two rows of eight on the main roof"
+ },
+ {
+  "file": "02-house-from-above.jpg",
+  "alt": "Drone view of the home with the solar array on the main roof and the garden behind it",
+  "caption": "From above: the array sits on the roof section with the best sun"
+ },
+ {
+  "file": "03-two-rows.jpg",
+  "alt": "Top-down drone view of two rows of eight solar panels on a corrugated metal roof",
+  "caption": "Two neat rows of eight modules on the corrugated metal roof"
+ },
+ {
+  "file": "04-array-side.jpg",
+  "alt": "Drone view from the side of the house showing the solar panels and the PV cable run on the roof",
+  "caption": "Seen from the side: the PV cable runs neatly from the array toward the equipment wall"
+ },
+ {
+  "file": "05-equipment-wall.jpg",
+  "alt": "Closed steel enclosure, Solis hybrid inverter and Dyness battery mounted on a concrete wall",
+  "caption": "The complete installation: protection enclosure, Solis 8 kW hybrid inverter and Dyness battery"
+ },
+ {
+  "file": "06-enclosure-open.jpg",
+  "alt": "Open steel enclosure with DC and AC breakers, surge protectors, an automatic transfer switch and a battery breaker",
+  "caption": "Inside the enclosure: DC and AC breakers and surge protectors, the automatic transfer switch and the battery breaker"
+ },
+ {
+  "file": "07-inverter-battery.jpg",
+  "alt": "Solis inverter above a Dyness battery with a glowing green logo, next to the open enclosure",
+  "caption": "A common cable trunking links the enclosure, the inverter and the battery"
+ },
+ {
+  "file": "08-solis-inverter.jpg",
+  "alt": "Solis 8 kW hybrid inverter with its display, above the cable trunking and a red emergency stop button",
+  "caption": "The Solis 8 kW hybrid inverter, with the red emergency stop button within easy reach"
+ },
+ {
+  "file": "09-dyness-battery.jpg",
+  "alt": "Dyness 16.07 kWh LiFePO4 battery with a glowing green logo",
+  "caption": "The Dyness 51.2V 314Ah LiFePO4 battery stores 16.07 kWh for the evening and for brownouts"
+ },
+ {
+  "file": "10-angled-view.jpg",
+  "alt": "Angled view of the enclosure, Solis inverter and Dyness battery beside a doorway",
+  "caption": "A tidy, wall-mounted layout beside the doorway"
+ },
+ {
+  "file": "11-corridor-view.jpg",
+  "alt": "Side view of the equipment wall along a covered corridor",
+  "caption": "The equipment sits along the covered corridor, out of the sun and rain"
+ }
+]
