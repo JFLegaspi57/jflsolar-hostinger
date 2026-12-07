@@ -361,6 +361,9 @@ final class StaffQuotes
                 $item($find('/battery lug.*sc\s?50/i', 'Battery Lugs SC50', 60, 30), '', 4 * $batteries, 'pcs'),
                 $item($find('/thhn.*14\s*mm|14\s*mm.*thhn/i', 'AC Wire THHN 14mm²', 235, 193), $est, 20, 'm'),
             ],
+            '/cable tray/i' => fn () => [$enclosures > 1
+                ? $item($find('/cable tray.*2000\s*mm/i', 'Hinged-Type Cable Tray 140×150×2000mm', 4950, 3940), 'under the enclosures', 1, 'pc')
+                : $item($find('/cable tray.*1200\s*mm/i', 'Hinged-Type Cable Tray 140×150×1200mm', 2950, 1972), 'under the enclosure', 1, 'pc')],
             '/conduit/i' => fn () => [
                 $item($find('/^flexible conduit.*25\s*mm(?!.*adapter)/i', 'Flexible Conduit 25mm', 85, 62), '', 10 * $enclosures, 'm'),
                 $item($find('/conduit.*25\s*mm.*adapter/i', 'Flexible Conduit HDPE 25mm Male Adapter', 65, 37), '', 4 * $enclosures, 'pcs'),
