@@ -63,16 +63,25 @@ class RecordController extends Controller
     {
         $model = Entities::get($entity)['model'];
         $direction = $request->input('direction') === 'up' ? -1 : 1;
+        // ?after=<id>: put this record right after that one in one step (instead of many up/down clicks).
+        $after = (string) $request->input('after', '');
 
-        DB::transaction(function () use ($model, $id, $direction) {
+        DB::transaction(function () use ($model, $id, $direction, $after) {
             $ids = $model::query()->where('status', '!=', 'archived')->orderBy('sort_order')->orderBy('created_at')->lockForUpdate()->pluck('id')->all();
             $i = array_search($id, $ids, true);
             abort_if($i === false, 404);
-            $j = $i + $direction;
-            if ($j < 0 || $j >= count($ids)) {
-                return;
+            if ($after !== '') {
+                array_splice($ids, $i, 1);
+                $k = array_search($after, $ids, true);
+                abort_if($k === false, 404);
+                array_splice($ids, $k + 1, 0, [$id]);
+            } else {
+                $j = $i + $direction;
+                if ($j < 0 || $j >= count($ids)) {
+                    return;
+                }
+                [$ids[$i], $ids[$j]] = [$ids[$j], $ids[$i]];
             }
-            [$ids[$i], $ids[$j]] = [$ids[$j], $ids[$i]];
             foreach ($ids as $pos => $rowId) {
                 $model::query()->whereKey($rowId)->update(['sort_order' => ($pos + 1) * 10]);
             }
