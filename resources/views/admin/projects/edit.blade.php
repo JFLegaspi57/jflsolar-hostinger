@@ -47,6 +47,13 @@
                 <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-steel-900"><span aria-hidden="true">▸</span> Show saved card preview</summary>
                 <div class="mt-3 max-w-sm"><x-project-card :project="$project" admin /></div>
             </details>
+            @if ($project && ($bundled = \App\Http\Controllers\Admin\MediaAdminController::bundledPhotosPending($project)))
+                <form method="POST" action="/admin/projects/{{ $project->id }}/import-photos" class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-gold-500 bg-gold-50 p-4">
+                    @csrf
+                    <p class="min-w-0 flex-1 text-sm text-steel-800">{{ $bundled }} photo(s) for this project are ready to add, with their captions.</p>
+                    <button type="submit" class="rounded-md bg-steel-900 px-4 py-2 text-sm font-semibold text-white">Import photos</button>
+                </form>
+            @endif
             <x-admin.image-manager owner-type="project" :owner="$project" :images="$project->photos" title="Project photos" cover-label="cover photo" />
         </div>
     @endunless

@@ -94,6 +94,68 @@ class MediaAdminController extends Controller
         return $this->done($edit, 'Image uploaded.');
     }
 
+    /** Folder of photos for a project that came with the website code (resources/project-photos/<slug>/photos.json). */
+    public static function bundledPhotoDir(Project $project): ?string
+    {
+        $dir = resource_path('project-photos/'.$project->slug);
+
+        return is_file($dir.'/photos.json') ? $dir : null;
+    }
+
+    /** How many of a project's bundled photos are not on the project yet. */
+    public static function bundledPhotosPending(Project $project): int
+    {
+        $dir = self::bundledPhotoDir($project);
+        if (! $dir) {
+            return 0;
+        }
+        $have = MediaAsset::query()->where('project_id', $project->getKey())->pluck('file_name')->all();
+        $list = (array) json_decode((string) file_get_contents($dir.'/photos.json'), true);
+
+        return count(array_filter($list, fn ($p) => ! in_array($p['file'] ?? '', $have, true)));
+    }
+
+    /**
+     * Staff only: add a project's bundled photos (with their alt text and captions), in order, the same way
+     * as an upload. Photos already on the project (same file name) are skipped, so pressing it twice is safe.
+     */
+    public function importBundled(string $id): RedirectResponse
+    {
+        $project = Project::query()->find($id) ?? abort(404);
+        $edit = '/admin/projects/'.$project->getKey();
+        $dir = self::bundledPhotoDir($project) ?? abort(404);
+        $list = (array) json_decode((string) file_get_contents($dir.'/photos.json'), true);
+        $added = 0;
+        foreach ($list as $p) {
+            $file = basename((string) ($p['file'] ?? ''));
+            $path = $dir.'/'.$file;
+            if ($file === '' || ! is_file($path)
+                || MediaAsset::query()->where('project_id', $project->getKey())->where('file_name', $file)->exists()) {
+                continue;
+            }
+            $assetId = (string) Str::uuid();
+            $key = 'projects/'.$project->getKey().'/'.$assetId;
+            $img = ImageProcessor::process(new \Illuminate\Http\UploadedFile($path, $file, 'image/jpeg', null, true), MediaStore::path($key));
+            if (isset($img['error'])) {
+                return $this->done($edit, $file.': '.$img['error'].($added ? " ({$added} photo(s) were added before it.)" : ''), true);
+            }
+            DB::transaction(function () use ($project, $assetId, $key, $p, $file, $img) {
+                $existing = MediaAsset::query()->where('project_id', $project->getKey())->where('kind', 'image')->lockForUpdate()->get(['sort_order', 'is_cover']);
+                MediaAsset::query()->create([
+                    'id' => $assetId, 'kind' => 'image', 'storage_key' => $key, 'project_id' => $project->getKey(),
+                    'alt' => mb_substr(trim((string) ($p['alt'] ?? '')), 0, 300) ?: $project->title,
+                    'caption' => mb_substr(trim((string) ($p['caption'] ?? '')), 0, 300) ?: null, 'file_name' => $file,
+                    'widths' => $img['widths'], 'width' => $img['width'], 'height' => $img['height'], 'bytes' => $img['bytes'],
+                    'is_cover' => ! $existing->contains('is_cover', true),
+                    'sort_order' => ((int) $existing->max('sort_order')) + 10,
+                ]);
+            });
+            $added++;
+        }
+
+        return $this->done($edit, $added ? "{$added} photo(s) added." : 'All the photos are already on this project.');
+    }
+
     /** Replace the file, keeping alt text, caption, order and cover. New key, so caches of the old file are not reused. */
     public function replace(Request $request, string $asset): RedirectResponse
     {
