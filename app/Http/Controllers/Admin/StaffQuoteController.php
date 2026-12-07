@@ -42,11 +42,51 @@ class StaffQuoteController extends Controller
             if (! $pkg) {
                 return redirect('/admin/quotations')->with('status_error', 'That package was not found.');
             }
-            if ($request->boolean('materials')) {
+            // ?sets=N: the same package N times for one client (e.g. 2 × 12kW), every quantity multiplied.
+            $sets = max(1, min(10, (int) $request->query('sets', 1)));
+            if ($request->boolean('materials') || $request->boolean('itemized')) {
                 // Materials only (staff): every item of the complete package with its selling price, no installation.
+                // ?itemized=1: the full package (supply & installation) with every item priced plus an installation
+                // line, so the total is the website package price (× sets).
                 $m = StaffQuotes::materialsFromPackage($pkg);
-                $q->fill(['kind' => 'supply', 'title' => $m['title'], 'reference' => $m['reference'], 'sections' => $m['sections'], 'price_mode' => 'itemized']);
-                $q->notes = StaffQuotes::defaultNotes('supply') + ['forecast' => ['on' => true, 'kwp' => $m['kwp'], 'panels' => $m['panels']]];
+                $secs = $m['sections'];
+                $matTotal = 0.0;
+                foreach ($secs as &$s) {
+                    foreach ($s['lines'] as &$l) {
+                        $l['qty'] = (float) $l['qty'] * $sets;
+                        $matTotal += ! empty($l['free']) ? 0 : (float) $l['qty'] * (float) ($l['price'] ?? 0);
+                    }
+                    unset($l);
+                }
+                unset($s);
+                $title = $m['title'];
+                $kind = 'supply';
+                $notes = StaffQuotes::defaultNotes('supply');
+                if ($request->boolean('itemized') && ! $request->boolean('materials')) {
+                    $kind = 'installed';
+                    $title = preg_replace('/\s*\(Materials Only\)$/', '', $title).' (Supply & Installation)';
+                    $fee = (float) $pkg->price_php * $sets - $matTotal;
+                    $secs[] = ['title' => 'Installation', 'lines' => [[
+                        'product_id' => null, 'desc' => 'Installation, Testing and Commissioning',
+                        'note' => 'labor, mounting, wiring, settings and commissioning'.($sets > 1 ? ' of '.$sets.' systems' : ''),
+                        'qty' => 1, 'unit' => 'lot', 'price' => round(max(0, $fee), 2), 'cost' => null, 'free' => false,
+                    ]]];
+                    $notes = StaffQuotes::defaultNotes('installed');
+                    if ($exc = array_values(array_filter((array) $pkg->exclusions))) {
+                        $notes['not_included'] = implode("\n", $exc)."\nVAT (prices are VAT exclusive)";
+                    }
+                    if ($w = array_values(array_filter(array_map('trim', preg_split('/;\s*/', (string) $pkg->warranty_terms))))) {
+                        $notes['warranty'] = implode("\n", $w)."\nFREE technical support on settings and troubleshooting";
+                    }
+                }
+                if ($sets > 1) {
+                    $title = $sets.' × '.$title;
+                }
+                $ref = $kind === 'installed'
+                    ? ($sets > 1 ? $sets.' units of the website package ' : 'Website package ').$pkg->name.' · supply and installation'
+                    : $m['reference'].($sets > 1 ? ' · '.$sets.' sets' : '');
+                $q->fill(['kind' => $kind, 'title' => $title, 'reference' => $ref, 'sections' => $secs, 'price_mode' => 'itemized']);
+                $q->notes = $notes + ['forecast' => ['on' => true, 'kwp' => round($m['kwp'] * $sets, 2), 'panels' => $m['panels'] * $sets]];
 
                 return $this->editor($q);
             }
