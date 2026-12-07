@@ -19,6 +19,8 @@ class InventoryController extends Controller
             'last' => InventorySync::last(),
             'products' => Product::query()->orderBy('name')->get(['slug', 'name', 'brand', 'model']),
             'script' => session('inventory_script'),
+            // Stock on hand of every sheet item, as of the last sync (staff only).
+            'stock' => collect(\App\Support\StaffQuotes::productChoices())->filter(fn ($c) => $c['stock'] !== null)->sortBy(fn ($c) => mb_strtolower($c['name']))->values()->all(),
         ]);
     }
 
