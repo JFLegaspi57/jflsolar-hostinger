@@ -54,6 +54,14 @@ return [
         'number' => 'W06',
     ],
 
+    // The introductory 6kW package (10 panels): its BOM comes from the package's Components field.
+    '6kw-hybrid-pv-system-introductory' => [
+        'subject' => '6kW Hybrid Solar PV System with 16.5kWh Battery ESS (Introductory Package)',
+        'reference' => '6kW GoodWe hybrid inverter · 10 × Jinko 650W (6.5kWp) · 1 × ATE 16.5kWh battery · supply, installation & commissioning',
+        'sections' => [],
+        'number' => 'W06I',
+    ],
+
     // The other complete packages: their BOM comes from the package's Components field
     // (and the visitor's Customize choices); only the subject, reference and number are set here.
     '8kw-hybrid-pv-system' => [
