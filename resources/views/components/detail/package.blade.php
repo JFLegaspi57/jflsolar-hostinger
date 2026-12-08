@@ -27,8 +27,7 @@
                 {{-- Banner: on computers the package name and summary sit inside the banner, over its empty left part;
                      on tablets the text is above the banner; on phones the poster (if any) replaces the banner. --}}
                 <style>
-                    .pkg-hero { margin-top: 1.75rem; display: block; max-width: 26rem; }
-                    @media (min-width: 640px) { .pkg-hero { max-width: none; } }
+                    .pkg-hero { margin-top: 1.75rem; display: block; width: 100%; margin-inline: auto; }
                     @media (min-width: 1024px) {
                         .pkg-herobox { position: relative; margin-top: 1.5rem; overflow: hidden; border: 1px solid var(--color-steel-300); border-radius: var(--radius-panel); background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
                         .pkg-herotext { position: absolute; top: 0; bottom: 0; left: 0; z-index: 1; width: 40%; padding: 1.5rem 2.5rem; display: flex; flex-direction: column; justify-content: center; }
@@ -51,7 +50,7 @@
                     <div class="pkg-hero pkg-tilt overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-pkg-tilt data-wide-banner>
                         <picture>
                             <source media="(min-width: 640px)" srcset="{{ $banner->srcset($admin) }}" sizes="(min-width: 1216px) 1152px, 100vw" width="{{ $banner->width }}" height="{{ $banner->height }}">
-                            <img src="{{ $phone->url($phone->bestWidth(1280), $admin) }}" srcset="{{ $phone->srcset($admin) }}" sizes="(min-width: 480px) 416px, 100vw"
+                            <img src="{{ $phone->url($phone->bestWidth(1280), $admin) }}" srcset="{{ $phone->srcset($admin) }}" sizes="100vw"
                                 alt="{{ $pkg->name }}: {{ $pkg->package_type === 'installed_system' ? 'the complete package materials' : 'the package equipment' }}" width="{{ $phone->width }}" height="{{ $phone->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
                         </picture>
                         <span class="pkg-glare" aria-hidden="true"></span>
@@ -60,7 +59,7 @@
             @else
                 @if ($poster)
                     <style>
-                        .pkg-banner-poster { margin-top: 1.75rem; max-width: 26rem; }
+                        .pkg-banner-poster { margin-top: 1.75rem; width: 100%; margin-inline: auto; }
                         @media (min-width: 1024px) {
                             .pkg-banner { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2.5rem; align-items: center; }
                             .pkg-banner-poster { margin-top: 0; max-width: none; }
@@ -80,7 +79,7 @@
                     </div>
                     @if ($poster)
                         <div class="pkg-banner-poster pkg-tilt block overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-pkg-tilt data-poster-banner>
-                            <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, (min-width: 480px) 416px, 100vw"
+                            <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, 100vw"
                                 alt="{{ $poster->alt }}" width="{{ $poster->width }}" height="{{ $poster->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
                             <span class="pkg-glare" aria-hidden="true"></span>
                         </div>
