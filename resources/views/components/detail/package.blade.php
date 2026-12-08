@@ -47,14 +47,14 @@
             <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-steel-800"><x-icon name="check" class="size-4 text-gold-800" /> {{ Labels::PACKAGE_TYPE_HINT[$pkg->package_type] }}</p>
                     </div>
                     @php $phone = $poster ?? $banner; @endphp
-                    <a href="{{ $banner->url(max($banner->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-hero overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-wide-banner>
+                    <div class="pkg-hero pkg-tilt overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-pkg-tilt data-wide-banner>
                         <picture>
                             <source media="(min-width: 640px)" srcset="{{ $banner->srcset($admin) }}" sizes="(min-width: 1216px) 1152px, 100vw" width="{{ $banner->width }}" height="{{ $banner->height }}">
                             <img src="{{ $phone->url($phone->bestWidth(1280), $admin) }}" srcset="{{ $phone->srcset($admin) }}" sizes="(min-width: 480px) 416px, 100vw"
                                 alt="{{ $pkg->name }}: {{ $pkg->package_type === 'installed_system' ? 'the complete package materials' : 'the package equipment' }}" width="{{ $phone->width }}" height="{{ $phone->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
                         </picture>
-                        <span class="sr-only"> (opens full-size image in a new tab)</span>
-                    </a>
+                        <span class="pkg-glare" aria-hidden="true"></span>
+                    </div>
                 </div>
             @else
                 @if ($poster)
@@ -78,16 +78,58 @@
             <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-steel-800"><x-icon name="check" class="size-4 text-gold-800" /> {{ Labels::PACKAGE_TYPE_HINT[$pkg->package_type] }}</p>
                     </div>
                     @if ($poster)
-                        <a href="{{ $poster->url(max($poster->widths ?: [640]), $admin) }}" target="_blank" rel="noopener" class="pkg-banner-poster block overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-poster-banner>
+                        <div class="pkg-banner-poster pkg-tilt block overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-pkg-tilt data-poster-banner>
                             <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, (min-width: 480px) 416px, 100vw"
                                 alt="{{ $poster->alt }}" width="{{ $poster->width }}" height="{{ $poster->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
-                            <span class="sr-only"> (opens full-size image in a new tab)</span>
-                        </a>
+                            <span class="pkg-glare" aria-hidden="true"></span>
+                        </div>
                     @endif
                 </div>
             @endif
         </x-container>
     </div>
+    @if ($banner || $poster)
+        {{-- The banner / cover poster is not a link: it leans toward the mouse, zooms a little and shows a soft light
+             reflection (mouse and trackpad only; phones and "reduce motion" users get the still picture). --}}
+        <style>
+            .pkg-tilt { position: relative; perspective: 1100px; }
+            .pkg-tilt .pkg-glare { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+            @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+                .pkg-tilt img { transform: rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translate3d(var(--shift-x, 0px), var(--shift-y, 0px), 0) scale(var(--tilt-zoom, 1)); transition: transform .7s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+                .pkg-tilt.is-tilting img { transition-duration: .15s; }
+                .pkg-tilt .pkg-glare { background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgb(255 255 255 / .3), transparent 45%); mix-blend-mode: soft-light; transition: opacity .5s; }
+                .pkg-tilt.is-tilting .pkg-glare { opacity: 1; }
+            }
+        </style>
+        <script>
+            (function () {
+                if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+                document.querySelectorAll('[data-pkg-tilt]').forEach(function (el) {
+                    var zone = el.closest('[data-hero]') || el, frame = 0, px = 0, py = 0;
+                    function apply() {
+                        frame = 0;
+                        el.style.setProperty('--tilt-x', (px * 6).toFixed(2) + 'deg');
+                        el.style.setProperty('--tilt-y', (-py * 4).toFixed(2) + 'deg');
+                        el.style.setProperty('--shift-x', (-px * 10).toFixed(1) + 'px');
+                        el.style.setProperty('--shift-y', (-py * 8).toFixed(1) + 'px');
+                        el.style.setProperty('--glare-x', ((px + 0.5) * 100).toFixed(1) + '%');
+                        el.style.setProperty('--glare-y', ((py + 0.5) * 100).toFixed(1) + '%');
+                    }
+                    zone.addEventListener('pointermove', function (e) {
+                        var r = el.getBoundingClientRect();
+                        px = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+                        py = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+                        el.classList.add('is-tilting');
+                        el.style.setProperty('--tilt-zoom', '1.05');
+                        if (!frame) frame = requestAnimationFrame(apply);
+                    });
+                    zone.addEventListener('pointerleave', function () {
+                        px = py = 0; el.classList.remove('is-tilting'); el.style.setProperty('--tilt-zoom', '1'); apply();
+                    });
+                });
+            })();
+        </script>
+    @endif
 
     <x-container class="grid gap-10 py-10 lg:grid-cols-[1fr_22rem] lg:py-14">
         <aside aria-label="Price and inquiry" class="{{ $datasheets || ($pkg->description && $boxed) ? '' : 'lg:sticky lg:top-28' }} lg:col-start-2 lg:row-start-1 lg:self-start">

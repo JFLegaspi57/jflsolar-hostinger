@@ -21,24 +21,17 @@
         ])->filter()->implode(', ');
     @endphp
     <{{ $heading }} id="{{ $headingId }}" class="sr-only">{{ $pkg->name }}</{{ $heading }}>
-    {{-- The poster itself is not a link (it only reacts to the mouse); the "View package" bar under it opens the package. --}}
-    <div class="pkg-poster block overflow-hidden">
+    <a href="/packages/{{ $pkg->slug }}" class="pkg-poster block overflow-hidden">
         <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 768px) 1280px, 200vw"
-            alt="{{ $pkg->name }}: {{ $pkg->price($promo)['headline'] }}{{ $specs ? ', '.$specs : '' }}."
+            alt="{{ $pkg->name }}: {{ $pkg->price($promo)['headline'] }}{{ $specs ? ', '.$specs : '' }}. View package."
             width="{{ $poster->width }}" height="{{ $poster->height }}" loading="lazy" decoding="async" class="block h-auto w-full">
-    </div>
-    <a href="/packages/{{ $pkg->slug }}" class="flex min-h-11 items-center justify-center gap-1.5 border-t border-steel-200 px-4 font-semibold text-steel-900 hover:bg-steel-50 hover:underline">
-        View package <span class="sr-only">{{ $pkg->name }}</span> <span aria-hidden="true">→</span>
     </a>
     @once
         <style>
             /* The poster is never zoomed or cropped (its text runs close to its edges): on hover the card lifts instead. */
-            /* On hover the whole card lifts and the poster lights up a little; nothing is cropped. */
-            [data-poster-card] { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-            [data-poster-card] .pkg-poster img { transition: filter .25s ease; }
-            [data-poster-card]:hover, [data-poster-card]:focus-within { transform: translateY(-6px); box-shadow: 0 16px 34px rgb(15 23 42 / .18); border-color: var(--color-gold-500); }
-            [data-poster-card]:hover .pkg-poster img { filter: brightness(1.04) saturate(1.08); }
-            @media (prefers-reduced-motion: reduce) { [data-poster-card], [data-poster-card] .pkg-poster img { transition: none; } [data-poster-card]:hover, [data-poster-card]:focus-within { transform: none; } }
+            [data-poster-card] { transition: box-shadow .2s ease, border-color .2s ease; }
+            [data-poster-card]:hover, [data-poster-card]:focus-within { box-shadow: 0 10px 28px rgb(15 23 42 / .14); border-color: var(--color-steel-400); }
+            @media (prefers-reduced-motion: reduce) { [data-poster-card] { transition: none; } }
         </style>
     @endonce
 </article>
@@ -47,14 +40,14 @@
     class="{{ $showImage ? 'row-span-7' : 'row-span-6' }} grid grid-rows-subgrid gap-y-0 overflow-hidden rounded-[var(--radius-panel)] border bg-white p-5 sm:p-6 {{ $pkg->package_type === 'installed_system' ? 'border-steel-300' : 'border-gold-200' }}">
     @if ($showImage)
         {{-- Fixed frame: the photo is positioned inside it, so every card's image area is the same height. --}}
-        {{-- The photo is not a link: it only zooms a little on hover (the title and "View package" open the package). --}}
-        <div class="pkg-photo relative -mx-5 -mt-5 mb-5 block aspect-[16/10] overflow-hidden border-b border-steel-200 bg-white sm:-mx-6 sm:-mt-6">
+        {{-- The photo opens the package too (a duplicate of the title link, so it is hidden from screen readers and skipped by Tab). --}}
+        <a href="/packages/{{ $pkg->slug }}" tabindex="-1" aria-hidden="true" class="pkg-photo relative -mx-5 -mt-5 mb-5 block aspect-[16/10] overflow-hidden border-b border-steel-200 bg-white sm:-mx-6 sm:-mt-6">
             @if ($image)
                 <x-media-image :asset="$image" :admin="$admin" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" fit="contain" class="absolute inset-0" />
             @else
                 <div class="absolute inset-0"><x-placeholder-image label="Package photo pending" /></div>
             @endif
-        </div>
+        </a>
         @once
             <style>
                 .pkg-photo img { transition: transform .25s ease; }
