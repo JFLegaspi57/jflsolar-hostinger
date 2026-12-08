@@ -1,6 +1,7 @@
 [
  {
-  "file": "18kw-full-package-poster.jpg",
-  "alt": "18kW Hybrid PV System Full Package: 18 kW inverter, 26 kWp (40 × Jinko 650W), 64 kWh battery (4 × 16 kWh), starting full package price P1,387,000"
+  "file": "18kw-full-package-poster-even.jpg",
+  "alt": "18kW Hybrid PV System Full Package: 18 kW inverter, 26 kWp (40 × Jinko 650W), 64 kWh battery (4 × 16 kWh), starting full package price P1,387,000",
+  "replace_poster": true
  }
 ]

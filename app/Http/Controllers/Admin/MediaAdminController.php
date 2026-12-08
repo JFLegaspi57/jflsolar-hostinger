@@ -217,6 +217,28 @@ class MediaAdminController extends Controller
             if ($file === '' || ! is_file($path)) {
                 continue;
             }
+            // "replace_poster": true (packages) = a new version of the poster: it takes the place of the current poster
+            // (the first portrait image), keeping its order and cover, like "Replace image"; the old file is removed.
+            if (! empty($p['replace_poster']) && $owner instanceof Package) {
+                $poster = MediaAsset::query()->where('package_id', $owner->getKey())->where('kind', 'image')
+                    ->orderBy('sort_order')->get()->first(fn ($m) => $m->width && $m->height && $m->height > $m->width);
+                if ($poster) {
+                    $key = $folder.'/'.$owner->getKey().'/'.Str::uuid();
+                    $img = ImageProcessor::process(new \Illuminate\Http\UploadedFile($path, $file, null, null, true), MediaStore::path($key));
+                    if (isset($img['error'])) {
+                        return $this->done($edit, $file.': '.$img['error'].($added ? " ({$added} file(s) were added before it.)" : ''), true);
+                    }
+                    $old = clone $poster;
+                    MediaAsset::query()->whereKey($poster->id)->update([
+                        'storage_key' => $key, 'widths' => json_encode($img['widths']), 'width' => $img['width'], 'height' => $img['height'], 'bytes' => $img['bytes'],
+                        'file_name' => $file, 'alt' => mb_substr(trim((string) ($p['alt'] ?? '')), 0, 300) ?: $poster->alt, 'updated_at' => now(),
+                    ]);
+                    MediaStore::deleteFiles($old);
+                    $added++;
+
+                    continue;
+                }
+            }
             $assetId = (string) Str::uuid();
             $key = $folder.'/'.$owner->getKey().'/'.$assetId;
             $img = ImageProcessor::process(new \Illuminate\Http\UploadedFile($path, $file, null, null, true), MediaStore::path($key));

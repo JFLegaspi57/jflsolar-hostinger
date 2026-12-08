@@ -8,7 +8,8 @@
   "alt": "16kW Hybrid PV System Introductory Package: inverter, batteries, safety devices, mounting, cables and 24 Jinko 650W solar panels"
  },
  {
-  "file": "16kw-introductory-poster.jpg",
-  "alt": "16kW Hybrid PV System Introductory Package: 16 kW inverter, 15.6 kWp (24 x Jinko 650W), 32 kWh battery, introductory package price P899,000"
+  "file": "16kw-introductory-poster-even.jpg",
+  "alt": "16kW Hybrid PV System Introductory Package: 16 kW inverter, 15.6 kWp (24 x Jinko 650W), 32 kWh battery, introductory package price P899,000",
+  "replace_poster": true
  }
 ]
