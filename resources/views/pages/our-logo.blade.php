@@ -10,14 +10,13 @@
         @media (min-width: 900px) { .logo-story { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 3rem; align-items: start; } .logo-story-figure { position: sticky; top: 7rem; } }
         .logo-story p { line-height: 1.7; }
     </style>
-    <div class="border-b border-steel-200 bg-steel-50">
-        <x-container class="py-10 sm:py-14">
-            <x-breadcrumbs :items="[['href' => '/', 'label' => 'Home'], ['href' => '/about', 'label' => 'About Us'], ['label' => 'Our Logo']]" />
-            <p class="mt-6 text-sm font-bold tracking-wide uppercase" style="color: #a16207">About JFL Solar</p>
-            <h1 class="mt-2 max-w-3xl text-3xl font-extrabold text-steel-950 sm:text-4xl">The Heart Behind the JFL Solar Logo</h1>
-            <p class="mt-3 text-lg font-semibold text-steel-700">Why we stand out? Read...</p>
-        </x-container>
-    </div>
+    @php
+        // Free photo from Unsplash (Unsplash License): an open Bible on a rock overlooking the mountains, by Simon Ray.
+        $photo = fn (int $w) => 'https://images.unsplash.com/photo-1772939119764-7aac08ea201c?auto=format&fit=crop&w='.$w.'&h='.(int) round($w * 0.5625).'&crop=focalpoint&fp-x=0.45&fp-y=0.72&q=70';
+    @endphp
+    <x-page-hero eyebrow="About JFL Solar" title="The Heart Behind the JFL Solar Logo" intro="Why we stand out? Read..."
+        :image="$photo(1280)" :srcset="collect([640, 960, 1280, 1920])->map(fn ($w) => $photo($w).' '.$w.'w')->implode(', ')" imageAlt="An open Bible resting on a rock, overlooking mountains under a blue sky" focus="50% 50%" />
+    <p class="mx-auto max-w-[76rem] px-3 pt-2 text-right text-xs text-steel-500 sm:px-6 lg:px-8">Photo: <a href="https://unsplash.com/@simonbhray?utm_source=jfl_solar&amp;utm_medium=referral" target="_blank" rel="noopener" class="underline">Simon Ray</a> on <a href="https://unsplash.com/?utm_source=jfl_solar&amp;utm_medium=referral" target="_blank" rel="noopener" class="underline">Unsplash</a></p>
 
     <x-container class="py-10 sm:py-14">
         <div class="logo-story">
