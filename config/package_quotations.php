@@ -62,6 +62,37 @@ return [
         'number' => 'W06I',
     ],
 
+    '8kw-hybrid-pv-system-introductory' => [
+        'subject' => '8kW Hybrid Solar PV System with 16.5kWh Battery ESS (Introductory Package)',
+        'reference' => '8kW GoodWe hybrid inverter · 12 × Jinko 650W (7.8kWp) · 1 × ATE 16.5kWh battery · supply, installation & commissioning',
+        'sections' => [],
+        'number' => 'W08I',
+    ],
+    '10kw-hybrid-pv-system-introductory' => [
+        'subject' => '10kW Hybrid Solar PV System with 16.5kWh Battery ESS (Introductory Package)',
+        'reference' => '10kW GoodWe hybrid inverter · 16 × Jinko 650W (10.4kWp) · 1 × ATE 16.5kWh battery · supply, installation & commissioning',
+        'sections' => [],
+        'number' => 'W10I',
+    ],
+    '12kw-hybrid-pv-system-introductory' => [
+        'subject' => '12kW Hybrid Solar PV System with 33kWh Battery ESS (Introductory Package)',
+        'reference' => '12kW GoodWe hybrid inverter · 20 × Jinko 650W (13kWp) · 2 × ATE 16.5kWh batteries · supply, installation & commissioning',
+        'sections' => [],
+        'number' => 'W12I',
+    ],
+    '16kw-hybrid-pv-system-introductory' => [
+        'subject' => '16kW Hybrid Solar PV System with 33kWh Battery ESS (Introductory Package)',
+        'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · 24 × Jinko 650W (15.6kWp) · 2 × ATE 16.5kWh batteries · supply, installation & commissioning',
+        'sections' => [],
+        'number' => 'W16I',
+    ],
+    '18kw-hybrid-pv-system-introductory' => [
+        'subject' => '18kW Hybrid Solar PV System with 33kWh Battery ESS (Introductory Package)',
+        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · 28 × Jinko 650W (18.2kWp) · 2 × ATE 16.5kWh batteries · supply, installation & commissioning',
+        'sections' => [],
+        'number' => 'W18I',
+    ],
+
     // The other complete packages: their BOM comes from the package's Components field
     // (and the visitor's Customize choices); only the subject, reference and number are set here.
     '8kw-hybrid-pv-system' => [

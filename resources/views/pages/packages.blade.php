@@ -8,6 +8,8 @@
         'materials' => 'Includes three main components, the inverter, battery and solar panels only. A highly customizable bundle ideal for professional DIYers and professional installers. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
         // Matches what the Complete packages list as included; no promises beyond that.
         'complete' => new \Illuminate\Support\HtmlString(e('Everything done for you: the inverter, battery and solar panels plus mounting, cables and safety devices, with site assessment, system design, installation and commissioning by our team. We’ll also show you how your system works and how to monitor it on the mobile app. The final price is confirmed after the site ocular inspection.').' <a href="/packages/pricing" class="pkg-intro-link">How our package pricing works →</a>'),
+        'introductory' => new \Illuminate\Support\HtmlString(e('Our Introductory Packages: complete hybrid PV systems with installation at an entry-level price, with fewer solar panels and batteries to start with. You can add more panels and batteries later, up to the Full Package. The final price is confirmed after the site ocular inspection.').' <a href="/packages/pricing" class="pkg-intro-link">How our package pricing works →</a>'),
+        'full' => new \Illuminate\Support\HtmlString(e('Our Full Packages: complete hybrid PV systems with installation, sized to cover your whole household use, with the full solar array and battery storage. The final price is confirmed after the site ocular inspection.').' <a href="/packages/pricing" class="pkg-intro-link">How our package pricing works →</a>'),
         default => new \Illuminate\Support\HtmlString('Three ways to go solar with us. <a href="/packages?type=materials" class="pkg-intro-link">Materials Only</a>: the inverter, battery and solar panels, for DIYers and installers. <a href="/packages/build-your-own" class="pkg-intro-link">Build Your Own</a>: pick every part and see your total as you go. <a href="/packages?type=complete" class="pkg-intro-link">Complete packages</a>: supply, installation and commissioning, done for you.'),
     };
 @endphp
@@ -19,7 +21,7 @@
             @media (prefers-reduced-motion: reduce) { .pkg-intro-link { transition: none; } }
         </style>
     </x-slot:head>
-    <x-page-hero eyebrow="Packages" :title="match ($active) { 'materials' => 'Materials Only', 'duo' => 'Duo Package Combos', 'trio' => 'Trio Package Combos', 'complete' => 'Complete packages', default => 'Solar packages' }" :intro="$intro"
+    <x-page-hero eyebrow="Packages" :title="match ($active) { 'materials' => 'Materials Only', 'duo' => 'Duo Package Combos', 'trio' => 'Trio Package Combos', 'complete' => 'Complete packages', 'introductory' => 'Introductory Packages', 'full' => 'Full Packages', default => 'Solar packages' }" :intro="$intro"
         image="/images/packages-vents-1280.jpg" srcset="/images/packages-vents-640.jpg 640w, /images/packages-vents-960.jpg 960w, /images/packages-vents-1280.jpg 1280w"
         imageAlt="Long rows of solar panels installed on a commercial metal roof with roof vents" focus="45% 55%">
         <p class="mt-5 text-xl font-extrabold text-gold-400">Sagot ka namin!</p>
@@ -31,7 +33,7 @@
                 @if ($key === 'build')
                     <a href="/packages/build-your-own" class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold-500 bg-gold-50 px-4 text-sm font-semibold text-steel-900 hover:border-steel-900"><x-icon name="tools" class="size-4" /> {{ $label }}</a>
                 @else
-                    <a href="{{ $key === 'all' ? '/packages' : '/packages?type='.$key }}" @if ($active === $key || ($key === 'materials' && in_array($active, ['duo', 'trio'], true))) aria-current="page" @endif
+                    <a href="{{ $key === 'all' ? '/packages' : '/packages?type='.$key }}" @if ($active === $key || ($key === 'materials' && in_array($active, ['duo', 'trio'], true)) || ($key === 'complete' && in_array($active, ['introductory', 'full'], true))) aria-current="page" @endif
                         class="inline-flex min-h-11 items-center rounded-full border border-steel-300 px-4 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:border-steel-900 aria-[current=page]:bg-steel-900 aria-[current=page]:text-white">{{ $label }}</a>
                 @endif
             @endforeach
@@ -40,6 +42,15 @@
             {{-- The two kinds of Materials Only bundle. --}}
             <nav aria-label="Materials Only bundles" class="-mx-1 mt-3 flex flex-wrap gap-2">
                 @foreach (['materials' => 'All Materials Only', 'duo' => 'Duo Package', 'trio' => 'Trio Package'] as $key => $label)
+                    <a href="/packages?type={{ $key }}" @if ($active === $key) aria-current="page" @endif
+                        style="min-height: 2.5rem; padding-inline: .875rem" class="inline-flex items-center rounded-full border border-gold-500 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:bg-gold-500 aria-[current=page]:text-steel-950">{{ $label }}</a>
+                @endforeach
+            </nav>
+        @endif
+        @if (in_array($active, ['complete', 'introductory', 'full'], true))
+            {{-- The two kinds of Complete package. --}}
+            <nav aria-label="Complete packages" class="-mx-1 mt-3 flex flex-wrap gap-2">
+                @foreach (['complete' => 'All Complete Packages', 'introductory' => 'Introductory Package', 'full' => 'Full Package'] as $key => $label)
                     <a href="/packages?type={{ $key }}" @if ($active === $key) aria-current="page" @endif
                         style="min-height: 2.5rem; padding-inline: .875rem" class="inline-flex items-center rounded-full border border-gold-500 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:bg-gold-500 aria-[current=page]:text-steel-950">{{ $label }}</a>
                 @endforeach
