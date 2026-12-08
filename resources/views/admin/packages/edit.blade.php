@@ -73,6 +73,18 @@
                 @php $card = clone $package; $card->promo_state = $promo; @endphp
                 <div class="mt-3 max-w-sm"><x-package-card :pkg="$card" show-image admin /></div>
             </details>
+            @php $others = \App\Models\Package::query()->where('id', '!=', $package->id)->orderBy('sort_order')->get(['id', 'name']); @endphp
+            @if ($others->isNotEmpty())
+                <form method="POST" action="/admin/packages/{{ $package->id }}/copy-photos" class="flex flex-wrap items-end gap-3 rounded-md border border-gold-500 bg-gold-50 p-4">
+                    @csrf
+                    <label class="min-w-0 flex-1 text-sm font-semibold text-steel-800">Copy all photos (banner, poster and gallery) from another package
+                        <select name="from" class="mt-1 block w-full min-h-11 rounded-md border border-steel-500 bg-white px-2 font-normal">
+                            @foreach ($others as $o)<option value="{{ $o->id }}">{{ $o->name }}</option>@endforeach
+                        </select>
+                    </label>
+                    <button type="submit" class="min-h-11 rounded-md bg-steel-900 px-4 py-2 text-sm font-semibold text-white">Copy photos</button>
+                </form>
+            @endif
             <x-admin.image-manager owner-type="package" :owner="$package" :images="$package->images" />
         </div>
     @endunless

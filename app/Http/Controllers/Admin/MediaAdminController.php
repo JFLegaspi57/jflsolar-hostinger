@@ -95,6 +95,53 @@ class MediaAdminController extends Controller
     }
 
     /**
+     * Copies every image of another package onto this one (same files, alt text, captions and order),
+     * e.g. to give a new package the banner and poster of a similar package. Images this package
+     * already has (same file name) are skipped, so pressing it twice is safe.
+     */
+    public function copyPackagePhotos(Request $request, string $id): RedirectResponse
+    {
+        $target = Package::query()->find($id) ?? abort(404);
+        $edit = '/admin/packages/'.$target->getKey();
+        $source = Package::query()->find((string) $request->input('from'));
+        if (! $source || $source->getKey() === $target->getKey()) {
+            return $this->done($edit, 'Choose the package to copy the photos from.', true);
+        }
+        $have = MediaAsset::query()->where('package_id', $target->getKey())->where('kind', 'image')->pluck('file_name')->all();
+        $added = 0;
+        foreach ($source->media()->where('kind', 'image')->get() as $m) {
+            if ($m->file_name !== null && in_array($m->file_name, $have, true)) {
+                continue;
+            }
+            $assetId = (string) Str::uuid();
+            $key = 'packages/'.$target->getKey().'/'.$assetId;
+            $dest = MediaStore::path($key);
+            if (! is_dir($dest) && ! @mkdir($dest, 0775, true)) {
+                return $this->done($edit, 'The photos could not be stored. Please try again.', true);
+            }
+            foreach ($m->files() as $file) {
+                $from = MediaStore::path($m->storage_key, $file);
+                if (is_file($from) && ! @copy($from, $dest.'/'.$file)) {
+                    return $this->done($edit, 'The photos could not be stored. Please try again.', true);
+                }
+            }
+            DB::transaction(function () use ($target, $assetId, $key, $m) {
+                $existing = MediaAsset::query()->where('package_id', $target->getKey())->where('kind', 'image')->lockForUpdate()->get(['sort_order', 'is_cover']);
+                MediaAsset::query()->create([
+                    'id' => $assetId, 'kind' => 'image', 'storage_key' => $key, 'package_id' => $target->getKey(),
+                    'alt' => $m->alt, 'caption' => $m->caption, 'file_name' => $m->file_name,
+                    'widths' => $m->widths, 'width' => $m->width, 'height' => $m->height, 'bytes' => $m->bytes, 'focus_y' => $m->focus_y,
+                    'is_cover' => $m->is_cover && ! $existing->contains('is_cover', true),
+                    'sort_order' => ((int) $existing->max('sort_order')) + 10,
+                ]);
+            });
+            $added++;
+        }
+
+        return $this->done($edit, $added ? "{$added} photo(s) copied from {$source->name}." : 'This package already has those photos.');
+    }
+
+    /**
      * Files that came with the website code for one project or product: resources/project-photos/<slug>/ or
      * resources/product-files/<slug>/, with photos.json (file, alt, caption, in order) and, for a product,
      * an optional *.pdf datasheet.
