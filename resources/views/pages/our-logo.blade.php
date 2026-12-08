@@ -36,6 +36,69 @@
         :image="$photo(1280)" :srcset="collect([640, 960, 1280, 1920])->map(fn ($w) => $photo($w).' '.$w.'w')->implode(', ')" imageAlt="An open Bible resting on a rock, overlooking mountains under a blue sky" focus="50% 50%" />
     <p class="mx-auto max-w-[76rem] px-3 pt-2 text-right text-xs text-steel-500 sm:px-6 lg:px-8">Photo: <a href="https://unsplash.com/@simonbhray?utm_source=jfl_solar&amp;utm_medium=referral" target="_blank" rel="noopener" class="underline">Simon Ray</a> on <a href="https://unsplash.com/?utm_source=jfl_solar&amp;utm_medium=referral" target="_blank" rel="noopener" class="underline">Unsplash</a></p>
 
+    <x-container class="pt-8">
+        {{-- Listen: the page is read aloud by the device's own voice (Web Speech API); shown only where it is supported. --}}
+        <div data-narrator hidden class="flex flex-wrap items-center gap-3 rounded-[var(--radius-panel)] p-4" style="background: #1f2a3c">
+            <button type="button" data-narrate-play class="inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-bold" style="background: #ffb800; color: #1f2a3c">
+                <span aria-hidden="true" data-narrate-icon>▶</span> <span data-narrate-label>Listen to this page</span>
+            </button>
+            <button type="button" data-narrate-stop hidden class="inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-semibold text-white" style="border-color: #64748b">■ Stop</button>
+            <span class="text-sm" style="color: #cbd5e1" data-narrate-status>Narrated by your device’s voice</span>
+        </div>
+    </x-container>
+    <style>
+        .narrating { background: #fff4d9 !important; box-shadow: 0 0 0 4px #fff4d9; border-radius: .5rem; transition: background .3s; }
+    </style>
+    <script>
+        (function () {
+            var box = document.querySelector('[data-narrator]');
+            if (!box || !('speechSynthesis' in window)) return;
+            box.hidden = false;
+            var synth = window.speechSynthesis, play = box.querySelector('[data-narrate-play]'), stop = box.querySelector('[data-narrate-stop]');
+            var icon = box.querySelector('[data-narrate-icon]'), label = box.querySelector('[data-narrate-label]'), status = box.querySelector('[data-narrate-status]');
+            var parts = [], i = 0, state = 'idle', current = null;
+            function voice() {
+                var vs = synth.getVoices(), pick = null;
+                ['Samantha', 'Daniel', 'Google US English', 'Google UK English Male', 'Microsoft Aria', 'Microsoft Guy'].some(function (n) { pick = vs.find(function (v) { return v.name.indexOf(n) === 0; }); return pick; });
+                return pick || vs.find(function (v) { return /^en(-|_)(US|GB|PH|AU)/i.test(v.lang); }) || vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
+            }
+            function collect() {
+                parts = [];
+                var h1 = document.querySelector('h1');
+                if (h1) parts.push({ el: h1, text: h1.textContent + '. Why we stand out? Read.' });
+                document.querySelectorAll('.logo-story article p, .logo-story article h2').forEach(function (el) {
+                    var t = el.textContent.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/\(KJV\)|\(NKJV\)/g, '').replace(/\s+/g, ' ').trim();
+                    if (t) parts.push({ el: el.closest('blockquote') || el, text: t });
+                });
+            }
+            function mark(el) {
+                if (current) current.classList.remove('narrating');
+                current = el; if (!el) return;
+                el.classList.add('narrating');
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            function next() {
+                if (state !== 'playing') return;
+                if (i >= parts.length) { reset(); status.textContent = 'Finished. Thank you for listening.'; return; }
+                var p = parts[i], u = new SpeechSynthesisUtterance(p.text), v = voice();
+                if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+                u.rate = 0.95; u.pitch = 1;
+                u.onend = function () { i++; next(); };
+                u.onerror = function () { i++; next(); };
+                mark(p.el); synth.speak(u);
+            }
+            function reset() { synth.cancel(); state = 'idle'; i = 0; mark(null); icon.textContent = '▶'; label.textContent = 'Listen to this page'; stop.hidden = true; }
+            play.addEventListener('click', function () {
+                if (state === 'idle') { collect(); state = 'playing'; i = 0; icon.textContent = '❚❚'; label.textContent = 'Pause'; stop.hidden = false; status.textContent = 'Reading…'; synth.cancel(); next(); }
+                else if (state === 'playing') { state = 'paused'; synth.pause(); icon.textContent = '▶'; label.textContent = 'Resume'; status.textContent = 'Paused'; }
+                else { state = 'playing'; synth.resume(); icon.textContent = '❚❚'; label.textContent = 'Pause'; status.textContent = 'Reading…'; if (!synth.speaking) next(); }
+            });
+            stop.addEventListener('click', function () { reset(); status.textContent = 'Stopped'; });
+            if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
+            window.addEventListener('pagehide', function () { synth.cancel(); });
+        })();
+    </script>
+
     <x-container class="py-10 sm:py-14">
         <div class="logo-story">
             <figure class="logo-story-figure mx-auto w-full" style="max-width: 22rem">
