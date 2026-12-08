@@ -30,6 +30,8 @@ class PageController extends Controller
             'categories' => $s['categories'],
             'products' => $s['products'],
             'featuredPackages' => ($featured->isNotEmpty() ? $featured : $s['packages'])->take(3),
+            // "DIYer's Favorite", right under "Start from a package": the materials-only 6kW kit (hidden until published).
+            'diyKit' => $s['packages']->firstWhere('slug', '6kw-hybrid-solar-pv-diy-kit'),
             'featuredProjects' => $s['projects']->where('featured', true)->take(3),
             // "Project installations" under the two pathways: a slideshow of all projects, starting with the latest
             // one added (a new project leads automatically), then the rest in the Projects page order.
@@ -112,13 +114,15 @@ class PageController extends Controller
         }
         // Duo and Trio are the two kinds of Materials Only bundle (sub-menu under Materials Only).
         // Introductory and Full are the two kinds of Complete package (sub-menu under Complete Packages).
-        $active = in_array($type, ['complete', 'introductory', 'full', 'materials', 'duo', 'trio'], true) ? $type : 'all';
+        // The DIY Kit (a complete solar PV system's materials, install it yourself) is the third kind of Materials Only bundle.
+        $active = in_array($type, ['complete', 'introductory', 'full', 'materials', 'duo', 'trio', 'diy'], true) ? $type : 'all';
         $shown = PublicContent::snapshot()['packages']->filter(fn ($p) => match ($active) {
             'all' => true,
             'complete' => $p->package_type === 'installed_system',
             'introductory' => $p->package_type === 'installed_system' && str_ends_with((string) $p->slug, '-introductory'),
             'full' => $p->package_type === 'installed_system' && ! str_ends_with((string) $p->slug, '-introductory'),
             'materials' => $p->package_type === 'equipment_bundle',
+            'diy' => $p->package_type === 'equipment_bundle' && str_contains((string) $p->slug, '-diy-kit'),
             default => $p->package_type === 'equipment_bundle' && str_contains((string) $p->slug, '-'.$active.'-package'),
         })->values();
 

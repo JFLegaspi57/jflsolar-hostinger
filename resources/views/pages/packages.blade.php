@@ -5,6 +5,7 @@
     $intro = match ($active) {
         'duo' => 'Duo Package Combos: a hybrid inverter and a battery, matched and ready to go (equipment only, no solar panels). Ideal for professional DIYers and installers. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
         'trio' => 'Trio Package Combos: the hybrid inverter, battery and solar panels in one bundle (equipment only). Ideal for professional DIYers and installers. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
+        'diy' => 'DIY Kit: every material of a complete hybrid solar PV system, ready to install (supply only, no installation). DIY or hire your own installer. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
         'materials' => 'Includes three main components, the inverter, battery and solar panels only. A highly customizable bundle ideal for professional DIYers and professional installers. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
         // Matches what the Complete packages list as included; no promises beyond that.
         'complete' => new \Illuminate\Support\HtmlString(e('Everything done for you: the inverter, battery and solar panels plus mounting, cables and safety devices, with site assessment, system design, installation and commissioning by our team. We’ll also show you how your system works and how to monitor it on the mobile app. The final price is confirmed after the site ocular inspection.').' <a href="/packages/pricing" class="pkg-intro-link">How our package pricing works →</a>'),
@@ -21,7 +22,7 @@
             @media (prefers-reduced-motion: reduce) { .pkg-intro-link { transition: none; } }
         </style>
     </x-slot:head>
-    <x-page-hero eyebrow="Packages" :title="match ($active) { 'materials' => 'Materials Only', 'duo' => 'Duo Package Combos', 'trio' => 'Trio Package Combos', 'complete' => 'Complete packages', 'introductory' => 'Introductory Packages', 'full' => 'Full Packages', default => 'Solar packages' }" :intro="$intro"
+    <x-page-hero eyebrow="Packages" :title="match ($active) { 'materials' => 'Materials Only', 'duo' => 'Duo Package Combos', 'trio' => 'Trio Package Combos', 'diy' => 'DIY Kit', 'complete' => 'Complete packages', 'introductory' => 'Introductory Packages', 'full' => 'Full Packages', default => 'Solar packages' }" :intro="$intro"
         image="/images/packages-vents-1280.jpg" srcset="/images/packages-vents-640.jpg 640w, /images/packages-vents-960.jpg 960w, /images/packages-vents-1280.jpg 1280w"
         imageAlt="Long rows of solar panels installed on a commercial metal roof with roof vents" focus="45% 55%">
         <p class="mt-5 text-xl font-extrabold text-gold-400">Sagot ka namin!</p>
@@ -33,15 +34,15 @@
                 @if ($key === 'build')
                     <a href="/packages/build-your-own" class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold-500 bg-gold-50 px-4 text-sm font-semibold text-steel-900 hover:border-steel-900"><x-icon name="tools" class="size-4" /> {{ $label }}</a>
                 @else
-                    <a href="{{ $key === 'all' ? '/packages' : '/packages?type='.$key }}" @if ($active === $key || ($key === 'materials' && in_array($active, ['duo', 'trio'], true)) || ($key === 'complete' && in_array($active, ['introductory', 'full'], true))) aria-current="page" @endif
+                    <a href="{{ $key === 'all' ? '/packages' : '/packages?type='.$key }}" @if ($active === $key || ($key === 'materials' && in_array($active, ['duo', 'trio', 'diy'], true)) || ($key === 'complete' && in_array($active, ['introductory', 'full'], true))) aria-current="page" @endif
                         class="inline-flex min-h-11 items-center rounded-full border border-steel-300 px-4 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:border-steel-900 aria-[current=page]:bg-steel-900 aria-[current=page]:text-white">{{ $label }}</a>
                 @endif
             @endforeach
         </nav>
-        @if (in_array($active, ['materials', 'duo', 'trio'], true))
-            {{-- The two kinds of Materials Only bundle. --}}
+        @if (in_array($active, ['materials', 'duo', 'trio', 'diy'], true))
+            {{-- The three kinds of Materials Only bundle. --}}
             <nav aria-label="Materials Only bundles" class="-mx-1 mt-3 flex flex-wrap gap-2">
-                @foreach (['materials' => 'All Materials Only', 'duo' => 'Duo Package', 'trio' => 'Trio Package'] as $key => $label)
+                @foreach (['materials' => 'All Materials Only', 'duo' => 'Duo Package', 'trio' => 'Trio Package', 'diy' => 'DIY Kit'] as $key => $label)
                     <a href="/packages?type={{ $key }}" @if ($active === $key) aria-current="page" @endif
                         style="min-height: 2.5rem; padding-inline: .875rem" class="inline-flex items-center rounded-full border border-gold-500 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:bg-gold-500 aria-[current=page]:text-steel-950">{{ $label }}</a>
                 @endforeach
@@ -97,10 +98,11 @@
                 // (the same colors as the group's posters). Anything that fits none of them goes in a last, plain group.
                 $kindOf = fn ($p) => $p->package_type === 'installed_system'
                     ? (str_ends_with((string) $p->slug, '-introductory') ? 'introductory' : 'full')
-                    : (str_contains((string) $p->slug, '-duo-package') ? 'duo' : (str_contains((string) $p->slug, '-trio-package') ? 'trio' : 'other'));
+                    : (str_contains((string) $p->slug, '-duo-package') ? 'duo' : (str_contains((string) $p->slug, '-trio-package') ? 'trio' : (str_contains((string) $p->slug, '-diy-kit') ? 'diy' : 'other')));
                 $groups = [
                     'duo' => ['Duo Package', 'Materials only', 'Hybrid inverter + battery, matched and ready to go. No solar panels.', '/packages?type=duo', '#ffb004', '#1f2733', '#ffb004'],
                     'trio' => ['Trio Package', 'Materials only', 'Hybrid inverter, battery and solar panels in one bundle.', '/packages?type=trio', '#475262', '#ffffff', '#475262'],
+                    'diy' => ['DIY Kit', 'Materials only', 'A complete hybrid solar PV system kit, ready to install: DIY or hire your own installer.', '/packages?type=diy', '#f5a000', '#1f2733', '#f5a000'],
                     'introductory' => ['Introductory Package', 'Complete, with installation', 'Entry-level price: fewer panels and batteries to start with. Add more later, up to the Full Package.', '/packages?type=introductory', '#fff4d9', '#8a5300', '#e8a93a'],
                     'full' => ['Full Package', 'Complete, with installation', 'The full solar array and battery storage, sized for your whole household use.', '/packages?type=full', '#1f2a3c', '#ffb800', '#1f2a3c'],
                     'other' => ['Other packages', '', '', null, '#f0f2f5', '#1f2733', '#c3cad3'],

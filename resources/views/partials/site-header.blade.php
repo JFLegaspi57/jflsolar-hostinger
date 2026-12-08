@@ -29,6 +29,7 @@
         ['/packages?type=materials', 'Materials Only', $currentPackageType === 'materials', [
             ['/packages?type=duo', 'Duo Package', $currentPackageType === 'duo'],
             ['/packages?type=trio', 'Trio Package', $currentPackageType === 'trio'],
+            ['/packages?type=diy', 'DIY Kit', $currentPackageType === 'diy'],
         ]],
         ['/packages/build-your-own', 'Build Your Own', request()->is('packages/build-your-own')],
         ['/packages?type=complete', 'Complete Packages', $currentPackageType === 'complete', [
