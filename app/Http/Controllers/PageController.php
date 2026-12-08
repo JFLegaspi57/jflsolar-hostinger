@@ -109,10 +109,13 @@ class PageController extends Controller
             return redirect('/packages?type='.($type === 'installed' ? 'complete' : 'materials'), 301);
         }
         // Duo and Trio are the two kinds of Materials Only bundle (sub-menu under Materials Only).
-        $active = in_array($type, ['complete', 'materials', 'duo', 'trio'], true) ? $type : 'all';
+        // Introductory and Full are the two kinds of Complete package (sub-menu under Complete Packages).
+        $active = in_array($type, ['complete', 'introductory', 'full', 'materials', 'duo', 'trio'], true) ? $type : 'all';
         $shown = PublicContent::snapshot()['packages']->filter(fn ($p) => match ($active) {
             'all' => true,
             'complete' => $p->package_type === 'installed_system',
+            'introductory' => $p->package_type === 'installed_system' && str_ends_with((string) $p->slug, '-introductory'),
+            'full' => $p->package_type === 'installed_system' && ! str_ends_with((string) $p->slug, '-introductory'),
             'materials' => $p->package_type === 'equipment_bundle',
             default => $p->package_type === 'equipment_bundle' && str_contains((string) $p->slug, '-'.$active.'-package'),
         })->values();
