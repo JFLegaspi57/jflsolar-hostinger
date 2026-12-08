@@ -172,22 +172,22 @@ return [
     ],
     '16kw-duo-package-combo' => [
         'subject' => '16kW Duo Package Combo: Solis Hybrid Inverter and Dyness or ATE Battery (Equipment Only)',
-        'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · Dyness PowerBrick 314Ah or AllTopElec 16.5kWh battery · equipment only, pickup',
+        'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · 2 × Dyness PowerBrick 314Ah or AllTopElec 16.5kWh battery · equipment only, pickup',
         'sections' => [
             'Main Components' => [
                 ['Solis 16kW Single Phase Hybrid Inverter (S6-EH1P16K03)', '', 1, 'unit'],
-                ['AllTopElec 324Ah / 16.5kWh or Dyness PowerBrick 314Ah LiFePO4 Battery', '16kWh', 1, 'unit'],
+                ['AllTopElec 324Ah / 16.5kWh or Dyness PowerBrick 314Ah LiFePO4 Battery', '2 units', 2, 'units'],
             ],
         ],
         'number' => 'D16',
     ],
     '18kw-duo-package-combo' => [
         'subject' => '18kW Duo Package Combo: Solis Hybrid Inverter and Dyness or ATE Battery (Equipment Only)',
-        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · Dyness PowerBrick 314Ah or AllTopElec 16.5kWh battery · equipment only, pickup',
+        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · 2 × Dyness PowerBrick 314Ah or AllTopElec 16.5kWh battery · equipment only, pickup',
         'sections' => [
             'Main Components' => [
                 ['Solis 18kW Single Phase Hybrid Inverter (S6-EH1P18K03)', '', 1, 'unit'],
-                ['AllTopElec 324Ah / 16.5kWh or Dyness PowerBrick 314Ah LiFePO4 Battery', '16kWh', 1, 'unit'],
+                ['AllTopElec 324Ah / 16.5kWh or Dyness PowerBrick 314Ah LiFePO4 Battery', '2 units', 2, 'units'],
             ],
         ],
         'number' => 'D18',

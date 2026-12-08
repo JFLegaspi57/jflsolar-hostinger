@@ -219,9 +219,12 @@ class MediaAdminController extends Controller
             }
             // "replace_poster": true (packages) = a new version of the poster: it takes the place of the current poster
             // (the first portrait image), keeping its order and cover, like "Replace image"; the old file is removed.
-            if (! empty($p['replace_poster']) && $owner instanceof Package) {
-                $poster = MediaAsset::query()->where('package_id', $owner->getKey())->where('kind', 'image')
-                    ->orderBy('sort_order')->get()->first(fn ($m) => $m->width && $m->height && $m->height > $m->width);
+            // "replaces": "<file name>" = a new version of that image of the record (any image), replaced the same way.
+            if ((! empty($p['replace_poster']) && $owner instanceof Package) || ! empty($p['replaces'])) {
+                $poster = ! empty($p['replaces'])
+                    ? MediaAsset::query()->where($column, $owner->getKey())->where('kind', 'image')->where('file_name', basename((string) $p['replaces']))->first()
+                    : MediaAsset::query()->where('package_id', $owner->getKey())->where('kind', 'image')
+                        ->orderBy('sort_order')->get()->first(fn ($m) => $m->width && $m->height && $m->height > $m->width);
                 if ($poster) {
                     $key = $folder.'/'.$owner->getKey().'/'.Str::uuid();
                     $img = ImageProcessor::process(new \Illuminate\Http\UploadedFile($path, $file, null, null, true), MediaStore::path($key));
