@@ -92,11 +92,41 @@
             @endif
         @endauth
         @if ($shown->isNotEmpty())
-            <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-card-grid>
-                @foreach ($shown as $pkg)
-                    <x-package-card :pkg="$pkg" heading="h2" compare-form="compare-form" show-image />
-                @endforeach
-            </div>
+            @php
+                // The packages shown, grouped by kind (Duo, Trio, Introductory, Full), each group with its own label colors
+                // (the same colors as the group's posters). Anything that fits none of them goes in a last, plain group.
+                $kindOf = fn ($p) => $p->package_type === 'installed_system'
+                    ? (str_ends_with((string) $p->slug, '-introductory') ? 'introductory' : 'full')
+                    : (str_contains((string) $p->slug, '-duo-package') ? 'duo' : (str_contains((string) $p->slug, '-trio-package') ? 'trio' : 'other'));
+                $groups = [
+                    'duo' => ['Duo Package', 'Materials only', 'Hybrid inverter + battery, matched and ready to go. No solar panels.', '/packages?type=duo', '#ffb004', '#1f2733', '#ffb004'],
+                    'trio' => ['Trio Package', 'Materials only', 'Hybrid inverter, battery and solar panels in one bundle.', '/packages?type=trio', '#475262', '#ffffff', '#475262'],
+                    'introductory' => ['Introductory Package', 'Complete, with installation', 'Entry-level price: fewer panels and batteries to start with. Add more later, up to the Full Package.', '/packages?type=introductory', '#fff4d9', '#8a5300', '#e8a93a'],
+                    'full' => ['Full Package', 'Complete, with installation', 'The full solar array and battery storage, sized for your whole household use.', '/packages?type=full', '#1f2a3c', '#ffb800', '#1f2a3c'],
+                    'other' => ['Other packages', '', '', null, '#f0f2f5', '#1f2733', '#c3cad3'],
+                ];
+                $grouped = $shown->groupBy($kindOf);
+                $firstGroup = true;
+            @endphp
+            @foreach ($groups as $kind => [$gLabel, $gKind, $gText, $gHref, $gBg, $gFg, $gLine])
+                @continue(! $grouped->has($kind))
+                <section aria-labelledby="pkg-group-{{ $kind }}" style="margin-top: {{ $firstGroup ? '1.5rem' : '3rem' }}" data-pkg-group="{{ $kind }}">
+                    @php $firstGroup = false; @endphp
+                    <div class="flex flex-wrap items-center gap-y-2 pb-3" style="column-gap: .75rem; border-bottom: 3px solid {{ $gLine }}">
+                        <h2 id="pkg-group-{{ $kind }}" class="inline-flex items-center rounded-full px-4 text-base font-extrabold tracking-wide uppercase"
+                            style="min-height: 2.5rem; background: {{ $gBg }}; color: {{ $gFg }}; @if ($kind === 'introductory') border: 2px solid #e8a93a; @endif">{{ $gLabel }}</h2>
+                        @if ($gKind)<span class="text-sm font-semibold text-steel-700">{{ $gKind }}</span>@endif
+                        <span class="text-sm text-steel-500">· {{ $grouped[$kind]->count() }} {{ $grouped[$kind]->count() === 1 ? 'package' : 'packages' }}</span>
+                        @if ($gHref && $active !== $kind)<a href="{{ $gHref }}" class="ml-auto text-sm font-semibold text-steel-800 underline underline-offset-2 hover:text-steel-950">See only {{ $gLabel }}s</a>@endif
+                    </div>
+                    @if ($gText)<p class="mt-3 max-w-3xl text-steel-600">{{ $gText }}</p>@endif
+                    <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-card-grid>
+                        @foreach ($grouped[$kind] as $pkg)
+                            <x-package-card :pkg="$pkg" heading="h3" compare-form="compare-form" show-image />
+                        @endforeach
+                    </div>
+                </section>
+            @endforeach
         @else
             <div class="mt-6 rounded-[var(--radius-panel)] border border-dashed border-steel-300 p-8 text-center">
                 <p class="font-semibold text-steel-900">No packages in this category yet.</p>

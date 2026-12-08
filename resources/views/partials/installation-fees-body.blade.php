@@ -36,30 +36,47 @@
 </style>
 
 <div class="space-y-8">
+    @php
+        // Two groups, each with its own label: the Introductory Packages, then the Full Packages (smallest first).
+        $feeGroups = collect($rows)->sortBy('kw')->groupBy(fn ($r) => str_ends_with($r['slug'], '-introductory') ? 'introductory' : 'full');
+        $feeGroupMeta = [
+            'introductory' => ['Introductory Package', 'Fewer solar panels and batteries to start with, at an entry-level price.', '#fff4d9', '#8a5300', '#e8a93a'],
+            'full' => ['Full Package', 'The full solar array and battery storage.', '#1f2a3c', '#ffb800', '#1f2a3c'],
+        ];
+    @endphp
     <section aria-labelledby="if-table">
         <h2 id="if-table" class="text-xl font-bold text-steel-950">Fee per package</h2>
-        <p class="mt-1 mb-3 text-sm text-steel-600">Effective {{ \Illuminate\Support\Carbon::parse($asOf)->format('j M Y') }}.</p>
-        <div class="if-cq"><div class="if-wrap">
-            <table class="if-table">
-                <thead><tr>
-                    <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th>
-                    <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials</th><th scope="col">Package price</th>
-                </tr></thead>
-                <tbody>
-                    @foreach ($rows as $r)
-                        <tr>
-                            <th scope="row"><a href="/packages/{{ $r['slug'] }}" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System</a>@if (! empty($r['note']))<span class="if-sub" style="font-weight:400">{{ $r['note'] }}</span>@endif</th>
-                            <td data-label="Solar panels">{{ $r['panels'] }} ({{ rtrim(rtrim(number_format($r['kwp'], 2), '0'), '.') }}kWp)</td>
-                            <td data-label="Batteries">{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
-                            <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
-                            <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
-                            <td data-label="Materials">{{ $r['materials'] !== null ? $php($r['materials']) : '—' }}</td>
-                            <td data-label="Package price" class="font-semibold">{{ $r['price'] !== null ? $php($r['price']) : '—' }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div></div>
+        <p class="mt-1 text-sm text-steel-600">Effective {{ \Illuminate\Support\Carbon::parse($asOf)->format('j M Y') }}.</p>
+        @foreach ($feeGroupMeta as $gKey => [$gLabel, $gText, $gBg, $gFg, $gLine])
+            @continue(! $feeGroups->has($gKey))
+            <div style="margin-top: {{ $loop->first ? '1rem' : '2rem' }}" data-fee-group="{{ $gKey }}">
+                <div class="flex flex-wrap items-center gap-y-2 pb-2" style="column-gap: .75rem; border-bottom: 3px solid {{ $gLine }}">
+                    <h3 class="inline-flex items-center rounded-full px-4 text-base font-extrabold tracking-wide uppercase" style="min-height: 2.25rem; background: {{ $gBg }}; color: {{ $gFg }}; @if ($gKey === 'introductory') border: 2px solid #e8a93a; @endif">{{ $gLabel }}</h3>
+                    <span class="text-sm text-steel-600">{{ $gText }}</span>
+                </div>
+                <div class="if-cq" style="margin-top: .75rem"><div class="if-wrap">
+                    <table class="if-table">
+                        <thead><tr>
+                            <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th>
+                            <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials</th><th scope="col">Package price</th>
+                        </tr></thead>
+                        <tbody>
+                            @foreach ($feeGroups[$gKey] as $r)
+                                <tr>
+                                    <th scope="row"><a href="/packages/{{ $r['slug'] }}" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System – {{ $gLabel }}</a>@if (! empty($r['note']))<span class="if-sub" style="font-weight:400">{{ $r['note'] }}</span>@endif</th>
+                                    <td data-label="Solar panels">{{ $r['panels'] }} ({{ rtrim(rtrim(number_format($r['kwp'], 2), '0'), '.') }}kWp)</td>
+                                    <td data-label="Batteries">{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
+                                    <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
+                                    <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
+                                    <td data-label="Materials">{{ $r['materials'] !== null ? $php($r['materials']) : '—' }}</td>
+                                    <td data-label="Package price" class="font-semibold">{{ $r['price'] !== null ? $php($r['price']) : '—' }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div></div>
+            </div>
+        @endforeach
         <p class="mt-3 max-w-3xl text-sm text-steel-600">Package price = the website price of the complete package (supply, installation and commissioning, VAT exclusive). Materials = package price minus the installation fee. On itemized quotations, the "Installation, testing and commissioning" line is the fee above.</p>
     </section>
 
