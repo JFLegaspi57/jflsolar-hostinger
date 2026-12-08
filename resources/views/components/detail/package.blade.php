@@ -15,7 +15,8 @@
     // Complete packages and Duo/Trio combos: About, Included, Not included and Installation in boxes in the side column.
     $boxed = $pkg->hasPosterLayout();
     // With a banner, the product photo (cover) is already shown at the top, so the gallery skips it too.
-    $gallery = $pkg->images->reject(fn ($m) => ($poster && $m->id === $poster->id) || ($banner && ($m->id === $banner->id || $m->is_cover)))->values();
+    $phoneHero = $pkg->phoneImage();
+    $gallery = $pkg->images->reject(fn ($m) => ($poster && $m->id === $poster->id) || ($phoneHero && $m->id === $phoneHero->id) || ($banner && ($m->id === $banner->id || $m->is_cover)))->values();
 @endphp
 {{-- Shared by the public page and the admin draft preview ($admin = staff-only media URLs). --}}
 <article aria-labelledby="pkg-title">
@@ -46,7 +47,7 @@
             <p class="mt-3 max-w-2xl text-lg text-steel-600">{{ $pkg->summary }}</p>
             <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-steel-800"><x-icon name="check" class="size-4 text-gold-800" /> {{ Labels::PACKAGE_TYPE_HINT[$pkg->package_type] }}</p>
                     </div>
-                    @php $phone = $poster ?? $banner; @endphp
+                    @php $phone = $phoneHero ?? $poster ?? $banner; @endphp
                     <div class="pkg-hero pkg-tilt overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-pkg-tilt data-wide-banner>
                         <picture>
                             <source media="(min-width: 640px)" srcset="{{ $banner->srcset($admin) }}" sizes="(min-width: 1216px) 1152px, 100vw" width="{{ $banner->width }}" height="{{ $banner->height }}">

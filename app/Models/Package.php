@@ -54,6 +54,14 @@ class Package extends Model
         return in_array($this->package_type, ['installed_system', 'equipment_bundle'], true);
     }
 
+    /** The phone version of the page's top image (file name with "-phone"): the poster without its title and price. */
+    public function phoneImage(): ?MediaAsset
+    {
+        $images = $this->getAttribute('images');
+
+        return $images ? collect($images)->first(fn ($m) => str_contains((string) $m->file_name, '-phone')) : null;
+    }
+
     public function posterImage(): ?MediaAsset
     {
         $images = $this->getAttribute('images');
@@ -61,7 +69,7 @@ class Package extends Model
             return null;
         }
 
-        return collect($images)->first(fn ($m) => $m->width && $m->height && $m->height > $m->width);
+        return collect($images)->first(fn ($m) => $m->width && $m->height && $m->height > $m->width && ! str_contains((string) $m->file_name, '-phone'));
     }
 
     /**
