@@ -285,7 +285,22 @@
                 </section>
             @endif
 
-            @if ($build)
+            @if ($build && $pkg->isFixedKit())
+                {{-- Fixed kit: no choices to make; the Add to Cart button adds every part exactly as listed in Components. --}}
+                <form id="pkg-build-form" method="post" action="/packages/{{ $pkg->slug }}/basket" hidden>@csrf</form>
+                @if (session('pkg_added') || session('pkg_error'))
+                    <section id="build" aria-label="Cart" style="scroll-margin-top: 7rem">
+                        @if (session('pkg_added'))
+                            <div role="status" class="rounded-[var(--radius-control)] border border-[#b7e2c6] bg-ok-50 p-3 text-ok-700">
+                                <p class="flex items-center gap-2 font-semibold"><x-icon name="check" class="size-5" /> The complete kit ({{ count((array) session('pkg_added')) }} parts) was added to your cart.</p>
+                                <p class="mt-1 text-sm"><a href="/account/cart" class="font-semibold underline">View cart and check out</a></p>
+                            </div>
+                        @else
+                            <p role="alert" class="rounded-[var(--radius-control)] border border-[#f3c3be] bg-danger-50 p-3 font-semibold text-danger-700">{{ session('pkg_error') }}</p>
+                        @endif
+                    </section>
+                @endif
+            @elseif ($build)
                 <x-package-builder :lines="$build" :action="'/packages/'.$pkg->slug.'/basket'" />
             @elseif ($custom)
                 <x-package-customizer :pkg="$pkg" :lines="$custom" />
