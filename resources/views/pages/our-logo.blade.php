@@ -33,35 +33,115 @@
             <article class="max-w-3xl text-steel-800" style="font-size: 1.075rem">
                 <p>At first glance, you see a sun - the source of the energy we harness. But look closer, and you will find the foundation of why we do what we do.</p>
 
-                <h2 class="mt-8 text-2xl font-bold text-steel-950">The Cross</h2>
+                <h2 class="mt-10 text-2xl font-bold text-steel-950">The Sun: pointing to its Maker</h2>
+                <p class="mt-3">Every solar PV system we design and every solar panel we supply works because of one thing: light. The sun rises every morning without fail, faithful and free, giving energy to everyone under heaven. Yet the sun is only a creation. It points beyond itself to the One who made it and who called light out of darkness in the very beginning.</p>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Psalm 19:1 (KJV)</p>
+                    <p class="mt-1">"The heavens declare the glory of God; and the firmament sheweth his handywork."</p>
+                </blockquote>
+                <p class="mt-4">Scripture even calls the coming Messiah the "Sun of righteousness", and Jesus Himself said that He is the light of the world. The light we harness for homes and businesses is a daily reminder of the greater Light that drives away the darkness of the heart.</p>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Malachi 4:2 (KJV)</p>
+                    <p class="mt-1">"But unto you that fear my name shall the Sun of righteousness arise with healing in his wings."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">John 8:12 (KJV)</p>
+                    <p class="mt-1">"I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."</p>
+                </blockquote>
+
+                <h2 class="mt-10 text-2xl font-bold text-steel-950">The Cross</h2>
                 <p class="mt-3">At the center of our logo stands the Cross, a reminder of God’s greatest love for mankind. It represents the sacrifice of His only begotten Son, through whose blood we are redeemed and by whose stripes we are healed. Because of this finished work, no further sacrifice is needed; we operate from a place of grace.</p>
+                <p class="mt-4">The Cross is not a decoration; it is the center because it is the center of everything. There, the sinless Son of God took upon Himself the punishment that we deserved. He was wounded so that we could be made whole.</p>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Isaiah 53:5 (KJV)</p>
+                    <p class="mt-1">"But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Ephesians 1:7 (KJV)</p>
+                    <p class="mt-1">"In whom we have redemption through his blood, the forgiveness of sins, according to the riches of his grace."</p>
+                </blockquote>
+                <p class="mt-4">On the Cross, Jesus cried out, "It is finished." Nothing can be added to what He accomplished. One sacrifice, offered once, for all time. That is why we do not work to earn God’s favor; we work because we have already received it.</p>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">John 19:30 (KJV)</p>
+                    <p class="mt-1">"When Jesus therefore had received the vinegar, he said, It is finished: and he bowed his head, and gave up the ghost."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Hebrews 10:12, 14 (KJV)</p>
+                    <p class="mt-1">"But this man, after he had offered one sacrifice for sins for ever, sat down on the right hand of God... For by one offering he hath perfected for ever them that are sanctified."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Ephesians 2:8-9 (KJV)</p>
+                    <p class="mt-1">"For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast."</p>
+                </blockquote>
 
-                <h2 class="mt-8 text-2xl font-bold text-steel-950">If you look at the design's intricate details</h2>
-                <ul class="mt-3" style="display: grid; gap: 1rem; padding-left: 0; list-style: none">
-                    <li class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5">
-                        <p><strong class="text-steel-950">The "I" at the top:</strong> Tilt your head to the left, and you’ll see it. This represents me, JF (Jon Frank) Legaspi - a reminder that I am saved by the mercy and grace of the Father.</p>
-                    </li>
-                    <li class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5">
-                        <p><strong class="text-steel-950">The "J", "F", and "C":</strong> Following the curves of the design, the letters of my name emerge, intertwined with the "C" for Christ.</p>
-                    </li>
-                </ul>
+                <h2 class="mt-10 text-2xl font-bold text-steel-950">If you look at the design's intricate details</h2>
+                <div class="mt-4 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5">
+                    <p><strong class="text-steel-950">The "I" at the top:</strong> Tilt your head to the left, and you’ll see it. This represents me, JF (Jon Frank) Legaspi - a reminder that I am saved by the mercy and grace of the Father.</p>
+                    <p class="mt-3">The "I" sits small, at the top, next to the Cross and beneath the sun. It is a picture of where I stand: not at the center, but kept by His mercy. Whatever I have built, I did not save myself. The life I now live, I live by faith in the One who loved me first.</p>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Titus 3:5 (KJV)</p>
+                    <p class="mt-1">"Not by works of righteousness which we have done, but according to his mercy he saved us, by the washing of regeneration, and renewing of the Holy Ghost."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Galatians 2:20 (KJV)</p>
+                    <p class="mt-1">"I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me: and the life which I now live in the flesh I live by the faith of the Son of God, who loved me, and gave himself for me."</p>
+                </blockquote>
+                </div>
+                <div class="mt-4 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5">
+                    <p><strong class="text-steel-950">The "J", "F", and "C":</strong> Following the curves of the design, the letters of my name emerge, intertwined with the "C" for Christ.</p>
+                    <p class="mt-3">My name is not drawn apart from Christ; it is woven into Him. Just as a branch cannot bear fruit on its own but only while it stays joined to the vine, my life and this company draw their strength from remaining in Him.</p>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">John 15:5 (NKJV)</p>
+                    <p class="mt-1">Jesus says: "I am the vine, you are the branches. He who abides in Me, and I in him, bears much fruit; for without Me you can do nothing."</p>
+                </blockquote>
+                </div>
 
-                <h2 class="mt-8 text-2xl font-bold text-steel-950">The Bottom Line</h2>
+                <h2 class="mt-10 text-2xl font-bold text-steel-950">The Bottom Line</h2>
                 <p class="mt-3">This logo is a testimony. It signifies that without Christ, I can do nothing. JFL Solar isn't just a business; it is a work built on faith.</p>
+                <p class="mt-4">A work built on faith means we commit our plans to the Lord before we commit them to paper. It means we serve our clients as if we were serving Him: honestly, carefully and wholeheartedly. When we say <strong>"Sagot ka namin!"</strong>, it comes from the same heart: we carry one another’s burdens, from installation and commissioning to troubleshooting, because that is how Christ has cared for us.</p>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Psalm 127:1 (KJV)</p>
+                    <p class="mt-1">"Except the LORD build the house, they labour in vain that build it."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Proverbs 16:3 (KJV)</p>
+                    <p class="mt-1">"Commit thy works unto the LORD, and thy thoughts shall be established."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Colossians 3:23 (KJV)</p>
+                    <p class="mt-1">"And whatsoever ye do, do it heartily, as to the Lord, and not unto men."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Galatians 6:2 (KJV)</p>
+                    <p class="mt-1">"Bear ye one another's burdens, and so fulfil the law of Christ."</p>
+                </blockquote>
 
-                <div class="mt-8" style="display: grid; gap: 1rem">
-                    <blockquote style="{{ $verse }}">
-                        <p class="font-semibold text-steel-950">John 3:16</p>
-                        <p class="mt-1">"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."</p>
-                    </blockquote>
-                    <blockquote style="{{ $verse }}">
-                        <p class="font-semibold text-steel-950">John 15:5</p>
-                        <p class="mt-1">Jesus says: "I am the vine, you are the branches. He who abides in Me, and I in him, bears much fruit; for without Me you can do nothing."</p>
-                    </blockquote>
-                    <blockquote style="{{ $verse }}">
-                        <p class="font-semibold text-steel-950">John 1:1, 14</p>
-                        <p class="mt-1">"In the beginning was the Word, and the Word was with God, and the Word was God... And the Word became flesh and dwelt among us".</p>
-                    </blockquote>
+                <h2 class="mt-10 text-2xl font-bold text-steel-950">Let your light shine</h2>
+                <p class="mt-3">We help people harness the light of the sun. Our prayer is that, through our work, people will also see a greater light: the love of God shown in Jesus Christ. Every rooftop we power is an opportunity to let that light shine.</p>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Matthew 5:16 (KJV)</p>
+                    <p class="mt-1">"Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" class="mt-4">
+                    <p class="font-semibold text-steel-950">Philippians 4:13 (KJV)</p>
+                    <p class="mt-1">"I can do all things through Christ which strengtheneth me."</p>
+                </blockquote>
+
+                <h2 class="mt-10 text-2xl font-bold text-steel-950">God’s love for you</h2>
+                <p class="mt-3">The same love that stands at the center of our logo is offered to you. It is not earned; it is received by faith.</p>
+                <div class="mt-4" style="display: grid; gap: 1rem">
+                <blockquote style="{{ $verse }}" >
+                    <p class="font-semibold text-steel-950">John 3:16</p>
+                    <p class="mt-1">"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" >
+                    <p class="font-semibold text-steel-950">John 1:1, 14</p>
+                    <p class="mt-1">"In the beginning was the Word, and the Word was with God, and the Word was God... And the Word became flesh and dwelt among us".</p>
+                </blockquote>
+                <blockquote style="{{ $verse }}" >
+                    <p class="font-semibold text-steel-950">Romans 10:9 (KJV)</p>
+                    <p class="mt-1">"That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved."</p>
+                </blockquote>
                 </div>
 
                 <div class="mt-10 rounded-[var(--radius-panel)] p-6 text-white" style="background: #1f2a3c">
