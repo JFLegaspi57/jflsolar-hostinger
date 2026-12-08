@@ -31,7 +31,10 @@
             ['/packages?type=trio', 'Trio Package', $currentPackageType === 'trio'],
         ]],
         ['/packages/build-your-own', 'Build Your Own', request()->is('packages/build-your-own')],
-        ['/packages?type=complete', 'Complete Packages', $currentPackageType === 'complete'],
+        ['/packages?type=complete', 'Complete Packages', $currentPackageType === 'complete', [
+            ['/packages?type=introductory', 'Introductory Package', $currentPackageType === 'introductory'],
+            ['/packages?type=full', 'Full Package', $currentPackageType === 'full'],
+        ]],
     ]];
     $subMenus['/faq'] = ['FAQ and guides', ['/faq', 'Frequently Asked Questions', request()->is('faq')], [
         ['/net-metering', 'Net metering guide', request()->is('net-metering', 'net-metering/*')],
