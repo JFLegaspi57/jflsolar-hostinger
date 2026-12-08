@@ -42,6 +42,12 @@ class Package extends Model
      * A complete package's or combo's poster: its first portrait (taller than wide) image, from the
      * loaded `images`. When there is one, the package card shows only the poster.
      */
+    /** The DIY Kit is sold as a fixed set: no "Build your package" choices; Add to Cart adds every part as listed. */
+    public function isFixedKit(): bool
+    {
+        return $this->package_type === 'equipment_bundle' && str_contains((string) $this->slug, '-diy-kit');
+    }
+
     /** Complete packages and the Duo/Trio combos use the poster, banner and boxed side-column layout. */
     public function hasPosterLayout(): bool
     {

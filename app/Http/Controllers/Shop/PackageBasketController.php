@@ -28,7 +28,10 @@ class PackageBasketController extends Controller
         if (! $lines) {
             return $back->with('pkg_error', 'Sorry, this package can’t be bought online right now. Please ask us for a quotation.');
         }
-        $sel = PackageBuilder::selection($request, $lines);
+        // A fixed kit ignores any submitted choices: every part, with its first product and the listed quantity.
+        $sel = isset($pkg) && $pkg->isFixedKit()
+            ? ['items' => collect($lines)->map(fn ($l) => ['product' => $l['options'][0], 'qty' => Shop::clampQuantity($l['quantity'])])->filter(fn ($i) => $i['qty'] > 0)->values()->all(), 'error' => null]
+            : PackageBuilder::selection($request, $lines);
         if ($sel['error']) {
             return $back->withInput()->with('pkg_error', $sel['error']);
         }
