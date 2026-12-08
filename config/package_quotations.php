@@ -126,6 +126,13 @@ return [
         'number' => 'W18',
     ],
     // Equipment bundles (supply only, pickup price): the items listed here are the whole quotation.
+    // The 6kW DIY Kit (materials only, fixed parts): its BOM comes from the package's Components field.
+    '6kw-hybrid-solar-pv-diy-kit' => [
+        'subject' => '6kW Hybrid Solar PV DIY Kit (Materials Only)',
+        'reference' => 'GoodWe GW6000-ES-C10 6kW hybrid inverter · 10 × Jinko 650W (6.5kWp) · GoodWe Lynx A G4 16.1kWh battery · supply only, pickup',
+        'sections' => [],
+        'number' => 'K06',
+    ],
     '6kw-duo-package-combo' => [
         'subject' => '6kW Duo Package Combo: GoodWe Hybrid Inverter and GoodWe Battery (Equipment Only)',
         'reference' => 'GoodWe GW6000-ES-C10 6kW hybrid inverter · GoodWe Lynx A G4 16.1kWh battery · equipment only, pickup',
