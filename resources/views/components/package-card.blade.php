@@ -21,16 +21,17 @@
         ])->filter()->implode(', ');
     @endphp
     <{{ $heading }} id="{{ $headingId }}" class="sr-only">{{ $pkg->name }}</{{ $heading }}>
-    <a href="/packages/{{ $pkg->slug }}" class="pkg-photo block overflow-hidden">
+    <a href="/packages/{{ $pkg->slug }}" class="pkg-poster block overflow-hidden">
         <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 768px) 1280px, 200vw"
             alt="{{ $pkg->name }}: {{ $pkg->price($promo)['headline'] }}{{ $specs ? ', '.$specs : '' }}. View package."
             width="{{ $poster->width }}" height="{{ $poster->height }}" loading="lazy" decoding="async" class="block h-auto w-full">
     </a>
     @once
         <style>
-            .pkg-photo img { transition: transform .25s ease; }
-            .pkg-photo:hover img { transform: scale(1.03); }
-            @media (prefers-reduced-motion: reduce) { .pkg-photo img { transition: none; } .pkg-photo:hover img { transform: none; } }
+            /* The poster is never zoomed or cropped (its text runs close to its edges): on hover the card lifts instead. */
+            [data-poster-card] { transition: box-shadow .2s ease, border-color .2s ease; }
+            [data-poster-card]:hover, [data-poster-card]:focus-within { box-shadow: 0 10px 28px rgb(15 23 42 / .14); border-color: var(--color-steel-400); }
+            @media (prefers-reduced-motion: reduce) { [data-poster-card] { transition: none; } }
         </style>
     @endonce
 </article>

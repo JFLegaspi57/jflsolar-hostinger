@@ -1,6 +1,7 @@
 [
  {
-  "file": "12kw-full-package-poster.jpg",
-  "alt": "12kW Hybrid PV System Full Package: 12 kW inverter, 17.55 kWp (27 × Jinko 650W), 48 kWh battery (3 × 16 kWh), starting full package price P991,000"
+  "file": "12kw-full-package-poster-even.jpg",
+  "alt": "12kW Hybrid PV System Full Package: 12 kW inverter, 17.55 kWp (27 × Jinko 650W), 48 kWh battery (3 × 16 kWh), starting full package price P991,000",
+  "replace_poster": true
  }
 ]

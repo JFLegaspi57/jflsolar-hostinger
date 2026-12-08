@@ -8,7 +8,8 @@
   "alt": "8kW Hybrid PV System Introductory Package: inverter, batteries, safety devices, mounting, cables and 12 Jinko 650W solar panels"
  },
  {
-  "file": "8kw-introductory-poster.jpg",
-  "alt": "8kW Hybrid PV System Introductory Package: 8 kW inverter, 7.8 kWp (12 x Jinko 650W), 16 kWh battery, introductory package price P446,000"
+  "file": "8kw-introductory-poster-even.jpg",
+  "alt": "8kW Hybrid PV System Introductory Package: 8 kW inverter, 7.8 kWp (12 x Jinko 650W), 16 kWh battery, introductory package price P446,000",
+  "replace_poster": true
  }
 ]

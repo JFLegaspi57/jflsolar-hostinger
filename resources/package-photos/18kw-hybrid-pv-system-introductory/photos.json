@@ -8,7 +8,8 @@
   "alt": "18kW Hybrid PV System Introductory Package: inverter, batteries, safety devices, mounting, cables and 28 Jinko 650W solar panels"
  },
  {
-  "file": "18kw-introductory-poster.jpg",
-  "alt": "18kW Hybrid PV System Introductory Package: 18 kW inverter, 18.2 kWp (28 x Jinko 650W), 32 kWh battery, introductory package price P990,000"
+  "file": "18kw-introductory-poster-even.jpg",
+  "alt": "18kW Hybrid PV System Introductory Package: 18 kW inverter, 18.2 kWp (28 x Jinko 650W), 32 kWh battery, introductory package price P990,000",
+  "replace_poster": true
  }
 ]
