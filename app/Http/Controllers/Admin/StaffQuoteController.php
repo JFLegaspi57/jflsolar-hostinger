@@ -239,7 +239,8 @@ class StaffQuoteController extends Controller
             'title' => (string) ($cfg['title'] ?? $pkg->name), 'client_name' => '', 'client_contact' => '', 'client_location' => '',
             'reference' => 'Website package: '.$pkg->name.(! empty($choice['changed']) ? ' (customized)' : ''),
             'quote_date' => $today, 'price_mode' => 'lump', 'package_price' => (float) $choice['total'], 'discount' => 0, 'add_vat' => false,
-            'sections' => $secs, 'notes' => StaffQuotes::defaultNotes('installed') + ['forecast' => ['on' => false]],
+            // Duo and Trio are equipment only (pickup, full payment, no COD): the supply terms, not the installation ones.
+            'sections' => $secs, 'notes' => StaffQuotes::defaultNotes($pkg->package_type === 'equipment_bundle' ? 'supply' : 'installed') + ['forecast' => ['on' => false]],
         ]);
         $sum = StaffQuotes::totals($q);
 

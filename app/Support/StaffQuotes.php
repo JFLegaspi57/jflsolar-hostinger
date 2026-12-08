@@ -274,6 +274,17 @@ final class StaffQuotes
         foreach ($lines as $n => $line) {
             $byIndex[$line['index']] = $choice['lines'][$n];
         }
+        // Duo and Trio (equipment bundles) have no customizer: each part is its first listed product, at the package
+        // quantity, so the Office Copy gets the inventory cost and selling price of every part.
+        if (! $lines && ($pkg->package_type ?? '') === 'equipment_bundle') {
+            $all = \App\Support\PublicContent::snapshot()['products']->keyBy('slug');
+            foreach (array_values((array) $pkg->components) as $i => $c) {
+                $p = collect($c['products'] ?? [])->map(fn ($slug) => $all->get($slug))->filter()->first();
+                if ($p) {
+                    $byIndex[$i] = ['product' => $p, 'quantity' => PackageBuilder::defaultQuantity($c['quantity'] ?? null)];
+                }
+            }
+        }
         $costs = (array) (InventorySync::prices()['products'] ?? []);
         $group = fn (string $l) => match (true) {
             (bool) preg_match('/inverter|solar panel|battery$|^battery/i', $l) => 'Main Components',
