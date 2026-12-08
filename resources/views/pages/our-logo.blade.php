@@ -13,8 +13,6 @@
         body > header.sticky, header.sticky.top-0 { transition: transform .3s ease; }
         html.logo-read header.sticky.top-0 { transform: translateY(-110%); }
         html.logo-read .logo-story-figure { top: 1.5rem; }
-        /* This page only: no site footer (it repeats the logo). */
-        footer.on-dark { display: none !important; }
         @media (prefers-reduced-motion: reduce) { header.sticky.top-0 { transition: none; } }
     </style>
     <script>
