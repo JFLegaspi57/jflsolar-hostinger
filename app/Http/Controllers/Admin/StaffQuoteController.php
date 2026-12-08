@@ -267,12 +267,13 @@ class StaffQuoteController extends Controller
             'number' => 'JFL-Q-'.$today->format('Ymd').'-'.($cfg['number'] ?? '00').'M',
             'kind' => 'supply', 'title' => $m['title'], 'client_name' => '', 'client_contact' => '', 'client_location' => '',
             'reference' => $m['reference'], 'quote_date' => $today, 'price_mode' => 'itemized', 'package_price' => null, 'discount' => 0, 'add_vat' => false,
-            'sections' => $m['sections'], 'notes' => StaffQuotes::defaultNotes('supply') + ['forecast' => ['on' => true, 'kwp' => $m['kwp'], 'panels' => $m['panels']]],
+            // Materials only (no installation): JF's rule, no Production Forecast & Financial Analysis on materials-only quotations.
+            'sections' => $m['sections'], 'notes' => StaffQuotes::defaultNotes('supply') + ['forecast' => ['on' => false, 'kwp' => $m['kwp'], 'panels' => $m['panels']]],
         ]);
         $office = $request->query('copy') === 'office';
 
         return view('admin.quotations.print', [
-            'q' => $q, 'sum' => $sum = StaffQuotes::totals($q), 'forecast' => StaffQuotes::forecast($q, $sum), 'office' => $office, 'standalone' => '/packages/'.$pkg->slug,
+            'q' => $q, 'sum' => $sum = StaffQuotes::totals($q), 'forecast' => null, 'office' => $office, 'standalone' => '/packages/'.$pkg->slug,
             'editable' => '/admin/quotations/new?package='.$pkg->slug.'&materials=1', 'materialsUrl' => '/admin/packages/'.$pkg->slug.'/materials-quotation',
             'pay' => \App\Support\QuotationPayment::get(), 'notes' => (array) $q->notes,
         ]);
