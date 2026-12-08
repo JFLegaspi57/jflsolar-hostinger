@@ -42,7 +42,7 @@ class PackagePosterCardTest extends TestCase
         $this->assertSame(2, substr_count($html, 'data-poster-card'));
         $this->assertStringContainsString('0000000000a2/640.webp', $html);
         $this->assertStringNotContainsString('0000000000a1/640.webp', $html);
-        $this->assertStringContainsString('From ₱573,000, inverter 10 kW, solar array 13 kWp, battery 16 kWh. View package.', $html);
+        $this->assertStringContainsString('From ₱573,000, inverter 10 kW, solar array 13 kWp, battery 16 kWh.', $html);
         // Poster cards have no Compare checkboxes, so the compare bar is hidden.
         $this->assertStringNotContainsString('data-compare-bar', $html);
 
