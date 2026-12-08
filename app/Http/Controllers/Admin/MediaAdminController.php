@@ -146,17 +146,17 @@ class MediaAdminController extends Controller
      * resources/product-files/<slug>/, with photos.json (file, alt, caption, in order) and, for a product,
      * an optional *.pdf datasheet.
      */
-    public static function bundledDir(Project|Product $owner): ?string
+    public static function bundledDir(Project|Product|Package $owner): ?string
     {
-        $dir = resource_path(($owner instanceof Project ? 'project-photos/' : 'product-files/').$owner->slug);
+        $dir = resource_path(($owner instanceof Project ? 'project-photos/' : ($owner instanceof Package ? 'package-photos/' : 'product-files/')).$owner->slug);
 
         return is_file($dir.'/photos.json') ? $dir : null;
     }
 
     /** @return array{photos: list<array>, datasheet: ?string} what in the bundle is not on the record yet */
-    private static function bundledMissing(Project|Product $owner, string $dir): array
+    private static function bundledMissing(Project|Product|Package $owner, string $dir): array
     {
-        $column = $owner instanceof Project ? 'project_id' : 'product_id';
+        $column = $owner instanceof Project ? 'project_id' : ($owner instanceof Package ? 'package_id' : 'product_id');
         $have = MediaAsset::query()->where($column, $owner->getKey())->where('kind', 'image')->pluck('file_name')->all();
         $photos = array_values(array_filter((array) json_decode((string) file_get_contents($dir.'/photos.json'), true),
             fn ($p) => ! in_array(basename((string) ($p['file'] ?? '')), $have, true)));
@@ -169,7 +169,7 @@ class MediaAdminController extends Controller
     }
 
     /** How many bundled files (photos, datasheet) are not on the project or product yet. */
-    public static function bundledPhotosPending(Project|Product $owner): int
+    public static function bundledPhotosPending(Project|Product|Package $owner): int
     {
         $dir = self::bundledDir($owner);
         if (! $dir) {
@@ -192,17 +192,23 @@ class MediaAdminController extends Controller
         return $this->importBundle(Product::query()->find($id) ?? abort(404), '/admin/products/');
     }
 
+    /** Staff only: add a package's bundled photos (resources/package-photos/<slug>/). */
+    public function importBundledPackage(string $id): RedirectResponse
+    {
+        return $this->importBundle(Package::query()->find($id) ?? abort(404), '/admin/packages/');
+    }
+
     /**
      * Adds the bundled files the same way as an upload (photos in order, with alt text and captions; the first
      * becomes the cover if there is none). Files already on the record are skipped, so pressing it twice is safe.
      */
-    private function importBundle(Project|Product $owner, string $editBase): RedirectResponse
+    private function importBundle(Project|Product|Package $owner, string $editBase): RedirectResponse
     {
         $edit = $editBase.$owner->getKey();
         $dir = self::bundledDir($owner) ?? abort(404);
         $isProject = $owner instanceof Project;
-        $column = $isProject ? 'project_id' : 'product_id';
-        $folder = $isProject ? 'projects' : 'products';
+        $column = $isProject ? 'project_id' : ($owner instanceof Package ? 'package_id' : 'product_id');
+        $folder = $isProject ? 'projects' : ($owner instanceof Package ? 'packages' : 'products');
         $missing = self::bundledMissing($owner, $dir);
         $added = 0;
         foreach ($missing['photos'] as $p) {
