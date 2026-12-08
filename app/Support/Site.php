@@ -23,6 +23,7 @@ final class Site
     /** Drop-down under "About" in the main menu (Contact lives here, not as a separate menu item). */
     public const ABOUT_MENU = [
         ['href' => '/about', 'label' => 'Who We Are'],
+        ['href' => '/about/our-logo', 'label' => 'Our Logo'],
         ['href' => '/contact', 'label' => 'Contact Us'],
         ['href' => '/brands', 'label' => 'Our Brands'],
         ['href' => '/payment-methods', 'label' => 'Payment Methods'],
