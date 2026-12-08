@@ -98,6 +98,7 @@
 
                 <h2 class="mt-10 text-2xl font-bold text-steel-950">The Bottom Line</h2>
                 <p class="mt-3">This logo is a testimony. It signifies that without Christ, I can do nothing. JFL Solar isn't just a business; it is a work built on faith.</p>
+                <p class="mt-4 rounded-[var(--radius-panel)] p-5 font-semibold text-steel-950" style="background: #fff4d9; border: 2px solid #f6d58a">It's not just a business, it's an advocacy driven by passion for my country. The only thing I can contribute, actions that I have absolute control within my zone.</p>
                 <p class="mt-4">A work built on faith means we commit our plans to the Lord before we commit them to paper. It means we serve our clients as if we were serving Him: honestly, carefully and wholeheartedly. When we say <strong>"Sagot ka namin!"</strong>, it comes from the same heart: we carry one another’s burdens, from installation and commissioning to troubleshooting, because that is how Christ has cared for us.</p>
                 <blockquote style="{{ $verse }}" class="mt-4">
                     <p class="font-semibold text-steel-950">Psalm 127:1 (KJV)</p>
