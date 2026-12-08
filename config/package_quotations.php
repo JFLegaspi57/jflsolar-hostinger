@@ -170,6 +170,28 @@ return [
         ],
         'number' => 'D12',
     ],
+    '16kw-duo-package-combo' => [
+        'subject' => '16kW Duo Package Combo: Solis Hybrid Inverter and Dyness or ATE Battery (Equipment Only)',
+        'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · Dyness PowerBrick 314Ah or AllTopElec 16.5kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['Solis 16kW Single Phase Hybrid Inverter (S6-EH1P16K03)', '', 1, 'unit'],
+                ['AllTopElec 324Ah / 16.5kWh or Dyness PowerBrick 314Ah LiFePO4 Battery', '16kWh', 1, 'unit'],
+            ],
+        ],
+        'number' => 'D16',
+    ],
+    '18kw-duo-package-combo' => [
+        'subject' => '18kW Duo Package Combo: Solis Hybrid Inverter and Dyness or ATE Battery (Equipment Only)',
+        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · Dyness PowerBrick 314Ah or AllTopElec 16.5kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['Solis 18kW Single Phase Hybrid Inverter (S6-EH1P18K03)', '', 1, 'unit'],
+                ['AllTopElec 324Ah / 16.5kWh or Dyness PowerBrick 314Ah LiFePO4 Battery', '16kWh', 1, 'unit'],
+            ],
+        ],
+        'number' => 'D18',
+    ],
     '6kw-trio-package-combo' => [
         'subject' => '6kW Trio Package Combo: Hybrid Inverter, Battery and Solar Panels (Equipment Only)',
         'reference' => '6kW hybrid inverter · 10 × Jinko 650W (6.5kWp) · 1 × 16kWh battery · equipment only, pickup',
@@ -217,5 +239,29 @@ return [
             ],
         ],
         'number' => 'T12',
+    ],
+    '16kw-trio-package-combo' => [
+        'subject' => '16kW Trio Package Combo: Hybrid Inverter, Battery and Solar Panels (Equipment Only)',
+        'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · 24 × Jinko 650W (15.6kWp) · 2 × 16kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['Solis 16kW Single Phase Hybrid Inverter (S6-EH1P16K03)', '', 1, 'unit'],
+                ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '24 panels = 15.6kWp', 24, 'pcs'],
+                ['AllTopElec 324Ah / 16.5kWh or Dyness PowerBrick 314Ah LiFePO4 Battery', '2 units', 2, 'units'],
+            ],
+        ],
+        'number' => 'T16',
+    ],
+    '18kw-trio-package-combo' => [
+        'subject' => '18kW Trio Package Combo: Hybrid Inverter, Battery and Solar Panels (Equipment Only)',
+        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · 28 × Jinko 650W (18.2kWp) · 2 × 16kWh battery · equipment only, pickup',
+        'sections' => [
+            'Main Components' => [
+                ['Solis 18kW Single Phase Hybrid Inverter (S6-EH1P18K03)', '', 1, 'unit'],
+                ['Jinko Solar 650W Bifacial N-Type Solar Panel (JKM650N-66QL6-BDV)', '28 panels = 18.2kWp', 28, 'pcs'],
+                ['AllTopElec 324Ah / 16.5kWh or Dyness PowerBrick 314Ah LiFePO4 Battery', '2 units', 2, 'units'],
+            ],
+        ],
+        'number' => 'T18',
     ],
 ];
