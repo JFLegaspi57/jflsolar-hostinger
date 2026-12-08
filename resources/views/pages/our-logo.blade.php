@@ -9,7 +9,23 @@
         .logo-story { display: grid; gap: 2rem; }
         @media (min-width: 900px) { .logo-story { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 3rem; align-items: start; } .logo-story-figure { position: sticky; top: 7rem; } }
         .logo-story p { line-height: 1.7; }
+        /* This page only: once the reader scrolls down, the site header (logo and menu) slides away; it comes back at the top. */
+        body > header.sticky, header.sticky.top-0 { transition: transform .3s ease; }
+        html.logo-read header.sticky.top-0 { transform: translateY(-110%); }
+        html.logo-read .logo-story-figure { top: 1.5rem; }
+        @media (prefers-reduced-motion: reduce) { header.sticky.top-0 { transition: none; } }
     </style>
+    <script>
+        (function () {
+            var on = false;
+            function check() {
+                var down = window.scrollY > 160;
+                if (down !== on) { on = down; document.documentElement.classList.toggle('logo-read', down); }
+            }
+            window.addEventListener('scroll', check, { passive: true });
+            check();
+        })();
+    </script>
     @php
         // Free photo from Unsplash (Unsplash License): an open Bible on a rock overlooking the mountains, by Simon Ray.
         $photo = fn (int $w) => 'https://images.unsplash.com/photo-1772939119764-7aac08ea201c?auto=format&fit=crop&w='.$w.'&h='.(int) round($w * 0.5625).'&crop=focalpoint&fp-x=0.45&fp-y=0.72&q=70';
