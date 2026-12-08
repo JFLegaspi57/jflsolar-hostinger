@@ -150,6 +150,51 @@
         </x-section>
     @endif
 
+    {{-- DIYer's Favorite: the materials-only 6kW DIY Kit, right under "Start from a package" (shown once it is published).
+         Side by side from 900px (text left, the kit's 4:5 poster right); phones and small tablets: text above, poster below.
+         The poster is never cropped. --}}
+    @if ($diyKit)
+        @php
+            $diyPoster = $diyKit->posterImage();
+            $diyPrice = $diyKit->price($diyKit->promo_state ?? $diyKit->promoState());
+        @endphp
+        <style>
+            .diy-fav-grid { display: grid; gap: 2rem; }
+            @media (min-width: 900px) { .diy-fav-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; } }
+            .diy-fav-poster { display: block; width: 100%; max-width: 34rem; justify-self: center; transition: box-shadow .2s ease; }
+            .diy-fav-poster:hover, .diy-fav-poster:focus-visible { box-shadow: 0 10px 28px rgb(15 23 42 / .16); }
+            @media (prefers-reduced-motion: reduce) { .diy-fav-poster { transition: none; } }
+        </style>
+        <section aria-labelledby="diy-title" data-diy-favorite class="bg-white">
+            <x-container class="diy-fav-grid py-12 sm:py-14">
+                <div>
+                    <p class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold tracking-wide text-steel-950 uppercase" style="background: #ffaf00">⭐ DIYer's Favorite</p>
+                    <h2 id="diy-title" class="mt-4 text-3xl font-extrabold text-steel-950">{{ $diyKit->name }}</h2>
+                    <p class="mt-2 text-xl font-extrabold text-steel-950">Kumpleto na. <span style="color: #c98200">Install na lang!</span></p>
+                    <p class="mt-3 max-w-xl text-steel-700">All 33 items of a 6kW hybrid solar PV system, ready to install. Materials only, no installation: DIY or hire your own installer.</p>
+                    <ul class="mt-3 text-steel-700" style="display: grid; gap: .3rem">
+                        <li>GoodWe 6kW hybrid inverter + GoodWe Lynx A G4 16kWh battery: <strong>10-year replacement warranty on both</strong></li>
+                        <li>10 × Jinko Tiger Neo 650W panels (6.5 kWp), rapid shutdown, breakers, SPDs, ATS, enclosure, mounting and cables</li>
+                        <li><strong>FREE</strong> technical support, wiring diagram, single line diagram, short system design analysis, BOS and datasheets</li>
+                    </ul>
+                    <p class="mt-4 text-3xl font-extrabold text-steel-950">{{ $diyPrice['headline'] }}</p>
+                    @if ($diyKit->price_basis)<p class="text-sm text-steel-600">{{ $diyKit->price_basis }}</p>@endif
+                    <div class="mt-5 flex flex-wrap gap-3">
+                        <a href="/packages/{{ $diyKit->slug }}" class="{{ Ui::button('primary', 'md') }}">See the DIY Kit</a>
+                        <a href="/packages?type=materials" class="{{ Ui::button('secondary', 'md') }}">All Materials Only packages</a>
+                    </div>
+                </div>
+                @if ($diyPoster)
+                    <a href="/packages/{{ $diyKit->slug }}" class="diy-fav-poster overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white">
+                        <img src="{{ $diyPoster->url($diyPoster->bestWidth(1280)) }}" srcset="{{ $diyPoster->srcset() }}" sizes="(min-width: 900px) 34rem, 100vw"
+                            width="{{ $diyPoster->width }}" height="{{ $diyPoster->height }}" loading="lazy" decoding="async" class="block h-auto w-full"
+                            alt="{{ $diyKit->name }} poster: {{ $diyPrice['headline'] }}, materials only. View the DIY Kit.">
+                    </a>
+                @endif
+            </x-container>
+        </section>
+    @endif
+
     {{-- Latest blog posts (newest first), right under the packages. --}}
     @if ($latestPosts->isNotEmpty())
         <x-section labelledby="blog-title" data-latest-blog>
