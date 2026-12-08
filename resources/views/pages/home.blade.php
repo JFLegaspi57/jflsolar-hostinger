@@ -175,7 +175,7 @@
                     <ul class="mt-3 text-steel-700" style="display: grid; gap: .3rem">
                         <li>GoodWe 6kW hybrid inverter + GoodWe Lynx A G4 16kWh battery: <strong>10-year replacement warranty on both</strong></li>
                         <li>10 × Jinko Tiger Neo 650W panels (6.5 kWp), rapid shutdown, breakers, SPDs, ATS, enclosure, mounting and cables</li>
-                        <li><strong>FREE</strong> technical support, wiring diagram, single line diagram, short system design analysis, BOS and datasheets</li>
+                        <li><strong>FREE</strong> technical support, wiring diagram, single line diagram, system design analysis, BOS and datasheet</li>
                     </ul>
                     <p class="mt-4 text-3xl font-extrabold text-steel-950">{{ $diyPrice['headline'] }}</p>
                     @if ($diyKit->price_basis)<p class="text-sm text-steel-600">{{ $diyKit->price_basis }}</p>@endif
