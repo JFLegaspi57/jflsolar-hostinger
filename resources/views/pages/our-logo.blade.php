@@ -80,7 +80,7 @@
                 if (i >= parts.length) { reset(); return; }
                 var p = parts[i], u = new SpeechSynthesisUtterance(p.text), v = voice();
                 if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
-                u.rate = 0.82; u.pitch = 1;
+                u.rate = 0.9; u.pitch = 1;
                 u.onend = function () { if (state === 'playing') { i++; setTimeout(next, 350); } };
                 u.onerror = function () { if (state === 'playing') { i++; next(); } };
                 mark(p.el); synth.speak(u);
