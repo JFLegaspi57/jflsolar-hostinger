@@ -236,7 +236,7 @@ class StaffQuoteController extends Controller
         $q->forceFill([
             'number' => 'JFL-Q-'.$today->format('Ymd').'-'.($cfg['number'] ?? '00').(! empty($choice['changed']) ? 'C' : ''),
             'kind' => $pkg->package_type === 'equipment_bundle' ? 'supply' : 'installed',
-            'title' => (string) ($cfg['title'] ?? $pkg->name), 'client_name' => '', 'client_contact' => '', 'client_location' => '',
+            'title' => (string) ($cfg['title'] ?? ($pkg->package_type === 'equipment_bundle' ? ($cfg['subject'] ?? null) : null) ?? $pkg->name), 'client_name' => '', 'client_contact' => '', 'client_location' => '',
             'reference' => 'Website package: '.$pkg->name.(! empty($choice['changed']) ? ' (customized)' : ''),
             'quote_date' => $today, 'price_mode' => 'lump', 'package_price' => (float) $choice['total'], 'discount' => 0, 'add_vat' => false,
             // Duo and Trio are equipment only (pickup, full payment, no COD): the supply terms, not the installation ones.

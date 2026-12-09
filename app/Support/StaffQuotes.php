@@ -294,14 +294,16 @@ final class StaffQuotes
             default => 'Accessories',
         };
         $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
-        $line = fn ($p, $note, $qty) => ['product_id' => $p->id, 'desc' => $name($p), 'note' => $note, 'qty' => $qty, 'unit' => $qty === 1 ? 'pc' : 'pcs', 'price' => (float) $p->price_php ?: null, 'cost' => $costs[$p->id]['cost'] ?? null, 'free' => false];
+        $line = fn ($p, $note, $qty, $metres = false) => ['product_id' => $p->id, 'desc' => $name($p), 'note' => $note, 'qty' => $qty, 'unit' => $metres ? 'm' : ($qty === 1 ? 'pc' : 'pcs'), 'price' => (float) $p->price_php ?: null, 'cost' => $costs[$p->id]['cost'] ?? null, 'free' => false];
+        // A part sold by the metre (its detail says "metres"), e.g. PV cable or conduit: the unit is "m", not "pcs".
+        $isMetres = fn (array $c) => (bool) preg_match('/\bmet(re|er)s?\b/i', (string) ($c['detail'] ?? ''));
         $sections = [];
         foreach (array_values((array) $pkg->components) as $i => $c) {
             $label = (string) ($c['label'] ?? '');
             if (isset($byIndex[$i])) {
                 $l = $byIndex[$i];
                 if ($l['quantity'] > 0) {
-                    $sections[$group($label)][] = $line($l['product'], $label, $l['quantity']);
+                    $sections[$group($label)][] = $line($l['product'], $label, $l['quantity'], $isMetres($c));
                 }
             } else {
                 $qty = trim((string) ($c['quantity'] ?? ''));
@@ -320,6 +322,58 @@ final class StaffQuotes
         }
 
         return ['sections' => $secs, 'choice' => $choice];
+    }
+
+    /**
+     * The list of materials of an equipment kit for its downloadable quotation, from the package's components:
+     * section title => [[description, note, qty, unit], ...]. A part linked to a website product is named after
+     * that product (brand, name and model); metres are shown as "m".
+     *
+     * @param  \Illuminate\Support\Collection|null  $products  website products keyed by slug (default: the live catalogue)
+     */
+    public static function bundleMaterials(Package $pkg, $products = null): array
+    {
+        $all = $products ?? \App\Support\PublicContent::snapshot()['products']->keyBy('slug');
+        $group = fn (string $l) => match (true) {
+            (bool) preg_match('/inverter|solar panel|battery$|^battery/i', $l) => 'Main Components',
+            (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/i', $l) => 'Safety Devices',
+            (bool) preg_match('/railing|l-foot|clamp|splice|mount|ground lug/i', $l) => 'Mounting System (Jinlai)',
+            (bool) preg_match('/cable|wire|mc4/i', $l) => 'Cables & Wires',
+            default => 'Accessories',
+        };
+        $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
+        $sections = [];
+        foreach (array_values((array) $pkg->components) as $c) {
+            $label = trim((string) ($c['label'] ?? ''));
+            if ($label === '') {
+                continue;
+            }
+            $detail = trim((string) ($c['detail'] ?? ''));
+            $qtyRaw = trim((string) ($c['quantity'] ?? ''));
+            $qty = preg_match('/^\d+(\.\d+)?$/', $qtyRaw) ? $qtyRaw + 0 : ($qtyRaw !== '' ? $qtyRaw : 1);
+            $metres = (bool) preg_match('/\bmet(re|er)s?\b/i', $detail);
+            $p = collect($c['products'] ?? [])->map(fn ($slug) => $all->get($slug))->filter()->first();
+            $desc = $p ? $name($p) : $label;
+            if ($p) {
+                // Leave out the parts of the detail that only repeat the product's name or model.
+                $words = fn (string $t) => array_filter(preg_split('/[^a-z0-9.\-]+/', mb_strtolower($t)));
+                $known = $words($name($p));
+                $detail = implode(', ', array_filter(array_map('trim', explode(',', $detail)),
+                    fn ($seg) => $seg !== '' && array_diff($words($seg), $known) !== []));
+            }
+            $note = $p ? ($detail !== '' ? $label.', '.$detail : $label) : $detail;
+            $note = trim(preg_replace('/,?\s*\bmet(re|er)s\b/i', '', $note), ' ,');
+            $unit = $metres ? 'm' : (is_numeric($qty) && (float) $qty === 1.0 ? 'pc' : 'pcs');
+            $sections[$group($label)][] = [$desc, $note, $qty, $unit];
+        }
+        $out = [];
+        foreach (['Main Components', 'Safety Devices', 'Mounting System (Jinlai)', 'Cables & Wires', 'Accessories'] as $t) {
+            if (! empty($sections[$t])) {
+                $out[$t] = $sections[$t];
+            }
+        }
+
+        return $out;
     }
 
     /**
