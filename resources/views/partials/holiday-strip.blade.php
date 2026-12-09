@@ -1,23 +1,30 @@
-{{-- Holiday greeting strip above the header (Christmas until 25 Dec, New Year until 6 Jan). See App\Support\Holiday. --}}
+{{-- Holiday greeting strip above the header (Christmas until 25 Dec, New Year until 6 Jan). See App\Support\Holiday.
+     Navy and gold, the brand's own colours: an italic serif greeting between two fine gold ornaments. --}}
 @php $season = \App\Support\Holiday::season(); @endphp
 @if ($season)
     <div class="holiday-strip" data-season="{{ $season }}">
+        <span class="hs-orn" aria-hidden="true"></span>
         @if ($season === 'christmas')
-            <span aria-hidden="true">🎄</span> <strong>Maligayang Pasko!</strong> <span class="hs-sub">Merry Christmas from the JFL Solar Team</span> <span class="hs-end" aria-hidden="true">✨</span>
+            <span class="hs-main">Maligayang Pasko</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Merry Christmas from the JFL Solar Team</span>
         @else
-            <span aria-hidden="true">🎆</span> <strong>Manigong Bagong Taon!</strong> <span class="hs-sub">Happy New Year from the JFL Solar Team</span> <span class="hs-end" aria-hidden="true">✨</span>
+            <span class="hs-main">Manigong Bagong Taon</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Happy New Year from the JFL Solar Team</span>
         @endif
+        <span class="hs-orn hs-orn-r" aria-hidden="true"></span>
     </div>
     <style>
-        .holiday-strip { position: relative; overflow: hidden; padding: .45rem 1rem; text-align: center; font-size: .9rem; line-height: 1.35; color: #fff;
-            background: linear-gradient(90deg, #7f1d1d, #b91c1c 30%, #14532d 70%, #166534); }
-        .holiday-strip[data-season="newyear"] { background: linear-gradient(90deg, #1f2a3c, #2b3a55 50%, #1f2a3c); }
-        .holiday-strip strong { color: #ffd34d; font-weight: 800; }
-        .holiday-strip::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
-            background-image: radial-gradient(circle at 10% 50%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 60% 30%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 85% 70%, #ffd34d 0 1px, transparent 1.5px);
-            background-size: 90px 30px, 130px 30px, 70px 30px; animation: hsTwinkle 3s ease-in-out infinite alternate; }
-        @keyframes hsTwinkle { from { opacity: .15; } to { opacity: .5; } }
-        @media (max-width: 480px) { .holiday-strip { font-size: .8rem; } .holiday-strip .hs-sub { display: block; } .holiday-strip .hs-end { display: none; } }
+        .holiday-strip { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem .8rem; padding: .55rem 1rem; text-align: center;
+            background: #172033; color: #e7e2d4; border-bottom: 1px solid rgb(212 175 55 / .45); overflow: hidden; }
+        .holiday-strip::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(circle, rgb(240 210 130 / .9) 0 .6px, transparent 1.2px), radial-gradient(circle, rgb(255 255 255 / .7) 0 .5px, transparent 1px);
+            background-size: 110px 34px, 73px 34px; background-position: 0 6px, 40px 20px; opacity: .35; animation: hsTwinkle 4s ease-in-out infinite alternate; }
+        @keyframes hsTwinkle { from { opacity: .15; } to { opacity: .45; } }
+        .hs-main { position: relative; font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 1.05rem; letter-spacing: .02em;
+            background: linear-gradient(180deg, #f7e7b4, #d4af37 60%, #b8902a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hs-dot { position: relative; color: #d4af37; font-size: .65rem; }
+        .hs-sub { position: relative; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #cfc8b6; }
+        .hs-orn { position: relative; width: 3.5rem; height: 1px; background: linear-gradient(90deg, transparent, #d4af37); }
+        .hs-orn-r { background: linear-gradient(90deg, #d4af37, transparent); }
+        @media (max-width: 640px) { .holiday-strip { flex-direction: column; gap: .1rem; padding: .45rem .75rem; } .hs-orn, .hs-dot { display: none; } .hs-sub { font-size: .68rem; letter-spacing: .1em; } }
         @media (prefers-reduced-motion: reduce) { .holiday-strip::before { animation: none; } }
     </style>
 @endif
