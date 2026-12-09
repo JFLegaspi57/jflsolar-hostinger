@@ -14,6 +14,14 @@ class Product extends Model
 
     protected $guarded = ['id'];
 
+    /** Products that show the "🔥 Hot Selling" badge (card and product page), by slug. Separate from the admin "Featured" flag. */
+    public const HOT_SELLING = ['jinko-solar-650w-bifacial-panel'];
+
+    public function isHotSelling(): bool
+    {
+        return in_array($this->slug, self::HOT_SELLING, true);
+    }
+
     protected function casts(): array
     {
         return [

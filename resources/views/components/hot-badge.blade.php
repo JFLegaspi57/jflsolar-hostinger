@@ -1,4 +1,4 @@
-{{-- "Hot Selling" badge: shown for a product marked Hot Selling in the admin (the product's "featured" flag). --}}
+{{-- "Hot Selling" badge: shown for the products in Product::HOT_SELLING. --}}
 <span {{ $attributes->merge(['class' => 'hot-badge']) }}><span aria-hidden="true">🔥</span> Hot Selling</span>
 @once
     <style>
