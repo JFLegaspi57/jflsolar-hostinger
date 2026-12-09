@@ -10,6 +10,50 @@
             </div>
         @endforeach
     </dl>
+    @if (session('status_error'))<p role="alert" class="mb-4 rounded-[var(--radius-control)] border border-[#f1b8b8] bg-[#fdecec] px-3 py-2 text-sm font-semibold text-[#991b1b]">{{ session('status_error') }}</p>@endif
+    @php $campaigns = \App\Support\Campaigns::all(); @endphp
+    @if ($campaigns)
+    <section id="newsletters" aria-labelledby="nl-h" class="mb-5 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4">
+        <h2 id="nl-h" class="font-bold text-steel-950">Newsletters</h2>
+        <p class="mt-1 text-sm text-steel-700">One email per subscriber, with their own unsubscribe link, sent from {{ $welcome['from'] ?? 'the website mailbox' }}. "Send to everyone" keeps going in batches until all have it, or until the mail server stops it (for example a daily sending limit); press it again later to continue.</p>
+        <ul class="mt-3 grid gap-3">
+            @foreach ($campaigns as $slug => $c)
+                @php $sentN = \App\Support\Campaigns::sentCount($slug); $leftN = \App\Support\Campaigns::waitingCount($slug); @endphp
+                <li class="rounded-[var(--radius-control)] border border-steel-200 p-3" data-campaign="{{ $slug }}">
+                    <p class="font-semibold text-steel-950">{{ $c['title'] }}</p>
+                    <p class="text-sm text-steel-700">Subject: {{ $c['subject'] }}</p>
+                    <p class="mt-1 text-sm"><strong data-sent>{{ number_format($sentN) }}</strong> sent · <strong data-left>{{ number_format($leftN) }}</strong> waiting</p>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        <form method="post" action="/admin/subscribers/newsletter/{{ $slug }}">@csrf<input type="hidden" name="test" value="1"><button class="min-h-10 rounded-full border border-steel-400 px-4 text-sm font-semibold">Send a test copy to me</button></form>
+                        @if ($leftN)<button type="button" data-send-all class="min-h-10 rounded-full bg-steel-900 px-4 text-sm font-semibold text-white">Send to everyone</button>@endif
+                    </div>
+                    <p data-progress class="mt-2 text-sm font-semibold text-steel-800" role="status"></p>
+                </li>
+            @endforeach
+        </ul>
+        <script>
+        document.querySelectorAll('[data-send-all]').forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+                var li = btn.closest('[data-campaign]'), slug = li.dataset.campaign, out = li.querySelector('[data-progress]');
+                btn.disabled = true;
+                var token = document.querySelector('input[name=_token]').value;
+                while (true) {
+                    out.textContent = 'Sending…';
+                    var r;
+                    try { r = await fetch('/admin/subscribers/newsletter/' + slug, {method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRF-TOKEN': token}, body: '_token=' + encodeURIComponent(token)}).then(function (x) { return x.json(); }); }
+                    catch (e) { out.textContent = 'Stopped: the connection dropped. Press again to continue.'; break; }
+                    li.querySelector('[data-sent]').textContent = r.total.toLocaleString();
+                    li.querySelector('[data-left]').textContent = r.left.toLocaleString();
+                    if (r.error) { out.textContent = 'Stopped: ' + r.error; break; }
+                    if (!r.left) { out.textContent = 'Done: everyone has it.'; break; }
+                    if (!r.sent) { out.textContent = 'Nothing more could be sent right now.'; break; }
+                }
+                btn.disabled = false;
+            });
+        });
+        </script>
+    </section>
+    @endif
     <section aria-labelledby="welcome-h" class="mb-5 border-l-4 border-gold-500 bg-gold-50 p-4 text-steel-800" style="border-radius: .75rem">
         <h2 id="welcome-h" class="font-bold text-steel-950">Automatic welcome email: {{ $welcome['on'] ? 'ON' : 'OFF' }}</h2>
         <form method="post" action="/admin/subscribers/welcome/switch" class="mt-2">@csrf<input type="hidden" name="on" value="{{ $welcome['on'] ? '0' : '1' }}"><button type="submit" class="{{ \App\Support\Ui::button($welcome['on'] ? 'secondary' : 'primary') }}">{{ $welcome['on'] ? 'Turn it off' : 'Turn it on' }}</button></form>

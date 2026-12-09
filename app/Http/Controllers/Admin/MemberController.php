@@ -207,6 +207,26 @@ class MemberController extends Controller
         return redirect('/admin/subscribers')->with('status', 'Welcome email sent to '.$sent.' '.($sent === 1 ? 'member' : 'members').'.'.($left ? ' '.$left.' still waiting: send again.' : ''));
     }
 
+    /** Sends the next batch of a newsletter (resources/newsletters/<slug>) to the subscribers. */
+    public function sendCampaign(Request $request, string $slug)
+    {
+        abort_unless(\App\Support\Campaigns::get($slug), 404);
+        if ($request->input('test') === '1') {
+            $to = (string) (auth('web')->user()?->email ?? '');
+            $err = filter_var($to, FILTER_VALIDATE_EMAIL) ? \App\Support\Campaigns::sendTest($slug, $to) : 'Your staff account has no email address.';
+
+            return redirect('/admin/subscribers#newsletters')->with($err ? 'status_error' : 'status', $err ?: 'Test copy sent to '.$to.'.');
+        }
+        $r = \App\Support\Campaigns::sendBatch($slug, 15);
+        $left = \App\Support\Campaigns::waitingCount($slug);
+        if ($request->expectsJson()) {
+            return response()->json($r + ['left' => $left, 'total' => \App\Support\Campaigns::sentCount($slug)]);
+        }
+        $msg = 'Newsletter sent to '.$r['sent'].' more subscribers.'.($left ? ' '.$left.' still waiting.' : ' Everyone has it now.');
+
+        return redirect('/admin/subscribers#newsletters')->with($r['error'] ? 'status_error' : 'status', $r['error'] ? $msg.' Stopped: '.$r['error'] : $msg);
+    }
+
     /** Owner only: the Google and Facebook app keys for "Continue with Google / Facebook". */
     public function socialLogin(): \Illuminate\View\View
     {
