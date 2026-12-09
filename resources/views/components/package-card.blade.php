@@ -21,11 +21,12 @@
         ])->filter()->implode(', ');
     @endphp
     <{{ $heading }} id="{{ $headingId }}" class="sr-only">{{ $pkg->name }}</{{ $heading }}>
+    {{-- Hot Selling: sits on the card's top edge, above the poster, so it never covers the poster's text. --}}
+    @if ($pkg->isHotSelling())<x-hot-badge class="pkg-hot" />@endif
     <a href="/packages/{{ $pkg->slug }}" class="pkg-poster">
         <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 768px) 1280px, 200vw"
             alt="{{ $pkg->name }}: {{ $pkg->price($promo)['headline'] }}{{ $specs ? ', '.$specs : '' }}. View package."
             width="{{ $poster->width }}" height="{{ $poster->height }}" loading="lazy" decoding="async" class="block h-auto w-full">
-        @if ($pkg->isHotSelling())<x-hot-badge style="position: absolute; top: .65rem; right: .65rem; z-index: 3" />@endif
     </a>
     @once
         <style>
@@ -40,11 +41,16 @@
             .pkg-poster:hover, .pkg-poster:focus-visible { transform: translateY(-8px) scale(1.015); box-shadow: 0 24px 44px -14px rgb(15 23 42 / .38); border-color: var(--color-gold-500); }
             .pkg-poster:hover::after { transform: translateX(130%); transition: transform .9s ease; }
             .pkg-poster:active { transform: translateY(-3px) scale(.995); }
+            [data-poster-card] { position: relative; }
+            [data-poster-card] .pkg-hot { position: absolute; top: -.8rem; right: .9rem; z-index: 3; pointer-events: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+            [data-poster-card]:hover .pkg-hot { transform: translateY(-8px); }
+            [data-card-grid]:has(.pkg-hot) { padding-top: .8rem; }
             .js-pr [data-poster-card].is-in .pkg-poster::after { animation: pkgSheen 1.1s ease backwards; animation-delay: calc(var(--pr-delay, 0s) + .45s); }
             @keyframes pkgSheen { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
             @media (prefers-reduced-motion: reduce) {
                 .pkg-poster, .pkg-poster:hover::after { transition: none; }
                 .pkg-poster:hover, .pkg-poster:focus-visible, .pkg-poster:active { transform: none; }
+                [data-poster-card]:hover .pkg-hot { transform: none; }
                 .pkg-poster::after, .js-pr [data-poster-card].is-in .pkg-poster::after { display: none; animation: none; }
             }
         </style>
