@@ -314,6 +314,9 @@
         </x-section>
     @endif
 
+    {{-- Congratulations to the online course graduates, right after Project installations. --}}
+    @include('partials.course-graduates')
+
     {{-- Services --}}
     <x-section labelledby="services-title">
         <x-section-heading id="services-title" :eyebrow="PageText::get('home.services.eyebrow')" :title="PageText::get('home.services.title')" />
