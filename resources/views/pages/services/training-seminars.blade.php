@@ -18,6 +18,49 @@
         image="/images/service-training-center-1280.jpg" srcset="/images/service-training-center-640.jpg 640w, /images/service-training-center-960.jpg 960w, /images/service-training-center-1280.jpg 1280w, /images/service-training-center-1920.jpg 1920w"
         imageAlt="Trainees in matching JFL Solar shirts giving a thumbs up in front of the JFL Solar Training Center" focus="50% 45%" />
 
+    {{-- Congratulations to the online course graduates (in order of their certificate numbers). --}}
+    @php
+        $graduates = [
+            ['Warren Canaya', 'November 19, 2026'],
+            ['Mark Chester Sagum Cruz', 'November 19, 2026'],
+            ['Md. Hasibul Islam', 'November 22, 2026'],
+            ['Jessen Rex Daniel Lim', 'December 1, 2026'],
+            ['Jhomar Salcedo', 'December 10, 2026'],
+        ];
+    @endphp
+    <style>
+        .grad-sec { padding-bottom: 1rem !important; }
+        .grad-card { position: relative; overflow: hidden; border-radius: var(--radius-panel); padding: 1.75rem 1.25rem; text-align: center;
+            background: radial-gradient(ellipse 80% 70% at 50% 0%, #fff6dc 0%, #fffdf7 55%, #fff 100%); border: 1px solid #ecd9a3; box-shadow: 0 10px 30px -18px rgb(161 98 7 / .45); }
+        @media (min-width: 40rem) { .grad-card { padding: 2.5rem 2.5rem 2.25rem; } }
+        .grad-card::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(circle, #e8c35a 0 1.4px, transparent 2px), radial-gradient(circle, #f3dd9b 0 1px, transparent 1.6px);
+            background-size: 120px 90px, 70px 60px; background-position: 15px 20px, 45px 50px; opacity: .55; }
+        .grad-card > * { position: relative; }
+        .grad-cap { font-size: 2.6rem; line-height: 1; }
+        .grad-title { font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; color: #1f2a3c; }
+        .grad-title em { color: #b8860b; font-style: italic; }
+        .grad-list { display: grid; gap: .85rem; margin-top: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
+        .grad-name { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 1rem .9rem; border-radius: .9rem; background: #fff; border: 1px solid #f0e2b8; box-shadow: 0 4px 14px -8px rgb(31 42 60 / .25); }
+        .grad-name strong { font-size: 1.05rem; color: #1f2a3c; line-height: 1.25; }
+        .grad-name span { font-size: .8rem; color: #6b5a2e; }
+        .grad-medal { font-size: 1.4rem; line-height: 1; }
+    </style>
+    <x-section labelledby="grad-title" class="grad-sec">
+        <div class="grad-card">
+            <div class="grad-cap" aria-hidden="true">🎓</div>
+            <h2 id="grad-title" class="grad-title mt-3">Congratulations to our <em>online course graduates!</em></h2>
+            <p class="mx-auto mt-3 max-w-2xl text-steel-700">These five students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
+            <ul class="grad-list">
+                @foreach ($graduates as [$name, $date])
+                    <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong><span>Completed {{ $date }}</span></li>
+                @endforeach
+            </ul>
+            <p class="mt-6 text-steel-700">Want to be next? The course is free for members. <a href="/account/course" class="font-semibold text-steel-950 underline">Start the online course →</a></p>
+            <p class="mt-2 text-sm font-semibold text-steel-600">— JFL Solar Team</p>
+        </div>
+    </x-section>
+
     @if ($upcoming = \App\Support\Seminars::upcoming())
         <style>
             .up-sem { padding-bottom: 1rem !important; }
