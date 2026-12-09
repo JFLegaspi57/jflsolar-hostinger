@@ -135,7 +135,6 @@
                 <p class="mt-1 text-steel-600"><a href="/contact#quote" class="font-semibold underline">Request a quotation</a> and we will recommend a system.</p>
             </div>
         @endif
-        <p class="mt-8 max-w-3xl text-sm text-steel-600">Prices marked as samples are for demonstration only. Final pricing, delivery charges and installation scheduling are confirmed in a written quotation.</p>
     </x-container>
     @include('partials.card-motion', ['grids' => '[data-card-grid]'])
 </x-site-layout>
