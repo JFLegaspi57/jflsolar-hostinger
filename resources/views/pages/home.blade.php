@@ -169,7 +169,7 @@
             <x-container class="diy-fav-grid py-12 sm:py-14">
                 <div>
                     <p class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold tracking-wide text-steel-950 uppercase" style="background: #ffaf00">⭐ DIYer's Favorite</p>
-                    @if ($diyKit->isHotSelling())<x-hot-badge class="ml-1 align-middle" style="font-size: .85rem; padding: .4rem .8rem" />@endif
+                    @if ($diyKit->isHotSelling())<x-hot-badge style="margin-left: .35rem; vertical-align: middle; font-size: .85rem; padding: .4rem .8rem" />@endif
                     <h2 id="diy-title" class="mt-4 text-3xl font-extrabold text-steel-950">{{ $diyKit->name }}</h2>
                     <p class="mt-2 text-xl font-extrabold text-steel-950">Kumpleto na. <span style="color: #c98200">Install na lang!</span></p>
                     <p class="mt-3 max-w-xl text-steel-700">All 31 items of a 6kW hybrid solar PV system, ready to install. Materials only, no installation: DIY or hire your own installer.</p>

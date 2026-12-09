@@ -15,7 +15,7 @@
             <x-placeholder-image label="Product photo pending" :icon="$glyph" />
         @endif
         @if ($product->isHotSelling())
-            <x-hot-badge class="absolute top-2.5 left-2.5 z-[3]" />
+            <x-hot-badge style="position: absolute; top: .65rem; left: .65rem; z-index: 3" />
         @endif
     </div>
     <div class="flex flex-1 flex-col p-4">
