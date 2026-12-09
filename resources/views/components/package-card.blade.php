@@ -6,7 +6,7 @@
     $headingId = 'pkg-'.$pkg->slug;
     $promo = $pkg->promo_state ?? $pkg->promoState();
     $image = $showImage ? ($pkg->images->firstWhere('is_cover', true) ?? $pkg->images->first()) : null;
-    $poster = $showImage ? $pkg->posterImage() : null;
+    $poster = $showImage ? $pkg->cardImage() : null;
 @endphp
 @if ($poster)
 {{-- Poster card: the whole card is the package poster (it shows the specs, price and inclusions).
