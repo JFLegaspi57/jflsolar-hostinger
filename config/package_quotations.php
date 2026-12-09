@@ -133,6 +133,18 @@ return [
         'sections' => [],
         'number' => 'K06',
     ],
+    '8kw-hybrid-solar-pv-diy-kit' => [
+        'subject' => '8kW Hybrid Solar PV DIY Kit (Materials Only)',
+        'reference' => 'GoodWe GW8000-ES-C10 8kW hybrid inverter · 12 × Jinko 650W (7.8kWp) · GoodWe Lynx A G4 16.1kWh battery · supply only, pickup',
+        'sections' => [],
+        'number' => 'K08',
+    ],
+    '10kw-hybrid-solar-pv-diy-kit' => [
+        'subject' => '10kW Hybrid Solar PV DIY Kit (Materials Only)',
+        'reference' => 'GoodWe GW10K-ES-C10 10kW hybrid inverter · 16 × Jinko 650W (10.4kWp) · GoodWe Lynx A G4 16.1kWh battery · supply only, pickup',
+        'sections' => [],
+        'number' => 'K10',
+    ],
     '6kw-duo-package-combo' => [
         'subject' => '6kW Duo Package Combo: GoodWe Hybrid Inverter and GoodWe Battery (Equipment Only)',
         'reference' => 'GoodWe GW6000-ES-C10 6kW hybrid inverter · GoodWe Lynx A G4 16.1kWh battery · equipment only, pickup',
