@@ -40,8 +40,8 @@
         .grad-cap { font-size: 2.6rem; line-height: 1; }
         .grad-title { font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; color: #1f2a3c; }
         .grad-title em { color: #b8860b; font-style: italic; }
-        .grad-list { display: grid; gap: .85rem; margin-top: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
-        .grad-name { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 1rem .9rem; border-radius: .9rem; background: #fff; border: 1px solid #f0e2b8; box-shadow: 0 4px 14px -8px rgb(31 42 60 / .25); }
+        .grad-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; margin-top: 1.75rem; }
+        .grad-name { flex: 1 1 12.5rem; max-width: 16rem; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 1rem .9rem; border-radius: .9rem; background: #fff; border: 1px solid #f0e2b8; box-shadow: 0 4px 14px -8px rgb(31 42 60 / .25); }
         .grad-name strong { font-size: 1.05rem; color: #1f2a3c; line-height: 1.25; }
         .grad-name span { font-size: .8rem; color: #6b5a2e; }
         .grad-medal { font-size: 1.4rem; line-height: 1; }
