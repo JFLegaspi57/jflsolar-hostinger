@@ -14,7 +14,7 @@
             <img src="{{ $gcash['qr'] }}" alt="GCash QR code for donations to JFL Solar" width="200" height="200" class="shrink-0 rounded-[var(--radius-control)] border border-[#b9d3f5] bg-white p-1" style="width: 200px; height: auto">
         @endif
         <div class="min-w-0 flex-1" style="min-width: 15rem">
-            <h2 id="donate-h" class="text-xl font-bold text-steel-950">{{ $tl ? 'Libre ang kursong ito. Suportahan kami sa GCash' : 'This course is free. Support it with GCash' }}</h2>
+            <h2 id="donate-h" class="text-xl font-bold text-steel-950">{{ $tl ? 'Suportahan ang kursong ito sa GCash' : 'Support this course with GCash' }}</h2>
             <p class="mt-2 text-steel-800">{{ $tl ? 'Kung nakakatulong sa iyo ang mga aralin, maaari kang magbigay ng kahit anong halaga sa GCash. I-scan ang QR code gamit ang GCash app.' : 'If the lessons help you, you can donate any amount by GCash. Scan the QR code with your GCash app.' }}</p>
             <p class="mt-2 font-bold" style="color:#991b1b">{{ $tl ? 'Mahalaga! Ilagay ang tamang Reference No. at ang Halaga.' : 'Important! Enter the right Reference No. and the Amount.' }}</p>
             @if ($gcash['number'])

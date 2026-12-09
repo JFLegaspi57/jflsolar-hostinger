@@ -10,7 +10,7 @@ What our website can do for you, at a glance:
 - Build Your Own: choose your inverter, panels and battery. Every part shows its price as you go.
 - Make your own quotation (members): list the materials you need at today's website prices and send it for a formal quotation.
 - Price list (members): all our products in one PDF, updated every Sunday.
-- Free online course (members): The Fundamentals of Solar PV System, with JF Legaspi.
+- Online course (members): The Fundamentals of Solar PV System, with JF Legaspi.
 - And more: solar forum, delivery rates, our installed projects, and training & seminars.
 
 To help you get the most out of your membership, here is a quick tour of everything you can do on jflsolar.ph.
@@ -20,7 +20,7 @@ Sign in and open the Account menu at the top of the page. From there you can go 
 {{ $u('/account') }}
 
 2. LEARN
-- Free Online Course: The Fundamentals of Solar PV System. 25 lessons in English and Tagalog, from the basics of solar energy to sizing, protection devices, diagrams, PV*SOL, financial analysis and proposals. Each lesson ends with 7 questions: write your answer and the website tells you right away if you got it right. At the end of each lesson you see if you passed, and your account remembers where you left off. A certificate of completion is available on request for a fee of ₱2,500. To qualify, you must complete the whole course on your own, with every answer written in your own words, without the aid of AI tools like ChatGPT or similar apps. It is issued after an assessment of your learning and a number of on-the-job training (OJT) sessions as your hands-on training from any solar installation company near you.
+- Online Course: The Fundamentals of Solar PV System. 25 lessons in English and Tagalog, from the basics of solar energy to sizing, protection devices, diagrams, PV*SOL, financial analysis and proposals. Each lesson ends with 7 questions: write your answer and the website tells you right away if you got it right. At the end of each lesson you see if you passed, and your account remembers where you left off. A certificate of completion is available on request for a fee of ₱2,500. To qualify, you must complete the whole course on your own, with every answer written in your own words, without the aid of AI tools like ChatGPT or similar apps. It is issued after an assessment of your learning and a number of on-the-job training (OJT) sessions as your hands-on training from any solar installation company near you.
   {{ $u('/courses/solar-pv-system-design') }}
 - Technical guides, in English and Filipino: how a hybrid solar PV system works, how a grid-tied solar PV system works, and net metering in the Philippines.
   {{ $u('/hybrid-pv-system-guide') }}

@@ -12,7 +12,7 @@
     ];
 @endphp
 <x-site-layout title="Solar PV Training & Seminars" path="/services/training-seminars"
-    description="Solar PV training and seminars with JF Legaspi: seminars for solar companies and organizations, a free online course, and hands-on guidance for new installers.">
+    description="Solar PV training and seminars with JF Legaspi: seminars for solar companies and organizations, an online course, and hands-on guidance for new installers.">
     <x-page-hero eyebrow="Services" title="Training & Seminars"
         intro="Learn from the best... learn it the right way! Solar PV training for installers, engineers, students and anyone who wants to understand solar PV systems properly."
         image="/images/service-training-center-1280.jpg" srcset="/images/service-training-center-640.jpg 640w, /images/service-training-center-960.jpg 960w, /images/service-training-center-1280.jpg 1280w, /images/service-training-center-1920.jpg 1920w"
@@ -127,7 +127,7 @@
             </section>
             <section class="{{ $card }}">
                 <h3 class="text-xl font-bold text-steel-950">Online course</h3>
-                <p class="mt-2 text-steel-700"><a href="{{ Course::PATH }}" class="font-semibold text-steel-900 underline">{{ Course::TITLE }}</a>: a free online course for JFL Solar members, lesson by lesson, with your answers checked along the way. A certificate of completion is available on request for a fee.</p>
+                <p class="mt-2 text-steel-700"><a href="{{ Course::PATH }}" class="font-semibold text-steel-900 underline">{{ Course::TITLE }}</a>: an online course for JFL Solar members, lesson by lesson, with your answers checked along the way. A certificate of completion is available on request for a fee.</p>
             </section>
             <section class="{{ $card }}">
                 <h3 class="text-xl font-bold text-steel-950">Hands-on guidance for new installers</h3>

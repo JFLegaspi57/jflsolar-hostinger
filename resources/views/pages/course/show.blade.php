@@ -6,8 +6,8 @@
     $phone = $settings->phone_display ?? '';
 @endphp
 <x-site-layout :title="'Online course: '.Course::TITLE" :path="Course::PATH"
-    description="Learn to design solar PV systems the right way with JF Legaspi, in a free online course for JFL Solar members.">
-    @php $banner = Course::banner('course'); $heroIntro = 'Learn from the best... learn it the right way! A free step-by-step online course by JF Legaspi, for JFL Solar members.'; @endphp
+    description="Learn to design solar PV systems the right way with JF Legaspi, in an online course for JFL Solar members.">
+    @php $banner = Course::banner('course'); $heroIntro = 'Learn from the best... learn it the right way! A step-by-step online course by JF Legaspi, for JFL Solar members.'; @endphp
     @if ($banner)
         <x-page-hero eyebrow="Online course" :title="Course::TITLE" :intro="$heroIntro" :image="$banner['src']" :srcset="$banner['srcset']" imageAlt="Solar technicians installing solar panels on a large roof under a clear sky" focus="50% 40%" />
     @else
@@ -29,13 +29,13 @@
                     @if ($member && $canView) You're in: all lessons are open @elseif ($canView) Staff preview @else Free for JFL Solar members @endif
                 </h2>
                 @if ($member && $canView)
-                    <p class="mt-2 text-steel-700">The course is free. <strong>DO NOT RUSH</strong>, take it easy. Start with Lesson 1 below and go at your own pace. Each lesson is in English and Tagalog.</p>
+                    <p class="mt-2 text-steel-700"><strong>DO NOT RUSH</strong>, take it easy. Start with Lesson 1 below and go at your own pace. Each lesson is in English and Tagalog.</p>
                     @include('pages.course.continue', ['nextStep' => $nextStep ?? null, 'class' => 'mt-4'])
                     @include('partials.course-certificate-note')
                 @elseif ($canView)
                     <p class="mt-2 text-steel-700">You are signed in as staff, so you can open the lessons (also drafts) to check them.</p>
                 @else
-                    <p class="mt-2 text-steel-700">The whole course is <strong>free</strong>. Sign in, or create a free JFL Solar account in a minute, to open the lessons, slides and notes.</p>
+                    <p class="mt-2 text-steel-700">Sign in, or create a free JFL Solar account in a minute, to open the lessons, slides and notes.</p>
                     <div class="mt-5 flex flex-wrap items-center gap-3">
                         <a href="/signup?next={{ rawurlencode(Course::PATH) }}" class="{{ Ui::button('primary') }}">Create a free account</a>
                         <a href="/login?next={{ rawurlencode(Course::PATH) }}" class="{{ Ui::button('secondary') }}">Sign in</a>
