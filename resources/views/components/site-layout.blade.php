@@ -1,9 +1,18 @@
-@props(['title' => null, 'description' => \App\Support\Site::DESCRIPTION, 'path' => '/', 'noindex' => false, 'reviewsAboveFooter' => true, 'lang' => 'en-PH'])
+@props(['title' => null, 'description' => \App\Support\Site::DESCRIPTION, 'path' => '/', 'noindex' => false, 'reviewsAboveFooter' => true, 'lang' => 'en-PH', 'shareImage' => null])
 @php
     use App\Support\Site;
     $fullTitle = $path === '/' || ! $title ? Site::NAME.' — '.Site::TAGLINE : $title.' | '.Site::NAME;
     $canonical = Site::url($path === '/' ? '/' : $path);
-    $share = Site::url('/og-image.png');
+    // Link previews (Facebook, Messenger, Viber...): the page's own main photo when it has one, else the site picture.
+    $shareW = 1200; $shareH = 630; $shareAlt = Site::NAME.' — '.Site::TAGLINE;
+    if ($shareImage && $shareImage->kind === 'image' && $shareImage->width && $shareImage->height) {
+        $share = Site::url('/share/'.$shareImage->storage_key.'.jpg');
+        $shareW = min($shareImage->bestWidth(1200), $shareImage->width);
+        $shareH = (int) round($shareW * $shareImage->height / $shareImage->width);
+        $shareAlt = $shareImage->alt ?: ($title ?: $shareAlt);
+    } else {
+        $share = Site::url('/og-image.png');
+    }
     $robots = ($noindex || ! Site::allowsIndexing()) ? 'noindex, nofollow' : 'index, follow';
 @endphp
 <!DOCTYPE html>
@@ -25,9 +34,9 @@
     <meta property="og:site_name" content="{{ Site::NAME }}">
     <meta property="og:locale" content="{{ str_starts_with($lang, 'fil') ? 'fil_PH' : 'en_PH' }}">
     <meta property="og:image" content="{{ $share }}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{{ Site::NAME }} — {{ Site::TAGLINE }}">
+    <meta property="og:image:width" content="{{ $shareW }}">
+    <meta property="og:image:height" content="{{ $shareH }}">
+    <meta property="og:image:alt" content="{{ $shareAlt }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $fullTitle }}">
     <meta name="twitter:description" content="{{ $description }}">

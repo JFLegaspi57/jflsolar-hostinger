@@ -180,6 +180,7 @@ Route::get('/stats/visitors', fn () => response()->json(\App\Support\Visitors::p
 Route::get('/sitemap.xml', [PageController::class, 'sitemap']);
 // Public photos and datasheets: no session or cookies, so Hostinger's CDN can cache them
 // (a response that sets cookies is never cached by the CDN).
+Route::get('/share/{key}.jpg', [MediaController::class, 'share'])->where('key', '(packages|products|projects|blog)/[0-9a-f-]{36}/[0-9a-f-]{36}');
 Route::get('/media/{path}', [MediaController::class, 'public'])->where('path', '.*')
     ->withoutMiddleware([
         \Illuminate\Cookie\Middleware\EncryptCookies::class,

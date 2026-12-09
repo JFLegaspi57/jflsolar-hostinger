@@ -41,7 +41,7 @@
         'mainEntityOfPage' => Site::url($pagePath),
     ];
 @endphp
-<x-site-layout :title="$title" :path="$pagePath" :description="$description" :noindex="$post->is_sample || $post->status !== 'published'" :reviews-above-footer="false" :lang="$tagalog ? 'fil' : 'en-PH'">
+<x-site-layout :title="$title" :path="$pagePath" :description="$description" :noindex="$post->is_sample || $post->status !== 'published'" :reviews-above-footer="false" :lang="$tagalog ? 'fil' : 'en-PH'" :share-image="$post->cover">
     <x-slot:head>
         @if ($tl)@include('partials.guide-hreflang', ['en' => $enPath])@endif
         <style>
