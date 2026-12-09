@@ -110,6 +110,14 @@
             <datalist id="sq-products">@foreach ($products as $p)<option value="{{ $p['name'] }}">{{ $p['src'] === 'inventory' ? 'Inventory' : 'Website' }}{{ $p['price'] !== null ? ' · ₱'.number_format($p['price'], 2) : ' · no price' }}{{ $p['stock'] !== null ? ' · stock '.rtrim(rtrim(number_format($p['stock'], 2, '.', ''), '0'), '.') : '' }}</option>@endforeach</datalist>
             <div id="sq-sections"></div>
             <button type="button" id="sq-add-sec" class="{{ $btn2 }}">+ Add section</button>
+            <details class="mt-4">
+                <summary class="cursor-pointer font-semibold text-steel-900" style="min-height:44px;display:flex;align-items:center">Paste many items at once</summary>
+                <p class="sq-hint my-2">One item per line: <b>Description | Note | Qty | Unit | Unit price</b> (Note, Unit and Unit price may be left empty). A line starting with <b>##</b> starts a new section. Descriptions that are exactly a product's name get its price and cost from the inventory.</p>
+                <label class="{{ $lbl }}">Items to paste
+                    <textarea id="sq-paste" rows="8" style="font-family:ui-monospace,monospace;font-size:.85rem;width:100%" class="{{ $in }}" placeholder="## Main Components&#10;GoodWe 8kW Single Phase Hybrid Inverter | GW8000-ES-C10 | 1 | pc"></textarea>
+                </label>
+                <button type="button" id="sq-paste-add" class="{{ $btn2 }} mt-2">Add pasted items</button>
+            </details>
         </section>
 
         <section class="sq-box">
@@ -337,6 +345,24 @@
         }
         document.getElementById('sq-fill').addEventListener('click', function () {
             var n = fill(); document.getElementById('sq-fill-note').textContent = n ? n + ' price(s) filled in. Items the inventory does not know keep their empty prices.' : 'No empty prices could be matched to the inventory. Pick the item in the description to fill its prices.';
+        });
+        // Paste many items: "Description | Note | Qty | Unit | Unit price" per line, "## Title" starts a section.
+        document.getElementById('sq-paste-add').addEventListener('click', function () {
+            var ta = document.getElementById('sq-paste'), cur = null, n = 0;
+            ta.value.split(/\r?\n/).forEach(function (raw) {
+                var t = raw.trim(); if (!t) return;
+                if (t.indexOf('##') === 0) { cur = { title: t.replace(/^#+\s*/, ''), lines: [] }; sections.push(cur); return; }
+                var f = t.split(/\s*[|\t]\s*/), desc = (f[0] || '').trim(); if (!desc) return;
+                if (!cur) { cur = { title: 'Items', lines: [] }; sections.push(cur); }
+                cur.lines.push({ product_id: null, desc: desc, note: (f[1] || '').trim(), qty: num(f[2]) === null ? 1 : num(f[2]), unit: (f[3] || '').trim() || 'pc', price: num(f[4]), cost: null, free: false });
+                n++;
+            });
+            sections = sections.filter(function (s) { return s.lines.length || s.title; });
+            sections = sections.filter(function (s) { return !(s.lines.length === 0 && s.title === 'Main Components'); }).filter(function (s) { return s.lines.some(function (l) { return String(l.desc).trim(); }) || s.title; });
+            sections.forEach(function (s) { s.lines = s.lines.filter(function (l) { return String(l.desc).trim(); }); });
+            fill();
+            document.getElementById('sq-fill-note').textContent = n + ' item(s) added from the pasted list; prices and costs filled where the inventory knows the item.';
+            ta.value = '';
         });
         document.getElementById('sq-add-sec').addEventListener('click', function () { sections.push({ title: '', lines: [{ product_id: null, desc: '', note: '', qty: 1, unit: 'pc', price: null, cost: null, free: false }] }); render(); var all = box.querySelectorAll('.sq-sec-h input'); all[all.length - 1].focus(); });
         ['sq-pp', 'sq-disc', 'sq-vat'].forEach(function (id) { document.getElementById(id).addEventListener('input', totals); document.getElementById(id).addEventListener('change', totals); });
