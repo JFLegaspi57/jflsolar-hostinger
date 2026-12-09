@@ -136,6 +136,11 @@
             <div><b>To:</b> <span data-q-client>Valued Client</span><br><b>Reference:</b> {{ $q['reference'] }}</div>
             <div><b>Quotation No.:</b> <span data-q-number>{{ $number }}</span><br><b>Valid until:</b> <span data-q-valid data-q-client-valid-mdy>{{ $validUntil->format('m/d/Y') }}</span> (1 week from the date of issuance)</div>
         </div>
+        @php
+            // Installed packages, and kits with a long list of materials (e.g. the DIY Kit), take two pages:
+            // the items on the first, the notes and the footer on the second.
+            $twoPages = ! $bundle || collect($sections)->sum(fn ($items) => count($items)) > 12;
+        @endphp
         <table data-quotation-items>
             <tr><th style="width:30px">No.</th><th>Components Description</th><th class="c" style="width:52px">Qty</th><th class="c" style="width:52px">Unit</th></tr>
             @foreach ($sections as $section => $items)
@@ -154,7 +159,7 @@
             <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">The {{ $customized ? 'estimated' : 'package' }} price includes installation and is VAT exclusive.</p>
         @endif
         <p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Please confirm the availability of this package with our JFL Solar Sales Staff at 0969 471 2098.</p>
-        @unless ($bundle)
+        @if ($twoPages)
         <div class="cont">Continued on page 2</div>
     </div>
 
@@ -162,7 +167,7 @@
         <img class="logo" src="/brand/jfl-renewables-logo-682.png" alt="">
         <hr>
         <div class="subj"><div>Quotation No. <span data-q-number>{{ $number }}</span> · {{ $pkg->name }} (page 2)</div></div>
-        @endunless
+        @endif
         <div class="cols">
             <div>
                 <h4>1. Included in the Package</h4>
