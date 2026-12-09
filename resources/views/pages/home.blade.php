@@ -332,20 +332,7 @@
     {{-- Customer reviews, right after the graduates (on other pages they sit above the footer). --}}
     @include('partials.reviews')
 
-    {{-- Services --}}
-    <x-section labelledby="services-title">
-        <x-section-heading id="services-title" :eyebrow="PageText::get('home.services.eyebrow')" :title="PageText::get('home.services.title')" />
-        <ul class="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-steel-200 md:grid-cols-3">
-            @foreach (Services::services() as $s)
-                <li class="flex flex-col bg-white p-6 sm:p-8">
-                    <span class="inline-flex size-11 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon :name="$s['icon']" class="size-5" /></span>
-                    <h3 class="mt-5 text-xl font-bold text-steel-950">{{ $s['title'] }}</h3>
-                    <p class="mt-2 flex-1 text-steel-600">{{ $s['body'] }}</p>
-                    <a href="{{ $s['href'] }}" class="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-steel-900 hover:underline">{{ $s['cta'] }} <x-icon name="arrow" class="size-4" /></a>
-                </li>
-            @endforeach
-        </ul>
-    </x-section>
+    {{-- "What we do" (Installation, consultancy and equipment supply) was removed from the home page at JF's request (Dec 2026). --}}
 
     {{-- Projects --}}
     @if ($featuredProjects->isNotEmpty())
