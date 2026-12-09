@@ -30,10 +30,15 @@
                 <style>
                     .pkg-hero { margin-top: 1.75rem; display: block; width: 100%; margin-inline: auto; }
                     @media (min-width: 1024px) {
-                        .pkg-herobox { position: relative; margin-top: 1.5rem; overflow: hidden; border: 1px solid var(--color-steel-300); border-radius: var(--radius-panel); background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
-                        .pkg-herotext { position: absolute; top: 0; bottom: 0; left: 0; z-index: 1; width: 40%; padding: 1.5rem 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+                        /* Text and banner share one grid cell: the box is as tall as whichever is taller, so the text is never
+                           cut off at any width or zoom (a long name or summary makes the box grow; the banner stays centred). */
+                        .pkg-herobox { position: relative; display: grid; margin-top: 1.5rem; overflow: hidden; border: 1px solid var(--color-steel-300); border-radius: var(--radius-panel); background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+                        .pkg-herobox > * { grid-area: 1 / 1; min-width: 0; }
+                        .pkg-herotext { position: relative; z-index: 1; width: 40%; padding: 1.75rem 2.5rem; display: flex; flex-direction: column; justify-content: center; }
                         .pkg-herotext > :first-child { margin-top: 0; }
-                        .pkg-herobox .pkg-hero { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; }
+                        .pkg-herotext h1 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.15; overflow-wrap: anywhere; }
+                        .pkg-herotext h1 + p { font-size: clamp(1rem, 1.35vw, 1.125rem); }
+                        .pkg-herobox .pkg-hero { align-self: center; margin-top: 0; border: 0; border-radius: 0; box-shadow: none; }
                     }
                 </style>
                 <div class="pkg-herobox" data-hero>
