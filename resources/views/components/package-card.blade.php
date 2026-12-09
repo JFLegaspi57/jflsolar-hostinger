@@ -11,7 +11,7 @@
 @if ($poster)
 {{-- Poster card: the whole card is the package poster (it shows the specs, price and inclusions).
      sizes asks for a large file on purpose: the poster's small text stays sharp when the browser scales it down. --}}
-<article aria-labelledby="{{ $headingId }}" class="row-span-7 self-start overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white" data-poster-card>
+<article aria-labelledby="{{ $headingId }}" class="row-span-7 self-start" data-poster-card>
     @php
         $num = fn ($v) => rtrim(rtrim(number_format((float) $v, 2), '0'), '.');
         $specs = collect([
@@ -21,17 +21,31 @@
         ])->filter()->implode(', ');
     @endphp
     <{{ $heading }} id="{{ $headingId }}" class="sr-only">{{ $pkg->name }}</{{ $heading }}>
-    <a href="/packages/{{ $pkg->slug }}" class="pkg-poster block overflow-hidden">
+    <a href="/packages/{{ $pkg->slug }}" class="pkg-poster">
         <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 768px) 1280px, 200vw"
             alt="{{ $pkg->name }}: {{ $pkg->price($promo)['headline'] }}{{ $specs ? ', '.$specs : '' }}. View package."
             width="{{ $poster->width }}" height="{{ $poster->height }}" loading="lazy" decoding="async" class="block h-auto w-full">
     </a>
     @once
         <style>
-            /* The poster is never zoomed or cropped (its text runs close to its edges): on hover the card lifts instead. */
-            [data-poster-card] { transition: box-shadow .2s ease, border-color .2s ease; }
-            [data-poster-card]:hover, [data-poster-card]:focus-within { box-shadow: 0 10px 28px rgb(15 23 42 / .14); border-color: var(--color-steel-400); }
-            @media (prefers-reduced-motion: reduce) { [data-poster-card] { transition: none; } }
+            /* The poster is never zoomed or cropped (its text runs close to its edges): on hover the whole card lifts,
+               gets a deeper shadow and a gold edge, and a light sheen sweeps across it. The frame is on the link (not the
+               article), so this lift does not fight the page's loading motion, which moves the article.
+               Loading: when the card comes into view (partials.card-motion), the same sheen sweeps across it once. */
+            .pkg-poster { position: relative; display: block; overflow: hidden; border-radius: var(--radius-panel); border: 1px solid var(--color-steel-300); background: #fff;
+                transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease; }
+            .pkg-poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+                background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .38) 50%, transparent 70%); }
+            .pkg-poster:hover, .pkg-poster:focus-visible { transform: translateY(-8px) scale(1.015); box-shadow: 0 24px 44px -14px rgb(15 23 42 / .38); border-color: var(--color-gold-500); }
+            .pkg-poster:hover::after { transform: translateX(130%); transition: transform .9s ease; }
+            .pkg-poster:active { transform: translateY(-3px) scale(.995); }
+            .js-pr [data-poster-card].is-in .pkg-poster::after { animation: pkgSheen 1.1s ease backwards; animation-delay: calc(var(--pr-delay, 0s) + .45s); }
+            @keyframes pkgSheen { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+            @media (prefers-reduced-motion: reduce) {
+                .pkg-poster, .pkg-poster:hover::after { transition: none; }
+                .pkg-poster:hover, .pkg-poster:focus-visible, .pkg-poster:active { transform: none; }
+                .pkg-poster::after, .js-pr [data-poster-card].is-in .pkg-poster::after { display: none; animation: none; }
+            }
         </style>
     @endonce
 </article>
