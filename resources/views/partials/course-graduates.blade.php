@@ -2,10 +2,10 @@
     {{-- Congratulations to the online course graduates, highest course grade first (grades: Admin > Online course). --}}
     @php
         $graduates = [
-            ['Al-raged S. Tan', 'December 10, 2026'],
             ['Jessen Rex Daniel Lim', 'December 1, 2026'],
             ['Md. Hasibul Islam', 'November 22, 2026'],
             ['Mark Chester Sagum Cruz', 'November 19, 2026'],
+            ['Al-raged S. Tan', 'December 10, 2026'],
             ['Warren Canaya', 'November 19, 2026'],
             ['Jhomar Salcedo', 'December 10, 2026'],
         ];
@@ -76,4 +76,3 @@
         </div>
     </x-section>
     @endif
-{{-- redeploy 1796842542 --}}
