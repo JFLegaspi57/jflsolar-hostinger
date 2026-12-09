@@ -14,6 +14,9 @@
         @else
             <x-placeholder-image label="Product photo pending" :icon="$glyph" />
         @endif
+        @if ($product->featured)
+            <x-hot-badge class="absolute top-2.5 left-2.5 z-[3]" />
+        @endif
     </div>
     <div class="flex flex-1 flex-col p-4">
         <p class="text-xs font-semibold tracking-wide text-steel-600 uppercase">{{ $product->category?->name }}@if ($product->brand) · {{ $product->brand }}@endif</p>

@@ -29,9 +29,9 @@
                                 @csrf
                                 <input type="hidden" name="featured" value="{{ $featured ? 0 : 1 }}">
                                 <input type="hidden" name="back" value="{{ request()->fullUrl() }}">
-                                <button type="submit" aria-pressed="{{ $featured ? 'true' : 'false' }}" title="{{ $featured ? 'Shown on the home page — click to remove' : 'Click to show on the home page' }}"
+                                <button type="submit" aria-pressed="{{ $featured ? 'true' : 'false' }}" title="{{ $entity === 'products' ? ($featured ? 'Shows the Hot Selling badge — click to remove' : 'Click to show the Hot Selling badge') : ($featured ? 'Shown on the home page — click to remove' : 'Click to show on the home page') }}"
                                     class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-control)] border px-3 text-sm font-semibold {{ $featured ? 'border-gold-500 bg-gold-500 text-steel-950 hover:bg-gold-400' : 'border-steel-300 bg-white text-steel-900 hover:border-steel-900' }}">
-                                    <span aria-hidden="true">{{ $featured ? '★' : '☆' }}</span>{{ $featured ? 'Featured' : 'Feature' }}<span class="sr-only"> {{ $r['name'] }}</span>
+                                    @if ($entity === 'products')<span aria-hidden="true">🔥</span>{{ $featured ? 'Hot Selling' : 'Mark Hot Selling' }}@else<span aria-hidden="true">{{ $featured ? '★' : '☆' }}</span>{{ $featured ? 'Featured' : 'Feature' }}@endif<span class="sr-only"> {{ $r['name'] }}</span>
                                 </button>
                             </form>
                         @endif
