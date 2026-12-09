@@ -106,6 +106,31 @@ final class CourseResults
         return $n;
     }
 
+    /** Answer text saved when staff turn a "mark passed" answer into partly correct (the member's own answer was not kept). */
+    private const STAFF_PARTLY = '(original answer not kept: set as partly correct by staff)';
+
+    /**
+     * Staff tool: every answer the "mark passed" tool filled in (the lesson's model answer) counts as partly correct
+     * instead of correct, e.g. to bring a member's grade back near what it was before. Their own answers stay as they are.
+     * Returns how many answers changed.
+     */
+    public static function staffMarkedToPartly(int $memberId): int
+    {
+        self::ensureTable();
+        $bodies = DB::table('course_lessons')->pluck('body', 'id');
+        $n = 0;
+        foreach (DB::table(self::TABLE)->where(['member_id' => $memberId, 'verdict' => 'correct'])->get() as $r) {
+            $question = CourseQuiz::questions((string) ($bodies[$r->lesson_id] ?? ''))[$r->q] ?? null;
+            $model = $question ? mb_substr($question['a'], 0, 1500) : null;
+            if ($r->answer === self::STAFF_MARK || ($model !== null && $model !== '' && $r->answer === $model)) {
+                DB::table(self::TABLE)->where('id', $r->id)->update(['verdict' => 'partly', 'answer' => self::STAFF_PARTLY, 'updated_at' => now()]);
+                $n++;
+            }
+        }
+
+        return $n;
+    }
+
     /** Staff tool: the member starts the course over (all answers, opened lessons and the last lesson seen are removed). */
     public static function resetMember(int $memberId): void
     {

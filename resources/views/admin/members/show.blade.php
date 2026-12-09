@@ -111,6 +111,10 @@
                 </select></label>
             <button type="submit" class="underline text-steel-700">Mark passed</button>
         </form>
+        <form method="post" action="/admin/members/{{ $m->id }}/certificate" class="mt-1">@csrf
+            <input type="hidden" name="action" value="staff-partly">
+            <button type="submit" class="text-sm underline text-steel-700">Count answers filled in by "Mark passed" as partly correct</button>
+        </form>
         <form method="post" action="/admin/members/{{ $m->id }}/certificate" class="mt-1" onsubmit="return confirm('Start the online course over for {{ e(addslashes($m->name)) }}? All their answers and opened lessons are removed. This cannot be undone.')">@csrf
             <input type="hidden" name="action" value="reset-course">
             <button type="submit" class="text-sm underline" style="color:#991b1b">Start the course over (remove all answers)</button>

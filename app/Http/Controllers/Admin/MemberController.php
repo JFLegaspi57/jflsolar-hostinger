@@ -100,6 +100,10 @@ class MemberController extends Controller
                 $n = \App\Support\CourseResults::markAllPassed($m->id);
 
                 return $back->with('status', 'All '.$n.' lessons marked as passed for '.$m->name.'.');
+            case 'staff-partly':
+                $n = \App\Support\CourseResults::staffMarkedToPartly($m->id);
+
+                return $back->with('status', $n.' staff-marked answers now count as partly correct for '.$m->name.'.');
             case 'reject':
                 \App\Support\CourseCertificates::rejectReference($m->id);
 
