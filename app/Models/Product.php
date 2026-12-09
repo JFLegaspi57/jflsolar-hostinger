@@ -15,7 +15,7 @@ class Product extends Model
     protected $guarded = ['id'];
 
     /** Products that show the "🔥 Hot Selling" badge (card and product page), by slug. Separate from the admin "Featured" flag. */
-    public const HOT_SELLING = ['jinko-solar-650w-bifacial-panel'];
+    public const HOT_SELLING = ['jinko-solar-650w-bifacial-panel', 'dyness-314ah-powerbrick-max', 'dyness-314ah-powerbrick-sc', 'goodwe-lynx-a-g4-16kwh-battery'];
 
     public function isHotSelling(): bool
     {
