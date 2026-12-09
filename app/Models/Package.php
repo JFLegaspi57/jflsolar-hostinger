@@ -69,7 +69,24 @@ class Package extends Model
             return null;
         }
 
-        return collect($images)->first(fn ($m) => $m->width && $m->height && $m->height > $m->width && ! str_contains((string) $m->file_name, '-phone'));
+        return collect($images)->first(fn ($m) => $m->width && $m->height && $m->height > $m->width && ! str_contains((string) $m->file_name, '-phone') && ! str_contains((string) $m->file_name, '-card'));
+    }
+
+    /**
+     * The poster shown on the package's card in the lists (e.g. /packages?type=diy): an image with "-card" in its
+     * file name (a clean summary poster), else the package poster.
+     */
+    public function cardImage(): ?MediaAsset
+    {
+        $images = $this->getAttribute('images');
+        if ($this->hasPosterLayout() && $images) {
+            $card = collect($images)->first(fn ($m) => str_contains((string) $m->file_name, '-card') && $m->width && $m->height);
+            if ($card) {
+                return $card;
+            }
+        }
+
+        return $this->posterImage();
     }
 
     /**

@@ -16,7 +16,8 @@
     $boxed = $pkg->hasPosterLayout();
     // With a banner, the product photo (cover) is already shown at the top, so the gallery skips it too.
     $phoneHero = $pkg->phoneImage();
-    $gallery = $pkg->images->reject(fn ($m) => ($poster && $m->id === $poster->id) || ($phoneHero && $m->id === $phoneHero->id) || ($banner && ($m->id === $banner->id || $m->is_cover)))->values();
+    // The list card poster ("-card" in its file name) is only for the package lists, not the gallery.
+    $gallery = $pkg->images->reject(fn ($m) => ($poster && $m->id === $poster->id) || ($phoneHero && $m->id === $phoneHero->id) || ($banner && ($m->id === $banner->id || $m->is_cover)) || str_contains((string) $m->file_name, '-card'))->values();
 @endphp
 {{-- Shared by the public page and the admin draft preview ($admin = staff-only media URLs). --}}
 <article aria-labelledby="pkg-title">
