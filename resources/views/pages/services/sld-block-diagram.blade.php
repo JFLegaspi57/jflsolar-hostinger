@@ -20,6 +20,7 @@
         image="/images/service-sld-plan-1280.jpg" srcset="/images/service-sld-plan-640.jpg 640w, /images/service-sld-plan-960.jpg 960w, /images/service-sld-plan-1280.jpg 1280w, /images/service-sld-plan-1920.jpg 1920w"
         imageAlt="Wiring diagram and block diagram of a 16 kW Solis hybrid solar PV system with three PV strings, rapid shutdown device, Dyness batteries and automatic transfer switch" focus="30% 45%" :tilt="false" protect />
 
+    {{-- Call to action first, above What you get. --}}
     @include('partials.service-cta', ['ctaTitle' => 'Need plans for your solar PV system?', 'ctaText' => 'Send us your system details and the site address, and we will tell you what we need to draw your plans.'])
 
     <x-section labelledby="sheets-title">
