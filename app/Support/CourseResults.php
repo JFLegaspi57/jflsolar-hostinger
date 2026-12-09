@@ -131,6 +131,39 @@ final class CourseResults
         return $n;
     }
 
+    /**
+     * The online course graduates for the public congratulations card: members with a certificate number who passed
+     * every lesson (test accounts left out), highest course grade first. Kept for 5 minutes; cleared by forgetGraduates().
+     *
+     * @return list<array{name: string, date: string, grade: ?float}>
+     */
+    public static function graduates(): array
+    {
+        return Cache::remember('course-graduates-v1', 300, function () {
+            $certs = DB::table('course_certificates')->where('ctn', 'not like', 'pending-%')->get(['member_id', 'completed_on'])->keyBy('member_id');
+            $rows = [];
+            foreach (self::overview()['ranking'] as $r) {
+                if (! $r['finished'] || ! isset($certs[$r['id']]) || trim($r['name']) === '') {
+                    continue;
+                }
+                $name = preg_replace('/\.(?=\p{Lu})/u', '. ', trim(preg_replace('/\s+/', ' ', $r['name'])));
+                if ($name === mb_strtolower($name) || $name === mb_strtoupper($name)) {
+                    $name = mb_convert_case(mb_strtolower($name), MB_CASE_TITLE);
+                }
+                $on = $certs[$r['id']]->completed_on ?: $r['finishedAt'];
+                $rows[] = ['name' => $name, 'date' => $on ? \Illuminate\Support\Carbon::parse($on)->format('F j, Y') : '', 'grade' => $r['grade'], 'at' => (string) $on];
+            }
+            usort($rows, fn ($a, $b) => [$b['grade'] ?? -1, $a['at']] <=> [$a['grade'] ?? -1, $b['at']]);
+
+            return array_map(fn ($r) => ['name' => $r['name'], 'date' => $r['date'], 'grade' => $r['grade']], $rows);
+        });
+    }
+
+    public static function forgetGraduates(): void
+    {
+        Cache::forget('course-graduates-v1');
+    }
+
     /** Staff tool: the member starts the course over (all answers, opened lessons and the last lesson seen are removed). */
     public static function resetMember(int $memberId): void
     {

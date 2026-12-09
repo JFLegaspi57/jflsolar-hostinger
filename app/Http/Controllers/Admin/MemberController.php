@@ -77,6 +77,7 @@ class MemberController extends Controller
     {
         $m = Member::query()->findOrFail($member);
         $back = redirect('/admin/members/'.$m->id.'#course-h');
+        \App\Support\CourseResults::forgetGraduates();
         switch ($request->input('action')) {
             case 'revoke':
                 \App\Support\CourseCertificates::revoke($m->id);

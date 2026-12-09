@@ -1,14 +1,8 @@
 {{-- Online course graduates card: on the home page (after "How a project works") and at the bottom of the member's Online Course page (["bare" => true]). --}}
     {{-- Congratulations to the online course graduates, highest course grade first (grades: Admin > Online course). --}}
     @php
-        $graduates = [
-            ['Jessen Rex Daniel Lim', 'December 1, 2026'],
-            ['Md. Hasibul Islam', 'November 22, 2026'],
-            ['Mark Chester Sagum Cruz', 'November 19, 2026'],
-            ['Al-raged S. Tan', 'December 10, 2026'],
-            ['Warren Canaya', 'November 19, 2026'],
-            ['Jhomar Salcedo', 'December 10, 2026'],
-        ];
+        // Live list: members with a certificate who passed every lesson, highest grade first (Admin > Online course).
+        try { $graduates = array_map(fn ($g) => [$g['name'], $g['date']], \App\Support\CourseResults::graduates()); } catch (\Throwable) { $graduates = []; }
         // Everyone who has started the online course (same live count as the home page's "Online Course Students").
         try { $courseStudents = \App\Support\CourseResults::studentCount(); } catch (\Throwable) { $courseStudents = 0; }
     @endphp
