@@ -33,7 +33,7 @@
 </article>
 @once
     <style>
-        /* Same hover as the package cards: the card lifts, gets a deeper shadow and a gold edge, the photo zooms a little
+        /* Same hover as the package cards (poster cards): the card lifts, gets a deeper shadow and a gold edge, the photo zooms a little
            and a light sheen sweeps across; a light press on tap. When the card loads into view (partials.card-motion),
            the sheen sweeps across it once. Off for visitors who prefer reduced motion. */
         .pcard { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease; }
