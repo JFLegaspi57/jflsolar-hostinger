@@ -91,6 +91,7 @@
 <body class="flex min-h-dvh flex-col antialiased">
     <a href="#main" class="sr-only z-50 rounded bg-gold-500 px-4 py-3 font-semibold text-steel-950 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to main content</a>
     @include('partials.preview-ribbon')
+    @include('partials.holiday-strip')
     @include('partials.site-header')
     <main id="main" class="flex-1">
         {{ $slot }}
@@ -98,6 +99,7 @@
     @if ($reviewsAboveFooter) @include('partials.reviews') @endif
     @include('partials.site-footer')
     @if (\App\Support\Chatbot::available()) @include('partials.chatbot') @endif
+    @include('partials.holiday-extras')
     @if (Site::tracking()) @include('partials.tracking') @endif
 </body>
 </html>
