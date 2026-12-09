@@ -67,4 +67,5 @@
     </x-section>
 
     @include('partials.service-cta', ['ctaTitle' => 'Book a consultation', 'ctaText' => 'Tell us about your property, your bills and what you want your solar PV system to do.'])
+    @include('partials.page-motion')
 </x-site-layout>

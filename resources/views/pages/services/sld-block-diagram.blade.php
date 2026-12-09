@@ -86,4 +86,5 @@
     </script>
 
     @include('partials.service-cta', ['ctaTitle' => 'Need plans for your solar PV system?', 'ctaText' => 'Send us your system details and the site address, and we will tell you what we need to draw your plans.'])
+    @include('partials.page-motion')
 </x-site-layout>
