@@ -30,6 +30,10 @@
                     <p class="mt-4"><a href="{{ \App\Support\Course::PATH }}" class="{{ Ui::button('primary') }}">{{ $courseStarted ? 'Open the course' : 'Start the Course' }}</a></p>
                 @endif
             </section>
+            @if ($section === 'course')
+                {{-- Congratulations to the online course graduates, at the bottom. --}}
+                @include('partials.course-graduates', ['bare' => true])
+            @endif
         </div>
     </x-container>
 </x-site-layout>

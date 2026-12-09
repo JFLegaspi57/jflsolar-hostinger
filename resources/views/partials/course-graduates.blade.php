@@ -1,4 +1,4 @@
-{{-- Online course graduates card, shown on the home page right after "How a project works". --}}
+{{-- Online course graduates card: on the home page (after "How a project works") and at the bottom of the member's Online Course page (["bare" => true]). --}}
     {{-- Congratulations to the online course graduates, highest course grade first (grades: Admin > Online course). --}}
     @php
         $graduates = [
@@ -32,6 +32,28 @@
         .grad-count strong { font-size: 1.35rem; font-weight: 800; color: #f3c64d; line-height: 1.1; }
         .grad-count span { font-size: .9rem; }
     </style>
+    @if (! empty($bare))
+        {{-- Inside a page's own column (the member's Online Course page): no section wrapper. --}}
+        <section aria-labelledby="grad-title" class="mt-8">
+        <div class="grad-card">
+            <div class="grad-cap" aria-hidden="true">🎓</div>
+            <h2 id="grad-title" class="grad-title mt-3">Congratulations to our <em>online course graduates!</em></h2>
+            @if ($courseStudents > 0)
+                <p class="grad-count mt-4"><strong>{{ count($graduates) }}</strong> <span>out of</span> <strong>{{ number_format($courseStudents) }}</strong> <span>students who took the course</span></p>
+            @endif
+            <p class="mx-auto mt-3 max-w-2xl text-steel-700">These five students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
+            <ul class="grad-list">
+                @foreach ($graduates as [$name, $date])
+                    <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong><span>Completed {{ $date }}</span></li>
+                @endforeach
+            </ul>
+            @unless (! empty($bare))
+            <p class="mt-6 text-steel-700">Want to be next? The course is free for members. <a href="/account/course" class="font-semibold text-steel-950 underline">Start the online course →</a></p>
+            @endunless
+            <p class="mt-2 text-sm font-semibold text-steel-600">— JFL Solar Team</p>
+        </div>
+        </section>
+    @else
     <x-section labelledby="grad-title" class="grad-sec">
         <div class="grad-card">
             <div class="grad-cap" aria-hidden="true">🎓</div>
@@ -45,7 +67,10 @@
                     <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong><span>Completed {{ $date }}</span></li>
                 @endforeach
             </ul>
+            @unless (! empty($bare))
             <p class="mt-6 text-steel-700">Want to be next? The course is free for members. <a href="/account/course" class="font-semibold text-steel-950 underline">Start the online course →</a></p>
+            @endunless
             <p class="mt-2 text-sm font-semibold text-steel-600">— JFL Solar Team</p>
         </div>
     </x-section>
+    @endif
