@@ -14,7 +14,7 @@ class Package extends Model
     protected $guarded = ['id'];
 
     /** Packages that show the "🔥 Hot Selling" badge (list card and package page), by slug. */
-    public const HOT_SELLING = ['6kw-hybrid-solar-pv-diy-kit', '6kw-duo-package-combo', '6kw-trio-package-combo'];
+    public const HOT_SELLING = ['6kw-hybrid-solar-pv-diy-kit', '6kw-duo-package-combo', '6kw-trio-package-combo', '6kw-hybrid-pv-system-introductory'];
 
     public function isHotSelling(): bool
     {
