@@ -260,8 +260,10 @@ class PageController extends Controller
         }
         $today = now('Asia/Manila');
         // An equipment bundle (Duo/Trio) is quoted exactly as listed in the config, at its pickup price.
+        // A kit with no items in the config (e.g. the DIY Kit) lists its materials from the package's components,
+        // so the quotation follows every change made to the package in the admin.
         [$sections, $price, $customized] = $bundle
-            ? [$q['sections'], (float) $pkg->price_php, false]
+            ? [$q['sections'] ?: \App\Support\StaffQuotes::bundleMaterials($pkg), (float) $pkg->price_php, false]
             : $this->quotationItems($pkg, $q, request()->query());
 
         return view('pages.package-quotation', [
