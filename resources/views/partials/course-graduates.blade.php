@@ -1,4 +1,4 @@
-{{-- Shared by the home page (right after Project installations) and Training & Seminars. --}}
+{{-- Online course graduates card, shown on the home page right after "How a project works". --}}
     {{-- Congratulations to the online course graduates, highest course grade first (grades: Admin > Online course). --}}
     @php
         $graduates = [
