@@ -2,7 +2,7 @@
     {{-- Congratulations to the online course graduates, highest course grade first (grades: Admin > Online course). --}}
     @php
         // Live list: members with a certificate who passed every lesson, highest grade first (Admin > Online course).
-        try { $graduates = array_map(fn ($g) => [$g['name'], $g['date']], \App\Support\CourseResults::graduates()); } catch (\Throwable) { $graduates = []; }
+        try { $graduates = array_map(fn ($g) => [$g['name'], $g['date'], $g['place'] ?? ''], \App\Support\CourseResults::graduates()); } catch (\Throwable) { $graduates = []; }
         // Everyone who has started the online course (same live count as the home page's "Online Course Students").
         try { $courseStudents = \App\Support\CourseResults::studentCount(); } catch (\Throwable) { $courseStudents = 0; }
     @endphp
@@ -23,6 +23,7 @@
         .grad-name strong { font-size: 1.05rem; color: #1f2a3c; line-height: 1.25; }
         .grad-name span { font-size: .8rem; color: #6b5a2e; }
         @media (min-width: 48rem) { .grad-name { flex: 0 1 calc((100% - 1.7rem) / 3); max-width: none; } }
+        .grad-place { font-size: .8rem; font-weight: 600; color: #8a6a12; margin-top: .1rem; }
         .grad-medal { font-size: 1.4rem; line-height: 1; }
         .grad-count { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem .45rem; padding: .45rem 1.1rem; border-radius: 999px; background: #1f2a3c; color: #e7e2d4; }
         .grad-count strong { font-size: 1.35rem; font-weight: 800; color: #f3c64d; line-height: 1.1; }
@@ -39,8 +40,8 @@
             @endif
             <p class="mx-auto mt-3 max-w-2xl text-steel-700">These {{ [1 => 'one', 2 => 'two', 3 => 'three', 4 => 'four', 5 => 'five', 6 => 'six', 7 => 'seven', 8 => 'eight', 9 => 'nine', 10 => 'ten'][count($graduates)] ?? count($graduates) }} students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
             <ul class="grad-list">
-                @foreach ($graduates as [$name, $date])
-                    <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong><span>Completed {{ $date }}</span></li>
+                @foreach ($graduates as [$name, $date, $place])
+                    <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong>@if ($place)<span class="grad-place">📍 {{ $place }}</span>@endif<span>Completed {{ $date }}</span></li>
                 @endforeach
             </ul>
             @unless (! empty($bare))
@@ -59,8 +60,8 @@
             @endif
             <p class="mx-auto mt-3 max-w-2xl text-steel-700">These {{ [1 => 'one', 2 => 'two', 3 => 'three', 4 => 'four', 5 => 'five', 6 => 'six', 7 => 'seven', 8 => 'eight', 9 => 'nine', 10 => 'ten'][count($graduates)] ?? count($graduates) }} students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
             <ul class="grad-list">
-                @foreach ($graduates as [$name, $date])
-                    <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong><span>Completed {{ $date }}</span></li>
+                @foreach ($graduates as [$name, $date, $place])
+                    <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong>@if ($place)<span class="grad-place">📍 {{ $place }}</span>@endif<span>Completed {{ $date }}</span></li>
                 @endforeach
             </ul>
             @unless (! empty($bare))
