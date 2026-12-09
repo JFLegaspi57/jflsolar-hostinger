@@ -3,9 +3,9 @@
 @if ($season)
     <div class="holiday-strip" data-season="{{ $season }}">
         @if ($season === 'christmas')
-            <span aria-hidden="true">🎄</span> <strong>Maligayang Pasko!</strong> <span class="hs-sub">Merry Christmas from the JFL Solar Team</span> <span aria-hidden="true">✨</span>
+            <span aria-hidden="true">🎄</span> <strong>Maligayang Pasko!</strong> <span class="hs-sub">Merry Christmas from the JFL Solar Team</span> <span class="hs-end" aria-hidden="true">✨</span>
         @else
-            <span aria-hidden="true">🎆</span> <strong>Manigong Bagong Taon!</strong> <span class="hs-sub">Happy New Year from the JFL Solar Team</span> <span aria-hidden="true">✨</span>
+            <span aria-hidden="true">🎆</span> <strong>Manigong Bagong Taon!</strong> <span class="hs-sub">Happy New Year from the JFL Solar Team</span> <span class="hs-end" aria-hidden="true">✨</span>
         @endif
     </div>
     <style>
@@ -17,7 +17,7 @@
             background-image: radial-gradient(circle at 10% 50%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 60% 30%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 85% 70%, #ffd34d 0 1px, transparent 1.5px);
             background-size: 90px 30px, 130px 30px, 70px 30px; animation: hsTwinkle 3s ease-in-out infinite alternate; }
         @keyframes hsTwinkle { from { opacity: .15; } to { opacity: .5; } }
-        @media (max-width: 480px) { .holiday-strip { font-size: .8rem; } .holiday-strip .hs-sub { display: block; } }
+        @media (max-width: 480px) { .holiday-strip { font-size: .8rem; } .holiday-strip .hs-sub { display: block; } .holiday-strip .hs-end { display: none; } }
         @media (prefers-reduced-motion: reduce) { .holiday-strip::before { animation: none; } }
     </style>
 @endif
