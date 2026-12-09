@@ -23,6 +23,7 @@
             <div class="lg:col-start-2 lg:row-start-1">
                 <div class="flex flex-wrap items-center gap-2">
                     @if ($product->category)<span class="text-sm font-semibold tracking-wide text-steel-600 uppercase">{{ $product->category->name }}</span>@endif
+                    @if ($product->featured)<x-hot-badge />@endif
                     @if ($product->is_sample && ! Site::isProduction())<x-sample-badge label="Sample listing" />@endif
                 </div>
                 <h1 id="product-title" class="mt-2 text-3xl font-extrabold text-steel-950 sm:text-4xl">{{ $product->name }}</h1>

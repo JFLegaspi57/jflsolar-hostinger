@@ -36,7 +36,7 @@
             <x-admin.textarea :form="$form" name="warranty_terms" label="Warranty terms" maxlength="2000" rows="3" class="sm:col-span-2" hint="Leave blank to show the general warranty text. Only enter confirmed terms." />
         </x-admin.fieldset>
         <x-admin.fieldset legend="Display and internal">
-            <x-admin.checkbox :form="$form" name="featured" label="Featured product" />
+            <x-admin.checkbox :form="$form" name="featured" label="Hot Selling (shows a “Hot Selling” badge on the product card and page)" />
             <x-admin.checkbox :form="$form" name="is_sample" label="Sample / demonstration content" hint="Hidden on the live site." />
             <x-admin.textarea :form="$form" name="admin_notes" label="Internal notes (never shown publicly)" maxlength="2000" rows="3" class="sm:col-span-2" />
         </x-admin.fieldset>
