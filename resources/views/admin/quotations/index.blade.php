@@ -16,11 +16,13 @@
         .sq-list th { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #4b5563; padding: .6rem .75rem; border-bottom: 2px solid #cbd5e1; }
         .sq-list td { padding: .65rem .75rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
         .sq-list .r { text-align: right; white-space: nowrap; }
+        .sq-act { white-space: nowrap; } .sq-act > * { vertical-align: middle; } .sq-act > a { margin-right: .75rem; }
         @media (max-width: 760px) {
             .sq-list thead { display: none; }
             .sq-list tr { display: block; border-bottom: 1px solid #d1d5db; padding: .5rem 0; }
             .sq-list td { display: block; border: 0; padding: .15rem .75rem; }
             .sq-list .r { text-align: left; }
+            .sq-act { display: flex !important; flex-wrap: wrap; align-items: center; gap: .5rem; padding-top: .5rem !important; }
         }
     </style>
     <x-admin.page-title title="Quotations" intro="Make any kind of quotation in the standard JFL Solar template: supply only, installed PV systems or services. Each quotation keeps its number (JFL-Q-YYYYMMDD-NN) and can be printed or saved as a PDF for the client, plus an Office Copy with the inventory Unit Prices." />
@@ -86,7 +88,13 @@
                             <td>{{ $q->title }}<br><span class="text-sm text-steel-600">{{ $kindShort[$q->kind] ?? $q->kind }}</span></td>
                             <td class="r font-semibold">{{ $money($t['total']) }}</td>
                             <td class="text-sm text-steel-700">{{ $q->created_by }}@if ($q->updated_by && $q->updated_by !== $q->created_by)<br>edited by {{ $q->updated_by }}@endif</td>
-                            <td class="whitespace-nowrap"><a href="/admin/quotations/{{ $q->id }}/print" target="_blank" rel="noopener" class="font-semibold text-steel-900 underline">Open quotation</a></td>
+                            <td class="sq-act">
+                                <a href="/admin/quotations/{{ $q->id }}/print" target="_blank" rel="noopener" class="font-semibold text-steel-900 underline">Open quotation</a>
+                                <x-admin.confirm :action="'/admin/quotations/'.$q->id.'/delete'" label="Delete" :sr-label="$q->number" :title="'Delete quotation '.$q->number.'?'" confirm-label="Delete permanently" :fields="['back' => request()->getRequestUri()]" class="!min-h-9 !px-3">
+                                    <p>{{ $q->client_name ?: 'No client' }} · {{ $q->title }} · {{ $money($t['total']) }}</p>
+                                    <p class="mt-2">The quotation is removed for good. PDFs already sent to the client are not affected. This can’t be undone.</p>
+                                </x-admin.confirm>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
