@@ -135,11 +135,11 @@ final class CourseResults
      * The online course graduates for the public congratulations card: members with a certificate number who passed
      * every lesson (test accounts left out), highest course grade first. Kept for 5 minutes; cleared by forgetGraduates().
      *
-     * @return list<array{name: string, date: string, grade: ?float}>
+     * @return list<array{name: string, date: string, grade: ?float, place: string}>
      */
     public static function graduates(): array
     {
-        return Cache::remember('course-graduates-v1', 300, function () {
+        return Cache::remember('course-graduates-v2', 300, function () {
             $certs = DB::table('course_certificates')->where('ctn', 'not like', 'pending-%')->get(['member_id', 'completed_on'])->keyBy('member_id');
             $rows = [];
             foreach (self::overview()['ranking'] as $r) {
@@ -151,17 +151,31 @@ final class CourseResults
                     $name = mb_convert_case(mb_strtolower($name), MB_CASE_TITLE);
                 }
                 $on = $certs[$r['id']]->completed_on ?: $r['finishedAt'];
-                $rows[] = ['name' => $name, 'date' => $on ? \Illuminate\Support\Carbon::parse($on)->format('F j, Y') : '', 'grade' => $r['grade'], 'at' => (string) $on];
+                $rows[] = ['id' => $r['id'], 'name' => $name, 'date' => $on ? \Illuminate\Support\Carbon::parse($on)->format('F j, Y') : '', 'grade' => $r['grade'], 'at' => (string) $on];
             }
+            // Where each graduate is from: the place they sign in from most often ("City, Country", from the internet address).
+            $ids = array_keys(array_filter(array_column(self::overview()['ranking'], 'finished', 'id')));
+            $places = [];
+            try {
+                foreach (DB::table('member_activity')->whereIn('member_id', $ids ?: [0])->whereNotNull('place')->where('place', '!=', '')
+                    ->selectRaw('member_id, place, count(*) as n')->groupBy('member_id', 'place')->orderByDesc('n')->get() as $p) {
+                    $places[$p->member_id] ??= (string) $p->place;
+                }
+            } catch (\Throwable) {
+            }
+            foreach ($rows as &$row) {
+                $row['place'] = $places[$row['id']] ?? '';
+            }
+            unset($row);
             usort($rows, fn ($a, $b) => [$b['grade'] ?? -1, $a['at']] <=> [$a['grade'] ?? -1, $b['at']]);
 
-            return array_map(fn ($r) => ['name' => $r['name'], 'date' => $r['date'], 'grade' => $r['grade']], $rows);
+            return array_map(fn ($r) => ['name' => $r['name'], 'date' => $r['date'], 'grade' => $r['grade'], 'place' => $r['place']], $rows);
         });
     }
 
     public static function forgetGraduates(): void
     {
-        Cache::forget('course-graduates-v1');
+        Cache::forget('course-graduates-v2');
     }
 
     /** Staff tool: the member starts the course over (all answers, opened lessons and the last lesson seen are removed). */
