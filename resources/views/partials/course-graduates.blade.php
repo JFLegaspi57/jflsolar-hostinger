@@ -25,9 +25,10 @@
         .grad-title { font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; color: #1f2a3c; }
         .grad-title em { color: #b8860b; font-style: italic; }
         .grad-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; margin-top: 1.75rem; }
-        .grad-name { flex: 1 1 12.5rem; max-width: 16rem; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 1rem .9rem; border-radius: .9rem; background: #fff; border: 1px solid #f0e2b8; box-shadow: 0 4px 14px -8px rgb(31 42 60 / .25); }
+        .grad-name { flex: 1 1 12.5rem; max-width: 18rem; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 1rem .9rem; border-radius: .9rem; background: #fff; border: 1px solid #f0e2b8; box-shadow: 0 4px 14px -8px rgb(31 42 60 / .25); }
         .grad-name strong { font-size: 1.05rem; color: #1f2a3c; line-height: 1.25; }
         .grad-name span { font-size: .8rem; color: #6b5a2e; }
+        @media (min-width: 48rem) { .grad-name { flex: 0 1 calc((100% - 1.7rem) / 3); max-width: none; } }
         .grad-medal { font-size: 1.4rem; line-height: 1; }
         .grad-count { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem .45rem; padding: .45rem 1.1rem; border-radius: 999px; background: #1f2a3c; color: #e7e2d4; }
         .grad-count strong { font-size: 1.35rem; font-weight: 800; color: #f3c64d; line-height: 1.1; }
