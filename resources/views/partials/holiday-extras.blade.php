@@ -49,12 +49,12 @@
             sec.appendChild(c);
             var ctx = c.getContext('2d'), flakes = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), running = false, raf = 0;
             function size() { w = sec.clientWidth; h = sec.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-            function make(top) { return { x: Math.random() * w, y: top ? -5 : Math.random() * h, r: .6 + Math.random() * 1.5, s: .15 + Math.random() * .45, d: Math.random() * 6.28, o: .25 + Math.random() * .45 }; }
-            size(); var n = Math.round(Math.min(45, w / 24)); for (var i = 0; i < n; i++) flakes.push(make(false));
+            function make(top) { return { x: Math.random() * w, y: top ? -5 : Math.random() * h, r: 1 + Math.random() * 2.2, s: .3 + Math.random() * .8, d: Math.random() * 6.28, o: .45 + Math.random() * .45 }; }
+            size(); var n = Math.round(Math.min(70, w / 14)); for (var i = 0; i < n; i++) flakes.push(make(false));
             function tick() {
                 ctx.clearRect(0, 0, w, h);
                 for (var i = 0; i < flakes.length; i++) {
-                    var f = flakes[i]; f.y += f.s; f.d += .006; f.x += Math.sin(f.d) * .25;
+                    var f = flakes[i]; f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .35;
                     if (f.y > h + 5) flakes[i] = f = make(true);
                     ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')'; ctx.fill();
                 }
