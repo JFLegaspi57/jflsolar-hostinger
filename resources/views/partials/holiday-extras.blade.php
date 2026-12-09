@@ -1,48 +1,15 @@
-{{-- Holiday touches (see App\Support\Holiday): Christmas baubles hanging from the header, light snow over the dark page
+{{-- Holiday touches (see App\Support\Holiday): light snow over the dark page
      banners, and a Santa hat on Buckny. All decorative (aria-hidden, no clicks); "reduce motion" users get them still,
      without the snow. --}}
 @php $season = \App\Support\Holiday::season(); @endphp
 @if ($season)
     <style>
-        .holiday-baubles { position: absolute; left: 0; right: 0; top: 100%; height: 0; pointer-events: none; z-index: 1; }
-        .hb { position: absolute; top: 0; width: 24px; margin-left: -12px; transform-origin: 50% 0; animation: hbSway var(--hb-d, 4s) ease-in-out var(--hb-o, 0s) infinite alternate; }
-        .hb svg { display: block; width: 24px; overflow: visible; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .25)); }
-        @keyframes hbSway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
         .holiday-snow { position: absolute; inset: 0; z-index: 2; pointer-events: none; width: 100%; height: 100%; }
         .santa-hat { position: absolute; left: .35rem; top: -.95rem; width: 2.1rem; height: 1.7rem; transform: rotate(-18deg); pointer-events: none; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .3)); }
-        @media (prefers-reduced-motion: reduce) { .hb { animation: none; } }
     </style>
     <script>
     (function () {
         var season = @js($season);
-        // A few Christmas baubles (red, gold, green) hanging from the header on fine gold threads, gently swaying,
-        // spaced about every 190px so phones get two or three and wide screens six or seven.
-        var header = document.querySelector('body > header');
-        if (header && !header.querySelector('.holiday-baubles')) {
-            var wrap = document.createElement('div');
-            wrap.className = 'holiday-baubles'; wrap.setAttribute('aria-hidden', 'true');
-            var colors = season === 'christmas' ? [['#c81e3a', '#7f1023'], ['#e9c45a', '#a8801f'], ['#1f6b3a', '#0f3d20']] : [['#e9c45a', '#a8801f'], ['#dfe3ea', '#9aa3b1'], ['#e9c45a', '#a8801f']];
-            var lens = [18, 34, 24, 40, 22, 30, 26, 36];
-            function draw() {
-                wrap.innerHTML = '';
-                var w = header.clientWidth, n = Math.max(2, Math.round(w / 190));
-                for (var i = 0; i < n; i++) {
-                    var c = colors[i % 3], L = lens[i % lens.length], x = (i + .5) * w / n;
-                    var el = document.createElement('div');
-                    el.className = 'hb';
-                    el.style.left = x + 'px';
-                    el.style.setProperty('--hb-d', (3.2 + Math.random() * 2).toFixed(2) + 's');
-                    el.style.setProperty('--hb-o', '-' + (Math.random() * 4).toFixed(2) + 's');
-                    el.innerHTML = '<svg viewBox="0 0 24 ' + (L + 26) + '" height="' + (L + 26) + '"><defs><radialGradient id="hbg' + i + '" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></radialGradient></defs>'
-                        + '<line x1="12" y1="0" x2="12" y2="' + L + '" stroke="#c9a94e" stroke-width="1"/>'
-                        + '<rect x="9" y="' + L + '" width="6" height="4" rx="1" fill="#c9a94e"/>'
-                        + '<circle cx="12" cy="' + (L + 14) + '" r="10" fill="url(#hbg' + i + ')"/></svg>';
-                    wrap.appendChild(el);
-                }
-            }
-            header.appendChild(wrap); draw();
-            var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 200); });
-        }
         // Santa hat on Buckny's chat button.
         var btn = document.getElementById('jfl-chat-btn');
         if (btn && !btn.querySelector('.santa-hat')) {
