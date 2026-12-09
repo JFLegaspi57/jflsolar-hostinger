@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\MediaAsset;
 use App\Support\MediaStore;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class MediaController extends Controller
 {
@@ -20,6 +21,34 @@ class MediaController extends Controller
         abort_unless(MediaStore::isPublic($asset), 404);
 
         return $this->send($asset, $file, $type, self::PUBLIC_CACHE);
+    }
+
+    /**
+     * Link-preview (share) picture of a public image, as a JPEG on a white background: Facebook, Messenger,
+     * Viber and WhatsApp all show JPEG previews (not every app shows WebP). Made once from the 1280px
+     * WebP and kept next to it as share.jpg; if this server cannot convert, it sends the WebP instead.
+     */
+    public function share(string $key): Response
+    {
+        $asset = MediaAsset::query()->where('storage_key', $key)->where('kind', 'image')->first() ?? abort(404);
+        abort_unless(MediaStore::isPublic($asset), 404);
+        $jpg = MediaStore::path($key, 'share.jpg');
+        if (! is_file($jpg)) {
+            $src = MediaStore::path($key, $asset->bestWidth(1200).'.webp');
+            abort_unless(is_file($src), 404);
+            $im = function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($src) : false;
+            if (! $im) {
+                return redirect($asset->url($asset->bestWidth(1200)));
+            }
+            $out = imagecreatetruecolor(imagesx($im), imagesy($im));
+            imagefill($out, 0, 0, imagecolorallocate($out, 255, 255, 255));
+            imagecopy($out, $im, 0, 0, 0, 0, imagesx($im), imagesy($im));
+            if (! @imagejpeg($out, $jpg, 86)) {
+                return redirect($asset->url($asset->bestWidth(1200)));
+            }
+        }
+
+        return response()->file($jpg, ['Content-Type' => 'image/jpeg', 'Cache-Control' => self::PUBLIC_CACHE, 'X-Content-Type-Options' => 'nosniff']);
     }
 
     public const PUBLIC_CACHE = 'public, max-age=31536000, s-maxage=31536000, immutable';
