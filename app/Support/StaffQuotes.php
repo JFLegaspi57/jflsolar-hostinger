@@ -286,13 +286,7 @@ final class StaffQuotes
             }
         }
         $costs = (array) (InventorySync::prices()['products'] ?? []);
-        $group = fn (string $l) => match (true) {
-            (bool) preg_match('/inverter|solar panel|battery$|^battery/i', $l) => 'Main Components',
-            (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/i', $l) => 'Safety Devices',
-            (bool) preg_match('/railing|l-foot|clamp|splice|mount/i', $l) => 'Mounting System (Jinlai)',
-            (bool) preg_match('/cable|wire|mc4/i', $l) => 'Cables & Wires',
-            default => 'Accessories',
-        };
+        $group = fn (string $l) => self::kitSection($l);
         $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
         $line = fn ($p, $note, $qty, $metres = false) => ['product_id' => $p->id, 'desc' => $name($p), 'note' => $note, 'qty' => $qty, 'unit' => $metres ? 'm' : ($qty === 1 ? 'pc' : 'pcs'), 'price' => (float) $p->price_php ?: null, 'cost' => $costs[$p->id]['cost'] ?? null, 'free' => false];
         // A part sold by the metre (its detail says "metres"), e.g. PV cable or conduit: the unit is "m", not "pcs".
@@ -325,6 +319,22 @@ final class StaffQuotes
     }
 
     /**
+     * The section of a package component in a kit quotation, by its label: breakers and protection first (so
+     * "Battery breaker" is a safety device), then the main equipment, the mounting parts, the cables and wires,
+     * and everything else (enclosure, cable tray, grounding rod and clamp, conduit, glands, DIN rail).
+     */
+    public static function kitSection(string $label): string
+    {
+        return match (true) {
+            (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer switch|\bats\b|push button/i', $label) => 'Safety Devices',
+            (bool) preg_match('/inverter|solar panel|batter(y|ies)(?!\s*(cable|lug))/i', $label) => 'Main Components',
+            (bool) preg_match('/railing|l-foot|mid clamp|end clamp|splice|ground lug|mount/i', $label) => 'Mounting System (Jinlai)',
+            (bool) preg_match('/battery lug|mc4|^(?!.*(tray|gland)).*(cable|wire)/i', $label) => 'Cables & Wires',
+            default => 'Accessories',
+        };
+    }
+
+    /**
      * The list of materials of an equipment kit for its downloadable quotation, from the package's components:
      * section title => [[description, note, qty, unit], ...]. A part linked to a website product is named after
      * that product (brand, name and model); metres are shown as "m".
@@ -334,13 +344,7 @@ final class StaffQuotes
     public static function bundleMaterials(Package $pkg, $products = null): array
     {
         $all = $products ?? \App\Support\PublicContent::snapshot()['products']->keyBy('slug');
-        $group = fn (string $l) => match (true) {
-            (bool) preg_match('/inverter|solar panel|battery$|^battery/i', $l) => 'Main Components',
-            (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/i', $l) => 'Safety Devices',
-            (bool) preg_match('/railing|l-foot|clamp|splice|mount|ground lug/i', $l) => 'Mounting System (Jinlai)',
-            (bool) preg_match('/cable|wire|mc4/i', $l) => 'Cables & Wires',
-            default => 'Accessories',
-        };
+        $group = fn (string $l) => self::kitSection($l);
         $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
         $sections = [];
         foreach (array_values((array) $pkg->components) as $c) {
