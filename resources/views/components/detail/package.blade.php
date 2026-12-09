@@ -87,8 +87,17 @@
                     </div>
                     @if ($poster)
                         <div class="pkg-banner-poster pkg-tilt block overflow-hidden rounded-[var(--radius-panel)] border border-steel-300 bg-white shadow-sm" data-pkg-tilt data-poster-banner>
+                            {{-- Phones: the "-phone" picture (no title or price box, both already on the page) when there is one. --}}
+                            @if ($phoneHero)
+                                <picture>
+                                    <source media="(min-width: 640px)" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, 100vw" width="{{ $poster->width }}" height="{{ $poster->height }}">
+                                    <img src="{{ $phoneHero->url($phoneHero->bestWidth(1280), $admin) }}" srcset="{{ $phoneHero->srcset($admin) }}" sizes="100vw"
+                                        alt="{{ $poster->alt }}" width="{{ $phoneHero->width }}" height="{{ $phoneHero->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
+                                </picture>
+                            @else
                             <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 1024px) 352px, 100vw"
                                 alt="{{ $poster->alt }}" width="{{ $poster->width }}" height="{{ $poster->height }}" fetchpriority="high" decoding="async" class="block h-auto w-full">
+                            @endif
                             <span class="pkg-glare" aria-hidden="true"></span>
                         </div>
                     @endif
