@@ -2,6 +2,7 @@
     {{-- Congratulations to the online course graduates, highest course grade first (grades: Admin > Online course). --}}
     @php
         $graduates = [
+            ['Al-raged S. Tan', 'December 10, 2026'],
             ['Jessen Rex Daniel Lim', 'December 1, 2026'],
             ['Md. Hasibul Islam', 'November 22, 2026'],
             ['Mark Chester Sagum Cruz', 'November 19, 2026'],
@@ -41,7 +42,7 @@
             @if ($courseStudents > 0)
                 <p class="grad-count mt-4"><strong>{{ count($graduates) }}</strong> <span>out of</span> <strong>{{ number_format($courseStudents) }}</strong> <span>students who took the course</span></p>
             @endif
-            <p class="mx-auto mt-3 max-w-2xl text-steel-700">These five students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
+            <p class="mx-auto mt-3 max-w-2xl text-steel-700">These {{ [1 => 'one', 2 => 'two', 3 => 'three', 4 => 'four', 5 => 'five', 6 => 'six', 7 => 'seven', 8 => 'eight', 9 => 'nine', 10 => 'ten'][count($graduates)] ?? count($graduates) }} students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
             <ul class="grad-list">
                 @foreach ($graduates as [$name, $date])
                     <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong><span>Completed {{ $date }}</span></li>
@@ -61,7 +62,7 @@
             @if ($courseStudents > 0)
                 <p class="grad-count mt-4"><strong>{{ count($graduates) }}</strong> <span>out of</span> <strong>{{ number_format($courseStudents) }}</strong> <span>students who took the course</span></p>
             @endif
-            <p class="mx-auto mt-3 max-w-2xl text-steel-700">These five students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
+            <p class="mx-auto mt-3 max-w-2xl text-steel-700">These {{ [1 => 'one', 2 => 'two', 3 => 'three', 4 => 'four', 5 => 'five', 6 => 'six', 7 => 'seven', 8 => 'eight', 9 => 'nine', 10 => 'ten'][count($graduates)] ?? count($graduates) }} students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
             <ul class="grad-list">
                 @foreach ($graduates as [$name, $date])
                     <li class="grad-name"><span class="grad-medal" aria-hidden="true">🏅</span><strong>{{ $name }}</strong><span>Completed {{ $date }}</span></li>
