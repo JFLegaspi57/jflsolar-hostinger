@@ -383,24 +383,7 @@
         </x-section>
     @endif
 
-    {{-- Why JFL --}}
-    @if ($why->isNotEmpty())
-        <x-section tone="muted" labelledby="why-title">
-            <x-section-heading id="why-title" :eyebrow="PageText::get('home.why.eyebrow')" :title="PageText::get('home.why.title')" />
-            <dl class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
-                @foreach ($why as $b)
-                    <div class="border-l-4 border-gold-500 pl-5">
-                        <dt class="text-lg font-bold text-steel-950">{{ $b->title }}</dt>
-                        <dd class="mt-1.5 text-steel-700">
-                            <x-claim-marker :block="$b" class="mb-1.5" />
-                            <x-paragraphs :text="$b->body" />
-                        </dd>
-                    </div>
-                @endforeach
-            </dl>
-            <p class="mt-10"><a href="/about" class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-steel-900 hover:underline">{{ PageText::get('home.why.link') }} <x-icon name="arrow" class="size-4" /></a></p>
-        </x-section>
-    @endif
+    {{-- "Why JFL Solar / Support that continues after handover" was removed from the home page at JF's request (Dec 2026); its blocks stay editable in Site content. --}}
 
 
     {{-- Scroll motion: sections and their cards fade and slide in as they come into view, and play again
