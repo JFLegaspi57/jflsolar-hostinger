@@ -18,13 +18,13 @@
         image="/images/service-training-center-1280.jpg" srcset="/images/service-training-center-640.jpg 640w, /images/service-training-center-960.jpg 960w, /images/service-training-center-1280.jpg 1280w, /images/service-training-center-1920.jpg 1920w"
         imageAlt="Trainees in matching JFL Solar shirts giving a thumbs up in front of the JFL Solar Training Center" focus="50% 45%" />
 
-    {{-- Congratulations to the online course graduates (in order of their certificate numbers). --}}
+    {{-- Congratulations to the online course graduates, highest course grade first (grades: Admin > Online course). --}}
     @php
         $graduates = [
-            ['Warren Canaya', 'November 19, 2026'],
-            ['Mark Chester Sagum Cruz', 'November 19, 2026'],
-            ['Md. Hasibul Islam', 'November 22, 2026'],
             ['Jessen Rex Daniel Lim', 'December 1, 2026'],
+            ['Md. Hasibul Islam', 'November 22, 2026'],
+            ['Mark Chester Sagum Cruz', 'November 19, 2026'],
+            ['Warren Canaya', 'November 19, 2026'],
             ['Jhomar Salcedo', 'December 10, 2026'],
         ];
         // Everyone who has started the online course (same live count as the home page's "Online Course Students").
