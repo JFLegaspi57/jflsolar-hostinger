@@ -1,4 +1,4 @@
-{{-- "Hot Selling" badge: shown for the products in Product::HOT_SELLING. --}}
+{{-- "Hot Selling" badge: shown for the products in Product::HOT_SELLING / Package::HOT_SELLING. --}}
 <span {{ $attributes->merge(['class' => 'hot-badge']) }}><span aria-hidden="true">🔥</span> Hot Selling</span>
 @once
     <style>

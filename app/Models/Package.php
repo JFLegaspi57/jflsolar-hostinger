@@ -13,6 +13,14 @@ class Package extends Model
 
     protected $guarded = ['id'];
 
+    /** Packages that show the "🔥 Hot Selling" badge (list card and package page), by slug. */
+    public const HOT_SELLING = ['6kw-hybrid-solar-pv-diy-kit'];
+
+    public function isHotSelling(): bool
+    {
+        return in_array($this->slug, self::HOT_SELLING, true);
+    }
+
     protected function casts(): array
     {
         return [

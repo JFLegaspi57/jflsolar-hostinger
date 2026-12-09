@@ -41,6 +41,7 @@
             <div class="mt-6 flex flex-wrap items-center gap-2">
                 <x-package-type-tag :type="$pkg->package_type" />
                 @if ($pkg->system_type)<span class="text-sm font-semibold tracking-wide text-steel-600 uppercase">{{ Labels::SYSTEM_TYPE[$pkg->system_type] }}</span>@endif
+                @if ($pkg->isHotSelling())<x-hot-badge />@endif
                 @if ($pkg->is_sample && ! Site::isProduction())<x-sample-badge label="Sample package" />@endif
             </div>
             <h1 id="pkg-title" class="mt-3 max-w-3xl text-3xl font-extrabold text-steel-950 sm:text-4xl">{{ $pkg->name }}</h1>
@@ -72,6 +73,7 @@
             <div class="mt-6 flex flex-wrap items-center gap-2">
                 <x-package-type-tag :type="$pkg->package_type" />
                 @if ($pkg->system_type)<span class="text-sm font-semibold tracking-wide text-steel-600 uppercase">{{ Labels::SYSTEM_TYPE[$pkg->system_type] }}</span>@endif
+                @if ($pkg->isHotSelling())<x-hot-badge />@endif
                 @if ($pkg->is_sample && ! Site::isProduction())<x-sample-badge label="Sample package" />@endif
             </div>
             <h1 id="pkg-title" class="mt-3 max-w-3xl text-3xl font-extrabold text-steel-950 sm:text-4xl">{{ $pkg->name }}</h1>
