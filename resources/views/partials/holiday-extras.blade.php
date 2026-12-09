@@ -4,11 +4,12 @@
 @php $season = \App\Support\Holiday::season(); @endphp
 @if ($season)
     <style>
-        .holiday-lights { position: absolute; left: 0; right: 0; bottom: -10px; height: 16px; pointer-events: none; z-index: 1; overflow: hidden; }
-        .holiday-lights svg { display: block; width: 100%; height: 16px; }
-        .holiday-lights .b { animation: hlTw 2.4s ease-in-out infinite alternate; }
-        .holiday-lights .b2 { animation-delay: -.8s; } .holiday-lights .b3 { animation-delay: -1.6s; } .holiday-lights .b4 { animation-delay: -.4s; } .holiday-lights .b5 { animation-delay: -1.2s; }
-        @keyframes hlTw { 0% { opacity: .35; } 100% { opacity: 1; } }
+        .holiday-lights { position: absolute; left: 0; right: 0; bottom: -18px; height: 26px; pointer-events: none; z-index: 1; overflow: hidden; }
+        .holiday-lights svg { display: block; width: 100%; height: 26px; }
+        .holiday-lights .b { animation: hlTw .9s steps(2, jump-none) infinite alternate; }
+        .holiday-lights .b2 { animation-duration: .7s; animation-delay: -.3s; } .holiday-lights .b3 { animation-duration: 1.1s; animation-delay: -.6s; }
+        .holiday-lights .b4 { animation-duration: .8s; animation-delay: -.15s; } .holiday-lights .b5 { animation-duration: 1s; animation-delay: -.45s; } .holiday-lights .b6 { animation-duration: .75s; animation-delay: -.5s; }
+        @keyframes hlTw { 0% { opacity: .3; } 100% { opacity: 1; } }
         .holiday-snow { position: absolute; inset: 0; z-index: 2; pointer-events: none; width: 100%; height: 100%; }
         .santa-hat { position: absolute; left: .35rem; top: -.95rem; width: 2.1rem; height: 1.7rem; transform: rotate(-18deg); pointer-events: none; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .3)); }
         @media (prefers-reduced-motion: reduce) { .holiday-lights .b { animation: none; } }
@@ -19,15 +20,18 @@
         // Lights: a sagging wire with bulbs, repeated across the header's bottom edge.
         var header = document.querySelector('body > header');
         if (header && !header.querySelector('.holiday-lights')) {
-            // Fine warm-gold fairy lights on a hair-thin wire (soft glow), one tile repeated across the header.
-            var warm = season === 'christmas' ? ['#ffd88a', '#fff1c9', '#f5c25b', '#ffe6a8', '#fff8e1'] : ['#f7e7b4', '#ffffff', '#d4af37', '#fff1c9', '#e9d18a'];
-            var tile = '<path d="M0 2 Q24 9 48 2 T96 2 T144 2 T192 2 T240 2" fill="none" stroke="#c9a94e" stroke-opacity=".55" stroke-width=".8"/>';
-            [24, 72, 120, 168, 216].forEach(function (x, i) {
-                tile += '<g class="b b' + (i + 1) + '"><circle cx="' + x + '" cy="8.5" r="5" fill="' + warm[i] + '" opacity=".25" filter="url(#hl-g)"/><circle cx="' + x + '" cy="8.5" r="1.8" fill="' + warm[i] + '"/></g>';
+            // Christmas lights in many colours (red, gold, green, blue, pink, white) with a soft glow, blinking out of step.
+            var cols = season === 'christmas' ? ['#ff3b3b', '#ffc83d', '#2ee86b', '#4aa8ff', '#ff5fd2', '#ffffff'] : ['#ffd700', '#ffffff', '#ffb347', '#fff3b0', '#ffd700', '#e8e8ff'];
+            var tile = '<path d="M0 3 Q20 11 40 3 T80 3 T120 3 T160 3 T200 3 T240 3" fill="none" stroke="#3b4657" stroke-opacity=".8" stroke-width="1.1"/>';
+            [20, 60, 100, 140, 180, 220].forEach(function (x, i) {
+                var c = cols[i];
+                tile += '<g class="b b' + (i + 1) + '"><circle cx="' + x + '" cy="15" r="8" fill="' + c + '" opacity=".35" filter="url(#hl-g)"/>'
+                    + '<rect x="' + (x - 2.2) + '" y="7" width="4.4" height="3.2" rx="1" fill="#55606f"/>'
+                    + '<ellipse cx="' + x + '" cy="15" rx="3.8" ry="5.4" fill="' + c + '"/><ellipse cx="' + (x - 1.2) + '" cy="13" rx="1.1" ry="1.7" fill="#fff" opacity=".75"/></g>';
             });
             var el = document.createElement('div');
             el.className = 'holiday-lights'; el.setAttribute('aria-hidden', 'true');
-            el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><defs><filter id="hl-g" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.6"/></filter><pattern id="hl-p" width="240" height="16" patternUnits="userSpaceOnUse">' + tile + '</pattern></defs><rect width="100%" height="16" fill="url(#hl-p)"/></svg>';
+            el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><defs><filter id="hl-g" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.2"/></filter><pattern id="hl-p" width="240" height="26" patternUnits="userSpaceOnUse">' + tile + '</pattern></defs><rect width="100%" height="26" fill="url(#hl-p)"/></svg>';
             header.appendChild(el);
         }
         // Santa hat on Buckny's chat button.
