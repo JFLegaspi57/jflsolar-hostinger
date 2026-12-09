@@ -132,9 +132,6 @@
     })();
     </script>
 
-    {{-- Customer reviews right under the banner (on other pages they sit above the footer). --}}
-    @include('partials.reviews')
-
     {{-- Featured packages --}}
     @if ($featuredPackages->isNotEmpty())
         <x-section tone="muted" labelledby="packages-title">
@@ -314,8 +311,26 @@
         </x-section>
     @endif
 
-    {{-- Congratulations to the online course graduates, right after Project installations. --}}
+    {{-- How a project works, right after Project installations. --}}
+    {{-- Process --}}
+    <x-section tone="dark" labelledby="process-title">
+        <x-section-heading dark id="process-title" :eyebrow="PageText::get('home.process.eyebrow')" :title="PageText::get('home.process.title')" :intro="PageText::get('home.process.intro')" />
+        <ol class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach (Services::processSteps() as $i => $step)
+                <li class="relative border-t border-white/15 pt-5">
+                    <span class="font-display text-sm font-bold text-gold-400 tabular">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                    <h3 class="mt-1 text-xl font-bold text-white">{{ $step['title'] }}</h3>
+                    <p class="mt-2 text-steel-300">{{ $step['body'] }}</p>
+                </li>
+            @endforeach
+        </ol>
+    </x-section>
+
+    {{-- Congratulations to the online course graduates, right after How a project works. --}}
     @include('partials.course-graduates')
+
+    {{-- Customer reviews, right after the graduates (on other pages they sit above the footer). --}}
+    @include('partials.reviews')
 
     {{-- Services --}}
     <x-section labelledby="services-title">
@@ -330,20 +345,6 @@
                 </li>
             @endforeach
         </ul>
-    </x-section>
-
-    {{-- Process --}}
-    <x-section tone="dark" labelledby="process-title">
-        <x-section-heading dark id="process-title" :eyebrow="PageText::get('home.process.eyebrow')" :title="PageText::get('home.process.title')" :intro="PageText::get('home.process.intro')" />
-        <ol class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach (Services::processSteps() as $i => $step)
-                <li class="relative border-t border-white/15 pt-5">
-                    <span class="font-display text-sm font-bold text-gold-400 tabular">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                    <h3 class="mt-1 text-xl font-bold text-white">{{ $step['title'] }}</h3>
-                    <p class="mt-2 text-steel-300">{{ $step['body'] }}</p>
-                </li>
-            @endforeach
-        </ol>
     </x-section>
 
     {{-- Projects --}}
