@@ -18,7 +18,6 @@
         image="/images/service-training-center-1280.jpg" srcset="/images/service-training-center-640.jpg 640w, /images/service-training-center-960.jpg 960w, /images/service-training-center-1280.jpg 1280w, /images/service-training-center-1920.jpg 1920w"
         imageAlt="Trainees in matching JFL Solar shirts giving a thumbs up in front of the JFL Solar Training Center" focus="50% 45%" />
 
-    @include('partials.course-graduates')
 
     @if ($upcoming = \App\Support\Seminars::upcoming())
         <style>
