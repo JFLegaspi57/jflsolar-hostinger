@@ -15,7 +15,7 @@ class Product extends Model
     protected $guarded = ['id'];
 
     /** Products that show the "🔥 Hot Selling" badge (card and product page), by slug. Separate from the admin "Featured" flag. */
-    public const HOT_SELLING = ['jinko-solar-650w-bifacial-panel', 'dyness-314ah-powerbrick-max', 'dyness-314ah-powerbrick-sc', 'goodwe-lynx-a-g4-16kwh-battery', 'goodwe-gw6000-es-c10-hybrid-inverter', 'goodwe-gw12000-es-c10-hybrid-inverter', 'luxpower-sna-pro-eu-6-5k-off-grid-inverter', 'luxpower-gen3-lb-eu-8k-hybrid-inverter'];
+    public const HOT_SELLING = ['jinko-solar-650w-bifacial-panel', 'dyness-314ah-powerbrick-max', 'dyness-314ah-powerbrick-sc', 'goodwe-lynx-a-g4-16kwh-battery', 'goodwe-gw6000-es-c10-hybrid-inverter', 'goodwe-gw12000-es-c10-hybrid-inverter', 'luxpower-sna-pro-eu-6-5k-off-grid-inverter', 'luxpower-gen3-lb-eu-8k-hybrid-inverter', 'jinko-solar-640w-bifacial-panel'];
 
     public function isHotSelling(): bool
     {

@@ -25,6 +25,7 @@
         <img src="{{ $poster->url($poster->bestWidth(1280), $admin) }}" srcset="{{ $poster->srcset($admin) }}" sizes="(min-width: 768px) 1280px, 200vw"
             alt="{{ $pkg->name }}: {{ $pkg->price($promo)['headline'] }}{{ $specs ? ', '.$specs : '' }}. View package."
             width="{{ $poster->width }}" height="{{ $poster->height }}" loading="lazy" decoding="async" class="block h-auto w-full">
+        @if ($pkg->isHotSelling())<x-hot-badge class="absolute top-2.5 right-2.5 z-[3]" />@endif
     </a>
     @once
         <style>
