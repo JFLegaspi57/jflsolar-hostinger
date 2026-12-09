@@ -1,11 +1,11 @@
 {{-- "Hot Selling" badge: shown for the products and packages in Product::HOT_SELLING / Package::HOT_SELLING.
-     Alive: the flame flickers, the badge glows in a slow pulse and a light shine runs across the text.
+     Alive: the flame flickers, the badge glows in a slow pulse and the text glows softly.
      Visitors who prefer reduced motion get the still badge. --}}
 @php
     // Each badge gets its own random timing (and one of two flame dances), so badges side by side never move in step.
     $r = fn (int $a, int $b) => random_int($a, $b) / 1000;
-    $vars = sprintf('--hf-d:%.2fs;--hf-o:-%.2fs;--hf-n:%s;--hg-d:%.2fs;--hg-o:-%.2fs;--hs-d:%.2fs;--hs-o:-%.2fs',
-        $r(650, 1250), $r(0, 2000), random_int(0, 1) ? 'hotFlame' : 'hotFlame2', $r(1500, 2400), $r(0, 2400), $r(2200, 3600), $r(0, 3600));
+    $vars = sprintf('--hf-d:%.2fs;--hf-o:-%.2fs;--hf-n:%s;--hg-d:%.2fs;--hg-o:-%.2fs',
+        $r(650, 1250), $r(0, 2000), random_int(0, 1) ? 'hotFlame' : 'hotFlame2', $r(1500, 2400), $r(0, 2400));
     $style = trim(($attributes->get('style') ? rtrim($attributes->get('style'), '; ').';' : '').$vars);
 @endphp
 <span {{ $attributes->except('style')->merge(['class' => 'hot-badge']) }} style="{{ $style }}"><span class="hot-fire" aria-hidden="true">🔥</span><span class="hot-text">Hot Selling</span></span>
@@ -16,8 +16,6 @@
             background: linear-gradient(135deg, #ff9a00, #ff5a1f 45%, #e11d48); background-size: 180% 180%;
             box-shadow: 0 4px 12px -4px rgb(225 29 72 / .6);
             animation: hotGlow var(--hg-d, 1.8s) ease-in-out var(--hg-o, 0s) infinite, hotBg 3s ease-in-out var(--hg-o, 0s) infinite; }
-        .hot-badge::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-120%);
-            background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); animation: hotShine var(--hs-d, 2.6s) ease-in-out var(--hs-o, 0s) infinite; }
         .hot-fire { display: inline-block; transform-origin: 50% 90%; animation: var(--hf-n, hotFlame) var(--hf-d, .9s) ease-in-out var(--hf-o, 0s) infinite alternate; }
         .hot-text { text-shadow: 0 0 6px rgb(255 214 120 / .7); animation: hotText var(--hg-d, 1.8s) ease-in-out var(--hg-o, 0s) infinite; }
         @keyframes hotFlame {
@@ -34,11 +32,9 @@
         }
         @keyframes hotGlow { 0%, 100% { box-shadow: 0 4px 12px -4px rgb(225 29 72 / .6); } 50% { box-shadow: 0 0 0 3px rgb(255 122 0 / .25), 0 6px 18px -2px rgb(255 90 31 / .75); } }
         @keyframes hotBg { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-        @keyframes hotShine { 0%, 35% { transform: translateX(-120%); } 75%, 100% { transform: translateX(120%); } }
         @keyframes hotText { 0%, 100% { text-shadow: 0 0 4px rgb(255 214 120 / .5); } 50% { text-shadow: 0 0 10px rgb(255 236 170 / .95); } }
         @media (prefers-reduced-motion: reduce) {
-            .hot-badge, .hot-badge::after, .hot-fire, .hot-text { animation: none; }
-            .hot-badge::after { display: none; }
+            .hot-badge, .hot-fire, .hot-text { animation: none; }
         }
     </style>
 @endonce
