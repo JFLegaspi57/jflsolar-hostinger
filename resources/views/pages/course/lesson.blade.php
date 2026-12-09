@@ -9,7 +9,7 @@
     $name = fn ($l) => $tl ? ($l->title_tl ?: $l->title) : $l->title;
 @endphp
 <x-site-layout :title="$title.' — '.Course::TITLE" :path="$base.($tl ? '/tagalog' : '')" :lang="$tl ? 'fil' : 'en-PH'" :noindex="true" :reviews-above-footer="false"
-    description="A lesson of the free JFL Solar online course for members.">
+    description="A lesson of the JFL Solar online course for members.">
     <x-slot:head>
         <style>
             .lesson-body { color: var(--color-steel-800); font-size: 1.0625rem; line-height: 1.7; }

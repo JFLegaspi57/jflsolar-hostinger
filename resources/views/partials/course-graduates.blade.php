@@ -45,7 +45,7 @@
                 @endforeach
             </ul>
             @unless (! empty($bare))
-            <p class="mt-6 text-steel-700">Want to be next? The course is free for members. <a href="/account/course" class="font-semibold text-steel-950 underline">Start the online course →</a></p>
+            <p class="mt-6 text-steel-700">Want to be next? The course is open to all members. <a href="/account/course" class="font-semibold text-steel-950 underline">Start the online course →</a></p>
             @endunless
             <p class="mt-2 text-sm font-semibold text-steel-600">— JFL Solar Team</p>
         </div>
@@ -65,7 +65,7 @@
                 @endforeach
             </ul>
             @unless (! empty($bare))
-            <p class="mt-6 text-steel-700">Want to be next? The course is free for members. <a href="/account/course" class="font-semibold text-steel-950 underline">Start the online course →</a></p>
+            <p class="mt-6 text-steel-700">Want to be next? The course is open to all members. <a href="/account/course" class="font-semibold text-steel-950 underline">Start the online course →</a></p>
             @endunless
             <p class="mt-2 text-sm font-semibold text-steel-600">— JFL Solar Team</p>
         </div>
