@@ -65,5 +65,19 @@
         </div>
         <p class="mt-6 text-sm text-steel-400">{{ $t('services.cta.equipment') }} <a href="/products" class="font-semibold text-white underline">{{ $t('services.cta.equipment_link') }}</a>.</p>
     </x-section>
+    {{-- What we do: installation, consultancy and equipment supply (moved here from the home page, Dec 2026). --}}
+    <x-section labelledby="services-title">
+        <x-section-heading id="services-title" :eyebrow="PageText::get('home.services.eyebrow')" :title="PageText::get('home.services.title')" />
+        <ul class="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-steel-200 md:grid-cols-3">
+            @foreach (Services::services() as $s)
+                <li class="flex flex-col bg-white p-6 sm:p-8">
+                    <span class="inline-flex size-11 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon :name="$s['icon']" class="size-5" /></span>
+                    <h3 class="mt-5 text-xl font-bold text-steel-950">{{ $s['title'] }}</h3>
+                    <p class="mt-2 flex-1 text-steel-600">{{ $s['body'] }}</p>
+                    <a href="{{ $s['href'] }}" class="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-steel-900 hover:underline">{{ $s['cta'] }} <x-icon name="arrow" class="size-4" /></a>
+                </li>
+            @endforeach
+        </ul>
+    </x-section>
     @include('partials.page-motion')
 </x-site-layout>
