@@ -27,6 +27,8 @@
             ['Jessen Rex Daniel Lim', 'December 1, 2026'],
             ['Jhomar Salcedo', 'December 10, 2026'],
         ];
+        // Everyone who has started the online course (same live count as the home page's "Online Course Students").
+        try { $courseStudents = \App\Support\CourseResults::studentCount(); } catch (\Throwable) { $courseStudents = 0; }
     @endphp
     <style>
         .grad-sec { padding-bottom: 1rem !important; }
@@ -45,11 +47,17 @@
         .grad-name strong { font-size: 1.05rem; color: #1f2a3c; line-height: 1.25; }
         .grad-name span { font-size: .8rem; color: #6b5a2e; }
         .grad-medal { font-size: 1.4rem; line-height: 1; }
+        .grad-count { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem .45rem; padding: .45rem 1.1rem; border-radius: 999px; background: #1f2a3c; color: #e7e2d4; }
+        .grad-count strong { font-size: 1.35rem; font-weight: 800; color: #f3c64d; line-height: 1.1; }
+        .grad-count span { font-size: .9rem; }
     </style>
     <x-section labelledby="grad-title" class="grad-sec">
         <div class="grad-card">
             <div class="grad-cap" aria-hidden="true">🎓</div>
             <h2 id="grad-title" class="grad-title mt-3">Congratulations to our <em>online course graduates!</em></h2>
+            @if ($courseStudents > 0)
+                <p class="grad-count mt-4"><strong>{{ count($graduates) }}</strong> <span>out of</span> <strong>{{ number_format($courseStudents) }}</strong> <span>students who took the course</span></p>
+            @endif
             <p class="mx-auto mt-3 max-w-2xl text-steel-700">These five students completed all 25 lessons of our online course <strong>"The Fundamentals of Solar PV System"</strong> on their own and earned their Certificate of Completion. We're proud of you. Keep learning, and see you in the field!</p>
             <ul class="grad-list">
                 @foreach ($graduates as [$name, $date])
