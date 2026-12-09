@@ -65,4 +65,5 @@
         </div>
         <p class="mt-6 text-sm text-steel-400">{{ $t('services.cta.equipment') }} <a href="/products" class="font-semibold text-white underline">{{ $t('services.cta.equipment_link') }}</a>.</p>
     </x-section>
+    @include('partials.page-motion')
 </x-site-layout>
