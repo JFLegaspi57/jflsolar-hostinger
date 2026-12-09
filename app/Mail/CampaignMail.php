@@ -31,6 +31,6 @@ class CampaignMail extends Mailable
         $html = str_replace('{{unsubscribe}}', e($this->unsubscribeUrl), (string) file_get_contents(Campaigns::dir($this->slug).'/email.html'));
         $text = trim(html_entity_decode(strip_tags(preg_replace(['~<br\s*/?>~i', '~</(p|li|tr|div)>~i'], ["\n", "\n\n"], $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
-        return new Content(view: 'mail.campaign', text: 'mail.campaign-text', with: ['html' => $html, 'plain' => preg_replace("/\n{3,}/", "\n\n", $text), 'dir' => Campaigns::dir($this->slug)]);
+        return new Content(view: 'mail.newsletter-body', text: 'mail.campaign-text', with: ['html' => $html, 'plain' => preg_replace("/\n{3,}/", "\n\n", $text), 'dir' => Campaigns::dir($this->slug)]);
     }
 }
