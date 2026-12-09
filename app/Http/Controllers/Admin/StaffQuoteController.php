@@ -178,13 +178,16 @@ class StaffQuoteController extends Controller
         return redirect('/admin/quotations/'.$q->id)->with('status', 'Copied as a new quotation, '.$q->number.', dated today. Change the client and items as needed.');
     }
 
-    public function destroy(int $id): RedirectResponse
+    public function destroy(Request $request, int $id): RedirectResponse
     {
         StaffQuotes::ensureTables();
         $q = StaffQuote::query()->findOrFail($id);
         $q->delete();
+        // Deleted from the list: back to the same page and search (only ever a quotations-list address).
+        $back = (string) $request->input('back');
+        $to = preg_match('#^/admin/quotations(\?[^#]*)?$#', $back) ? $back : '/admin/quotations';
 
-        return redirect('/admin/quotations')->with('status', 'Quotation '.$q->number.' deleted.');
+        return redirect($to)->with('status', 'Quotation '.$q->number.' deleted.');
     }
 
     public function print(Request $request, int $id): View
