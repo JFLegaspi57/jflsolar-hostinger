@@ -14,7 +14,7 @@
         @else
             <x-placeholder-image label="Product photo pending" :icon="$glyph" />
         @endif
-        @if ($product->featured)
+        @if ($product->isHotSelling())
             <x-hot-badge class="absolute top-2.5 left-2.5 z-[3]" />
         @endif
     </div>
