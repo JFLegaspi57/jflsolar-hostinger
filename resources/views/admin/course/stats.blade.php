@@ -38,6 +38,29 @@
         @endforeach
     </table>
 
+    {{-- Students who passed every lesson, with their overall grade (points earned over points possible across all lessons). --}}
+    @php $passers = collect($s['ranking'])->where('finished', true)->sortByDesc('grade')->values(); @endphp
+    <h3 class="mt-6 font-bold text-steel-950">Online course passers: grades</h3>
+    <p class="mt-1 text-sm text-steel-700">Students who passed all lessons, highest grade first. The grade is the points they earned out of all the points possible, across every lesson's questions (a half-correct answer counts half). Each lesson needs {{ \App\Support\CourseResults::PASS_PERCENT }}% to pass.</p>
+    @if ($passers->isEmpty())
+        <p class="mt-2 text-steel-600">Nobody has passed every lesson yet.</p>
+    @else
+        <div class="mt-2 overflow-x-auto"><table class="w-full text-sm">
+            <tr class="text-left text-steel-600"><th class="py-1 pr-3">#</th><th class="pr-3">Student</th><th class="pr-3 text-right">Grade</th><th class="pr-3">Rating</th><th class="pr-3">Completed</th><th class="pr-3">Finished in</th></tr>
+            @foreach ($passers as $i => $p)
+                @php $g = (float) $p['grade']; $rating = $g >= 95 ? ['Outstanding', 'text-ok-700'] : ($g >= 85 ? ['Very good', 'text-ok-700'] : ($g >= 75 ? ['Good', 'text-steel-900'] : ['Passed', 'text-steel-700'])); @endphp
+                <tr class="border-t border-steel-200">
+                    <td class="py-2 pr-3 tabular text-steel-600">{{ $i + 1 }}</td>
+                    <td class="py-2 pr-3"><a class="font-semibold underline" href="/admin/members/{{ $p['id'] }}">{{ $p['name'] ?: $p['email'] }}</a></td>
+                    <td class="pr-3 text-right tabular text-base font-extrabold">{{ number_format($g, 1) }}%</td>
+                    <td class="pr-3 font-semibold {{ $rating[1] }}">{{ $rating[0] }}</td>
+                    <td class="pr-3 whitespace-nowrap text-steel-700">{{ $p['finishedAt'] ? \Illuminate\Support\Carbon::parse($p['finishedAt'])->timezone('Asia/Manila')->format('j M Y') : '—' }}</td>
+                    <td class="pr-3 whitespace-nowrap text-steel-700">{{ \App\Support\CourseResults::duration($p['took']) }}</td>
+                </tr>
+            @endforeach
+        </table></div>
+    @endif
+
     <h3 class="mt-6 font-bold text-steel-950">Members leading the course</h3>
     <p class="mt-1 text-sm text-steel-700">Everyone who has started, ranked by lessons passed, then lessons opened, then the most recent activity. "Started" is the day and time (Philippine time) they first opened a lesson; students who passed every lesson also show how long they took. Open a name to see the member's full course record.</p>
     @php $rank = $s['ranking']; $row = function ($r, $i) use ($s) {
@@ -47,12 +70,13 @@
         return '<tr class="border-t border-steel-200"><td class="py-2 pr-3 tabular text-steel-600">'.($i + 1).'</td>'
             .'<td class="py-2 pr-3"><a class="font-semibold underline" href="/admin/members/'.$r['id'].'">'.e($r['name'] ?: $r['email']).'</a><br><span class="text-steel-600">'.e($r['email']).'</span></td>'
             .'<td class="pr-3 text-right tabular font-semibold">'.$r['passed'].'</td>'
+            .'<td class="pr-3 text-right tabular">'.(($r['grade'] ?? null) !== null ? '<span class="font-semibold">'.number_format($r['grade'], 1).'%</span><br><span class="text-xs text-steel-600">'.$r['graded'].' lesson'.($r['graded'] === 1 ? '' : 's').'</span>' : '—').'</td>'
             .'<td class="pr-3 text-right tabular">'.$r['opened'].'</td>'
             .'<td class="pr-3 tabular">'.($r['last'] ? 'Lesson '.$r['last'] : '—').'</td>'
             .'<td class="pr-3 whitespace-nowrap text-steel-700">'.$st.($took ? '<br><span class="font-semibold text-steel-900">'.e($took).'</span>' : '').'</td>'
             .'<td class="pr-3 whitespace-nowrap text-steel-700">'.$at.'</td>'
             .'<td><form method="post" action="/admin/course/hide/'.$r['id'].'"><input type="hidden" name="_token" value="'.csrf_token().'"><input type="hidden" name="hide" value="1"><button type="submit" class="text-sm underline text-steel-700" title="Leave this member out of the course numbers and ranking">Hide</button></form></td></tr>';
-    }; $head = '<tr class="text-left text-steel-600"><th class="py-1 pr-3">#</th><th class="pr-3">Member</th><th class="pr-3 text-right">Passed</th><th class="pr-3 text-right">Opened</th><th class="pr-3">Last opened</th><th class="pr-3">Started</th><th class="pr-3">Last active</th><th></th></tr>'; @endphp
+    }; $head = '<tr class="text-left text-steel-600"><th class="py-1 pr-3">#</th><th class="pr-3">Member</th><th class="pr-3 text-right">Passed</th><th class="pr-3 text-right">Grade</th><th class="pr-3 text-right">Opened</th><th class="pr-3">Last opened</th><th class="pr-3">Started</th><th class="pr-3">Last active</th><th></th></tr>'; @endphp
     @if (! $rank)
         <p class="mt-2 text-steel-600">Nobody has started yet.</p>
     @else

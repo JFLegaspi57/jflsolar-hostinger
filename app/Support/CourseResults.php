@@ -299,10 +299,17 @@ final class CourseResults
         $lessonSecs = [];       // every passed lesson, all members
         $lessonSecsBy = [];     // per lesson id
         $memberSpan = [];       // member id => [start, end] over their passed lessons
+        $gradeScore = $gradeTotal = $gradeCount = [];
         foreach ($quiz->groupBy(fn ($r) => $r->member_id.'-'.$r->lesson_id) as $key => $rows) {
             $first = $rows->first();
             $total = (int) ($totals[$first->lesson_id] ?? 0);
             $r = self::summary($rows->filter(fn ($a) => $a->q < $total)->pluck('verdict', 'q')->all(), $total);
+            // Grade: points earned over points possible, across every lesson the member answered in full.
+            if (in_array($r['status'], ['passed', 'failed'], true) && $total > 0) {
+                $gradeScore[$first->member_id] = ($gradeScore[$first->member_id] ?? 0) + $r['score'];
+                $gradeTotal[$first->member_id] = ($gradeTotal[$first->member_id] ?? 0) + $total;
+                $gradeCount[$first->member_id] = ($gradeCount[$first->member_id] ?? 0) + 1;
+            }
             if ($r['status'] === 'passed') {
                 $passedBy[$first->member_id] = ($passedBy[$first->member_id] ?? 0) + 1;
                 $passedLesson[$first->lesson_id] = ($passedLesson[$first->lesson_id] ?? 0) + 1;
@@ -372,6 +379,10 @@ final class CourseResults
             'at' => ($lastAt[$m] ?? '') ?: null,
             'started' => isset($startedAt[$m]) ? (string) $startedAt[$m] : null,
             'took' => $finishedIn[$m] ?? null,
+            'grade' => ! empty($gradeTotal[$m]) ? round($gradeScore[$m] / $gradeTotal[$m] * 100, 1) : null,
+            'graded' => (int) ($gradeCount[$m] ?? 0),
+            'finished' => $n > 0 && ($passedBy[$m] ?? 0) >= $n,
+            'finishedAt' => isset($memberSpan[$m]) && $n > 0 && ($passedBy[$m] ?? 0) >= $n ? (string) $memberSpan[$m][1] : null,
         ])->sort(fn ($a, $b) => [$b['passed'], $b['opened'], (string) $b['at']] <=> [$a['passed'], $a['opened'], (string) $a['at']])->values()->all();
 
         return [
