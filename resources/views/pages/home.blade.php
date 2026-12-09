@@ -221,32 +221,7 @@
         </x-section>
     @endif
 
-    {{-- Two pathways --}}
-    <section aria-labelledby="paths-title" class="border-b border-steel-200 bg-white">
-        <x-container class="py-14 sm:py-16">
-            <h2 id="paths-title" class="sr-only">Choose your path</h2>
-            <div class="grid gap-4 md:grid-cols-2 md:gap-6">
-                @foreach ([
-                    ['accent' => false, 'eyebrow' => PageText::get('home.path1.eyebrow'), 'title' => PageText::get('home.path1.title'), 'points' => PageText::lines(PageText::get('home.path1.points')), 'primary' => ['/services', PageText::get('home.path1.button')], 'secondary' => ['/packages?type=complete', PageText::get('home.path1.link')]],
-                    ['accent' => true, 'eyebrow' => PageText::get('home.path2.eyebrow'), 'title' => PageText::get('home.path2.title'), 'points' => PageText::lines(PageText::get('home.path2.points')), 'primary' => ['/products', PageText::get('home.path2.button')], 'secondary' => ['/packages?type=materials', PageText::get('home.path2.link')]],
-                ] as $panel)
-                    <div class="flex flex-col rounded-[var(--radius-panel)] border p-6 sm:p-8 {{ $panel['accent'] ? 'border-gold-200 bg-gold-50' : 'border-steel-200 bg-steel-50' }}">
-                        <p class="text-sm font-semibold tracking-wide text-steel-600 uppercase">{{ $panel['eyebrow'] }}</p>
-                        <h3 class="mt-2 text-2xl font-extrabold text-steel-950 sm:text-3xl">{{ $panel['title'] }}</h3>
-                        <ul class="mt-5 flex-1 space-y-2">
-                            @foreach ($panel['points'] as $p)
-                                <li class="flex items-start gap-2.5 text-steel-800"><x-icon name="check" class="mt-1 size-4 text-gold-800" />{{ $p }}</li>
-                            @endforeach
-                        </ul>
-                        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="{{ $panel['primary'][0] }}" class="{{ Ui::button($panel['accent'] ? 'dark' : 'primary') }}">{{ $panel['primary'][1] }}</a>
-                            <a href="{{ $panel['secondary'][0] }}" class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-steel-900 hover:underline">{{ $panel['secondary'][1] }} <x-icon name="arrow" class="size-4" /></a>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </x-container>
-    </section>
+    {{-- The "Two pathways" panels (I want solar installed / I'm buying equipment) were removed from the home page at JF's request (Dec 2026); their texts stay in Page text. --}}
 
     {{-- Project installations: one project at a time, changing every few seconds (the latest project first),
          with arrows and dots. Stops while hovered or focused, and for visitors who prefer reduced motion. --}}
