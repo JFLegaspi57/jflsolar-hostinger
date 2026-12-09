@@ -187,7 +187,8 @@ class StaffQuoteController extends Controller
         $back = (string) $request->input('back');
         $to = preg_match('#^/admin/quotations(\?[^#]*)?$#', $back) ? $back : '/admin/quotations';
 
-        return redirect($to)->with('status', 'Quotation '.$q->number.' deleted.');
+        // Lands on the "Saved quotations" list itself (not the top of the page), with the message shown above the list.
+        return redirect($to.'#saved')->with('quote_deleted', 'Quotation '.$q->number.' deleted.');
     }
 
     public function print(Request $request, int $id): View

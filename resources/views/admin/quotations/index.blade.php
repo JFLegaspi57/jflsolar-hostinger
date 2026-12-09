@@ -62,7 +62,7 @@
         </form>
     </div>
 
-    <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
+    <div id="saved" class="mb-3 flex flex-wrap items-end justify-between gap-3" style="scroll-margin-top: 1rem">
         <h2 class="text-xl font-bold text-steel-950">Saved quotations</h2>
         <form method="get" action="/admin/quotations" class="flex flex-wrap items-end gap-2" role="search">
             <label class="grid gap-1 text-sm font-semibold text-steel-900">Search number, client or subject
@@ -72,6 +72,9 @@
             @if ($search !== '')<a href="/admin/quotations" class="inline-flex min-h-11 items-center px-2 font-semibold text-steel-800 underline">Clear</a>@endif
         </form>
     </div>
+    @if (session('quote_deleted'))
+        <p role="status" class="mb-3 rounded-[var(--radius-control)] border border-[#b7e2c6] bg-ok-50 px-4 py-3 font-semibold text-ok-700">{{ session('quote_deleted') }}</p>
+    @endif
     @if ($quotes->isEmpty())
         <p class="rounded-[var(--radius-panel)] border border-dashed border-steel-300 bg-white p-8 text-center text-steel-700">{{ $search !== '' ? 'No quotation matches “'.$search.'”.' : 'No quotations yet. Start one above.' }}</p>
     @else
