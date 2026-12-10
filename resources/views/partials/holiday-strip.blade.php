@@ -70,9 +70,9 @@
         .hs-sub { position: relative; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #cfc8b6; }
         /* The whole Christmas bar opens the blog post (the greeting stays the keyboard/screen-reader link). */
         .hs-cover { position: absolute; inset: 0; z-index: 3; cursor: pointer; }
-        .holiday-strip:has(.hs-cover:hover) .hs-sub { color: #f7e7b4; text-decoration: underline; text-underline-offset: 3px; }
+        .holiday-strip:has(.hs-cover:hover) .hs-sub { color: #f7e7b4; }
         .hs-link { display: contents; color: inherit; text-decoration: none; }
-        .hs-link:hover .hs-sub, .hs-link:focus-visible .hs-sub { color: #f7e7b4; text-decoration: underline; text-underline-offset: 3px; }
+        .hs-link:hover .hs-sub, .hs-link:focus-visible .hs-sub { color: #f7e7b4; }
         .hs-link:focus-visible .hs-main { outline: 2px solid #d4af37; outline-offset: 3px; }
         .hs-orn { position: relative; width: 3.5rem; height: 1px; background: linear-gradient(90deg, transparent, #d4af37); }
         .hs-orn-r { background: linear-gradient(90deg, #d4af37, transparent); }
