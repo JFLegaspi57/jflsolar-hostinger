@@ -2,7 +2,7 @@
      Navy and gold, the brand's own colours: an italic serif greeting between two fine gold ornaments. --}}
 @php $season = \App\Support\Holiday::season(); @endphp
 @if ($season)
-    <div class="holiday-strip" data-season="{{ $season }}"><span class="hs-inner">
+    <div class="holiday-strip" data-season="{{ $season }}">@if ($season === 'christmas')<a class="hs-cover" href="/blog/true-meaning-of-christmas" tabindex="-1" aria-hidden="true"></a>@endif<span class="hs-inner">
         @if ($season === 'christmas')
             <svg class="hs-art hs-manger" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
 <defs><linearGradient id="hsGoldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".6" stop-color="#d4af37"/><stop offset="1" stop-color="#b8902a"/></linearGradient>
@@ -68,6 +68,9 @@
             background: linear-gradient(180deg, #f7e7b4, #d4af37 60%, #b8902a); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .hs-dot { position: relative; color: #d4af37; font-size: .65rem; }
         .hs-sub { position: relative; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #cfc8b6; }
+        /* The whole Christmas bar opens the blog post (the greeting stays the keyboard/screen-reader link). */
+        .hs-cover { position: absolute; inset: 0; z-index: 3; cursor: pointer; }
+        .holiday-strip:has(.hs-cover:hover) .hs-sub { color: #f7e7b4; text-decoration: underline; text-underline-offset: 3px; }
         .hs-link { display: contents; color: inherit; text-decoration: none; }
         .hs-link:hover .hs-sub, .hs-link:focus-visible .hs-sub { color: #f7e7b4; text-decoration: underline; text-underline-offset: 3px; }
         .hs-link:focus-visible .hs-main { outline: 2px solid #d4af37; outline-offset: 3px; }
