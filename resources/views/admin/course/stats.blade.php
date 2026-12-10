@@ -45,8 +45,15 @@
     @if ($passers->isEmpty())
         <p class="mt-2 text-steel-600">Nobody has passed every lesson yet.</p>
     @else
+        @php
+            \App\Support\CourseCertificates::ensureTable();
+            $certs = \Illuminate\Support\Facades\DB::table('course_certificates')->whereIn('member_id', $passers->pluck('id')->all())->get()->keyBy('member_id');
+            $paidN = $certs->whereNotNull('paid_at')->count();
+            $unpaidN = $passers->count() - $paidN;
+        @endphp
+        <p class="mt-2 text-sm"><span class="rounded bg-ok-50 px-2 py-0.5 font-semibold text-ok-700">Certificate paid: {{ $paidN }}</span> <span class="ml-1 rounded bg-danger-50 px-2 py-0.5 font-semibold text-danger-700">Not paid yet: {{ $unpaidN }}</span></p>
         <div class="mt-2 overflow-x-auto"><table class="w-full text-sm">
-            <tr class="text-left text-steel-600"><th class="py-1 pr-3">#</th><th class="pr-3">Student</th><th class="pr-3 text-right">Grade</th><th class="pr-3">Rating</th><th class="pr-3">Completed</th><th class="pr-3">Finished in</th></tr>
+            <tr class="text-left text-steel-600"><th class="py-1 pr-3">#</th><th class="pr-3">Student</th><th class="pr-3 text-right">Grade</th><th class="pr-3">Rating</th><th class="pr-3">Completed</th><th class="pr-3">Finished in</th><th class="pr-3">Certificate</th></tr>
             @foreach ($passers as $i => $p)
                 @php $g = (float) $p['grade']; $rating = $g >= 95 ? ['Outstanding', 'text-ok-700'] : ($g >= 85 ? ['Very good', 'text-ok-700'] : ($g >= 75 ? ['Good', 'text-steel-900'] : ['Passed', 'text-steel-700'])); @endphp
                 <tr class="border-t border-steel-200">
@@ -56,6 +63,16 @@
                     <td class="pr-3 font-semibold {{ $rating[1] }}">{{ $rating[0] }}</td>
                     <td class="pr-3 whitespace-nowrap text-steel-700">{{ $p['finishedAt'] ? \Illuminate\Support\Carbon::parse($p['finishedAt'])->timezone('Asia/Manila')->format('j M Y') : '—' }}</td>
                     <td class="pr-3 whitespace-nowrap text-steel-700">{{ \App\Support\CourseResults::duration($p['took']) }}</td>
+                    @php $c = $certs->get($p['id']); @endphp
+                    <td class="py-2 pr-3 whitespace-nowrap">
+                        @if ($c && $c->paid_at)
+                            <span class="rounded bg-ok-50 px-2 py-0.5 font-semibold text-ok-700">✓ Paid</span><br><span class="text-xs text-steel-600">{{ \Illuminate\Support\Carbon::parse($c->paid_at)->timezone('Asia/Manila')->format('j M Y') }}</span>
+                        @elseif ($c && $c->gcash_ref)
+                            <span class="rounded bg-warn-50 px-2 py-0.5 font-semibold text-warn-800">Not paid yet</span><br><span class="text-xs text-steel-600">GCash ref. {{ $c->gcash_ref }} sent, check it</span>
+                        @else
+                            <span class="rounded bg-danger-50 px-2 py-0.5 font-semibold text-danger-700">✗ Not paid</span>@if (! $c)<br><span class="text-xs text-steel-600">No certificate number yet</span>@endif
+                        @endif
+                    </td>
                 </tr>
             @endforeach
         </table></div>

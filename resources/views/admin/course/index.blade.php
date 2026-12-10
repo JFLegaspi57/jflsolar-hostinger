@@ -7,7 +7,7 @@
     $d = fn ($t) => $t ? Carbon::parse($t)->timezone('Asia/Manila')->format('j M Y') : '—';
 @endphp
 <x-admin.layout title="Online course">
-    <x-admin.page-title title="Online course" :intro="Course::TITLE.' — free for every signed-in member, with optional GCash donations.'">
+    <x-admin.page-title title="Online course" :intro="Course::TITLE.' — for signed-in members, with optional GCash donations.'">
         <x-slot:action><a href="{{ Course::PATH }}" target="_blank" rel="noopener" class="{{ $btn }} border border-steel-400 text-steel-900">View course page</a></x-slot:action>
     </x-admin.page-title>
 
