@@ -2,7 +2,7 @@
      Navy and gold, the brand's own colours: an italic serif greeting between two fine gold ornaments. --}}
 @php $season = \App\Support\Holiday::season(); @endphp
 @if ($season)
-    <div class="holiday-strip" data-season="{{ $season }}">
+    <div class="holiday-strip" data-season="{{ $season }}"><span class="hs-inner">
         @if ($season === 'christmas')
             <svg class="hs-art hs-manger" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
 <defs><linearGradient id="hsGoldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".6" stop-color="#d4af37"/><stop offset="1" stop-color="#b8902a"/></linearGradient>
@@ -56,7 +56,7 @@
             <span class="hs-main">Manigong Bagong Taon</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Happy New Year from the JFL Solar Team</span>
         @endif
         <span class="hs-orn hs-orn-r" aria-hidden="true"></span>
-    </div>
+    </span></div>
     <style>
         .holiday-strip { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem .8rem; padding: .55rem 1rem; text-align: center;
             background: #172033; color: #e7e2d4; border-bottom: 1px solid rgb(212 175 55 / .45); overflow: hidden; }
@@ -83,7 +83,12 @@
         .hs-fw-l { left: clamp(.4rem, 4vw, 3rem); } .hs-fw-r { right: clamp(.4rem, 4vw, 3rem); }
         .hs-burst { opacity: 0; animation: hsBurst 2.4s ease-out infinite; animation-delay: var(--d); }
         @keyframes hsBurst { 0% { opacity: 0; transform: scale(.15); } 12% { opacity: 1; } 55% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12) translateY(2px); } }
-        @media (max-width: 640px) { .holiday-strip { flex-direction: column; gap: .1rem; padding: .45rem .75rem; } .holiday-strip[data-season=christmas] { padding-inline: 3.9rem 4.6rem; }  .hs-orn, .hs-dot { display: none; } .hs-sub { font-size: .68rem; letter-spacing: .1em; } .holiday-strip .hs-sub { font-size: .6rem; letter-spacing: .05em; } .hs-art { height: 1.85rem; } .hs-manger { left: .45rem; } .hs-kings { right: .4rem; } .holiday-strip[data-season=newyear] { padding-inline: 4.1rem; } .hs-art.hs-fw { height: 1.6rem; } .hs-fw-l { left: .25rem; } .hs-fw-r { right: .25rem; } }
+        /* Wider screens: the art sits just outside the gold lines, close to the greeting, not at the far edges. */
+        .hs-inner { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem .8rem; }
+        @media (min-width: 641px) and (max-width: 760px) { .hs-inner { position: static; } .hs-orn { display: none; } .hs-sub { font-size: .72rem; letter-spacing: .06em; } .hs-art { height: 1.9rem; } .hs-manger, .hs-fw-l { left: .5rem; } .hs-kings, .hs-fw-r { right: .5rem; } .hs-art.hs-fw { height: 1.6rem; } }
+        @media (min-width: 761px) and (max-width: 1099px) { .hs-orn { display: none; } .hs-art.hs-fw { height: 1.9rem; } }
+        @media (min-width: 761px) { .hs-manger, .hs-fw-l { left: auto; right: calc(100% + 1.1rem); } .hs-kings, .hs-fw-r { right: auto; left: calc(100% + 1.1rem); } }
+        @media (max-width: 640px) { .holiday-strip { flex-direction: column; gap: .1rem; padding: .45rem .75rem; } .hs-inner { position: static; display: flex; flex-direction: column; gap: .1rem; } .holiday-strip[data-season=christmas] { padding-inline: 3.9rem 4.6rem; }  .hs-orn, .hs-dot { display: none; } .hs-sub { font-size: .68rem; letter-spacing: .1em; } .holiday-strip .hs-sub { font-size: .6rem; letter-spacing: .05em; } .hs-art { height: 1.85rem; } .hs-manger { left: .45rem; } .hs-kings { right: .4rem; } .holiday-strip[data-season=newyear] { padding-inline: 4.1rem; } .hs-art.hs-fw { height: 1.6rem; } .hs-fw-l { left: .25rem; } .hs-fw-r { right: .25rem; } }
         @media (max-width: 380px) { .holiday-strip[data-season=christmas] { padding-inline: 3.3rem 3.9rem; } .hs-art { height: 1.55rem; } .hs-art.hs-fw { height: 1.45rem; } .holiday-strip[data-season=newyear] { padding-inline: 3.7rem; } .holiday-strip .hs-sub { font-size: .56rem; letter-spacing: .04em; } }
         @media (prefers-reduced-motion: reduce) { .holiday-strip::before, .hs-star, .hs-halo { animation: none; } .hs-burst { animation: none; opacity: .85; transform: none; } }
     </style>
