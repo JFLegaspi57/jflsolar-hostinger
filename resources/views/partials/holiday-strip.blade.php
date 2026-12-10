@@ -51,7 +51,7 @@
         @endif
         <span class="hs-orn" aria-hidden="true"></span>
         @if ($season === 'christmas')
-            <span class="hs-main">Maligayang Pasko</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Merry Christmas from the JFL Solar Team</span>
+            <a class="hs-link" href="/blog/true-meaning-of-christmas"><span class="hs-main">Maligayang Pasko</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Merry Christmas from the JFL Solar Team</span><span class="sr-only"> — read: the true meaning of Christmas</span></a>
         @else
             <span class="hs-main">Manigong Bagong Taon</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Happy New Year from the JFL Solar Team</span>
         @endif
@@ -68,6 +68,9 @@
             background: linear-gradient(180deg, #f7e7b4, #d4af37 60%, #b8902a); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .hs-dot { position: relative; color: #d4af37; font-size: .65rem; }
         .hs-sub { position: relative; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #cfc8b6; }
+        .hs-link { display: contents; color: inherit; text-decoration: none; }
+        .hs-link:hover .hs-sub, .hs-link:focus-visible .hs-sub { color: #f7e7b4; text-decoration: underline; text-underline-offset: 3px; }
+        .hs-link:focus-visible .hs-main { outline: 2px solid #d4af37; outline-offset: 3px; }
         .hs-orn { position: relative; width: 3.5rem; height: 1px; background: linear-gradient(90deg, transparent, #d4af37); }
         .hs-orn-r { background: linear-gradient(90deg, #d4af37, transparent); }
         /* Nativity: the manger on the left, the three kings following the star on the right. Absolutely placed, so the bar keeps its height. */
