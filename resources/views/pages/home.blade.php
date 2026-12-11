@@ -26,9 +26,12 @@
                         alt="GoodWe Sustainable Energy Impact Award 2026 trophy received by JFL Solar &amp; Renewables Corporation"
                         class="h-[7.5rem] w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.5)] sm:h-36 lg:h-60" />
                 </picture>
-                <figcaption class="mb-1 rounded-xl border border-sky-300/80 bg-steel-950/85 px-3 py-2 text-left leading-tight shadow-lg lg:mb-3 lg:px-4 lg:py-2.5">
-                    <span class="block text-[0.8rem] font-bold text-white sm:text-sm lg:text-base">Sustainable Energy<br>Impact Award 2026</span>
-                    <span class="mt-0.5 block text-[0.65rem] font-medium text-sky-300 sm:text-xs">GoodWe Global Installer Summit</span>
+                <figcaption class="mb-1 rounded-lg border border-sky-300/80 bg-steel-950/85 px-2 py-1.5 shadow-lg lg:mb-3 lg:px-2.5 lg:py-2">
+                    <svg viewBox="0 0 200 60" class="block w-[7.25rem] sm:w-32 lg:w-40" role="img" aria-label="Sustainable Energy Impact Award 2026, GoodWe Global Installer Summit">
+                        <text x="0" y="16" textLength="200" lengthAdjust="spacingAndGlyphs" font-size="19" font-weight="700" fill="#ffffff">Sustainable Energy</text>
+                        <text x="0" y="38" textLength="200" lengthAdjust="spacingAndGlyphs" font-size="19" font-weight="700" fill="#ffffff">Impact Award 2026</text>
+                        <text x="0" y="56" textLength="200" lengthAdjust="spacingAndGlyphs" font-size="12.5" font-weight="500" fill="#7dd3fc">GoodWe Global Installer Summit</text>
+                    </svg>
                 </figcaption>
             </figure>
         </div>
