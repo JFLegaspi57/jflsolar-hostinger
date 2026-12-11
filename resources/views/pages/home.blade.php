@@ -18,6 +18,19 @@
             <div aria-hidden="true" class="hero-glare absolute inset-0"></div>
             <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-steel-950 to-transparent lg:hidden"></div>
             <div aria-hidden="true" class="absolute inset-0 hidden bg-gradient-to-r from-transparent from-55% to-steel-950 lg:block"></div>
+            {{-- GoodWe Sustainable Energy Impact Award 2026, standing on the rooftop photo --}}
+            <figure class="hero-award absolute bottom-3 left-3 z-10 flex items-end gap-2 sm:bottom-5 sm:left-5 lg:bottom-10 lg:left-8 lg:gap-3">
+                <picture>
+                    <source type="image/webp" srcset="/images/award-goodwe-sei-2026-240.webp 1x, /images/award-goodwe-sei-2026-480.webp 2x">
+                    <img src="/images/award-goodwe-sei-2026-240.png" srcset="/images/award-goodwe-sei-2026-480.png 2x" width="133" height="240" loading="eager" decoding="async"
+                        alt="GoodWe Sustainable Energy Impact Award 2026 trophy received by JFL Solar &amp; Renewables Corporation"
+                        class="h-[7.5rem] w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.5)] sm:h-36 lg:h-60" />
+                </picture>
+                <figcaption class="mb-1 rounded-xl border border-sky-300/80 bg-steel-950/85 px-3 py-2 text-left leading-tight shadow-lg lg:mb-3 lg:px-4 lg:py-2.5">
+                    <span class="block text-[0.8rem] font-bold text-white sm:text-sm lg:text-base">Sustainable Energy<br>Impact Award 2026</span>
+                    <span class="mt-0.5 block text-[0.65rem] font-medium text-sky-300 sm:text-xs">GoodWe Global Installer Summit</span>
+                </figcaption>
+            </figure>
         </div>
         <x-container class="relative pt-4 pb-14 sm:pb-16 lg:py-28">
             <div class="max-w-xl lg:ml-auto lg:max-w-[33rem]">
