@@ -20,6 +20,7 @@ Route::get('/services/training-seminars/{slug}', [PageController::class, 'semina
 Route::get('/services/sld-block-diagram', [PageController::class, 'serviceSld']);
 Route::get('/about', [PageController::class, 'about']);
 Route::get('/about/our-logo', fn () => view('pages.our-logo'));
+Route::get('/careers', fn () => view('pages.careers'));
 Route::get('/packages', [PageController::class, 'packages']);
 Route::get('/packages/compare', [PageController::class, 'compare']);
 Route::get('/packages/build-your-own', [PageController::class, 'buildYourOwn']);
