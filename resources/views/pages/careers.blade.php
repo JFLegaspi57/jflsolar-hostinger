@@ -30,7 +30,7 @@
                     <section class="rounded-2xl border border-steel-200 bg-white p-6 shadow-sm">
                         <h2 class="text-lg font-bold tracking-wide text-gold-800 uppercase">What we're looking for</h2>
                         <ul class="mt-4 space-y-3 text-steel-800">
-                            @foreach (['College graduate or undergraduate (business, engineering or related course)', 'Good communication skills in English and Filipino', 'Computer literate (Google Sheets / MS Office, email)', 'Organized, honest and customer-friendly', 'Knowledge of solar PV systems is a plus — we train you', 'Basic knowledge of AI tools (e.g. ChatGPT) is a plus'] as $t)
+                            @foreach (['Must live in Cavite', 'With a valid driver\'s license', 'College graduate or undergraduate (business, engineering or related course)', 'Good communication skills in English and Filipino', 'Computer literate (Google Sheets / MS Office, email)', 'Organized, honest and customer-friendly', 'Knowledge of solar PV systems is a plus — we train you', 'Basic knowledge of AI tools (e.g. ChatGPT) is a plus'] as $t)
                                 <li class="flex gap-3"><span class="{{ $dot }}" aria-hidden="true"></span><span>{{ $t }}</span></li>
                             @endforeach
                         </ul>
@@ -51,10 +51,10 @@
 
             <aside class="min-w-0">
                 <figure class="lg:sticky lg:top-28">
-                    <a href="/images/hiring-sales-assistant-poster.jpg" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl shadow-lg ring-1 ring-steel-200">
+                    <a href="/images/hiring-sales-assistant-poster.jpg?v=2" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl shadow-lg ring-1 ring-steel-200">
                         <picture>
-                            <source type="image/webp" srcset="/images/hiring-sales-assistant-540.webp 540w, /images/hiring-sales-assistant-1080.webp 1080w" sizes="(min-width: 1024px) 24rem, 100vw">
-                            <img src="/images/hiring-sales-assistant-1080.jpg" srcset="/images/hiring-sales-assistant-540.jpg 540w, /images/hiring-sales-assistant-1080.jpg 1080w" sizes="(min-width: 1024px) 24rem, 100vw"
+                            <source type="image/webp" srcset="/images/hiring-sales-assistant-540.webp?v=2 540w, /images/hiring-sales-assistant-1080.webp?v=2 1080w" sizes="(min-width: 1024px) 24rem, 100vw">
+                            <img src="/images/hiring-sales-assistant-1080.jpg?v=2" srcset="/images/hiring-sales-assistant-540.jpg?v=2 540w, /images/hiring-sales-assistant-1080.jpg?v=2 1080w" sizes="(min-width: 1024px) 24rem, 100vw"
                                 width="1080" height="1350" loading="lazy" decoding="async" alt="JFL Solar hiring poster: Sales Assistant, full-time in Dasmariñas, Cavite" class="h-auto w-full" />
                         </picture>
                     </a>
