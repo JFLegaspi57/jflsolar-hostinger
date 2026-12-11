@@ -5,6 +5,9 @@ namespace App\Support;
 /** Fixed brand facts and navigation. Editable contact details live in site_settings. */
 final class Site
 {
+    /** Show the "We're hiring" link line on the home page and the account page. */
+    public const JOB_OPENING_STRIP = true;
+
     public const NAME = 'JFL Solar';
     public const TAGLINE = 'PV System Solutions';
     public const AUDIENCES = 'For residential, industrial and commercial';

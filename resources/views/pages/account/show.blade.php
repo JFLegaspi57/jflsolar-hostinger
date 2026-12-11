@@ -57,6 +57,7 @@
         .acct-photo-prev[hidden] { display: none; }
         @media (prefers-reduced-motion: reduce) { .acct-photo-cam { transition: none; } }
     </style>
+    @include('partials.job-opening-strip')
     <x-container class="acct-page">
         <div class="acct-cover">
             <img src="{{ $bannerUrl }}" alt="Your cover photo" style="object-position: 50% {{ $bannerY }}%" data-cover-img>
