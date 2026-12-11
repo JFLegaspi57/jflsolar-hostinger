@@ -1,12 +1,12 @@
-{{-- About Us > Careers: current job openings at JFL Solar (Dec 2026: Sales Assistant). --}}
+{{-- About Us > Job Opening: current job openings at JFL Solar (Dec 2026: Sales Assistant). --}}
 @php
     $mail = 'mailto:info@jflsolar.ph?subject='.rawurlencode('Sales Assistant – Your Full Name');
     $roof = fn (int $w) => '/images/home-roof2-'.$w.'.jpg';
     $dot = 'mt-2 h-2.5 w-2.5 flex-none rounded-sm bg-gold-500';
 @endphp
-<x-site-layout title="Careers – We're Hiring a Sales Assistant" path="/careers" :reviews-above-footer="false"
+<x-site-layout title="Job Opening – Sales Assistant" path="/job-opening" :reviews-above-footer="false"
     description="JFL Solar is hiring a full-time Sales Assistant in Dasmariñas, Cavite: basic monthly salary, food allowance and a very attractive commission. Send your CV to info@jflsolar.ph.">
-    <x-page-hero eyebrow="Careers" title="We're hiring: Sales Assistant" intro="Join the JFL Solar team in Dasmariñas, Cavite and help families and businesses switch to solar PV systems, the right way."
+    <x-page-hero eyebrow="Job Opening" title="We're hiring: Sales Assistant" intro="Join the JFL Solar team in Dasmariñas, Cavite and help families and businesses switch to solar PV systems, the right way."
         :image="$roof(1280)" :srcset="collect([640, 960, 1280])->map(fn ($w) => $roof($w).' '.$w.'w')->implode(', ')" imageAlt="Two JFL Solar technicians working on a rooftop solar PV system" focus="5% 55%" />
 
     <x-container class="py-12 sm:py-16">

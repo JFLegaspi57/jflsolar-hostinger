@@ -29,7 +29,7 @@ final class Site
         ['href' => '/payment-methods', 'label' => 'Payment Methods'],
         ['href' => '/delivery-rates', 'label' => 'Delivery Rates'],
         ['href' => '/blog', 'label' => 'Blog Posts'],
-        ['href' => '/careers', 'label' => 'Careers'],
+        ['href' => '/job-opening', 'label' => 'Job Opening'],
     ];
 
     /** Pages listed in the footer only (not in the main menu). The forum stays open at /forum. */
