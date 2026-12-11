@@ -86,6 +86,7 @@
         </x-container>
     </section>
     @include('partials.hero-tilt')
+    @include('partials.job-opening-strip')
 
     {{-- What's Hot: the current featured promo poster, just before the customer reviews. --}}
     {{-- Side by side (900px and wider): the text is scaled to the poster's height at every width, so the badge is level with
