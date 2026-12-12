@@ -280,6 +280,7 @@ Route::prefix('admin')->group(function () {
         Route::get('subscribers/export', [Admin\MemberController::class, 'export']);
         Route::post('subscribers/welcome', [Admin\MemberController::class, 'sendWelcome']);
         Route::post('subscribers/newsletter/{slug}', [Admin\MemberController::class, 'sendCampaign'])->where('slug', '[a-z0-9-]+');
+        Route::post('subscribers/newsletter/{slug}/auto', [Admin\MemberController::class, 'campaignAuto'])->where('slug', '[a-z0-9-]+');
         Route::post('subscribers/welcome/switch', [Admin\MemberController::class, 'welcomeSwitch']);
         Route::post('subscribers/welcome/mark', [Admin\MemberController::class, 'markWelcome']);
         Route::post('subscribers/mail-test', [Admin\MemberController::class, 'testMail']);

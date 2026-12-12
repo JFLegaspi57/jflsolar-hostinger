@@ -227,6 +227,21 @@ class MemberController extends Controller
         return redirect('/admin/subscribers#newsletters')->with($r['error'] ? 'status_error' : 'status', $r['error'] ? $msg.' Stopped: '.$r['error'] : $msg);
     }
 
+    /** Switches a newsletter's automatic sending on or off (a few emails at a time until everyone has it). */
+    public function campaignAuto(Request $request, string $slug): \Illuminate\Http\RedirectResponse
+    {
+        abort_unless(\App\Support\Campaigns::get($slug), 404);
+        $on = $request->input('on') === '1';
+        \App\Support\NewsletterAuto::set($slug, $on);
+        if ($on) {
+            \Illuminate\Support\Facades\Cache::forget('newsletter-auto-pause');
+        }
+
+        return redirect('/admin/subscribers#newsletters')->with('status', $on
+            ? 'Automatic sending is on: the newsletter goes out by itself, up to '.\App\Support\NewsletterAuto::dailyLimit().' emails a day, until everyone has it.'
+            : 'Automatic sending is off for this newsletter.');
+    }
+
     /** Owner only: the Google and Facebook app keys for "Continue with Google / Facebook". */
     public function socialLogin(): \Illuminate\View\View
     {
