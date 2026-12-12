@@ -26,7 +26,16 @@
                     <div class="mt-2 flex flex-wrap gap-2">
                         <form method="post" action="/admin/subscribers/newsletter/{{ $slug }}">@csrf<input type="hidden" name="test" value="1"><button class="min-h-10 rounded-full border border-steel-400 px-4 text-sm font-semibold">Send a test copy to me</button></form>
                         @if ($leftN)<button type="button" data-send-all class="min-h-10 rounded-full bg-steel-900 px-4 text-sm font-semibold text-white">Send to everyone</button>@endif
+                        @php $autoOn = \App\Support\NewsletterAuto::on($slug); @endphp
+                        @if ($leftN || $autoOn)
+                            <form method="post" action="/admin/subscribers/newsletter/{{ $slug }}/auto">@csrf<input type="hidden" name="on" value="{{ $autoOn ? '0' : '1' }}"><button class="min-h-10 rounded-full border border-steel-400 px-4 text-sm font-semibold">{{ $autoOn ? 'Stop automatic sending' : 'Send automatically' }}</button></form>
+                        @endif
                     </div>
+                    @if ($autoOn)
+                        @php $auto = \App\Support\NewsletterAuto::status(); @endphp
+                        <p class="mt-2 text-sm text-steel-800"><strong>Automatic: ON.</strong> {{ $leftN ? 'It goes out by itself, '.\App\Support\NewsletterAuto::BATCH.' emails every '.\App\Support\NewsletterAuto::EVERY_MINUTES.' minutes while people visit the website, up to '.\App\Support\NewsletterAuto::dailyLimit().' a day ('.\App\Support\NewsletterAuto::sentLastDay().' newsletter emails in the last 24 hours), until everyone has it.' : 'Everyone has it.' }}@if ($auto['at']) Last batch: {{ \Illuminate\Support\Carbon::parse($auto['at'])->timezone('Asia/Manila')->format('j M, g:i A') }}.@endif</p>
+                        @if ($auto['error'])<p class="mt-1 text-sm text-steel-800">{{ $auto['paused'] ? 'Paused for an hour after' : 'Last' }} a sending problem: <span class="break-words">{{ $auto['error'] }}</span></p>@endif
+                    @endif
                     <p data-progress class="mt-2 text-sm font-semibold text-steel-800" role="status"></p>
                 </li>
             @endforeach
