@@ -8,6 +8,18 @@
     $title = $tagalog ? $tl['title'] : $post->title;
     $text = $tagalog ? $tl['body'] : (string) $post->body;
     $excerpt = $tagalog ? $tl['excerpt'] : $post->excerpt;
+    // The first video link in the post plays beside the post (above reactions & comments) on wide
+    // screens, and under the date on phones; it is taken out of the text so it does not show twice.
+    $video = null;
+    $bodyLines = preg_split('/\R/', $text);
+    foreach ($bodyLines as $i => $l) {
+        if ($embed = \App\Support\VideoEmbed::fromLine($l)) {
+            $video = $embed + ['line' => trim($l)];
+            unset($bodyLines[$i]);
+            $text = implode("\n", $bodyLines);
+            break;
+        }
+    }
     $enPath = '/blog/'.$post->slug;
     $pagePath = $tagalog ? $enPath.'/tagalog' : $enPath;
     $description = $excerpt ?: \Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $text), 155);
@@ -63,6 +75,11 @@
             @media (min-width: 1024px) {
                 .bp-layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
                 .bp-aside { position: sticky; top: 6rem; }
+                .bp-aside.has-video { position: static; }
+                .bp-video-inline { display: none; }
+            }
+            @media (max-width: 1023.98px) {
+                .bp-video-side { display: none; }
                 .bp-comment-list { max-height: 26rem; overflow-y: auto; padding-right: .25rem; }
             }
             .bp-panel { border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; padding: 1.25rem; }
@@ -129,6 +146,9 @@
                     {{ $tagalog ? 'o' : 'or' }} <a href="/login?next={{ $nextPath }}" class="font-semibold text-steel-900 underline">{{ $tagalog ? 'mag-sign in' : 'sign in' }}</a>.
                 </p>
             @endunless
+            @if ($video)
+                <div class="bp-video-inline">@include('partials.blog-video', ['video' => $video])</div>
+            @endif
             @if ($fullAccess)
                 <x-paragraphs :text="$text" :videos="true" class="mt-8 text-lg leading-relaxed text-steel-800" />
             @else
@@ -191,7 +211,10 @@
                 <a href="/blog" class="{{ Ui::button('secondary', 'lg') }}"><span aria-hidden="true">←</span> {{ $tagalog ? 'Lahat ng post' : 'All posts' }}</a>
             </div>
         </article>
-        <aside id="comments" class="bp-aside" style="scroll-margin-top: 6rem">
+        <aside id="comments" class="bp-aside{{ $video ? ' has-video' : '' }}" style="scroll-margin-top: 6rem">
+            @if ($video)
+                <div class="bp-video-side">@include('partials.blog-video', ['video' => $video])</div>
+            @endif
             @if ($post->status === 'published')
             @include('partials.blog-comments')
             @endif
