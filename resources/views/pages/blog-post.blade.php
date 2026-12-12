@@ -130,9 +130,9 @@
                 </p>
             @endunless
             @if ($fullAccess)
-                <x-paragraphs :text="$text" class="mt-8 text-lg leading-relaxed text-steel-800" />
+                <x-paragraphs :text="$text" :videos="true" class="mt-8 text-lg leading-relaxed text-steel-800" />
             @else
-                <div class="bp-preview"><x-paragraphs :text="$preview" class="mt-8 text-lg leading-relaxed text-steel-800" /></div>
+                <div class="bp-preview"><x-paragraphs :text="$preview" :videos="true" class="mt-8 text-lg leading-relaxed text-steel-800" /></div>
                 @php
                     $lockedPhotos = $lockedPhotos ?? 0;
                     $g = $tagalog ? [
