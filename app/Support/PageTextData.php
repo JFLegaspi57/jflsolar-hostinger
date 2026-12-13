@@ -163,6 +163,12 @@ final class PageTextData
         'faq.q19.a' => 'It depends on the size of the system. A 6, 8 or 10 kW hybrid solar PV system takes 4 to 5 days. A 12, 16 or 18 kW hybrid solar PV system normally takes up to one week, if the weather is good. When it rains, we don\'t work on the roof, for the safety of our technical team.',
         'faq.q20.q' => 'Do you do one-day installation?',
         'faq.q20.a' => 'No. We believe that rushing things often leads to mistakes. A solar PV system is a serious matter: our clients invest their hard-earned money in it, so we take the time to do every step right.',
+        'tutorial.video.intro.link' => '',
+        'tutorial.video.p1s.link' => '',
+        'tutorial.video.p1ew.link' => '',
+        'tutorial.video.p2.link' => '',
+        'tutorial.video.p3.link' => '',
+        'tutorial.video.p4.link' => '',
     ];
 
     public const PAGES = [
@@ -483,6 +489,25 @@ final class PageTextData
                         ['key' => 'faq.q19.a', 'label' => 'Answer 19', 'kind' => 'paragraph'],
                         ['key' => 'faq.q20.q', 'label' => 'Question 20', 'kind' => 'line'],
                         ['key' => 'faq.q20.a', 'label' => 'Answer 20', 'kind' => 'paragraph'],
+                    ],
+                ],
+            ],
+        ],
+        'diy-tutorial' => [
+            'name' => 'DIY Tutorial (members)',
+            'path' => '/account/diy-tutorial',
+            'note' => 'Paste each video\'s unlisted YouTube link (Share → Copy link). Leave a field empty to show “Video coming soon”. Only signed-in members can see this page.',
+            'groups' => [
+                [
+                    'title' => 'Tutorial videos',
+                    'note' => null,
+                    'fields' => [
+                        ['key' => 'tutorial.video.intro.link', 'label' => 'Introduction: YouTube link (unlisted)', 'kind' => 'line'],
+                        ['key' => 'tutorial.video.p1s.link', 'label' => 'Part 1 · South-facing roof: YouTube link (unlisted)', 'kind' => 'line'],
+                        ['key' => 'tutorial.video.p1ew.link', 'label' => 'Part 1 · East-west roof: YouTube link (unlisted)', 'kind' => 'line'],
+                        ['key' => 'tutorial.video.p2.link', 'label' => 'Part 2 · DC connections: YouTube link (unlisted)', 'kind' => 'line'],
+                        ['key' => 'tutorial.video.p3.link', 'label' => 'Part 3 · AC connections: YouTube link (unlisted)', 'kind' => 'line'],
+                        ['key' => 'tutorial.video.p4.link', 'label' => 'Part 4 · Commissioning: YouTube link (unlisted)', 'kind' => 'line'],
                     ],
                 ],
             ],

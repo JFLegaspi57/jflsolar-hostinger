@@ -96,6 +96,7 @@ Route::post('/reset-password', [Account\AuthController::class, 'reset'])->middle
 Route::get('/account', [Account\AccountController::class, 'show']);
 Route::get('/account/orders', [Account\AccountController::class, 'orders']);
 Route::get('/account/course', [Account\AccountController::class, 'course']);
+Route::get('/account/diy-tutorial', [Account\AccountController::class, 'tutorial']);
 Route::post('/account', [Account\AccountController::class, 'update']);
 Route::post('/account/password', [Account\AccountController::class, 'password'])->middleware('throttle:account');
 Route::post('/account/delete', [Account\AccountController::class, 'destroy'])->middleware('throttle:account');
