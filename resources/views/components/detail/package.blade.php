@@ -165,6 +165,9 @@
                 @else
                     <a href="{{ $askHref }}" class="{{ Ui::button('primary', 'lg', 'mt-6 w-full') }}" data-ask-package>Ask About This Package</a>
                     @if ($custom)<a href="#customize" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}">Customize This Package</a>@endif
+                    {{-- The same package's materials without installation (an equipment bundle whose slug is this slug + "-materials-only"). --}}
+                    @php $materialsOnly = $pkg->package_type === 'installed_system' ? \App\Support\PublicContent::snapshot()['packages']->first(fn ($m) => $m->slug === $pkg->slug.'-materials-only' && $m->package_type === 'equipment_bundle') : null; @endphp
+                    @if ($materialsOnly)<a href="/packages/{{ $materialsOnly->slug }}" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}">Materials Only (without installation)</a>@endif
                     @if (! $admin && $pkg->price_php && config('package_quotations.'.$pkg->slug))
                         @include('partials.quotation-download', ['pkg' => $pkg, 'note' => 'Includes installation · VAT exclusive'])
                     @endif
