@@ -48,6 +48,7 @@
         ['/account/quotation', 'Your Quotations'],
         ['/account/price-list', 'Price List'],
         ['/account/course', 'Online Course'],
+        ['/account/diy-tutorial', 'DIY Tutorial'],
         ['/account/orders', 'Your Orders'],
         ['/forum', 'Forum'],
         // Staff only (signed in to the admin as well): the staff-only Installation fees page.

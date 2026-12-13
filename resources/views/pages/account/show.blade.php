@@ -262,6 +262,12 @@
                 @include('pages.course.record', ['record' => $courseRecord ?? [], 'started' => $courseStarted, 'summaryOnly' => true])
                 <p class="mt-4"><a href="/account/course" class="{{ Ui::button('primary') }}">{{ $courseStarted ? 'Open the course' : 'Start the Course' }}</a></p>
             </section>
+            <section id="diy-tutorial" aria-labelledby="diy-tutorial-h" class="{{ $card }}">
+                <p class="text-sm font-semibold tracking-wide text-gold-800 uppercase">Video tutorial</p>
+                <h2 id="diy-tutorial-h" class="mt-1 text-xl font-bold text-steel-950">DIY Solar PV Installation</h2>
+                <p class="mt-2 text-steel-700">Install a 6kW GoodWe hybrid solar PV system step by step: mounting, DC connections, AC connections and commissioning, in five videos.</p>
+                <p class="mt-4"><a href="/account/diy-tutorial" class="{{ Ui::button('secondary') }}">Watch the tutorial</a></p>
+            </section>
             <section id="orders" aria-labelledby="orders-h" class="{{ $card }}">
                 <h2 id="orders-h" class="text-xl font-bold text-steel-950">Your orders</h2>
                 @include('pages.account.orders-list')

@@ -38,6 +38,14 @@ class AccountController extends Controller
         return view('pages.account.subpage', ['section' => 'course', 'heading' => 'Online Course', 'path' => '/account/course', 'courseRecord' => \App\Support\CourseResults::record($member->id), 'courseStarted' => \App\Support\CourseResults::started($member->id), 'nextStep' => \App\Support\Course::canView() ? \App\Support\CourseResults::nextStep($member->id) : null]);
     }
 
+    /** The DIY solar PV installation tutorial videos (signed-in members only). */
+    public function tutorial(): View
+    {
+        Members::current() ?? abort(redirect('/login?next=%2Faccount%2Fdiy-tutorial'));
+
+        return view('pages.account.diy-tutorial', ['videos' => \App\Support\DiyTutorial::videos()]);
+    }
+
     /** Small preview of the member's own certificate ("PREVIEW" mark until paid). */
     public function certificateThumb(Request $request): \Illuminate\Http\Response
     {
