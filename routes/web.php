@@ -247,8 +247,8 @@ Route::prefix('admin')->group(function () {
         Route::post('content/{key}/delete', [Admin\ContentController::class, 'destroy'])->where('key', '[a-z0-9._-]+');
 
         Route::get('text', fn () => redirect('/admin/text/home'));
-        Route::get('text/{page}', [Admin\PageTextController::class, 'edit'])->where('page', 'home|services|about|faq');
-        Route::post('text/{page}', [Admin\PageTextController::class, 'update'])->where('page', 'home|services|about|faq');
+        Route::get('text/{page}', [Admin\PageTextController::class, 'edit'])->where('page', 'home|services|about|faq|diy-tutorial');
+        Route::post('text/{page}', [Admin\PageTextController::class, 'update'])->where('page', 'home|services|about|faq|diy-tutorial');
 
         Route::get('settings', [Admin\SettingsController::class, 'edit']);
         Route::post('settings', [Admin\SettingsController::class, 'update']);
