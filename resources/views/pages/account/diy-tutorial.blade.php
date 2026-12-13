@@ -16,6 +16,7 @@
                 <section class="{{ $card }}">
                     <h2 class="text-lg font-bold text-steel-950">One-stop shop: the complete package</h2>
                     <p class="mt-2 text-steel-700">Every breaker, surge protector and cable is already sized and matched to this system, following the GoodWe manual and our layout drawing. No calculations needed: just install it.</p>
+                    <p class="mt-4"><a href="/packages/6kw-hybrid-pv-system-materials-only" class="{{ \App\Support\Ui::button('primary') }}">Get the materials package</a></p>
                 </section>
                 <section class="rounded-[var(--radius-panel)] border border-gold-500 bg-gold-50 p-5 sm:p-8">
                     <h2 class="text-lg font-bold text-steel-950">Important: safety first</h2>
