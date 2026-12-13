@@ -26,12 +26,9 @@ final class DiyTutorial
                     'Professional advice. Hire a licensed electrician to do the installation. Have it checked by an electrical engineer before power-up. DC and AC voltages here can kill, so safety first, always.',
                     'Start with Part 1. If you need help with commissioning, call us at 0969 471 2098, and our engineers will assist you, for example through a Viber group chat.',
                 ]],
-            ['key' => 'p1s', 'eyebrow' => 'Part 1 · South-facing roof', 'title' => 'Mounting the solar panels', 'length' => '1:32',
+            ['key' => 'p1s', 'eyebrow' => 'Part 1', 'title' => 'Mounting the solar panels', 'length' => '1:32',
                 'intro' => 'L-feet, railings, the two strings of 7 panels, grounding, and the PV cables down to the RSD.',
-                'steps' => self::part1(false)],
-            ['key' => 'p1ew', 'eyebrow' => 'Part 1 · East-west roof', 'title' => 'Mounting the solar panels', 'length' => '1:32',
-                'intro' => 'The same installation on an east-west roof (15° tilt): String 1 faces east, String 2 faces west.',
-                'steps' => self::part1(true)],
+                'steps' => self::part1()],
             ['key' => 'p2', 'eyebrow' => 'Part 2', 'title' => 'DC connections: MPPT inputs & battery', 'length' => '2:11',
                 'intro' => 'From the RSD near the PV array to the DC MCBs, DC SPDs and MPPT inputs; the battery through the 160A DC MCCB; the RSD supply and grounding.',
                 'steps' => [
@@ -94,27 +91,19 @@ final class DiyTutorial
     }
 
     /** @return list<string> */
-    private static function part1(bool $eastWest): array
+    private static function part1(): array
     {
         return [
-            $eastWest ? 'Part 1: mounting the solar panels on an east-west roof. System: 6kW GoodWe hybrid, 14 × Jinko 650W solar panels, 9.10 kWp.' : 'Part 1: mounting the solar panels on a south-facing roof. System: 6kW GoodWe hybrid, 14 × Jinko 650W solar panels, 9.10 kWp.',
+            'Part 1: mounting the solar panels on a south-facing roof. System: 6kW GoodWe hybrid, 14 × Jinko 650W solar panels, 9.10 kWp.',
             'Step 1: L-feet. Fix three L-feet per railing, in line for each rail. Seal every roof penetration so it is watertight.',
             'Step 2: Railings. Use three railings per panel row; two railings is also an option. Join the 2.4-meter railings with splices, and keep them straight and level.',
             'Step 3: MC4 first, then lay the panel. Connect the new panel\'s MC4 connector to the previous panel: plus to minus, in series. Push until it clicks, then lay the panel on the rails.',
-            $eastWest
-                ? 'Step 4: String 1, 7 panels, east side. Repeat for all seven panels on the east-facing roof to make one series string. Use mid clamps between the panels and end clamps at both ends.'
-                : 'Step 4: String 1, 7 panels. Repeat for all seven panels to make one series string. Use mid clamps between the panels and end clamps at both ends.',
+            'Step 4: String 1, 7 panels. Repeat for all seven panels to make one series string. Use mid clamps between the panels and end clamps at both ends.',
             'Step 5: End clamps and mid clamps. End clamps hold the first and last panel of each row. Mid clamps hold two panels at once. Tighten them to the torque in the manual.',
-            $eastWest
-                ? 'Step 6: String 2, 7 panels, west side. Follow the same steps for seven panels on the west-facing roof, at a 15-degree tilt. String 1 faces east and String 2 faces west. In total: 14 modules, 9.10 kWp.'
-                : 'Step 6: String 2, 7 more panels. Follow the same steps for the next seven panels on the upper rails. Both rows face south, with a 30 to 40 centimeter walkway between them for maintenance. In total: 14 modules, 9.10 kWp.',
-            $eastWest
-                ? 'Step 7: 2 strings of 7. String 1 on the east and String 2 on the west have seven panels each, in series. Label the free plus and minus of each string. Because they face east and west, each string goes on its own MPPT: PV1 and PV2. Per string: Voc 351.8 V, Vmp 298.0 V, Imp 15.27 A.'
-                : 'Step 7: 2 strings of 7. String 1 and String 2 have seven panels each, in series. Each string ends with one free plus and one free minus: label them. Per string: Voc 351.8 V, Vmp 298.0 V, Imp 15.27 A.',
+            'Step 6: String 2, 7 more panels. Follow the same steps for the next seven panels on the upper rails. Both rows face south, with a 30 to 40 centimeter walkway between them for maintenance. In total: 14 modules, 9.10 kWp.',
+            'Step 7: 2 strings of 7. String 1 and String 2 have seven panels each, in series. Each string ends with one free plus and one free minus: label them. Per string: Voc 351.8 V, Vmp 298.0 V, Imp 15.27 A.',
             'Step 8: Grounding. Fix a ground lug on every railing and bond all the railings with green and yellow ground wire. Run the ground wire together with the PV cables, down to the RSD and on to the DC enclosure. It lands on the PE bar, the main ground, in the DC enclosure, so there is no potential difference.',
-            $eastWest
-                ? 'Step 9: PV cables down to the RSD. The west string cables cross the ridge to the east side. All four PV cables and the ground wire then go inside one 32mm HDPE conduit. The conduit runs to the RSD, mounted high on the gable wall nearest both arrays. Both strings land on the PV IN of the string-level RSD, the Projoy PEFS-EL40-4-P2.'
-                : 'Step 9: PV cables down to the RSD. Lay the four PV cables: S1 plus, S1 minus, S2 plus and S2 minus. Put them, together with the ground wire, inside one 32mm HDPE conduit. The conduit runs to the RSD, mounted high on the wall nearest the array. Both strings land on the PV IN of the string-level RSD, the Projoy PEFS-EL40-4-P2.',
+            'Step 9: PV cables down to the RSD. Lay the four PV cables: S1 plus, S1 minus, S2 plus and S2 minus. Put them, together with the ground wire, inside one 32mm HDPE conduit. The conduit runs to the RSD, mounted high on the wall nearest the array. Both strings land on the PV IN of the string-level RSD, the Projoy PEFS-EL40-4-P2.',
             'Next, in Part 2: the E-stop and RSD supply, the DC MCBs and DC SPDs, the MPPT inputs, and the battery with the DC MCCB.',
         ];
     }
