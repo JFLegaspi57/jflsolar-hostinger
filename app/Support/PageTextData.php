@@ -165,7 +165,6 @@ final class PageTextData
         'faq.q20.a' => 'No. We believe that rushing things often leads to mistakes. A solar PV system is a serious matter: our clients invest their hard-earned money in it, so we take the time to do every step right.',
         'tutorial.video.intro.link' => '',
         'tutorial.video.p1s.link' => '',
-        'tutorial.video.p1ew.link' => '',
         'tutorial.video.p2.link' => '',
         'tutorial.video.p3.link' => '',
         'tutorial.video.p4.link' => '',
@@ -503,8 +502,7 @@ final class PageTextData
                     'note' => null,
                     'fields' => [
                         ['key' => 'tutorial.video.intro.link', 'label' => 'Introduction: YouTube link (unlisted)', 'kind' => 'line'],
-                        ['key' => 'tutorial.video.p1s.link', 'label' => 'Part 1 · South-facing roof: YouTube link (unlisted)', 'kind' => 'line'],
-                        ['key' => 'tutorial.video.p1ew.link', 'label' => 'Part 1 · East-west roof: YouTube link (unlisted)', 'kind' => 'line'],
+                        ['key' => 'tutorial.video.p1s.link', 'label' => 'Part 1: YouTube link (unlisted)', 'kind' => 'line'],
                         ['key' => 'tutorial.video.p2.link', 'label' => 'Part 2 · DC connections: YouTube link (unlisted)', 'kind' => 'line'],
                         ['key' => 'tutorial.video.p3.link', 'label' => 'Part 3 · AC connections: YouTube link (unlisted)', 'kind' => 'line'],
                         ['key' => 'tutorial.video.p4.link', 'label' => 'Part 4 · Commissioning: YouTube link (unlisted)', 'kind' => 'line'],
