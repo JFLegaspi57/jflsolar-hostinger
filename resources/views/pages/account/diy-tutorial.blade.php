@@ -5,19 +5,16 @@
     $card = 'rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5 sm:p-8';
 @endphp
 <x-site-layout title="DIY Solar PV Installation Tutorial" path="/account/diy-tutorial" :noindex="true" :reviews-above-footer="false">
+    <x-page-hero eyebrow="DIY video tutorial" title="Install your own solar PV system"
+        intro="A 6kW GoodWe hybrid solar PV system, step by step: 14 × Jinko 650W solar panels (9.10 kWp), the GoodWe GW6000-ES-C10 hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery."
+        image="/images/diy-tutorial-hero-1280.jpg" srcset="/images/diy-tutorial-hero-640.jpg 640w, /images/diy-tutorial-hero-960.jpg 960w, /images/diy-tutorial-hero-1280.jpg 1280w, /images/diy-tutorial-hero-1600.jpg 1600w"
+        imageAlt="The GoodWe 6kW hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery installed on a wall, next to 14 Jinko 650W solar panels on a roof" focus="0% 50%">
+        <p class="mt-5 text-lg font-semibold text-gold-400">Comes with a professionally designed diagram upon purchase.</p>
+        <p class="mt-6"><a href="/packages/6kw-hybrid-pv-system-materials-only" class="{{ \App\Support\Ui::button('primary', 'lg') }}">Get the materials: 6kW Hybrid PV System – Materials Only</a></p>
+    </x-page-hero>
     <x-container class="py-10 sm:py-14">
         <div class="mx-auto max-w-4xl">
             <a href="/account" class="inline-flex min-h-11 items-center text-sm font-semibold text-steel-700 underline hover:text-steel-950">← Your account</a>
-            <picture>
-                <source type="image/webp" srcset="/images/diy-tutorial-banner-800.webp 800w, /images/diy-tutorial-banner-1200.webp 1200w, /images/diy-tutorial-banner-1600.webp 1600w" sizes="(min-width: 56rem) 56rem, 100vw">
-                <img src="/images/diy-tutorial-banner-1200.jpg" srcset="/images/diy-tutorial-banner-800.jpg 800w, /images/diy-tutorial-banner-1200.jpg 1200w, /images/diy-tutorial-banner-1600.jpg 1600w" sizes="(min-width: 56rem) 56rem, 100vw"
-                    width="1600" height="600" alt="DIY video tutorial: install your own solar PV system step by step, with the GoodWe 6kW hybrid inverter, the GoodWe Lynx A G4 16.1 kWh battery and 14 Jinko 650W solar panels"
-                    class="mt-3 block h-auto w-full rounded-[var(--radius-panel)] border border-steel-200" fetchpriority="high">
-            </picture>
-            <p class="mt-6 text-sm font-semibold tracking-wide text-gold-800 uppercase">DIY video tutorial</p>
-            <h1 class="mt-1 text-3xl font-extrabold text-steel-950 sm:text-4xl">Install your own solar PV system</h1>
-            <p class="mt-4"><a href="/packages/6kw-hybrid-pv-system-materials-only" class="{{ \App\Support\Ui::button('primary') }}">Get the materials: 6kW Hybrid PV System – Materials Only</a></p>
-            <p class="mt-3 text-lg text-steel-700">A 6kW GoodWe hybrid solar PV system, step by step: 14 × Jinko 650W solar panels (9.10 kWp), the GoodWe GW6000-ES-C10 hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery. <strong class="text-steel-950">Comes with a professionally designed diagram upon purchase.</strong></p>
 
             <div class="mt-6 grid gap-4 md:grid-cols-2">
                 <section class="{{ $card }}">
