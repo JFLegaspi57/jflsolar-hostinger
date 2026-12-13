@@ -10,13 +10,13 @@
             <a href="/account" class="inline-flex min-h-11 items-center text-sm font-semibold text-steel-700 underline hover:text-steel-950">← Your account</a>
             <p class="mt-2 text-sm font-semibold tracking-wide text-gold-800 uppercase">DIY video tutorial</p>
             <h1 class="mt-1 text-3xl font-extrabold text-steel-950 sm:text-4xl">Install your own solar PV system</h1>
+            <p class="mt-4"><a href="/packages/6kw-hybrid-pv-system-materials-only" class="{{ \App\Support\Ui::button('primary') }}">Get the materials: 6kW Hybrid PV System – Materials Only</a></p>
             <p class="mt-3 text-lg text-steel-700">A 6kW GoodWe hybrid solar PV system, step by step: 14 × Jinko 650W solar panels (9.10 kWp), the GoodWe GW6000-ES-C10 hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery.</p>
 
             <div class="mt-6 grid gap-4 md:grid-cols-2">
                 <section class="{{ $card }}">
                     <h2 class="text-lg font-bold text-steel-950">One-stop shop: the complete package</h2>
                     <p class="mt-2 text-steel-700">Every breaker, surge protector and cable is already sized and matched to this system, following the GoodWe manual and our layout drawing. No calculations needed: just install it.</p>
-                    <p class="mt-4"><a href="/packages/6kw-hybrid-pv-system-materials-only" class="{{ \App\Support\Ui::button('primary') }}">Get the materials package</a></p>
                 </section>
                 <section class="rounded-[var(--radius-panel)] border border-gold-500 bg-gold-50 p-5 sm:p-8">
                     <h2 class="text-lg font-bold text-steel-950">Important: safety first</h2>
