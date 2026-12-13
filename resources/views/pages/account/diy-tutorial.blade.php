@@ -17,7 +17,7 @@
             <p class="mt-6 text-sm font-semibold tracking-wide text-gold-800 uppercase">DIY video tutorial</p>
             <h1 class="mt-1 text-3xl font-extrabold text-steel-950 sm:text-4xl">Install your own solar PV system</h1>
             <p class="mt-4"><a href="/packages/6kw-hybrid-pv-system-materials-only" class="{{ \App\Support\Ui::button('primary') }}">Get the materials: 6kW Hybrid PV System – Materials Only</a></p>
-            <p class="mt-3 text-lg text-steel-700">A 6kW GoodWe hybrid solar PV system, step by step: 14 × Jinko 650W solar panels (9.10 kWp), the GoodWe GW6000-ES-C10 hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery.</p>
+            <p class="mt-3 text-lg text-steel-700">A 6kW GoodWe hybrid solar PV system, step by step: 14 × Jinko 650W solar panels (9.10 kWp), the GoodWe GW6000-ES-C10 hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery. <strong class="text-steel-950">Comes with a professionally designed diagram upon purchase.</strong></p>
 
             <div class="mt-6 grid gap-4 md:grid-cols-2">
                 <section class="{{ $card }}">
