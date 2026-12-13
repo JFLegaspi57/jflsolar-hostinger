@@ -168,6 +168,7 @@ final class PageTextData
         'tutorial.video.p2.link' => '',
         'tutorial.video.p3.link' => '',
         'tutorial.video.p4.link' => '',
+        'tutorial.video.full.link' => '',
     ];
 
     public const PAGES = [
@@ -506,6 +507,7 @@ final class PageTextData
                         ['key' => 'tutorial.video.p2.link', 'label' => 'Part 2 · DC connections: YouTube link (unlisted)', 'kind' => 'line'],
                         ['key' => 'tutorial.video.p3.link', 'label' => 'Part 3 · AC connections: YouTube link (unlisted)', 'kind' => 'line'],
                         ['key' => 'tutorial.video.p4.link', 'label' => 'Part 4 · Commissioning: YouTube link (unlisted)', 'kind' => 'line'],
+                        ['key' => 'tutorial.video.full.link', 'label' => 'Full video (all parts): YouTube link (unlisted)', 'kind' => 'line'],
                     ],
                 ],
             ],
