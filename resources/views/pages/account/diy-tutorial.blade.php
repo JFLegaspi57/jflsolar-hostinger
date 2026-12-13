@@ -65,6 +65,20 @@
                 </section>
             @endforeach
 
+            @php $full = DiyTutorial::player('full', 'The full DIY tutorial video'); @endphp
+            @if ($full)
+                <section id="full-video" aria-labelledby="full-video-h" class="{{ $card }} mt-8 scroll-mt-28">
+                    <p class="text-sm font-semibold tracking-wide text-gold-800 uppercase">Full video</p>
+                    <h2 id="full-video-h" class="mt-1 text-xl font-bold text-steel-950 sm:text-2xl">The complete tutorial in one video</h2>
+                    <p class="mt-2 text-steel-700">The Introduction and Parts 1 to 4, from mounting the solar panels to commissioning.</p>
+                    <div class="relative mt-4 aspect-video w-full overflow-hidden rounded-xl bg-steel-950">
+                        <iframe src="{{ $full['src'] }}" title="{{ $full['title'] }}" loading="lazy" allowfullscreen
+                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                            class="absolute inset-0 h-full w-full border-0"></iframe>
+                    </div>
+                </section>
+            @endif
+
             <section class="{{ $card }} mt-8 text-center">
                 <h2 class="text-lg font-bold text-steel-950">Need help with commissioning?</h2>
                 <p class="mt-2 text-steel-700">Free technical support for our clients. Call Sales at <a href="tel:+639694712098" class="font-semibold text-steel-950 underline">0969 471 2098</a> and our engineers will assist you.</p>
