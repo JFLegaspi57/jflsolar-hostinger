@@ -661,4 +661,27 @@ class ShopTest extends TestCase
         $temp->assertSee('noindex, nofollow', false);
         $this->get('https://evil.example/robots.txt')->assertDontSee('Allow: /');
     }
+
+    public function test_staff_make_a_quotation_from_an_order_in_one_click(): void
+    {
+        $staff = User::query()->create(['name' => 'Owner', 'email' => 'owner3@jflsolar.test', 'password' => 'a long test password', 'role' => 'owner', 'active' => true, 'must_change_password' => false]);
+        $order = $this->placeOrder();
+        $item = $order->items()->first();
+        $this->post('/admin/quotations/from-order/'.$order->id)->assertRedirect('/admin/login');
+        $this->actingAs($staff)->get('/admin/orders/'.$order->id)->assertOk()->assertSee('Make quotation');
+        $res = $this->actingAs($staff)->post('/admin/quotations/from-order/'.$order->id);
+        $q = \App\Models\StaffQuote::query()->where('reference', 'Website order '.$order->reference)->firstOrFail();
+        $res->assertRedirect('/admin/quotations/'.$q->id.'/print');
+        $this->assertSame($order->customer_name, $q->client_name);
+        $this->assertSame('supply', $q->kind);
+        $line = $q->sections[0]['lines'][0];
+        $this->assertSame($item->name, $line['desc']);
+        $this->assertEquals($item->quantity, $line['qty']);
+        $this->assertEquals($item->unit_price_php, $line['price']);
+        $this->actingAs($staff)->get('/admin/quotations/'.$q->id.'/print')->assertOk()->assertSee($order->customer_name);
+        // a second click opens the same quotation instead of making another one
+        $this->actingAs($staff)->post('/admin/quotations/from-order/'.$order->id)->assertRedirect('/admin/quotations/'.$q->id.'/print');
+        $this->assertSame(1, \App\Models\StaffQuote::query()->where('reference', 'Website order '.$order->reference)->count());
+        $this->actingAs($staff)->get('/admin/orders/'.$order->id)->assertSee('Open quotation')->assertSee($q->number);
+    }
 }
