@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\MemberQuote;
+use App\Models\Order;
 use App\Models\Package;
 use App\Models\StaffQuote;
 use App\Support\Inquiries;
@@ -141,6 +142,54 @@ class StaffQuoteController extends Controller
         $q->save();
 
         return redirect('/admin/quotations/'.$q->id)->with('status', 'Quotation '.$q->number.' saved.');
+    }
+
+    /**
+     * Admin → Orders → "Make quotation": one click turns a website order into a saved quotation in the standard
+     * template (same items, quantities and prices, the customer's name and contact), ready to print or download as
+     * a PDF for the sales staff. An order gets one quotation: clicking again opens the one already made.
+     */
+    public function fromOrder(int $order): RedirectResponse
+    {
+        StaffQuotes::ensureTables();
+        $o = Order::query()->with('items')->findOrFail($order);
+        $ref = 'Website order '.$o->reference;
+        if ($existing = StaffQuote::query()->where('reference', $ref)->latest('id')->first()) {
+            return redirect('/admin/quotations/'.$existing->id.'/print')->with('status', 'Quotation '.$existing->number.' was already made for this order.');
+        }
+        if ($o->items->isEmpty()) {
+            return redirect('/admin/orders/'.$o->id)->with('status_error', 'This order has no items to quote.');
+        }
+        $costs = [];
+        foreach (StaffQuotes::productChoices() as $p) {
+            if ($p['id']) {
+                $costs[$p['id']] = $p['cost'];
+            }
+        }
+        $lines = [];
+        foreach ($o->items as $i) {
+            $pid = is_string($i->product_id) && preg_match('/^[0-9a-f-]{36}$/', $i->product_id) ? $i->product_id : null;
+            $lines[] = ['product_id' => $pid, 'desc' => (string) $i->name, 'note' => trim($i->brand.' '.$i->model), 'qty' => (int) $i->quantity,
+                'unit' => $i->unit === 'm' ? 'm' : ((int) $i->quantity === 1 ? 'pc' : 'pcs'), 'price' => round((float) $i->unit_price_php, 2),
+                'cost' => $pid ? ($costs[$pid] ?? null) : null, 'free' => false];
+        }
+        $count = array_sum(array_map(fn ($l) => $l['qty'], $lines));
+        $title = count($lines) === 1
+            ? ($lines[0]['qty'] > 1 ? $lines[0]['qty'].' × ' : '').$lines[0]['desc'].' (Supply Only)'
+            : 'Solar PV Materials (Supply Only) – '.$count.' items';
+        $q = new StaffQuote(['created_by' => StaffQuotes::staffName()]);
+        $q->fill([
+            'kind' => 'supply', 'title' => mb_substr($title, 0, 200), 'client_name' => $o->customer_name,
+            'client_contact' => trim(implode(' · ', array_filter([$o->customer_phone, $o->customer_email]))) ?: null,
+            'client_location' => null, 'reference' => $ref, 'quote_date' => now('Asia/Manila')->startOfDay(),
+            'sections' => StaffQuotes::cleanSections([['title' => 'Items', 'lines' => $lines]]), 'price_mode' => 'itemized',
+            'notes' => StaffQuotes::defaultNotes('supply') + ['remarks' => trim((string) $o->customer_notes), 'forecast' => ['on' => false]],
+            'updated_by' => StaffQuotes::staffName(),
+        ]);
+        $q->number = StaffQuotes::nextNumber($q->quote_date);
+        $q->save();
+
+        return redirect('/admin/quotations/'.$q->id.'/print')->with('status', 'Quotation '.$q->number.' made from order '.$o->reference.'.');
     }
 
     public function edit(int $id): View

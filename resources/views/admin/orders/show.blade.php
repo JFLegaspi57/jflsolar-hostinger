@@ -71,6 +71,22 @@
         </div>
 
         <aside class="space-y-4">
+            @php($oq = \Illuminate\Support\Facades\Schema::hasTable('staff_quotes') ? \App\Models\StaffQuote::query()->where('reference', 'Website order '.$o->reference)->latest('id')->first() : null)
+            <div class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4">
+                <h2 class="font-bold text-steel-950">Quotation</h2>
+                @if ($oq)
+                    <p class="mt-1 text-sm text-steel-700">{{ $oq->number }} was made from this order.</p>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <a href="/admin/quotations/{{ $oq->id }}/print" class="{{ $btn }} bg-steel-900 text-white hover:bg-steel-800">Open quotation</a>
+                        <a href="/admin/quotations/{{ $oq->id }}" class="{{ $btn }} border border-steel-300 bg-white text-steel-900 hover:border-steel-900">Edit</a>
+                    </div>
+                @else
+                    <p class="mt-1 text-sm text-steel-700">Turns this order into a quotation in the standard template (same items and prices, the customer's name and contact), ready to download as a PDF for the sales staff.</p>
+                    <form method="post" action="/admin/quotations/from-order/{{ $o->id }}" class="mt-3">@csrf
+                        <button type="submit" class="{{ $btn }} bg-steel-900 text-white hover:bg-steel-800">Make quotation</button>
+                    </form>
+                @endif
+            </div>
             <div class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4">
                 <h2 class="font-bold text-steel-950">Status</h2>
                 <p class="mt-1 text-steel-800">{{ $o->statusLabel() }}</p>
