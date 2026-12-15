@@ -88,7 +88,7 @@
                             <td style="white-space:nowrap"><a href="/admin/quotations/{{ $q->id }}" class="font-semibold text-steel-950 underline">{{ $q->number }}</a></td>
                             <td class="whitespace-nowrap">{{ $q->quote_date->format('m/d/Y') }}</td>
                             <td>{{ $q->client_name ?: '—' }}</td>
-                            <td title="{{ $q->title }}">{{ \Illuminate\Support\Str::limit($q->title, 40) }}<br><span class="text-sm text-steel-600">{{ $kindShort[$q->kind] ?? $q->kind }}</span></td>
+                            <td title="{{ $q->title }}"><span style="display:block;max-width:14rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ trim(preg_replace('/\s*\((Supply|Materials)[^)]*\)\s*$/i', '', $q->title)) }}</span><span class="text-sm text-steel-600">{{ $kindShort[$q->kind] ?? $q->kind }}</span></td>
                             <td class="r font-semibold">{{ $money($t['total']) }}</td>
                             <td class="text-sm text-steel-700">{{ $q->created_by }}@if ($q->updated_by && $q->updated_by !== $q->created_by)<br>edited by {{ $q->updated_by }}@endif</td>
                             <td class="sq-act">
