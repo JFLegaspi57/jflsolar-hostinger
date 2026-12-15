@@ -65,7 +65,8 @@
         tr.disc td { font-weight: 700; font-size: 11px; padding: 4px 6px; color: #c62828; }
         tr.mar td { background: #fff4d6; font-weight: 700; font-size: 12px; padding: 6px; color: #1f2a3c; }
         .note { color: #666; font-size: 8.5px; }
-        .tbq { color: #92400e; font-style: italic; }
+        .tbq { color: #c00000; font-weight: 700; }
+        tr.it.tbd td, tr.it.tbd td .note { color: #c00000; }
         .free { color: #15803d; font-weight: 700; }
         .basis { margin: 6px 0 0; font-size: 9.5px; color: #1f2a3c; font-weight: 700; }
         .fc { margin-top: 10px; border: 1px solid #c9d6ea; border-radius: 6px; padding: 8px 10px; font-size: 9.5px; color: #1f2a3c; }
@@ -170,8 +171,8 @@
             @foreach ($sum['sections'] as $n => $s)
                 <tr class="sec"><td>{{ $n + 1 }}</td><td colspan="{{ $cols - 1 }}">{{ $s['title'] }}</td></tr>
                 @foreach ($s['lines'] as $l)
-                    @php $free = ! empty($l['free']); @endphp
-                    <tr class="it">
+                    @php $free = ! empty($l['free']); $tbd = ! $free && $l['price'] === null; @endphp
+                    <tr class="it{{ $tbd ? ' tbd' : '' }}">
                         <td></td>
                         <td><b>{{ $l['desc'] }}</b>@if ($l['note'] !== '') <span class="note">· {{ $l['note'] }}</span>@endif @if ($free && $lump)<span class="free">· FREE</span>@endif</td>
                         <td class="c">{{ $qtyf($l['qty']) }}</td>
@@ -182,8 +183,8 @@
                             <td class="r">@if ($free)<span class="free">FREE</span>@else{{ $l['price'] !== null ? $money($l['price']) : '—' }}@endif</td>
                             <td class="r">@if ($free)<span class="free">FREE</span>@else{{ $l['amount'] !== null ? $money($l['amount']) : '—' }}@endif</td>
                         @elseif (! $lump)
-                            <td class="r">@if ($free)<span class="free">FREE</span>@elseif ($l['price'] !== null){{ $money($l['price']) }}@else<span class="tbq">To be quoted</span>@endif</td>
-                            <td class="r">@if ($free)<span class="free">FREE</span>@else{{ $l['amount'] !== null ? $money($l['amount']) : '—' }}@endif</td>
+                            <td class="r">@if ($free)<span class="free">FREE</span>@elseif ($l['price'] !== null){{ $money($l['price']) }}@else<span class="tbq">TBD</span>@endif</td>
+                            <td class="r">@if ($free)<span class="free">FREE</span>@elseif ($tbd)<span class="tbq">TBD</span>@else{{ $l['amount'] !== null ? $money($l['amount']) : '—' }}@endif</td>
                         @endif
                     </tr>
                 @endforeach

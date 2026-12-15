@@ -284,7 +284,7 @@
             if (disc) rows.push(['Less special discount', '−' + peso(disc)]);
             if (vat) rows.push(['Add 12% VAT', peso(vat)]);
             rows.push(['<span class="big">TOTAL AMOUNT</span>', '<span class="big">' + peso(total) + '</span>']);
-            if (miss && !lump()) rows.push(['<span class="sq-hint">' + miss + ' item(s) without a price: “To be quoted”</span>', '']);
+            if (miss && !lump()) rows.push(['<span class="sq-hint">' + miss + ' item(s) without a price: “TBD” (shown in red)</span>', '']);
             if (cost) rows.push(['<span class="sq-hint">Office Copy: cost ' + peso(cost) + ' · left for labor, overhead &amp; profit</span>', '<span class="sq-hint">' + peso(net - cost) + '</span>']);
             document.getElementById('sq-sum').innerHTML = rows.map(function (r) { return '<span>' + r[0] + '</span><span class="r">' + r[1] + '</span>'; }).join('');
             document.getElementById('sq-bar-total').textContent = 'Total ' + peso(total);
