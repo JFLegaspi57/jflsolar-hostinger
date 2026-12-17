@@ -67,7 +67,7 @@
         </style>
     </x-slot:head>
     @php
-        $eyebrow = Course::TITLE.($position ? ($tl ? ' · Aralin '.$position.' ng '.$total : ' · Lesson '.$position.' of '.$total) : '');
+        $eyebrow = Course::TITLE.($lesson->status === 'bonus' ? ($tl ? ' · Dagdag na aralin (opsyonal, hindi kasama sa certificate)' : ' · Optional extra lesson (not part of the certificate)') : ($position ? ($tl ? ' · Aralin '.$position.' ng '.$total : ' · Lesson '.$position.' of '.$total) : ''));
         $banner = Course::banner('lesson-'.$lesson->id) ?? Course::banner('course');
     @endphp
     @if ($banner)

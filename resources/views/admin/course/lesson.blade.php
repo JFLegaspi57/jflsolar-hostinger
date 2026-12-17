@@ -29,7 +29,7 @@
             </div>
         </details>
         <label class="grid gap-1 font-semibold text-steel-900">Status
-            <select name="status" class="{{ $field }}"><option value="draft" @selected($lesson->status !== 'published')>Draft (staff only)</option><option value="published" @selected($lesson->status === 'published')>Published (paid members)</option></select></label>
+            <select name="status" class="{{ $field }}"><option value="draft" @selected(! in_array($lesson->status, ['published', 'bonus'], true))>Draft (staff only)</option><option value="published" @selected($lesson->status === 'published')>Published (paid members)</option><option value="bonus" @selected($lesson->status === 'bonus')>Optional extra (members open it from a link; not in the lesson list, not counted for the certificate)</option></select></label>
         <div class="flex items-end"><button type="submit" class="{{ $btn }} bg-steel-900 text-white">Save lesson</button></div>
     </form>
 
