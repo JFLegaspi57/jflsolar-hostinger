@@ -89,7 +89,7 @@ class CourseController extends Controller
             \App\Support\CourseResults::seen($member->id, $lesson->id);   // to bring the member back here next time
         }
         $slides = Course::slides($lesson->id);
-        $all = Course::lessons($staff !== null)->values();
+        $all = Course::lessons($staff !== null)->where('status', '!=', 'bonus')->values();   // optional extra lessons are not numbered
         $i = $all->search(fn ($l) => $l->id === $lesson->id);
 
         return response()->view('pages.course.lesson', [
