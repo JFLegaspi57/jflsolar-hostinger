@@ -317,7 +317,8 @@ final class Course
         self::ensureTables();
         $q = DB::table('course_lessons')->where('slug', $slug);
         if (! $withDrafts) {
-            $q->where('status', 'published');
+            // "bonus" = optional extra lesson: members can open it from a link, but it is not in the lesson list and not counted for the certificate.
+            $q->whereIn('status', ['published', 'bonus']);
         }
 
         return $q->first();

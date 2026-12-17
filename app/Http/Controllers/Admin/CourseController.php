@@ -164,7 +164,7 @@ class CourseController extends Controller
             'summary_tl' => mb_substr(trim((string) $request->input('summary_tl')), 0, 400) ?: null,
             'body_tl' => trim((string) $request->input('body_tl')) !== '' ? Course::cleanHtml((string) $request->input('body_tl')) : null,
             'position' => (int) $request->input('position', $lesson->position),
-            'status' => $request->input('status') === 'published' ? 'published' : 'draft',
+            'status' => in_array($request->input('status'), ['published', 'bonus'], true) ? $request->input('status') : 'draft',
             'updated_at' => now(),
         ]);
 

@@ -106,7 +106,7 @@
                 @foreach ($lessons as $l)
                     <li class="flex flex-wrap items-center justify-between gap-2 py-3">
                         <span><span class="tabular text-steel-600">{{ $loop->iteration }}.</span> <a href="/admin/course/lessons/{{ $l->id }}" class="font-bold text-steel-950 underline">{{ $l->title }}</a></span>
-                        <span class="text-sm {{ $l->status === 'published' ? 'text-ok-700' : 'text-steel-600' }}">{{ $l->status === 'published' ? 'Published' : 'Draft' }} · <a href="{{ Course::PATH }}/{{ $l->slug }}" target="_blank" rel="noopener" class="underline">preview</a></span>
+                        <span class="text-sm {{ $l->status === 'published' ? 'text-ok-700' : 'text-steel-600' }}">{{ $l->status === 'published' ? 'Published' : ($l->status === 'bonus' ? 'Optional extra (not counted)' : 'Draft') }} · <a href="{{ Course::PATH }}/{{ $l->slug }}" target="_blank" rel="noopener" class="underline">preview</a></span>
                     </li>
                 @endforeach
             </ol>
