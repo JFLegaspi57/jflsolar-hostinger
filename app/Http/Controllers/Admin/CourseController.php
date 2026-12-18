@@ -286,6 +286,13 @@ class CourseController extends Controller
             return back()->with('status_error', 'Write a title and a message.');
         }
         \App\Support\MemberMessages::ensureTable();
+        if ($request->boolean('update')) {
+            // Fix the text of a message already posted; members who closed it don't see it again.
+            $n = \Illuminate\Support\Facades\DB::table('member_messages')->where('title', mb_substr($title, 0, 200))->whereNull('closed_at')
+                ->update(['body' => mb_substr($body, 0, 10000), 'updated_at' => now()]);
+
+            return back()->with('status', 'Message updated on '.$n.' accounts.');
+        }
         $ids = $request->input('audience') === 'members'
             ? \App\Models\Member::query()->pluck('id')->map(fn ($v) => (int) $v)->all()
             : \App\Support\CourseResults::studentIds();
