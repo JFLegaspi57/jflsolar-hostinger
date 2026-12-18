@@ -7,7 +7,7 @@
 <section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request" data-price="{{ $sldFee }}" data-ask="{{ $sldAsk }}">
   <div class="sm-head">
     <p class="sm-eyebrow">For members</p>
-    <h2 id="sm-title">Make your Solar PV Plans</h2>
+    <h2 id="sm-title">Make your Solar PV System Plans</h2>
     @if (($sldSlots ?? 0) > 0)
     <p class="sm-offer"><b>Launch offer: half price</b> Plan set for <b>{{ $sldFee }}</b> instead of ₱5,000 for the first 100 members · <b>{{ $sldSlots }}</b> {{ $sldSlots === 1 ? 'slot' : 'slots' }} left<br><b>FREE</b> if you bought your inverter, solar panels and batteries, or a full system, from us: {{ $sldAsk }}</p>
     @endif

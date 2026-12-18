@@ -210,7 +210,7 @@
         </section>
     @endif
 
-    {{-- Make your Solar PV Plans (SLD & Block Diagram), right under the DIY Kit: launch offer, free with our materials; the sample sheet draws itself in when scrolled into view. --}}
+    {{-- Make your Solar PV System Plans (SLD & Block Diagram), right under the DIY Kit: launch offer, free with our materials; the sample sheet draws itself in when scrolled into view. --}}
     @php
         $sldSlotsHome = \App\Support\SldRequests::slotsLeft();
         $sldFeeHome = \App\Support\SldRequests::peso(\App\Support\SldRequests::price());
@@ -231,7 +231,7 @@
         <x-container class="home-sld-grid py-12 sm:py-14">
             <div>
                 <p class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold tracking-wide text-steel-950 uppercase" style="background: #ffaf00">New for members</p>
-                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Make your Solar PV Plans, <span class="text-gold-400">drawn as you type</span></h2>
+                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Make your Solar PV System Plans, <span class="text-gold-400">drawn as you type</span></h2>
                 <p class="mt-3 max-w-xl text-steel-200">Fill in your solar panels, inverter, batteries and site, and your PV-1 to PV-3 sheets draw themselves in our plan template: wiring and block diagram, single-line diagram and design analysis.</p>
                 @if ($sldSlotsHome > 0)
                     <p class="home-sld-offer mt-5"><strong>Launch offer: {{ $sldFeeHome }}</strong> instead of ₱5,000 for the first 100 members · {{ $sldSlotsHome }} {{ $sldSlotsHome === 1 ? 'slot' : 'slots' }} left</p>
@@ -240,11 +240,11 @@
                 @endif
                 <p class="mt-3 max-w-xl text-steel-200"><strong class="text-white">Bought your materials from us?</strong> Your plans are free: just message us on WhatsApp or Viber.</p>
                 <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="/services/sld-block-diagram#sld-maker" class="{{ Ui::button('primary', 'md') }}">Make Your Solar PV Plans</a>
+                    <a href="/services/sld-block-diagram#sld-maker" class="{{ Ui::button('primary', 'md') }}">Make Your Solar PV System Plans</a>
                     <a href="/pv-calculator" class="{{ Ui::button('light', 'md') }}">Size It First: PV Calculator</a>
                 </div>
             </div>
-            <a href="/services/sld-block-diagram#sld-maker" class="home-sld-sheet" data-home-sld-sheet aria-label="Sample PV-2 sheet: single-line diagram. Make your Solar PV Plans.">
+            <a href="/services/sld-block-diagram#sld-maker" class="home-sld-sheet" data-home-sld-sheet aria-label="Sample PV-2 sheet: single-line diagram. Make your Solar PV System Plans.">
                 <img src="/images/sld-sample-pv2.svg" width="1191" height="842" loading="lazy" decoding="async" alt="Sample PV-2 plan sheet with a single-line diagram, from the JFL Solar plan template">
             </a>
         </x-container>
