@@ -210,6 +210,68 @@
         </section>
     @endif
 
+    {{-- Make your solar PV plans (SLD & Block Diagram), right under the DIY Kit: launch offer, free with our materials; the sample sheet draws itself in when scrolled into view. --}}
+    @php
+        $sldSlotsHome = \App\Support\SldRequests::slotsLeft();
+        $sldFeeHome = \App\Support\SldRequests::peso(\App\Support\SldRequests::price());
+    @endphp
+    <style>
+        .home-sld { background-color: #1f2733; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; }
+        .home-sld-grid { display: grid; gap: 2rem; }
+        @media (min-width: 900px) { .home-sld-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; } }
+        .home-sld-sheet { display: block; background: #fff; border-radius: var(--radius-panel); padding: .6rem; box-shadow: 0 18px 40px rgb(0 0 0 / .35); }
+        .home-sld-sheet svg, .home-sld-sheet img { display: block; width: 100%; height: auto; }
+        @keyframes hsdraw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+        @keyframes hsfade { from { opacity: 0 } to { opacity: 1 } }
+        .hs-draw path, .hs-draw line, .hs-draw polyline, .hs-draw polygon, .hs-draw rect, .hs-draw circle, .hs-draw ellipse { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hsdraw 1.8s ease-in-out both; }
+        .hs-draw text, .hs-draw image { animation: hsfade .7s 1s both; }
+        .home-sld-offer { display: inline-block; border-radius: .75rem; background: #ffb004; color: #1f2733; padding: .75rem 1rem; line-height: 1.35; }
+    </style>
+    <section aria-labelledby="home-sld-title" class="home-sld on-dark text-white" data-home-sld>
+        <x-container class="home-sld-grid py-12 sm:py-14">
+            <div>
+                <p class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold tracking-wide text-steel-950 uppercase" style="background: #ffaf00">New for members</p>
+                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Make your solar PV plans, <span class="text-gold-400">drawn as you type</span></h2>
+                <p class="mt-3 max-w-xl text-steel-200">Fill in your solar panels, inverter, batteries and site, and your PV-1 to PV-3 sheets draw themselves in our plan template: wiring and block diagram, single-line diagram and design analysis.</p>
+                @if ($sldSlotsHome > 0)
+                    <p class="home-sld-offer mt-5"><strong>Launch offer: {{ $sldFeeHome }}</strong> instead of ₱5,000 for the first 100 members · {{ $sldSlotsHome }} {{ $sldSlotsHome === 1 ? 'slot' : 'slots' }} left</p>
+                @else
+                    <p class="mt-5 text-lg font-bold text-white">Plan set {{ $sldFeeHome }} (VAT exclusive)</p>
+                @endif
+                <p class="mt-3 max-w-xl text-steel-200"><strong class="text-white">Bought your materials from us?</strong> Your plans are free: just message us on WhatsApp or Viber.</p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="/services/sld-block-diagram#sld-maker" class="{{ Ui::button('primary', 'md') }}">Make Your Solar PV Plans</a>
+                    <a href="/pv-calculator" class="{{ Ui::button('light', 'md') }}">Size It First: PV Calculator</a>
+                </div>
+            </div>
+            <a href="/services/sld-block-diagram#sld-maker" class="home-sld-sheet" data-home-sld-sheet aria-label="Sample PV-2 sheet: single-line diagram. Make your solar PV plans.">
+                <img src="/images/sld-sample-pv2.svg" width="1191" height="842" loading="lazy" decoding="async" alt="Sample PV-2 plan sheet with a single-line diagram, from the JFL Solar plan template">
+            </a>
+        </x-container>
+    </section>
+    <script>
+        (function () {
+            var box = document.querySelector('[data-home-sld-sheet]');
+            if (!box || !window.fetch || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+            var io = new IntersectionObserver(function (es) {
+                if (!es[0].isIntersecting) return; io.disconnect();
+                fetch('/images/sld-sample-pv2.svg').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+                    if (t.indexOf('<svg') < 0) return;
+                    var tmp = document.createElement('div'); tmp.innerHTML = t.slice(t.indexOf('<svg'));
+                    var svg = tmp.querySelector('svg'); if (!svg) return;
+                    svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-hidden', 'true');
+                    [].forEach.call(svg.querySelectorAll('script,foreignObject'), function (n) { n.remove(); });
+                    var els = svg.querySelectorAll('path,line,polyline,polygon,rect,circle,ellipse');
+                    [].forEach.call(els, function (e, i) { e.setAttribute('pathLength', '1'); e.style.animationDelay = ((i % 60) * 0.015) + 's'; });
+                    svg.classList.add('hs-draw');
+                    var img = box.querySelector('img'); img.replaceWith(svg);
+                    setTimeout(function () { svg.classList.remove('hs-draw'); [].forEach.call(els, function (e) { e.removeAttribute('pathLength'); e.style.animationDelay = ''; }); }, 3200);
+                }).catch(function () {});
+            }, { threshold: 0.3 });
+            io.observe(box);
+        })();
+    </script>
+
     {{-- Latest blog posts (newest first), right under the packages. --}}
     @if ($latestPosts->isNotEmpty())
         <x-section labelledby="blog-title" data-latest-blog>
