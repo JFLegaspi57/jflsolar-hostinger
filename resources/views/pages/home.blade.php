@@ -245,7 +245,7 @@
                 </div>
             </div>
             <a href="/services/sld-block-diagram#sld-maker" class="home-sld-sheet" data-home-sld-sheet aria-label="Sample PV-2 sheet: single-line diagram. Make your Solar PV System Plans.">
-                <img src="/images/sld-sample-pv2.svg" width="1191" height="842" loading="lazy" decoding="async" alt="Sample PV-2 plan sheet with a single-line diagram, from the JFL Solar plan template">
+                <img src="/images/sld-sample-pv2.svg?v={{ filemtime(public_path('images/sld-sample-pv2.svg')) }}" width="1191" height="842" loading="lazy" decoding="async" alt="Sample PV-2 plan sheet with a single-line diagram, from the JFL Solar plan template">
             </a>
         </x-container>
     </section>
@@ -255,7 +255,7 @@
             if (!box || !window.fetch || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
             var io = new IntersectionObserver(function (es) {
                 if (!es[0].isIntersecting) return; io.disconnect();
-                fetch('/images/sld-sample-pv2.svg').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+                fetch('/images/sld-sample-pv2.svg?v={{ filemtime(public_path('images/sld-sample-pv2.svg')) }}').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
                     if (t.indexOf('<svg') < 0) return;
                     var tmp = document.createElement('div'); tmp.innerHTML = t.slice(t.indexOf('<svg'));
                     var svg = tmp.querySelector('svg'); if (!svg) return;
