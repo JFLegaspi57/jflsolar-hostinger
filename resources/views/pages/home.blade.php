@@ -216,7 +216,7 @@
         $sldFeeHome = \App\Support\SldRequests::peso(\App\Support\SldRequests::price());
     @endphp
     <style>
-        .home-sld { background-color: #1f2733; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; }
+        .home-sld { background-color: #5b6574; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; }
         .home-sld-grid { display: grid; gap: 2rem; }
         @media (min-width: 900px) { .home-sld-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; } }
         .home-sld-sheet { display: block; background: #fff; border-radius: var(--radius-panel); padding: .6rem; box-shadow: 0 18px 40px rgb(0 0 0 / .35); }
@@ -231,14 +231,14 @@
         <x-container class="home-sld-grid py-12 sm:py-14">
             <div>
                 <p class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold tracking-wide text-steel-950 uppercase" style="background: #ffaf00">New for members</p>
-                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Make your Solar PV System Plans, <span class="text-gold-400">drawn as you type</span></h2>
-                <p class="mt-3 max-w-xl text-steel-200">Fill in your solar panels, inverter, batteries and site, and your PV-1 to PV-3 sheets draw themselves in our plan template: wiring and block diagram, single-line diagram and design analysis.</p>
+                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Make your Solar PV System Plans, <span class="text-gold-300">drawn as you type</span></h2>
+                <p class="mt-3 max-w-xl text-steel-50">Fill in your solar panels, inverter, batteries and site, and your PV-1 to PV-3 sheets draw themselves in our plan template: wiring and block diagram, single-line diagram and design analysis.</p>
                 @if ($sldSlotsHome > 0)
                     <p class="home-sld-offer mt-5"><strong>Launch offer: {{ $sldFeeHome }}</strong> instead of ₱5,000 for the first 100 members · {{ $sldSlotsHome }} {{ $sldSlotsHome === 1 ? 'slot' : 'slots' }} left</p>
                 @else
                     <p class="mt-5 text-lg font-bold text-white">Plan set {{ $sldFeeHome }} (VAT exclusive)</p>
                 @endif
-                <p class="mt-3 max-w-xl text-steel-200"><strong class="text-white">Bought your materials from us?</strong> Your plans are free: just message us on WhatsApp or Viber.</p>
+                <p class="mt-3 max-w-xl text-steel-50"><strong class="text-white">Bought your materials from us?</strong> Your plans are free: just message us on WhatsApp or Viber.</p>
                 <div class="mt-6 flex flex-wrap gap-3">
                     <a href="/services/sld-block-diagram#sld-maker" class="{{ Ui::button('primary', 'md') }}">Make Your Solar PV System Plans</a>
                     <a href="/pv-calculator" class="{{ Ui::button('light', 'md') }}">Size It First: PV Calculator</a>
