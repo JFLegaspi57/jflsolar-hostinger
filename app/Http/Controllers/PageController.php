@@ -79,7 +79,9 @@ class PageController extends Controller
 
     public function serviceSld(): View
     {
-        return view('pages.services.sld-block-diagram', ['settings' => PublicContent::settings()]);
+        $member = \App\Support\Members::current();
+
+        return view('pages.services.sld-block-diagram', ['settings' => PublicContent::settings(), 'member' => $member, 'pay' => $member ? \App\Support\QuotationPayment::get() : []]);
     }
 
     public function about(): View

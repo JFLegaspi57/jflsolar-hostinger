@@ -38,8 +38,9 @@
     </x-section>
 
 
-    {{-- Call to action right after What you get. --}}
-    @include('partials.service-cta', ['ctaTitle' => 'Need plans for your solar PV system?', 'ctaText' => 'Send us your system details and the site address, and we will tell you what we need to draw your plans.'])
+    @include('partials.sld-request')
+
+    @include('partials.service-cta', ['ctaTitle' => 'Questions about your plans? Talk to us in real time.', 'ctaText' => 'Not sure about a rating, a string or your ATS? Chat with Buckny, or talk to a real person about your single-line diagram, block diagram and plan set.', 'ctaButton' => 'Talk to Us'])
 
     <x-section labelledby="for-title">
         <div class="grid gap-10 lg:grid-cols-2">
