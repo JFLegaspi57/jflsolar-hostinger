@@ -113,7 +113,21 @@
             setv('pin', la + ', ' + lo); pinNote.textContent = 'Pinned at ' + la + ', ' + lo + ' (accuracy about ' + Math.round(pos.coords.accuracy) + ' m).';
         }, function () { pinNote.textContent = 'Location not shared. Paste a Google Maps link instead.'; }, { enableHighAccuracy: true, timeout: 15000 });
     });
-    perInputs(); totals(); autoRatings(); sheet.innerHTML = render();
+    // Sheets draw themselves in (lines first, then labels) when the page opens and when a tab is chosen.
+    function drawIn() {
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var svg = sheet.querySelector('svg'); if (!svg) return;
+        var els = svg.querySelectorAll('path,line,polyline,polygon,rect,circle,ellipse');
+        if (els.length > 6000) return;
+        [].forEach.call(els, function (e, i) { e.setAttribute('pathLength', '1'); e.style.animationDelay = ((i % 60) * 0.015) + 's'; });
+        svg.classList.add('sm-draw');
+        clearTimeout(drawIn.t);
+        drawIn.t = setTimeout(function () {
+            svg.classList.remove('sm-draw');
+            [].forEach.call(els, function (e) { e.removeAttribute('pathLength'); e.style.animationDelay = ''; });
+        }, 3200);
+    }
+    perInputs(); totals(); autoRatings(); sheet.innerHTML = render(); drawIn();
     // From the PV System Calculator: carry the system type, panels, inverter and batteries into the form.
     (function () {
         var q = new URLSearchParams(location.search); if (q.get('from') !== 'calculator') return;
@@ -131,7 +145,7 @@
             setv('strings', n); perInputs();
             [].slice.call(per.querySelectorAll('input')).forEach(function (i, k) { i.value = Math.floor(pn / n) + (k < pn % n ? 1 : 0); });
         }
-        input(); totals(); autoRatings(); sheet.innerHTML = render();
+        input(); totals(); autoRatings(); sheet.innerHTML = render(); drawIn();
         var head = document.querySelector('#sld-maker .sm-lead');
         if (head) head.insertAdjacentHTML('afterend', '<p class="sm-fromcalc">✓ Filled in from your PV System Calculator results: check the models and the panels per string, then add your site details.</p>');
     })();
@@ -139,7 +153,7 @@
         t.addEventListener('click', function () {
             cur = t.dataset.sheet;
             [].slice.call(document.querySelectorAll('.sm-tab')).forEach(function (o) { o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
-            sheet.innerHTML = render();
+            sheet.innerHTML = render(); drawIn();
         });
     });
 
