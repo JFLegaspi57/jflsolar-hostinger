@@ -1,5 +1,5 @@
 @php($sldChat = trim(($settings->messaging_display ?? '') ?: ($settings->whatsapp_e164 ?? '') ?: ($settings->viber_e164 ?? '')))
-@php($sldAsk = $sldChat ? 'message us on WhatsApp or Viber at '.$sldChat.' (we reply 3 PM to 9 PM, Philippine time)' : 'call us at 0969 471 2098')
+@php($sldAsk = $sldChat ? 'message us on WhatsApp or Viber at '.$sldChat.' (working hours: 3 PM to 9 PM, Philippine time)' : 'call us at 0969 471 2098')
 @php($sldFee = \App\Support\SldRequests::peso($sldPrice ?? \App\Support\SldRequests::PRICE))
 {{-- SLD & Block Diagram page: members fill in the plan request form; PV-1 to PV-3 draw themselves (public/js/sld-maker.js, sld-form.js). --}}
 <link rel="stylesheet" href="/css/sld-form.css?v={{ filemtime(public_path('css/sld-form.css')) }}">

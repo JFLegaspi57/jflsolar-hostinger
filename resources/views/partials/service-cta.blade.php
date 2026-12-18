@@ -7,7 +7,7 @@
         <div>
             <h2 id="svc-cta-title" class="text-3xl font-extrabold text-white">{{ $ctaTitle }}</h2>
             @if ($wa || $vb)
-            <p class="mt-2 max-w-2xl text-steel-300">{{ $ctaText }} Message us on {{ $wa && $vb ? 'WhatsApp or Viber' : ($wa ? 'WhatsApp' : 'Viber') }} at <span class="font-semibold text-white">{{ $settings->messaging_display ?: ($wa ?? $vb) }}</span>. We reply from 3 PM to 9 PM, Philippine time.</p>
+            <p class="mt-2 max-w-2xl text-steel-300">{{ $ctaText }} Message us on {{ $wa && $vb ? 'WhatsApp or Viber' : ($wa ? 'WhatsApp' : 'Viber') }} at <span class="font-semibold text-white">{{ $settings->messaging_display ?: ($wa ?? $vb) }}</span>. Working hours: 3 PM to 9 PM, Philippine time.</p>
             @else
             <p class="mt-2 max-w-2xl text-steel-300">{{ $ctaText }} Call our Sales team at <a href="{{ Site::telHref($settings->phone_e164) }}" class="font-semibold text-white underline">{{ $settings->phone_display }}</a>.</p>
             @endif
