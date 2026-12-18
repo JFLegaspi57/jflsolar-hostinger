@@ -33,7 +33,7 @@ class SldRequestController extends Controller
         $data = array_map(fn ($v) => is_string($v) ? mb_substr($v, 0, 2000) : (is_array($v) ? array_slice($v, 0, 20) : $v), $data);
         $plan = in_array($request->input('plan_type'), ['sealed', 'jfl'], true) ? (string) $request->input('plan_type') : 'standard';
         $ref = mb_substr(trim((string) $request->input('pay_ref')), 0, 60);
-        foreach (['owner' => "the owner's full name", 'contact' => 'a mobile number', 'email' => 'an email address', 'address' => 'the site address', 'location' => 'the city and province', 'pin' => 'the location pin'] as $k => $label) {
+        foreach (['owner' => "the owner's full name", 'contact' => 'a mobile number', 'email' => 'an email address', 'address' => 'the site address', 'location' => 'the city and province' ] as $k => $label) {
             if (trim((string) ($data[$k] ?? '')) === '') {
                 return response()->json(['ok' => false, 'message' => 'Please fill in '.$label.'.'], 422);
             }
