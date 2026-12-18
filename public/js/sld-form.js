@@ -230,10 +230,6 @@
             var first = f.elements[bad[0]]; first.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { first.focus({ preventScroll: true }); }, 400);
             return;
         }
-        if (radio('planType') === 'jfl') {
-            var ord = f.elements.jflOrder; if (!ord.value.trim()) { note.textContent = 'Please enter your JFL Solar order, quotation or receipt number.'; ord.scrollIntoView({ behavior: 'smooth', block: 'center' }); ord.focus({ preventScroll: true }); return; }
-            note.textContent = window.JflSldSend ? 'Sending…' : 'Sample page: on the website this sends your request to JFL Solar.'; if (window.JflSldSend) window.JflSldSend(input(), window.JflSld.summary(input()), send, note); return;
-        }
         if (radio('planType') === 'sealed') { note.textContent = window.JflSldSend ? 'Sending…' : 'Sample page: on the website this sends your request to JFL Solar, and we contact you to talk about the signed and sealed price.'; if (window.JflSldSend) window.JflSldSend(input(), window.JflSld.summary(input()), send, note); return; }
         var pay = document.getElementById('sm-pay'); pay.hidden = false;
         note.textContent = 'All set. Pay below, then send your request.';
@@ -243,8 +239,7 @@
     var ASK = (document.getElementById('sld-maker') || { dataset: {} }).dataset.ask || 'call us at 0969 471 2098';
     var FEE = (document.getElementById('sld-maker') || {}).dataset ? (document.getElementById('sld-maker').dataset.price || '₱5,000') : '₱5,000';
     function price() {
-        var sealed = radio('planType') === 'sealed', jfl = radio('planType') === 'jfl';
-        document.getElementById('sm-jfl').hidden = !jfl;
+        var sealed = radio('planType') === 'sealed', jfl = false;
         [].slice.call(document.querySelectorAll('#sm-send .sm-price')).forEach(function (e) { e.textContent = jfl ? 'free' : sealed ? 'price on request' : FEE; });
         document.getElementById('sm-fee').innerHTML = jfl ? '<b>Plan set: free</b> with your JFL Solar materials (inverter, solar panels and batteries, or a full system). Enter your order, quotation or receipt number and send; we check your purchase.' : sealed ? '<b>Signed and sealed plan set: price on request.</b> We talk it over with you personally, then the plans are reviewed, signed and sealed by a licensed electrical engineer. Questions? ' + ASK.charAt(0).toUpperCase() + ASK.slice(1) + '.' : '<b>Full plan set: ' + FEE + '</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional\'s signature and seal.';
         document.getElementById('sm-pay').hidden = true;

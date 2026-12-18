@@ -262,7 +262,9 @@
                         @else
                             <a href="{{ $quoteHref }}" class="{{ Ui::button('primary', 'md', 'w-full') }}">Talk to Us About This</a>
                         @endif
-                        @php($planHref = '/services/sld-block-diagram?'.http_build_query(array_filter(['from' => 'calculator', 'type' => $in['type'], 'panels' => $r['panels'], 'panelW' => $r['panel'], 'invKw' => $r['inverter']['kw'] ?? null, 'invCount' => $r['inverter']['count'] ?? null, 'batUnit' => $r['battery'] > 0 ? $r['unit'] : null, 'batUnits' => $r['battery'] > 0 ? $r['units'] : null])).'#sld-maker')
+                        @php
+                            $planHref = '/services/sld-block-diagram?'.http_build_query(array_filter(['from' => 'calculator', 'type' => $in['type'], 'panels' => $r['panels'], 'panelW' => $r['panel'], 'invKw' => $r['inverter']['kw'] ?? null, 'invCount' => $r['inverter']['count'] ?? null, 'batUnit' => $r['battery'] > 0 ? $r['unit'] : null, 'batUnits' => $r['battery'] > 0 ? $r['units'] : null])).'#sld-maker';
+                        @endphp
                         <a href="{{ $planHref }}" class="{{ Ui::button('light', 'md', 'w-full') }}">Make Your Solar PV Plans</a>
                         <p class="text-sm text-steel-300">Opens the <strong class="text-white">SLD &amp; Block Diagram</strong> form with this system filled in, so your PV-1 to PV-3 plan sheets draw right away.</p>
                         <button type="button" data-print hidden class="w-full text-center text-sm font-semibold text-white underline">Print this estimate</button>
