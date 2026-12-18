@@ -309,6 +309,7 @@ Route::prefix('admin')->group(function () {
         Route::get('course/lessons/{id}', [Admin\CourseController::class, 'editLesson'])->whereNumber('id');
         Route::post('course/lessons/{id}', [Admin\CourseController::class, 'updateLesson'])->whereNumber('id');
         Route::post('course/lessons/{id}/delete', [Admin\CourseController::class, 'deleteLesson'])->whereNumber('id');
+        Route::post('course/message-students', [Admin\CourseController::class, 'messageStudents']);
         Route::post('course/lessons/{id}/slides', [Admin\CourseController::class, 'uploadSlides'])->whereNumber('id');
         Route::post('course/slides/{id}', [Admin\CourseController::class, 'slideOp'])->whereNumber('id');
         Route::get('chats', [Admin\ChatLogController::class, 'index']);

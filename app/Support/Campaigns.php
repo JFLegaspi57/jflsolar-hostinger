@@ -48,7 +48,9 @@ final class Campaigns
         $out = [];
         foreach (glob(self::dir().'/*/meta.json') ?: [] as $f) {
             $meta = json_decode((string) file_get_contents($f), true) ?: [];
-            $out[basename(dirname($f))] = ['subject' => (string) ($meta['subject'] ?? ''), 'title' => (string) ($meta['title'] ?? basename(dirname($f))), 'order' => (string) ($meta['date'] ?? '')];
+            $out[basename(dirname($f))] = ['subject' => (string) ($meta['subject'] ?? ''), 'title' => (string) ($meta['title'] ?? basename(dirname($f))), 'order' => (string) ($meta['date'] ?? ''),
+                // "audience": "course" sends to every online course student instead of the newsletter subscribers.
+                'audience' => (string) ($meta['audience'] ?? 'subscribers')];
         }
         uasort($out, fn ($a, $b) => strcmp($b['order'], $a['order']));
 
@@ -71,8 +73,20 @@ final class Campaigns
     {
         self::ensureTable();
 
+        $sent = DB::table('newsletter_sends')->where('campaign', $slug)->select('email');
+        if ((self::get($slug)['audience'] ?? '') === 'course') {
+            // Every online course student, except those who unsubscribed from our newsletters.
+            $ids = CourseResults::studentIds() ?: [0];
+            $students = DB::table('members as m')
+                ->leftJoin('newsletter_subscribers as s', 's.email', '=', 'm.email')
+                ->whereIn('m.id', $ids)->whereNull('s.unsubscribed_at')
+                ->select('m.id as id', 'm.email as email', 's.token as token');
+
+            return DB::query()->fromSub($students, 'w')->whereNotIn('email', $sent);
+        }
+
         return DB::table('newsletter_subscribers')->whereNull('unsubscribed_at')
-            ->whereNotIn('email', DB::table('newsletter_sends')->where('campaign', $slug)->select('email'));
+            ->whereNotIn('email', $sent);
     }
 
     public static function waitingCount(string $slug): int
@@ -98,7 +112,7 @@ final class Campaigns
                 continue;   // someone else is sending to this person right now
             }
             try {
-                self::mailer()->to($row->email)->send(new CampaignMail($slug, Newsletter::unsubscribeUrl($row->token)));
+                self::mailer()->to($row->email)->send(new CampaignMail($slug, $row->token ? Newsletter::unsubscribeUrl($row->token) : Site::url('/account')));
                 DB::table('newsletter_sends')->where(['campaign' => $slug, 'email' => $row->email])->update(['sent_at' => now()]);
                 $sent++;
             } catch (\Throwable $e) {
