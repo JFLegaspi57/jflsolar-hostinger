@@ -12,7 +12,7 @@
     $input = 'min-h-11 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-3 text-base';
 @endphp
 <x-admin.layout :title="SldRequests::reference($r)">
-    <x-admin.page-title :title="SldRequests::reference($r).' · '.$r->owner" :intro="($r->plan_type === 'sealed' ? 'Signed and sealed plans, price on request: call the client to agree the price.' : '₱5,000 plan set · paid by '.$r->pay_method.', reference '.$r->pay_ref.'. Check the payment before drawing.')" />
+    <x-admin.page-title :title="SldRequests::reference($r).' · '.$r->owner" :intro="($r->plan_type === 'sealed' ? 'Signed and sealed plans, price on request: call the client to agree the price.' : \App\Support\SldRequests::peso(\App\Support\SldRequests::priceOf($r)).' plan set · paid by '.$r->pay_method.', reference '.$r->pay_ref.'. Check the payment before drawing.')" />
     <x-admin.flash class="mb-6" />
     <p class="mb-6"><a href="/admin/plan-requests" class="font-semibold text-steel-900 underline">← All plan requests</a></p>
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">

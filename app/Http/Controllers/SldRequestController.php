@@ -61,6 +61,10 @@ class SldRequestController extends Controller
             }
         }
         RateLimiter::hit($key, 3600);
+        $fee = SldRequests::peso(SldRequests::price());
+        if ($plan === 'standard') {
+            $data['_price'] = SldRequests::price();
+        }
         $r = SldRequests::create($member->id, $plan, $data, is_array($summary) ? $summary : [], (string) $request->input('pay_method'), $ref, $files);
         $reference = SldRequests::reference($r);
 
@@ -69,8 +73,8 @@ class SldRequestController extends Controller
             $inquiry = Inquiry::query()->create([
                 'name' => mb_substr((string) $data['owner'], 0, 100), 'email' => $member->email, 'phone' => mb_substr((string) $data['contact'], 0, 30),
                 'inquiry_type' => 'other', 'location' => mb_substr((string) $data['location'], 0, 120),
-                'item_label' => mb_substr('Plan request '.$reference.($plan === 'sealed' ? ' (signed and sealed, price on request)' : ' (₱5,000 plan set)'), 0, 200),
-                'message' => "Plan request {$reference}\nPlan set: ".($plan === 'sealed' ? 'Signed and sealed (price on request: call the client)' : '₱5,000')."\nPayment: ".($plan === 'sealed' ? '—' : ((string) $request->input('pay_method')).' ref. '.$ref)."\nSystem: ".($r->system ?? '')."\nOpen it in Admin → Plan requests.",
+                'item_label' => mb_substr('Plan request '.$reference.($plan === 'sealed' ? ' (signed and sealed, price on request)' : ' ('.$fee.' plan set)'), 0, 200),
+                'message' => "Plan request {$reference}\nPlan set: ".($plan === 'sealed' ? 'Signed and sealed (price on request: call the client)' : $fee)."\nPayment: ".($plan === 'sealed' ? '—' : ((string) $request->input('pay_method')).' ref. '.$ref)."\nSystem: ".($r->system ?? '')."\nOpen it in Admin → Plan requests.",
             ]);
             $to = array_values(array_filter(array_map('trim', explode(',', (string) config('site.inquiry.notify')))));
             if ($to && config('mail.default') !== 'log') {

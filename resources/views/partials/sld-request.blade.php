@@ -1,15 +1,19 @@
+@php($sldFee = \App\Support\SldRequests::peso($sldPrice ?? \App\Support\SldRequests::PRICE))
 {{-- SLD & Block Diagram page: members fill in the plan request form; PV-1 to PV-3 draw themselves (public/js/sld-maker.js, sld-form.js). --}}
 <link rel="stylesheet" href="/css/sld-form.css?v={{ filemtime(public_path('css/sld-form.css')) }}">
 <section class="py-16 sm:py-20 lg:py-24" style="background:#f1f5f9"><div class="w-full sm-wide">
-<section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request">
+<section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request" data-price="{{ $sldFee }}">
   <div class="sm-head">
     <p class="sm-eyebrow">For members</p>
     <h2 id="sm-title">Request your solar PV plans</h2>
+    @if (($sldSlots ?? 0) > 0)
+    <p class="sm-offer"><b>Launch offer: half price</b> Plan set for <b>{{ $sldFee }}</b> instead of ₱5,000 for the first 100 members · <b>{{ $sldSlots }}</b> {{ $sldSlots === 1 ? 'slot' : 'slots' }} left</p>
+    @endif
     <p class="sm-lead">Fill in the form below and your PV-1 to PV-3 plan sheets, in our plan template, draw themselves as you type. Here is how it works:</p>
   </div>
   <ol class="sm-how" aria-label="How it works">
     <li><b>1</b><span><strong>Fill in the form</strong>Your system, equipment, breakers and site. Your PV-1 to PV-3 sheets draw themselves as you type.</span></li>
-    <li><b>2</b><span><strong>Choose your plan set</strong>Plan set for ₱5,000, or signed and sealed by a licensed electrical engineer.</span></li>
+    <li><b>2</b><span><strong>Choose your plan set</strong>Plan set for {{ $sldFee }}, or signed and sealed by a licensed electrical engineer.</span></li>
     <li><b>3</b><span><strong>Pay and send</strong>Pay by GCash or bank transfer, enter the reference number, attach the receipt and send.</span></li>
     <li><b>4</b><span><strong>Receive your plans</strong>We check your payment and send PV-1 to PV-3 as a PDF to your email and your account within 2 to 3 working days.</span></li>
   </ol>
@@ -152,7 +156,7 @@
       <fieldset>
         <legend>12. Your plan set</legend>
         <div class="sm-choice sm-choice2">
-          <label><input type="radio" name="planType" value="standard" checked> <span><b>Plan set</b><small>PV-1 to PV-3 as a PDF · ₱5,000</small></span></label>
+          <label><input type="radio" name="planType" value="standard" checked> <span><b>Plan set</b><small>PV-1 to PV-3 as a PDF · {{ $sldFee }}</small></span></label>
           <label><input type="radio" name="planType" value="sealed"> <span><b>Signed and sealed</b><small>reviewed, signed and sealed by a licensed electrical engineer · price on request</small></span></label>
         </div>
         <p class="sm-hint">Signed and sealed plans are ready for your LGU permit or utility application. The price depends on your project, so we talk it over with you personally: send the request, or call Sales at 0969 471 2098.</p>
@@ -167,15 +171,15 @@
         </div>
         <div class="sm-sheet" id="sm-sheet" title="Tap to see it bigger"></div>
         <div class="sm-btns">
-          <button type="button" class="sm-btn sm-pri" id="sm-send">Request the full plan set · <span class="sm-price">₱5,000</span></button>
+          <button type="button" class="sm-btn sm-pri" id="sm-send">Request the full plan set · <span class="sm-price">{{ $sldFee }}</span></button>
           <button type="button" class="sm-btn" id="sm-pdf">Download sample (PDF)</button>
           <button type="button" class="sm-btn" id="sm-png">Download sample sheet (PNG)</button>
           <button type="button" class="sm-btn" id="sm-big">View full size</button>
         </div>
-        <p class="sm-fee" id="sm-fee"><b>Full plan set: ₱5,000</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional's signature and seal.</p>
+        <p class="sm-fee" id="sm-fee"><b>Full plan set: {{ $sldFee }}</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional's signature and seal.</p>
         <div class="sm-pay" id="sm-pay" hidden>
           <p class="sm-pay-h">Last step: payment</p>
-          <p>Pay <b class="sm-price">₱5,000</b> (VAT exclusive) by GCash or bank transfer, then enter the reference number below.</p>
+          <p>Pay <b class="sm-price">{{ $sldFee }}</b> (VAT exclusive) by GCash or bank transfer, then enter the reference number below.</p>
           @if (($pay['quote_gcash_number'] ?? '') !== '' || ($pay['quote_bank_account_number'] ?? '') !== '')
             <div class="sm-paydetails">
               @if (($pay['quote_gcash_number'] ?? '') !== '')<b>GCash:</b> {{ $pay['quote_gcash_number'] }}@if (($pay['quote_gcash_name'] ?? '') !== '') ({{ $pay['quote_gcash_name'] }})@endif<br>@endif
