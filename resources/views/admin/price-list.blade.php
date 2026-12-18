@@ -91,6 +91,9 @@
             .page { zoom: 1; margin: 0; box-shadow: none; break-after: page; }
             .page:last-child { break-after: auto; }
         }
+        @if (! empty($embed))
+            body { background: #fff; } .bar { display: none !important; } .wrap { padding: 8px 0 0; } .page { box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+        @endif
     </style>
 </head>
 <body>

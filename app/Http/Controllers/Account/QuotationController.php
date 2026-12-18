@@ -38,7 +38,17 @@ class QuotationController extends Controller
     {
         $member = Members::current() ?? abort(redirect('/login?next='.rawurlencode('/account/price-list')));
 
-        return view('admin.price-list', \App\Http\Controllers\Admin\StaffQuoteController::priceListData() + ['member' => $member, 'backUrl' => '/account', 'backLabel' => 'My account']);
+        $data = \App\Http\Controllers\Admin\StaffQuoteController::priceListData();
+
+        return view('pages.account.price-list', ['member' => $member, 'date' => $data['date'], 'nextUpdate' => $data['nextUpdate'] ?? null]);
+    }
+
+    /** The price list sheet itself, shown inside /account/price-list (framed by our own page). */
+    public function priceListSheet(): View
+    {
+        $member = Members::current() ?? abort(redirect('/login?next='.rawurlencode('/account/price-list')));
+
+        return view('admin.price-list', \App\Http\Controllers\Admin\StaffQuoteController::priceListData() + ['member' => $member, 'embed' => true]);
     }
 
     /** Start a new, empty quotation (optionally with one product already on it). */

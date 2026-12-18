@@ -116,6 +116,7 @@ Route::get('/account/photo/{member}/{file}', [Account\AccountController::class, 
 
 // Make a Quotation: members build quote requests from the catalogue and their own items.
 Route::get('/account/price-list', [Account\QuotationController::class, 'priceList']);
+Route::get('/account/price-list/sheet', [Account\QuotationController::class, 'priceListSheet']);
 Route::get('/account/quotation', [Account\QuotationController::class, 'index']);
 Route::post('/account/quotation', [Account\QuotationController::class, 'store'])->middleware('throttle:account');
 Route::post('/packages/build-your-own/quotation', [Account\QuotationController::class, 'fromBuild'])->middleware('throttle:account');
