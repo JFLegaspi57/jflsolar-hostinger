@@ -97,3 +97,7 @@
 .sm-offer b:first-child{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#b45309}
 .sm-fromcalc{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#dcfce7;border:1px solid #22c55e;color:#14532d;font-size:15px}
 .sm-free{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #10b981;color:#064e3b;font-size:15px}
+@keyframes smdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes smfade{from{opacity:0}to{opacity:1}}
+.sm-draw path,.sm-draw line,.sm-draw polyline,.sm-draw polygon,.sm-draw rect,.sm-draw circle,.sm-draw ellipse{stroke-dasharray:1;stroke-dashoffset:1;animation:smdraw 1.8s ease-in-out both}
+.sm-draw text,.sm-draw image{animation:smfade .7s 1s both}
