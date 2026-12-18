@@ -561,6 +561,15 @@ final class CourseResults
         return $ids ? DB::table('members')->whereIn('id', $ids)->whereNotIn('id', self::hiddenIds() ?: [0])->where('status', 'active')->count() : 0;
     }
 
+    /** Ids of the active members who took the course (opened a lesson or checked an answer), staff test accounts left out. */
+    public static function studentIds(): array
+    {
+        self::ensureTable();
+        $ids = DB::table(self::VIEWS)->select('member_id')->union(DB::table(self::TABLE)->select('member_id'))->pluck('member_id')->unique()->all();
+
+        return $ids ? DB::table('members')->whereIn('id', $ids)->whereNotIn('id', self::hiddenIds() ?: [0])->where('status', 'active')->pluck('id')->map(fn ($v) => (int) $v)->all() : [];
+    }
+
     /** The member has opened at least one lesson or checked an answer. */
     public static function started(int $memberId): bool
     {

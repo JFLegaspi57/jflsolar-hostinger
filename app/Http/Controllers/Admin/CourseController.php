@@ -272,4 +272,32 @@ class CourseController extends Controller
 
         return $slug;
     }
+
+    /**
+     * Staff: one message to every online course student, shown on their account page (and as a line at the top of
+     * the site while they are signed in) until they close it. A student who already has a message with the same
+     * title doesn't get it twice.
+     */
+    public function messageStudents(Request $request): \Illuminate\Http\RedirectResponse
+    {
+        $title = trim((string) $request->input('title'));
+        $body = trim((string) $request->input('body'));
+        if ($title === '' || $body === '') {
+            return back()->with('status_error', 'Write a title and a message.');
+        }
+        \App\Support\MemberMessages::ensureTable();
+        $ids = \App\Support\CourseResults::studentIds();
+        $has = \Illuminate\Support\Facades\DB::table('member_messages')->where('title', mb_substr($title, 0, 200))->pluck('member_id')->map(fn ($v) => (int) $v)->flip();
+        $rows = [];
+        foreach ($ids as $id) {
+            if (! isset($has[$id])) {
+                $rows[] = ['member_id' => $id, 'title' => mb_substr($title, 0, 200), 'body' => mb_substr($body, 0, 10000), 'created_at' => now(), 'updated_at' => now()];
+            }
+        }
+        foreach (array_chunk($rows, 200) as $chunk) {
+            \Illuminate\Support\Facades\DB::table('member_messages')->insert($chunk);
+        }
+
+        return back()->with('status', 'Message added to the accounts of '.count($rows).' students.');
+    }
 }
