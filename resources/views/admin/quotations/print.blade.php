@@ -210,6 +210,7 @@
                 @else
                     <tr class="tot"><td colspan="{{ $c }}" class="r">{{ $mainLabel }}:</td><td class="r">{{ $money($sum['total']) }}</td></tr>
                 @endif
+                @if (! $sum['vat'] && $sum['total'] > 0)<tr class="pre"><td colspan="{{ $c }}" class="r">VAT inclusive price (with 12% VAT):</td><td class="r">{{ $money(round($sum['total'] * 1.12, 2)) }}</td></tr>@endif
                 @if ($paid !== '')<tr class="paidrow"><td colspan="{{ $c }}" class="r">PAID IN FULL · BALANCE DUE:</td><td class="r">{{ $money(0) }}</td></tr>@endif
 
             @endif
