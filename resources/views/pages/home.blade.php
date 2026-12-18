@@ -186,7 +186,7 @@
                     @if ($diyKit->isHotSelling())<x-hot-badge style="margin-left: .35rem; vertical-align: middle; font-size: .85rem; padding: .4rem .8rem" />@endif
                     <h2 id="diy-title" class="mt-4 text-3xl font-extrabold text-steel-950">{{ $diyKit->name }}</h2>
                     <p class="mt-2 text-xl font-extrabold text-steel-950">Kumpleto na. <span style="color: #c98200">Install na lang!</span></p>
-                    <p class="mt-3 max-w-xl text-steel-700">All 31 items of a 6kW hybrid solar PV system, ready to install. Materials only, no installation: DIY or hire your own installer.</p>
+                    <p class="mt-3 max-w-xl text-steel-700">All 31 items of a 6kW hybrid Solar PV System, ready to install. Materials only, no installation: DIY or hire your own installer.</p>
                     <ul class="mt-3 text-steel-700" style="display: grid; gap: .3rem">
                         <li>GoodWe 6kW hybrid inverter + GoodWe Lynx A G4 16kWh battery: <strong>10-year replacement warranty on both</strong></li>
                         <li>10 × Jinko Tiger Neo 650W panels (6.5 kWp), rapid shutdown, breakers, SPDs, ATS, enclosure, mounting and cables</li>
@@ -210,7 +210,7 @@
         </section>
     @endif
 
-    {{-- Make your solar PV plans (SLD & Block Diagram), right under the DIY Kit: launch offer, free with our materials; the sample sheet draws itself in when scrolled into view. --}}
+    {{-- Make your Solar PV Plans (SLD & Block Diagram), right under the DIY Kit: launch offer, free with our materials; the sample sheet draws itself in when scrolled into view. --}}
     @php
         $sldSlotsHome = \App\Support\SldRequests::slotsLeft();
         $sldFeeHome = \App\Support\SldRequests::peso(\App\Support\SldRequests::price());
@@ -231,7 +231,7 @@
         <x-container class="home-sld-grid py-12 sm:py-14">
             <div>
                 <p class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold tracking-wide text-steel-950 uppercase" style="background: #ffaf00">New for members</p>
-                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Make your solar PV plans, <span class="text-gold-400">drawn as you type</span></h2>
+                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Make your Solar PV Plans, <span class="text-gold-400">drawn as you type</span></h2>
                 <p class="mt-3 max-w-xl text-steel-200">Fill in your solar panels, inverter, batteries and site, and your PV-1 to PV-3 sheets draw themselves in our plan template: wiring and block diagram, single-line diagram and design analysis.</p>
                 @if ($sldSlotsHome > 0)
                     <p class="home-sld-offer mt-5"><strong>Launch offer: {{ $sldFeeHome }}</strong> instead of ₱5,000 for the first 100 members · {{ $sldSlotsHome }} {{ $sldSlotsHome === 1 ? 'slot' : 'slots' }} left</p>
@@ -244,7 +244,7 @@
                     <a href="/pv-calculator" class="{{ Ui::button('light', 'md') }}">Size It First: PV Calculator</a>
                 </div>
             </div>
-            <a href="/services/sld-block-diagram#sld-maker" class="home-sld-sheet" data-home-sld-sheet aria-label="Sample PV-2 sheet: single-line diagram. Make your solar PV plans.">
+            <a href="/services/sld-block-diagram#sld-maker" class="home-sld-sheet" data-home-sld-sheet aria-label="Sample PV-2 sheet: single-line diagram. Make your Solar PV Plans.">
                 <img src="/images/sld-sample-pv2.svg" width="1191" height="842" loading="lazy" decoding="async" alt="Sample PV-2 plan sheet with a single-line diagram, from the JFL Solar plan template">
             </a>
         </x-container>
@@ -276,7 +276,7 @@
     @if ($latestPosts->isNotEmpty())
         <x-section labelledby="blog-title" data-latest-blog>
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <x-section-heading id="blog-title" eyebrow="Blog" title="Latest from our blog" intro="Notes, lessons and stories from the field: solar PV systems, projects and operations." />
+                <x-section-heading id="blog-title" eyebrow="Blog" title="Latest from our blog" intro="Notes, lessons and stories from the field: Solar PV Systems, projects and operations." />
                 <a href="/blog" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All blog posts</a>
             </div>
             @php $post = $latestPosts->first(); @endphp

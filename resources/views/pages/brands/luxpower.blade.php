@@ -46,7 +46,7 @@
         </div>
         <div class="ba-family">
             <h3>Three-phase and AC-coupled inverters</h3>
-            <p>Three-phase hybrids for high-voltage batteries, and an AC-coupled unit that adds a battery to an existing grid-tie solar PV system.</p>
+            <p>Three-phase hybrids for high-voltage batteries, and an AC-coupled unit that adds a battery to an existing grid-tie Solar PV System.</p>
         </div>
     </section>
 

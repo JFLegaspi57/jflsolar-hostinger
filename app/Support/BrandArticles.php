@@ -26,7 +26,7 @@ final class BrandArticles
 
     /** Our Brands page (/brands): group => [heading, short line], then each brand's group and one-line summary. */
     public const GROUPS = [
-        'inverters' => ['Inverters', 'The heart of the solar PV system: it turns solar DC power into AC power for your home and manages the battery.'],
+        'inverters' => ['Inverters', 'The heart of the Solar PV System: it turns solar DC power into AC power for your home and manages the battery.'],
         'panels' => ['Solar panels', 'N-type bifacial panels that make more power from the same roof space.'],
         'batteries' => ['Batteries', 'LiFePO4 home batteries that store solar power for the night and for brownouts.'],
         'protection' => ['Safety and protection', 'Rapid shutdown and surge protection for a safer rooftop system.'],

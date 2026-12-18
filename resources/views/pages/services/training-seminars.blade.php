@@ -2,8 +2,8 @@
     use App\Support\Course;
     $card = 'rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6';
     $topics = [
-        'How on-grid, hybrid and off-grid solar PV systems work',
-        'Sizing the solar PV array, inverter and battery from real bills and loads',
+        'How on-grid, hybrid and off-grid Solar PV Systems work',
+        'Sizing the Solar PV array, inverter and battery from real bills and loads',
         'String design: voltages, currents and temperature checks',
         'DC and AC protection devices, grounding and rapid shutdown',
         'Inverter and battery parameter settings and BMS communication',
@@ -14,7 +14,7 @@
 <x-site-layout title="Solar PV Training & Seminars" path="/services/training-seminars"
     description="Solar PV training and seminars with JF Legaspi: seminars for solar companies and organizations, an online course, and hands-on guidance for new installers.">
     <x-page-hero eyebrow="Services" title="Training & Seminars"
-        intro="Learn from the best... learn it the right way! Solar PV training for installers, engineers, students and anyone who wants to understand solar PV systems properly."
+        intro="Learn from the best... learn it the right way! Solar PV training for installers, engineers, students and anyone who wants to understand Solar PV Systems properly."
         image="/images/service-training-center-1280.jpg" srcset="/images/service-training-center-640.jpg 640w, /images/service-training-center-960.jpg 960w, /images/service-training-center-1280.jpg 1280w, /images/service-training-center-1920.jpg 1920w"
         imageAlt="Trainees in matching JFL Solar shirts giving a thumbs up in front of the JFL Solar Training Center" focus="50% 45%" />
 
@@ -90,8 +90,8 @@
         {{-- Text with JF's YouTube Short beside it (stacked on phones). From tablet width the video is exactly as tall as the text (9:16, width follows). --}}
         <div class="mt-6 flex flex-col items-start gap-6 md:flex-row md:gap-8">
         <div id="trainer-text" class="max-w-3xl min-w-0 space-y-4 text-lg text-steel-700">
-            <p>JF Legaspi has a background in Electrical and Renewable Energy Engineering and lived and worked in Europe for more than three decades, where he was CTO of a solar company designing and managing mostly commercial and industrial solar PV installations.</p>
-            <p>Today he is a regular resource person at solar PV seminars across the Philippines, organized by various solar companies. He is an educator by nature: he explains the technical side in plain words, so that every participant goes home able to do the work the right way.</p>
+            <p>JF Legaspi has a background in Electrical and Renewable Energy Engineering and lived and worked in Europe for more than three decades, where he was CTO of a solar company designing and managing mostly commercial and industrial Solar PV installations.</p>
+            <p>Today he is a regular resource person at Solar PV seminars across the Philippines, organized by various solar companies. He is an educator by nature: he explains the technical side in plain words, so that every participant goes home able to do the work the right way.</p>
             <p>We also have our own <strong class="text-steel-900">JFL Solar Training Center</strong>, at the same address as our warehouse{{ $settings->warehouse_address ? ': '.$settings->warehouse_address : '' }}. It is fitted with solar panels, hybrid inverters, batteries and a wiring demo wall, so participants learn hands-on with real equipment.</p>
             <p>Read more <a href="/about" class="font-semibold text-steel-900 underline">about JF Legaspi and JFL Solar</a> or follow his <a href="/blog" class="font-semibold text-steel-900 underline">blog</a>.</p>
         </div>
@@ -135,7 +135,7 @@
             </section>
             <section class="{{ $card }}">
                 <h3 class="text-xl font-bold text-steel-950">Free learning resources</h3>
-                <p class="mt-2 text-steel-700">Our guides on <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">hybrid</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">grid-tied</a> solar PV systems and <a href="/net-metering" class="font-semibold text-steel-900 underline">net metering</a>, in English and Tagalog, and the <a href="/forum" class="font-semibold text-steel-900 underline">forum</a> where members ask their questions.</p>
+                <p class="mt-2 text-steel-700">Our guides on <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">hybrid</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">grid-tied</a> Solar PV Systems and <a href="/net-metering" class="font-semibold text-steel-900 underline">net metering</a>, in English and Tagalog, and the <a href="/forum" class="font-semibold text-steel-900 underline">forum</a> where members ask their questions.</p>
             </section>
         </div>
     </x-section>

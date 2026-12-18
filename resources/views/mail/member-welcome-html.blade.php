@@ -11,9 +11,9 @@
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:680px;margin:0 auto;font-size:15px;line-height:1.6;color:#111827;">
 <p>Hello{{ $name !== '' ? ' '.$name : '' }},</p>
 <p>On behalf of the whole JFL Solar team, <b>thank you</b> for signing up and for being part of our growing community.</p>
-<p>When we started JFL Solar, our goal was simple: to help Filipinos build solar PV systems the right way, with quality materials, honest advice and real technical support. Seeing so many of you join us, ask questions and learn with us means more to us than we can say. You are the reason we keep going.</p>
+<p>When we started JFL Solar, our goal was simple: to help Filipinos build Solar PV Systems the right way, with quality materials, honest advice and real technical support. Seeing so many of you join us, ask questions and learn with us means more to us than we can say. You are the reason we keep going.</p>
 <p>Here is what our website can do for you, at a glance:</p>
-<p style="margin:12px 0 18px;"><a href="{{ $u('/') }}"><img src="{{ $u('/images/welcome-website-features-1080-v2.jpg') }}" width="680" style="display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:8px;" alt="Your solar PV system starts at jflsolar.ph, open 24/7 online. Shop Online: add solar panels, inverters, batteries and parts to your cart, order online and pay at pickup. Instant quotation: pick a solar PV package, customize it and download your quotation (PDF) in seconds. Build Your Own: choose your inverter, panels and battery, every part shows its price as you go. Make your own quotation (members): list the materials you need at today's website prices and send it for a formal quotation. Price list (members): all our products in one PDF, updated every Sunday. Online course (members): The Fundamentals of Solar PV System, with JF Legaspi. And more: solar forum, delivery rates, our installed projects, and training and seminars. Sign up free at www.jflsolar.ph. Sales: 0969 471 2098. Sagot ka namin!"></a></p>
+<p style="margin:12px 0 18px;"><a href="{{ $u('/') }}"><img src="{{ $u('/images/welcome-website-features-1080-v2.jpg') }}" width="680" style="display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:8px;" alt="Your Solar PV System starts at jflsolar.ph, open 24/7 online. Shop Online: add solar panels, inverters, batteries and parts to your cart, order online and pay at pickup. Instant quotation: pick a Solar PV package, customize it and download your quotation (PDF) in seconds. Build Your Own: choose your inverter, panels and battery, every part shows its price as you go. Make your own quotation (members): list the materials you need at today's website prices and send it for a formal quotation. Price list (members): all our products in one PDF, updated every Sunday. Online course (members): The Fundamentals of Solar PV System, with JF Legaspi. And more: solar forum, delivery rates, our installed projects, and training and seminars. Sign up free at www.jflsolar.ph. Sales: 0969 471 2098. Sagot ka namin!"></a></p>
 <p>To help you get the most out of your membership, here is a quick tour of everything you can do on {!! $link('/', 'jflsolar.ph') !!}.</p>
 
 <h3 style="{{ $h }}">1. Your account</h3>
@@ -22,16 +22,16 @@
 <h3 style="{{ $h }}">2. Learn</h3>
 <ul style="margin-top:0;padding-left:20px;">
 <li><b>Online Course: The Fundamentals of Solar PV System</b>. 25 lessons in English and Tagalog, from the basics of solar energy to sizing, protection devices, diagrams, PV*SOL, financial analysis and proposals. Each lesson ends with 7 questions: write your answer and the website tells you right away if you got it right. At the end of each lesson you see if you passed, and your account remembers where you left off. A certificate of completion is available on request for a fee of ₱2,500. To qualify, you must complete the whole course on your own, with every answer written in your own words, without the aid of AI tools like ChatGPT or similar apps. It is issued after an assessment of your learning and a number of on-the-job training (OJT) sessions as your hands-on training from any solar installation company near you.<br>{!! $link('/courses/solar-pv-system-design') !!}</li>
-<li><b>Technical guides</b>, in English and Filipino: how a hybrid solar PV system works, how a grid-tied solar PV system works, and net metering in the Philippines.<br>{!! $link('/hybrid-pv-system-guide', 'Hybrid guide') !!} · {!! $link('/grid-tied-pv-system-guide', 'Grid-tied guide') !!} · {!! $link('/net-metering', 'Net metering guide') !!}</li>
+<li><b>Technical guides</b>, in English and Filipino: how a hybrid Solar PV System works, how a grid-tied Solar PV System works, and net metering in the Philippines.<br>{!! $link('/hybrid-pv-system-guide', 'Hybrid guide') !!} · {!! $link('/grid-tied-pv-system-guide', 'Grid-tied guide') !!} · {!! $link('/net-metering', 'Net metering guide') !!}</li>
 <li><b>FAQ</b>: answers to the questions we hear most, also in Tagalog.<br>{!! $link('/faq') !!}</li>
 <li><b>Blog</b>: notes, lessons and stories from the field and from our visits to the factories of the brands we carry.<br>{!! $link('/blog') !!}</li>
 </ul>
 
-<h3 style="{{ $h }}">3. Plan your solar PV system</h3>
+<h3 style="{{ $h }}">3. Plan your Solar PV System</h3>
 <ul style="margin-top:0;padding-left:20px;">
 <li><b>PV Calculator</b>: get an idea of how much solar you need.<br>{!! $link('/pv-calculator') !!}</li>
 <li><b>Packages</b>: Materials Only bundles (Duo and Trio Package Combos), <b>Build Your Own</b> with a price for every part, and Complete packages with installation. You can also compare packages side by side.<br>{!! $link('/packages') !!}</li>
-<li><b>Instant quotation</b>: pick a solar PV package, customize it and download your quotation (PDF) in seconds.<br>{!! $link('/packages') !!}</li>
+<li><b>Instant quotation</b>: pick a Solar PV package, customize it and download your quotation (PDF) in seconds.<br>{!! $link('/packages') !!}</li>
 <li><b>Build Your Own</b>: choose your inverter, panels and battery. Every part shows its price as you go.<br>{!! $link('/packages/build-your-own') !!}</li>
 <li><b>Make your own quotation</b> (members): list the materials you need at today's website prices and send it to us for a formal quotation. It stays in your account.<br>{!! $link('/account/quotation') !!}</li>
 <li><b>Services</b>: what JFL Solar can do for you.<br>{!! $link('/services') !!}</li>
@@ -50,7 +50,7 @@
 <ul style="margin-top:0;padding-left:20px;">
 <li><b>Forum</b>: ask questions, share your setup and help other members.<br>{!! $link('/forum') !!}</li>
 <li><b>Buckny, our chat assistant</b>: tap the chat button at the bottom right of any page for quick answers.</li>
-<li><b>Projects</b>: photos and details of the residential, commercial and industrial solar PV systems we have worked on.<br>{!! $link('/projects') !!}</li>
+<li><b>Projects</b>: photos and details of the residential, commercial and industrial Solar PV Systems we have worked on.<br>{!! $link('/projects') !!}</li>
 <li><b>Contact us</b>: send an inquiry, or call or text our Sales team at <b>{{ $phone }}</b>.<br>{!! $link('/contact') !!}</li>
 </ul>
 

@@ -160,7 +160,7 @@
                         'lead' => $lockedPhotos > 0
                             ? "Naghihintay sa iyo ang buong kuwento at {$lockedPhotos} larawan. Libre ang JFL Solar account at wala pang isang minuto ang pag-sign up."
                             : 'Naghihintay sa iyo ang buong kuwento. Libre ang JFL Solar account at wala pang isang minuto ang pag-sign up.',
-                        'perks' => ['Basahin nang buo ang bawat blog post, kasama ang lahat ng larawan', 'Gumawa, mag-save at mag-print ng sarili mong solar PV quotation gamit ang Make a Quotation', 'Mag-react at mag-comment sa mga post', 'Magtanong at sumali sa mga talakayan sa aming forum'],
+                        'perks' => ['Basahin nang buo ang bawat blog post, kasama ang lahat ng larawan', 'Gumawa, mag-save at mag-print ng sarili mong Solar PV quotation gamit ang Make a Quotation', 'Mag-react at mag-comment sa mga post', 'Magtanong at sumali sa mga talakayan sa aming forum'],
                         'free' => 'Libre. Walang bayad, walang credit card.',
                         'email' => 'Mag-sign up gamit ang email', 'member' => 'Miyembro ka na?', 'signin' => 'Mag-sign in',
                     ] : [
@@ -168,7 +168,7 @@
                         'lead' => $lockedPhotos > 0
                             ? "The full story and {$lockedPhotos} photos are waiting for you. A JFL Solar account is free, and signing up takes less than a minute."
                             : 'The full story is waiting for you. A JFL Solar account is free, and signing up takes less than a minute.',
-                        'perks' => ['Read every blog post in full, with all the photos', 'Make, save and print your own solar PV quotations with Make a Quotation', 'React to and comment on posts', 'Ask questions and join the discussions in our forum'],
+                        'perks' => ['Read every blog post in full, with all the photos', 'Make, save and print your own Solar PV quotations with Make a Quotation', 'React to and comment on posts', 'Ask questions and join the discussions in our forum'],
                         'free' => 'Free. No payment, no credit card.',
                         'email' => 'Sign up with email', 'member' => 'Already a member?', 'signin' => 'Sign in',
                     ];

@@ -10,12 +10,12 @@
     ];
 @endphp
 <x-site-layout title="How a Grid-Tied Solar PV System Works" path="/grid-tied-pv-system-guide" :reviews-above-footer="false"
-    description="A technical guide to how a grid-tied (on-grid) solar PV system works: solar array and MPPT, the inverter's converters, grid synchronisation, anti-islanding, power sharing with the grid, net metering, export limits, protection devices and losses.">
+    description="A technical guide to how a grid-tied (on-grid) Solar PV System works: solar array and MPPT, the inverter's converters, grid synchronisation, anti-islanding, power sharing with the grid, net metering, export limits, protection devices and losses.">
     <x-slot:head>
         @include('partials.guide-styles')
         @include('partials.guide-hreflang', ['en' => '/grid-tied-pv-system-guide'])
     </x-slot:head>
-    <x-page-hero eyebrow="Technical guide" title="How a grid-tied solar PV system works"
+    <x-page-hero eyebrow="Technical guide" title="How a grid-tied Solar PV System works"
         intro="The simplest and most cost-effective way to cut your electric bill: how the panels, inverter and grid work together, what happens inside the inverter, and why the system switches off during a brownout."
         image="/images/guide-grid-tied-1280.jpg" srcset="/images/guide-grid-tied-640.jpg 640w, /images/guide-grid-tied-960.jpg 960w, /images/guide-grid-tied-1280.jpg 1280w"
         imageAlt="Illustration: solar panels on a house feed a grid-tied inverter that powers the home and sends extra power to the grid" focus="75% 60%" flip />
@@ -32,7 +32,7 @@
 
             <section aria-labelledby="short">
                 <h2 id="short">The short version</h2>
-                <p>A <strong>grid-tied solar PV system</strong> (also called on-grid) has solar panels and a <strong>grid-tied inverter</strong>, connected to your home’s main panel alongside the utility grid. There is no battery. During the day the solar power is used by your appliances first; when the panels make more than you use, the surplus flows out to the grid, and when they make less (or at night), the grid supplies the difference automatically.</p>
+                <p>A <strong>grid-tied Solar PV System</strong> (also called on-grid) has solar panels and a <strong>grid-tied inverter</strong>, connected to your home’s main panel alongside the utility grid. There is no battery. During the day the solar power is used by your appliances first; when the panels make more than you use, the surplus flows out to the grid, and when they make less (or at night), the grid supplies the difference automatically.</p>
                 <p>Technically, the inverter works as a <strong>grid-following current source</strong>: it measures the grid’s voltage and frequency and injects a current exactly in step with it. It cannot run without the grid, which is why it shuts down in a brownout.</p>
             </section>
 
@@ -40,7 +40,7 @@
                 <h2 id="parts">The parts of the system</h2>
                 <div class="hg-diagram mt-4">
                     <svg viewBox="0 0 760 380" role="img" aria-labelledby="dg-title dg-desc">
-                        <title id="dg-title">Grid-tied solar PV system power-flow diagram</title>
+                        <title id="dg-title">Grid-tied Solar PV System power-flow diagram</title>
                         <desc id="dg-desc">Solar panels connect through a DC isolator and rapid shutdown device to the grid-tied inverter. The inverter's AC output connects through a breaker to the main panel, which feeds the household loads and connects through the bi-directional meter to the utility grid. A current sensor on the grid line sends data to the inverter for export limiting.</desc>
                         <rect class="box" x="20" y="40" width="170" height="80" rx="10"/>
                         <text class="t" x="105" y="72" text-anchor="middle">Solar PV array</text>
@@ -86,7 +86,7 @@
                 </div>
                 <div class="hg-table-wrap mt-6">
                     <table class="hg-table">
-                        <caption class="sr-only">Main components of a grid-tied solar PV system</caption>
+                        <caption class="sr-only">Main components of a grid-tied Solar PV System</caption>
                         <thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Technical notes</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Solar PV array</th><td>Turns sunlight into DC electricity.</td><td>Panels in series “strings”; voltage must fit the inverter’s MPPT range and maximum DC input on the coolest morning.</td></tr>
@@ -160,7 +160,7 @@
                     <li><strong>Disconnection:</strong> its relay opens, typically within about two seconds at most and often much faster.</li>
                     <li><strong>Reconnection:</strong> after the grid returns and stays within limits for the required time (often a few minutes), it reconnects automatically.</li>
                 </ol>
-                <div class="hg-note mt-4"><p><strong>Need power during brownouts?</strong> Add a battery with a <a href="/hybrid-pv-system-guide" class="inline">hybrid solar PV system</a>, or retrofit an AC-coupled battery inverter to an existing grid-tied system.</p></div>
+                <div class="hg-note mt-4"><p><strong>Need power during brownouts?</strong> Add a battery with a <a href="/hybrid-pv-system-guide" class="inline">hybrid Solar PV System</a>, or retrofit an AC-coupled battery inverter to an existing grid-tied system.</p></div>
             </section>
 
             <section aria-labelledby="export">
@@ -213,7 +213,7 @@
                 <h2 id="losses">Efficiency and losses</h2>
                 <div class="hg-table-wrap">
                     <table class="hg-table">
-                        <caption class="sr-only">Typical losses in a grid-tied solar PV system</caption>
+                        <caption class="sr-only">Typical losses in a grid-tied Solar PV System</caption>
                         <thead><tr><th scope="col">Loss</th><th scope="col">Typical size</th><th scope="col">How to reduce it</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Panel temperature</th><td>8–15% at midday in the Philippines</td><td>Panels with a low temperature coefficient; airflow under the panels.</td></tr>
@@ -232,7 +232,7 @@
                 <h2 id="compare">Grid-tied vs hybrid vs off-grid</h2>
                 <div class="hg-table-wrap">
                     <table class="hg-table">
-                        <caption class="sr-only">Comparison of grid-tied, hybrid and off-grid solar PV systems</caption>
+                        <caption class="sr-only">Comparison of grid-tied, hybrid and off-grid Solar PV Systems</caption>
                         <thead><tr><th scope="col"></th><th scope="col">Grid-tied</th><th scope="col">Hybrid</th><th scope="col">Off-grid</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Battery</th><td>None</td><td>Yes</td><td>Yes (essential)</td></tr>
@@ -243,11 +243,11 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="mt-3">Read <a href="/hybrid-pv-system-guide" class="inline">how a hybrid solar PV system works</a>, compare our <a href="/services#system-types" class="inline">system types</a>, or see the grid-tied inverters we carry from <a href="/brands/solis" class="inline">Solis</a>.</p>
+                <p class="mt-3">Read <a href="/hybrid-pv-system-guide" class="inline">how a hybrid Solar PV System works</a>, compare our <a href="/services#system-types" class="inline">system types</a>, or see the grid-tied inverters we carry from <a href="/brands/solis" class="inline">Solis</a>.</p>
             </section>
 
             <section class="hg-note">
-                <h2>Planning a grid-tied solar PV system?</h2>
+                <h2>Planning a grid-tied Solar PV System?</h2>
                 <p>Send us your monthly bills and when you use the most power during the day, and we’ll size the array and inverter for the fastest payback, with or without net metering.</p>
                 <div class="mt-5 flex flex-col gap-2 sm:flex-row">
                     <a href="{{ Site::QUOTE_HREF }}" class="{{ Ui::button('primary', 'lg') }}">Inquire Now</a>

@@ -10,12 +10,12 @@
     ];
 @endphp
 <x-site-layout title="Paano Gumagana ang Hybrid Solar PV System" path="/hybrid-pv-system-guide/tagalog" lang="fil" :reviews-above-footer="false"
-    description="Teknikal na gabay sa Tagalog kung paano gumagana ang hybrid solar PV system: solar array at MPPT, mga converter sa loob ng hybrid inverter, battery at BMS, priority ng power flow, operating mode, backup kapag brownout, proteksyon at mga loss.">
+    description="Teknikal na gabay sa Tagalog kung paano gumagana ang hybrid Solar PV System: solar array at MPPT, mga converter sa loob ng hybrid inverter, battery at BMS, priority ng power flow, operating mode, backup kapag brownout, proteksyon at mga loss.">
     <x-slot:head>
         @include('partials.guide-styles')
         @include('partials.guide-hreflang', ['en' => '/hybrid-pv-system-guide'])
     </x-slot:head>
-    <x-page-hero eyebrow="Teknikal na gabay" title="Paano gumagana ang hybrid solar PV system"
+    <x-page-hero eyebrow="Teknikal na gabay" title="Paano gumagana ang hybrid Solar PV System"
         intro="Mula sa sikat ng araw hanggang sa saksakan: ano ang ginagawa ng bawat bahagi, ano ang nangyayari sa loob ng hybrid inverter, paano hinahati ang kuryente sa bahay mo, sa battery at sa grid, at paano nananatiling may ilaw kapag brownout."
         image="/images/guide-hybrid-1280.jpg" srcset="/images/guide-hybrid-640.jpg 640w, /images/guide-hybrid-960.jpg 960w, /images/guide-hybrid-1280.jpg 1280w"
         imageAlt="Larawan: solar panel sa bahay na konektado sa hybrid inverter at battery, na nagpapatakbo ng bahay at konektado sa grid" focus="75% 60%" flip />
@@ -32,7 +32,7 @@
 
             <section aria-labelledby="short">
                 <h2 id="short">Ang maikling paliwanag</h2>
-                <p>Pinagsasama ng <strong>hybrid solar PV system</strong> ang mga solar panel, isang battery at koneksyon sa utility grid, at iisang <strong>hybrid inverter</strong> ang namamahala sa lahat ng ito. Sa araw, inuuna ng mga panel na paandarin ang bahay mo, saka nila chine-charge ang battery, at ang sobra ay puwedeng i-export sa grid. Sa gabi, ang battery naman ang sumasalo. Kapag nawalan ng kuryente ang grid, humihiwalay ang inverter dito at patuloy na pinapaandar ang mga backup circuit mula sa battery at sa mga panel.</p>
+                <p>Pinagsasama ng <strong>hybrid Solar PV System</strong> ang mga solar panel, isang battery at koneksyon sa utility grid, at iisang <strong>hybrid inverter</strong> ang namamahala sa lahat ng ito. Sa araw, inuuna ng mga panel na paandarin ang bahay mo, saka nila chine-charge ang battery, at ang sobra ay puwedeng i-export sa grid. Sa gabi, ang battery naman ang sumasalo. Kapag nawalan ng kuryente ang grid, humihiwalay ang inverter dito at patuloy na pinapaandar ang mga backup circuit mula sa battery at sa mga panel.</p>
                 <p>Sa teknikal na paliwanag, ito ay <strong>DC-coupled</strong> na sistema: parehong nakakonekta ang mga panel at ang battery sa internal DC bus ng inverter, at iisang inverter stage ang nagko-convert ng DC na iyon sa 230 V, 60 Hz na AC para sa bahay mo.</p>
             </section>
 
@@ -40,7 +40,7 @@
                 <h2 id="parts">Mga bahagi ng sistema</h2>
                 <div class="hg-diagram mt-4">
                     <svg viewBox="0 0 760 430" role="img" aria-labelledby="dg-title dg-desc">
-                        <title id="dg-title">Diagram ng daloy ng kuryente sa hybrid solar PV system</title>
+                        <title id="dg-title">Diagram ng daloy ng kuryente sa hybrid Solar PV System</title>
                         <desc id="dg-desc">Ang mga solar panel at ang battery ay nakakonekta sa DC side ng hybrid inverter. Mula sa AC side ng inverter, direktang pinapakain ang backup load panel at ang main panel, na nakakonekta sa grid sa pamamagitan ng bi-directional meter. Puwedeng ikabit ang generator sa generator port ng inverter. Nagpapadala ng data sa inverter ang current sensor sa linya ng grid at ang battery management system.</desc>
                         {{-- PV array --}}
                         <rect class="box" x="20" y="20" width="170" height="80" rx="10"/>
@@ -98,7 +98,7 @@
                 </div>
                 <div class="hg-table-wrap mt-6">
                     <table class="hg-table">
-                        <caption class="sr-only">Mga pangunahing bahagi ng hybrid solar PV system</caption>
+                        <caption class="sr-only">Mga pangunahing bahagi ng hybrid Solar PV System</caption>
                         <thead><tr><th scope="col">Bahagi</th><th scope="col">Ano ang ginagawa</th><th scope="col">Teknikal na detalye</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Solar PV array</th><td>Ginagawang DC na kuryente ang sikat ng araw.</td><td>Naka-series ang mga panel sa mga “string”; dapat manatili ang string voltage sa loob ng MPPT range at maximum DC voltage ng inverter.</td></tr>
@@ -223,7 +223,7 @@
                 <p>Walang perpektong conversion. Ito ang mga karaniwang loss sa isang maayos na pagkakagawang sistema:</p>
                 <div class="hg-table-wrap mt-3">
                     <table class="hg-table">
-                        <caption class="sr-only">Mga karaniwang loss sa hybrid solar PV system</caption>
+                        <caption class="sr-only">Mga karaniwang loss sa hybrid Solar PV System</caption>
                         <thead><tr><th scope="col">Loss</th><th scope="col">Karaniwang laki</th><th scope="col">Paano ito mababawasan</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Init ng panel</th><td>8–15% sa tanghali sa Pilipinas</td><td>Mga panel na mababa ang temperature coefficient; may daloy ng hangin sa ilalim ng mga panel.</td></tr>
@@ -242,7 +242,7 @@
                 <h2 id="compare">Hybrid vs on-grid vs off-grid</h2>
                 <div class="hg-table-wrap">
                     <table class="hg-table">
-                        <caption class="sr-only">Paghahambing ng hybrid, on-grid at off-grid na solar PV system</caption>
+                        <caption class="sr-only">Paghahambing ng hybrid, on-grid at off-grid na Solar PV System</caption>
                         <thead><tr><th scope="col"></th><th scope="col">On-grid</th><th scope="col">Hybrid</th><th scope="col">Off-grid</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Battery</th><td>Wala</td><td>Mayroon</td><td>Mayroon (kailangang-kailangan)</td></tr>
@@ -253,11 +253,11 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="mt-3">Basahin kung <a href="/grid-tied-pv-system-guide/tagalog" class="inline">paano gumagana ang grid-tied solar PV system</a>, at tingnan ang aming <a href="/services#system-types" class="inline">mga uri ng sistema</a>, ang <a href="/packages?type=complete" class="inline">complete hybrid packages</a> at ang mga brand ng inverter na dala namin, gaya ng <a href="/brands/goodwe" class="inline">GoodWe</a>, <a href="/brands/solis" class="inline">Solis</a> at <a href="/brands/sungrow" class="inline">Sungrow</a>.</p>
+                <p class="mt-3">Basahin kung <a href="/grid-tied-pv-system-guide/tagalog" class="inline">paano gumagana ang grid-tied Solar PV System</a>, at tingnan ang aming <a href="/services#system-types" class="inline">mga uri ng sistema</a>, ang <a href="/packages?type=complete" class="inline">complete hybrid packages</a> at ang mga brand ng inverter na dala namin, gaya ng <a href="/brands/goodwe" class="inline">GoodWe</a>, <a href="/brands/solis" class="inline">Solis</a> at <a href="/brands/sungrow" class="inline">Sungrow</a>.</p>
             </section>
 
             <section class="hg-note">
-                <h2>Nagpaplano ng hybrid solar PV system?</h2>
+                <h2>Nagpaplano ng hybrid Solar PV System?</h2>
                 <p>Ipadala sa amin ang buwanang bill mo at ang mga appliance na gusto mong gumagana kapag brownout, at kami ang magdidisenyo ng array, inverter, battery at proteksyon para sa bahay o negosyo mo.</p>
                 <div class="mt-5 flex flex-col gap-2 sm:flex-row">
                     <a href="{{ Site::QUOTE_HREF }}" class="{{ Ui::button('primary', 'lg') }}">Humingi ng Quote</a>

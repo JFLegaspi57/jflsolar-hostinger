@@ -7,7 +7,7 @@
 <section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request" data-price="{{ $sldFee }}" data-ask="{{ $sldAsk }}">
   <div class="sm-head">
     <p class="sm-eyebrow">For members</p>
-    <h2 id="sm-title">Make your solar PV plans</h2>
+    <h2 id="sm-title">Make your Solar PV Plans</h2>
     @if (($sldSlots ?? 0) > 0)
     <p class="sm-offer"><b>Launch offer: half price</b> Plan set for <b>{{ $sldFee }}</b> instead of ₱5,000 for the first 100 members · <b>{{ $sldSlots }}</b> {{ $sldSlots === 1 ? 'slot' : 'slots' }} left<br><b>FREE</b> if you bought your inverter, solar panels and batteries, or a full system, from us: {{ $sldAsk }}</p>
     @endif
@@ -41,7 +41,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend>2. What kind of solar PV system?</legend>
+        <legend>2. What kind of Solar PV System?</legend>
         <div class="sm-choice">
           <label><input type="radio" name="type" value="hybrid" checked> <span><b>Hybrid</b><small>grid + battery</small></span></label>
           <label><input type="radio" name="type" value="gridtie"> <span><b>Grid-tied</b><small>no battery</small></span></label>

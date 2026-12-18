@@ -73,7 +73,7 @@
                         </li>
                         <li class="rounded-[var(--radius-control)] border border-steel-200 bg-white p-4">
                             <a href="/packages" class="font-semibold text-steel-950 underline underline-offset-2">Packages</a>
-                            <p class="mt-1 text-sm text-steel-700">Ready-made solar PV systems: Materials Only bundles, Build Your Own with a price for every part, and complete packages with installation.</p>
+                            <p class="mt-1 text-sm text-steel-700">Ready-made Solar PV Systems: Materials Only bundles, Build Your Own with a price for every part, and complete packages with installation.</p>
                         </li>
                     </ul>
                 </div>

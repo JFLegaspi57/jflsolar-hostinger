@@ -116,7 +116,7 @@ class PageController extends Controller
         }
         // Duo and Trio are the two kinds of Materials Only bundle (sub-menu under Materials Only).
         // Introductory and Full are the two kinds of Complete package (sub-menu under Complete Packages).
-        // The DIY Kit (a complete solar PV system's materials, install it yourself) is the third kind of Materials Only bundle.
+        // The DIY Kit (a complete Solar PV System's materials, install it yourself) is the third kind of Materials Only bundle.
         $active = in_array($type, ['complete', 'introductory', 'full', 'materials', 'duo', 'trio', 'diy'], true) ? $type : 'all';
         $shown = PublicContent::snapshot()['packages']->filter(fn ($p) => match ($active) {
             'all' => true,
@@ -412,7 +412,7 @@ class PageController extends Controller
         ]);
     }
 
-    /** Technical guide: how a hybrid solar PV system works. */
+    /** Technical guide: how a hybrid Solar PV System works. */
     public function hybridGuide(): View
     {
         return view('pages.hybrid-pv-guide', ['settings' => PublicContent::settings()]);
@@ -424,7 +424,7 @@ class PageController extends Controller
         return view('pages.hybrid-pv-guide-tl', ['settings' => PublicContent::settings()]);
     }
 
-    /** Technical guide: how a grid-tied solar PV system works. */
+    /** Technical guide: how a grid-tied Solar PV System works. */
     public function gridTiedGuide(): View
     {
         return view('pages.grid-tied-pv-guide', ['settings' => PublicContent::settings()]);

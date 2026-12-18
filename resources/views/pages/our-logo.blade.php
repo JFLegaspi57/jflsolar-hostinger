@@ -111,7 +111,7 @@
                 <p>At first glance, you see a sun - the source of the energy we harness. But look closer, and you will find the foundation of why we do what we do.</p>
 
                 <h2 class="mt-10 text-2xl font-bold text-steel-950">The Sun: pointing to its Maker</h2>
-                <p class="mt-3">Every solar PV system we design and every solar panel we supply works because of one thing: light. The sun rises every morning without fail, faithful and free, giving energy to everyone under heaven. Yet the sun is only a creation. It points beyond itself to the One who made it and who called light out of darkness in the very beginning.</p>
+                <p class="mt-3">Every Solar PV System we design and every solar panel we supply works because of one thing: light. The sun rises every morning without fail, faithful and free, giving energy to everyone under heaven. Yet the sun is only a creation. It points beyond itself to the One who made it and who called light out of darkness in the very beginning.</p>
                 <blockquote style="{{ $verse }}" class="mt-4">
                     <p class="font-semibold text-steel-950">Psalm 19:1 (KJV)</p>
                     <p class="mt-1">"The heavens declare the glory of God; and the firmament sheweth his handywork."</p>

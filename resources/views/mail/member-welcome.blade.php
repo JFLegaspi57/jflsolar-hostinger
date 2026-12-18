@@ -2,11 +2,11 @@ Hello{{ $name !== '' ? ' '.$name : '' }},
 
 On behalf of the whole JFL Solar team, thank you for signing up and for being part of our growing community.
 
-When we started JFL Solar, our goal was simple: to help Filipinos build solar PV systems the right way, with quality materials, honest advice and real technical support. Seeing so many of you join us, ask questions and learn with us means more to us than we can say. You are the reason we keep going.
+When we started JFL Solar, our goal was simple: to help Filipinos build Solar PV Systems the right way, with quality materials, honest advice and real technical support. Seeing so many of you join us, ask questions and learn with us means more to us than we can say. You are the reason we keep going.
 
 What our website can do for you, at a glance:
 - Shop Online: add solar panels, inverters, batteries and parts to your cart. Order online, pay at pickup.
-- Instant quotation: pick a solar PV package, customize it and download your quotation (PDF) in seconds.
+- Instant quotation: pick a Solar PV package, customize it and download your quotation (PDF) in seconds.
 - Build Your Own: choose your inverter, panels and battery. Every part shows its price as you go.
 - Make your own quotation (members): list the materials you need at today's website prices and send it for a formal quotation.
 - Price list (members): all our products in one PDF, updated every Sunday.
@@ -22,7 +22,7 @@ Sign in and open the Account menu at the top of the page. From there you can go 
 2. LEARN
 - Online Course: The Fundamentals of Solar PV System. 25 lessons in English and Tagalog, from the basics of solar energy to sizing, protection devices, diagrams, PV*SOL, financial analysis and proposals. Each lesson ends with 7 questions: write your answer and the website tells you right away if you got it right. At the end of each lesson you see if you passed, and your account remembers where you left off. A certificate of completion is available on request for a fee of ₱2,500. To qualify, you must complete the whole course on your own, with every answer written in your own words, without the aid of AI tools like ChatGPT or similar apps. It is issued after an assessment of your learning and a number of on-the-job training (OJT) sessions as your hands-on training from any solar installation company near you.
   {{ $u('/courses/solar-pv-system-design') }}
-- Technical guides, in English and Filipino: how a hybrid solar PV system works, how a grid-tied solar PV system works, and net metering in the Philippines.
+- Technical guides, in English and Filipino: how a hybrid Solar PV System works, how a grid-tied Solar PV System works, and net metering in the Philippines.
   {{ $u('/hybrid-pv-system-guide') }}
   {{ $u('/grid-tied-pv-system-guide') }}
   {{ $u('/net-metering') }}
@@ -36,7 +36,7 @@ Sign in and open the Account menu at the top of the page. From there you can go 
   {{ $u('/pv-calculator') }}
 - Packages: Materials Only bundles (Duo and Trio Package Combos), Build Your Own with a price for every part, and Complete packages with installation. You can also compare packages side by side.
   {{ $u('/packages') }}
-- Instant quotation: pick a solar PV package, customize it and download your quotation (PDF) in seconds.
+- Instant quotation: pick a Solar PV package, customize it and download your quotation (PDF) in seconds.
   {{ $u('/packages') }}
 - Build Your Own: choose your inverter, panels and battery. Every part shows its price as you go.
   {{ $u('/packages/build-your-own') }}
@@ -61,7 +61,7 @@ Sign in and open the Account menu at the top of the page. From there you can go 
 - Forum: ask questions, share your setup and help other members.
   {{ $u('/forum') }}
 - Buckny, our chat assistant: tap the chat button at the bottom right of any page for quick answers.
-- Projects: photos and details of the residential, commercial and industrial solar PV systems we have worked on.
+- Projects: photos and details of the residential, commercial and industrial Solar PV Systems we have worked on.
   {{ $u('/projects') }}
 - Contact us: send an inquiry, or call or text our Sales team at {{ $phone }}.
   {{ $u('/contact') }}

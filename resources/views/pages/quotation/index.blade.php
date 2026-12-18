@@ -5,9 +5,9 @@
     $card = 'rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6 sm:p-8';
 @endphp
 <x-site-layout :title="Quotations::NAME" path="/account/quotation" :noindex="(bool) $member" :reviews-above-footer="false"
-    description="Make a Quotation: registered JFL Solar members list the solar PV products they need, add their own items, and send the list to JFL Solar for a quotation.">
+    description="Make a Quotation: registered JFL Solar members list the Solar PV products they need, add their own items, and send the list to JFL Solar for a quotation.">
     <x-page-hero :eyebrow="$member ? 'Your account' : 'For members'" :title="Quotations::NAME"
-        intro="Build your own list of solar PV equipment: pick products from our catalogue with today's website prices, add anything else you need, then send it to JFL Solar for a formal quotation."
+        intro="Build your own list of Solar PV equipment: pick products from our catalogue with today's website prices, add anything else you need, then send it to JFL Solar for a formal quotation."
         image="/images/quotation-desk-1280.jpg" srcset="/images/quotation-desk-640.jpg 640w, /images/quotation-desk-960.jpg 960w, /images/quotation-desk-1280.jpg 1280w"
         imageAlt="Laptop, tablet, phone, notebook and a cup of coffee on a wooden desk" focus="45% 50%" />
 

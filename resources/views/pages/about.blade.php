@@ -15,7 +15,7 @@
     $known = ['about.intro', 'about.history', 'about.mission', 'about.vision', 'about.founder'];
     $extra = $blocks->where('section', 'about')->reject(fn ($b) => in_array($b->key, $known, true));
 @endphp
-<x-site-layout title="About JFL Solar" path="/about" description="JFL Solar provides solar PV installation, consultancy and equipment distribution in the Philippines. Our mission, vision and approach.">
+<x-site-layout title="About JFL Solar" path="/about" description="JFL Solar provides Solar PV installation, consultancy and equipment distribution in the Philippines. Our mission, vision and approach.">
     <x-page-hero :eyebrow="PageText::get('about.header.eyebrow')" :title="$intro?->title ?? 'Who We Are'"
         image="/images/about-roof2-1014.jpg" srcset="/images/about-roof2-640.jpg 640w, /images/about-roof2-960.jpg 960w, /images/about-roof2-1014.jpg 1014w"
         imageAlt="Long rows of solar panels on a commercial metal roof under a blue sky" focus="40% 60%">

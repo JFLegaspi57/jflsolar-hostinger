@@ -6,8 +6,8 @@
 @endphp
 <x-site-layout title="Job Opening – Sales Assistant" path="/job-opening" :reviews-above-footer="false"
     description="JFL Solar is hiring a full-time Sales Assistant in Dasmariñas, Cavite: basic monthly salary, food allowance and a very attractive commission. Send your CV to info@jflsolar.ph.">
-    <x-page-hero eyebrow="Job Opening" title="We're hiring: Sales Assistant" intro="Join the JFL Solar team in Dasmariñas, Cavite and help families and businesses switch to solar PV systems, the right way."
-        :image="$roof(1280)" :srcset="collect([640, 960, 1280])->map(fn ($w) => $roof($w).' '.$w.'w')->implode(', ')" imageAlt="Two JFL Solar technicians working on a rooftop solar PV system" focus="5% 55%" />
+    <x-page-hero eyebrow="Job Opening" title="We're hiring: Sales Assistant" intro="Join the JFL Solar team in Dasmariñas, Cavite and help families and businesses switch to Solar PV Systems, the right way."
+        :image="$roof(1280)" :srcset="collect([640, 960, 1280])->map(fn ($w) => $roof($w).' '.$w.'w')->implode(', ')" imageAlt="Two JFL Solar technicians working on a rooftop Solar PV System" focus="5% 55%" />
 
     <x-container class="py-12 sm:py-16">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-14">
@@ -30,7 +30,7 @@
                     <section class="rounded-2xl border border-steel-200 bg-white p-6 shadow-sm">
                         <h2 class="text-lg font-bold tracking-wide text-gold-800 uppercase">What we're looking for</h2>
                         <ul class="mt-4 space-y-3 text-steel-800">
-                            @foreach (['Must live in Cavite', 'With a valid driver\'s license', 'College graduate or undergraduate (business, engineering or related course)', 'Good communication skills in English and Filipino', 'Computer literate (Google Sheets / MS Office, email)', 'Organized, honest and customer-friendly', 'Knowledge of solar PV systems is a plus — we train you', 'Basic knowledge of AI tools (e.g. ChatGPT) is a plus'] as $t)
+                            @foreach (['Must live in Cavite', 'With a valid driver\'s license', 'College graduate or undergraduate (business, engineering or related course)', 'Good communication skills in English and Filipino', 'Computer literate (Google Sheets / MS Office, email)', 'Organized, honest and customer-friendly', 'Knowledge of Solar PV Systems is a plus — we train you', 'Basic knowledge of AI tools (e.g. ChatGPT) is a plus'] as $t)
                                 <li class="flex gap-3"><span class="{{ $dot }}" aria-hidden="true"></span><span>{{ $t }}</span></li>
                             @endforeach
                         </ul>

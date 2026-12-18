@@ -2,7 +2,7 @@
     use App\Support\Site;
     use App\Support\Ui;
 @endphp
-<x-site-layout title="Net Metering in the Philippines" path="/net-metering" :reviews-above-footer="false" description="How net metering works in the Philippines: who can apply, how bill credits are computed, the usual application steps, and how to size your solar PV system for the most savings.">
+<x-site-layout title="Net Metering in the Philippines" path="/net-metering" :reviews-above-footer="false" description="How net metering works in the Philippines: who can apply, how bill credits are computed, the usual application steps, and how to size your Solar PV System for the most savings.">
     <x-slot:head>
         @include('partials.net-metering-styles')
         @include('partials.guide-hreflang', ['en' => '/net-metering'])

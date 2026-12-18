@@ -47,7 +47,7 @@
                         </div>
                     @endforeach
                 </dl>
-                <p class="mt-8 text-lg text-steel-700">JFL Solar, in partnership with {{ $s['partner'] }}, brings a two-day seminar and workshop on installing solar PV systems the right way: from the basics of solar energy and choosing the components, to a hands-on installation demonstration and the safety rules every installer must follow.</p>
+                <p class="mt-8 text-lg text-steel-700">JFL Solar, in partnership with {{ $s['partner'] }}, brings a two-day seminar and workshop on installing Solar PV Systems the right way: from the basics of solar energy and choosing the components, to a hands-on installation demonstration and the safety rules every installer must follow.</p>
                 @if ($full)
                     <p class="mt-8 rounded-[var(--radius-panel)] border border-steel-300 bg-steel-50 p-4 font-semibold text-steel-800">Fully booked! Thank you for your interest. All slots for this seminar are taken. Watch our <a href="{{ Seminars::BASE }}" class="underline">Training &amp; Seminars</a> page and our Facebook page for the next one.</p>
                 @elseif (! $over)
@@ -95,7 +95,7 @@
 
     <x-section tone="muted" labelledby="sem-more">
         <x-section-heading id="sem-more" eyebrow="Keep learning" title="Before and after the seminar" />
-        <p class="mt-6 max-w-3xl text-lg text-steel-700">Get a head start with our online course <a href="{{ \App\Support\Course::PATH }}" class="font-semibold text-steel-900 underline">{{ \App\Support\Course::TITLE }}</a>, or read our guides on <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">hybrid</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">grid-tied</a> solar PV systems.</p>
+        <p class="mt-6 max-w-3xl text-lg text-steel-700">Get a head start with our online course <a href="{{ \App\Support\Course::PATH }}" class="font-semibold text-steel-900 underline">{{ \App\Support\Course::TITLE }}</a>, or read our guides on <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">hybrid</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">grid-tied</a> Solar PV Systems.</p>
     </x-section>
 
     @include('partials.service-cta', ['ctaTitle' => ($over || $full) ? 'Invite JF to your seminar' : 'Join the seminar', 'ctaText' => ($over || $full) ? 'Tell us about your audience, the topics you need and the date and venue you have in mind.' : 'Send us an inquiry to reserve your slot or ask about the seminar.'])

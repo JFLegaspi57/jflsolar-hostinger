@@ -2,7 +2,7 @@
     use App\Support\Site;
     use App\Support\Ui;
 @endphp
-<x-site-layout title="Our Brands" path="/brands" :reviews-above-footer="false" description="The solar PV brands JFL Solar carries: GoodWe, Solis, Sungrow and Luxpower inverters, Jinko Solar, AE Solar and Seraphim panels, Dyness and Alltopelec batteries, and Projoy protection.">
+<x-site-layout title="Our Brands" path="/brands" :reviews-above-footer="false" description="The Solar PV brands JFL Solar carries: GoodWe, Solis, Sungrow and Luxpower inverters, Jinko Solar, AE Solar and Seraphim panels, Dyness and Alltopelec batteries, and Projoy protection.">
     <x-slot:head>
         <style>
             .ob-card { display: flex; flex-direction: column; border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; overflow: hidden; transition: box-shadow .2s, transform .2s; }
@@ -21,7 +21,7 @@
         </style>
     </x-slot:head>
     <x-page-hero eyebrow="About" title="Our brands"
-        intro="We carry trusted solar PV brands that we install and test ourselves. Every brand below has its own page that explains who they are, what we carry and how to choose."
+        intro="We carry trusted Solar PV brands that we install and test ourselves. Every brand below has its own page that explains who they are, what we carry and how to choose."
         image="/images/brands-banner-1280.jpg" srcset="/images/brands-banner-640.jpg 640w, /images/brands-banner-960.jpg 960w, /images/brands-banner-1280.jpg 1280w"
         imageAlt="Illustration: solar panels, an inverter, a battery and a breaker box lined up under a glowing sun" focus="75% 65%" flip />
     <x-container class="space-y-10 py-10 sm:py-14">

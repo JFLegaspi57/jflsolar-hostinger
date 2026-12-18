@@ -86,7 +86,7 @@
                     <div>
                         <span class="tag">Long van · up to 2,000 kg</span>
                         <h3>Any order with solar panels</h3>
-                        <p>Most of today’s solar panels are about 2.3 to 2.4 m long, too long for the small van, so they travel lying flat in a long van with a 3 m cargo space. It also fits a complete home solar PV system in one trip.</p>
+                        <p>Most of today’s solar panels are about 2.3 to 2.4 m long, too long for the small van, so they travel lying flat in a long van with a 3 m cargo space. It also fits a complete home Solar PV System in one trip.</p>
                         <p class="font-semibold text-steel-900">{{ $peso($range['long_van'][0]) }} to {{ $peso($range['long_van'][1]) }}</p>
                     </div>
                 </div>

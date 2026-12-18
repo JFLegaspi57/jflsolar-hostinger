@@ -144,7 +144,7 @@ class WelcomeEmailTest extends TestCase
         $this->assertStringContainsString('we also deliver via Lalamove', $html);
         $this->assertStringContainsString('0969 471 2098', $html);
         $this->assertStringContainsString('/newsletter/unsubscribe/', $html);
-        $this->assertStringNotContainsString('solar system', str_replace('solar PV system', '', $html));
+        $this->assertStringNotContainsString('solar system', str_replace('Solar PV System', '', $html));
     }
 
     public function test_staff_can_send_it_to_members_still_waiting(): void

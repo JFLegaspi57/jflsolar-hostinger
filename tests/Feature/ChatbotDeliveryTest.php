@@ -31,8 +31,8 @@ class ChatbotDeliveryTest extends TestCase
 
     public function test_replies_say_solar_pv_system(): void
     {
-        $this->assertSame('A 6 kW hybrid solar PV system and two Solar PV Systems; ang solar PV sistema mo', Chatbot::pvWording('A 6 kW hybrid solar system and two Solar Systems; ang solar sistema mo'));
-        $this->assertSame('Your solar PV system is fine.', Chatbot::pvWording('Your solar PV system is fine.'));
+        $this->assertSame('A 6 kW hybrid Solar PV System and two Solar PV Systems; ang Solar PV sistema mo', Chatbot::pvWording('A 6 kW hybrid solar system and two Solar Systems; ang solar sistema mo'));
+        $this->assertSame('Your Solar PV System is fine.', Chatbot::pvWording('Your Solar PV System is fine.'));
         $this->assertSame('A 51.2V battery, two 51.2V LiFePO4 batteries, a 51.2V battery pack; the battery is 51.2V.', Chatbot::pvWording('A 48V battery, two 48 V LiFePO4 batteries, a 48-volt battery pack; the battery is 48V.'));
         $this->assertSame('Works with 48V inverters.', Chatbot::pvWording('Works with 48V inverters.'));
     }
