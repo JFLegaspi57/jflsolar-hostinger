@@ -1,8 +1,10 @@
+@php($sldChat = trim(($settings->messaging_display ?? '') ?: ($settings->whatsapp_e164 ?? '') ?: ($settings->viber_e164 ?? '')))
+@php($sldAsk = $sldChat ? 'message us on WhatsApp or Viber at '.$sldChat : 'call us at 0969 471 2098')
 @php($sldFee = \App\Support\SldRequests::peso($sldPrice ?? \App\Support\SldRequests::PRICE))
 {{-- SLD & Block Diagram page: members fill in the plan request form; PV-1 to PV-3 draw themselves (public/js/sld-maker.js, sld-form.js). --}}
 <link rel="stylesheet" href="/css/sld-form.css?v={{ filemtime(public_path('css/sld-form.css')) }}">
 <section class="py-16 sm:py-20 lg:py-24" style="background:#f1f5f9"><div class="w-full sm-wide">
-<section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request" data-price="{{ $sldFee }}">
+<section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request" data-price="{{ $sldFee }}" data-ask="{{ $sldAsk }}">
   <div class="sm-head">
     <p class="sm-eyebrow">For members</p>
     <h2 id="sm-title">Request your solar PV plans</h2>
@@ -159,7 +161,7 @@
           <label><input type="radio" name="planType" value="standard" checked> <span><b>Plan set</b><small>PV-1 to PV-3 as a PDF · {{ $sldFee }}</small></span></label>
           <label><input type="radio" name="planType" value="sealed"> <span><b>Signed and sealed</b><small>reviewed, signed and sealed by a licensed electrical engineer · price on request</small></span></label>
         </div>
-        <p class="sm-hint">Signed and sealed plans are ready for your LGU permit or utility application. The price depends on your project, so we talk it over with you personally: send the request, or call Sales at 0969 471 2098.</p>
+        <p class="sm-hint">Signed and sealed plans are ready for your LGU permit or utility application. The price depends on your project, so we talk it over with you personally: send the request, or {{ $sldAsk }}.</p>
       </fieldset>
     </form>
     <div class="sm-out">
@@ -186,7 +188,7 @@
               @if (($pay['quote_bank_account_number'] ?? '') !== '')<b>{{ $pay['quote_bank_name'] ?: 'Bank' }}:</b> {{ $pay['quote_bank_account_number'] }}@if (($pay['quote_bank_account_name'] ?? '') !== '') ({{ $pay['quote_bank_account_name'] }})@endif @endif
             </div>
           @else
-            <p>Call Sales at 0969 471 2098 for our GCash and bank details.</p>
+            <p>{{ ucfirst($sldAsk) }} for our GCash and bank details.</p>
           @endif
           <div class="sm-2">
             <label class="sm-f">Payment method<select name="payMethod" form="sm-form"><option>GCash</option><option>Bank transfer</option></select></label>
