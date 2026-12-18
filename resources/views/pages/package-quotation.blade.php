@@ -150,6 +150,7 @@
                 @endforeach
             @endforeach
             <tr class="tot"><td colspan="3" class="r">@if ($bundle)PICKUP PRICE (equipment only, VAT exclusive):@else {{ $customized ? 'ESTIMATED PRICE, CUSTOMIZED SETUP' : 'PACKAGE PRICE' }} (supply, installation &amp; commissioning, VAT exclusive):@endif</td><td class="r" style="white-space:nowrap">{{ $money($price) }}</td></tr>
+            <tr class="pre"><td colspan="3" class="r">VAT inclusive price (with 12% VAT):</td><td class="r" style="white-space:nowrap">{{ $money(round($price * 1.12, 2)) }}</td></tr>
         </table>
         @if ($pkg->price_basis)<p class="basis">{{ $pkg->price_basis }}</p>@endif
         @if ($customized)<p class="basis" style="margin-top:4px;font-weight:700;color:#1f2a3c">Customized setup: the package price of {{ $money($pkg->price_php) }} with the parts changed, removed or added at our current prices.</p>@endif
