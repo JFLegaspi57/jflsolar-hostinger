@@ -13,7 +13,7 @@ class HybridGuideTest extends TestCase
     {
         $this->seed();
         $this->get('/hybrid-pv-system-guide')->assertOk()
-            ->assertSee('How a hybrid solar PV system works')
+            ->assertSee('How a hybrid Solar PV System works')
             ->assertSee('Inside the hybrid inverter')->assertSee('What happens in a brownout')
             ->assertSee('<svg viewBox="0 0 760 430" role="img"', false);
         $this->get('/')->assertOk()->assertSee('href="/hybrid-pv-system-guide"', false);
@@ -25,7 +25,7 @@ class HybridGuideTest extends TestCase
     {
         $this->seed();
         $this->get('/grid-tied-pv-system-guide')->assertOk()
-            ->assertSee('How a grid-tied solar PV system works')->assertSee('Why it switches off in a brownout')
+            ->assertSee('How a grid-tied Solar PV System works')->assertSee('Why it switches off in a brownout')
             ->assertSee('<svg viewBox="0 0 760 380" role="img"', false);
         $this->get('/')->assertOk()->assertSee('href="/grid-tied-pv-system-guide"', false);
         $this->get('/hybrid-pv-system-guide')->assertOk()->assertSee('href="/grid-tied-pv-system-guide"', false);
@@ -37,7 +37,7 @@ class HybridGuideTest extends TestCase
         $this->seed();
         $this->get('/hybrid-pv-system-guide/tagalog')->assertOk()
             ->assertSee('<html lang="fil">', false)
-            ->assertSee('Paano gumagana ang hybrid solar PV system')
+            ->assertSee('Paano gumagana ang hybrid Solar PV System')
             ->assertSee('Sa loob ng hybrid inverter')->assertSee('Ano ang nangyayari kapag brownout')
             ->assertSee('<svg viewBox="0 0 760 430" role="img"', false)
             ->assertSee('href="/lang/en?back=/hybrid-pv-system-guide" hreflang="en"', false)
@@ -54,7 +54,7 @@ class HybridGuideTest extends TestCase
         $this->seed();
         $this->get('/grid-tied-pv-system-guide/tagalog')->assertOk()
             ->assertSee('<html lang="fil">', false)
-            ->assertSee('Paano gumagana ang grid-tied solar PV system')->assertSee('Bakit ito namamatay kapag brownout')
+            ->assertSee('Paano gumagana ang grid-tied Solar PV System')->assertSee('Bakit ito namamatay kapag brownout')
             ->assertSee('<svg viewBox="0 0 760 380" role="img"', false)
             ->assertSee('href="/lang/en?back=/grid-tied-pv-system-guide" hreflang="en"', false)
             ->assertSee('href="/hybrid-pv-system-guide/tagalog"', false)->assertSee('href="/net-metering/tagalog"', false)

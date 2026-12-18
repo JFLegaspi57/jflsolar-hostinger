@@ -6,7 +6,7 @@
     $channels = collect(Contact::channels($settings))->whereIn('key', ['phone', 'whatsapp', 'viber']);
 @endphp
 <x-site-layout :title="$tl ? 'Mga Madalas Itanong' : 'Frequently Asked Questions'" :path="$tl ? '/faq/tagalog' : '/faq'" :lang="$tl ? 'fil' : 'en-PH'" :reviews-above-footer="false"
-    :description="$tl ? 'Mga sagot tungkol sa solar PV system, laki ng sistema, Make a Quotation, pagbili ng equipment lang, bayad at pickup, delivery rates, forum, warranty, technical support at net metering sa JFL Solar.' : 'Answers about solar PV systems, sizing, Make a Quotation, equipment-only orders, payment and pickup, delivery rates, the forum, warranty, technical support and net metering at JFL Solar.'">
+    :description="$tl ? 'Mga sagot tungkol sa Solar PV System, laki ng sistema, Make a Quotation, pagbili ng equipment lang, bayad at pickup, delivery rates, forum, warranty, technical support at net metering sa JFL Solar.' : 'Answers about Solar PV Systems, sizing, Make a Quotation, equipment-only orders, payment and pickup, delivery rates, the forum, warranty, technical support and net metering at JFL Solar.'">
     <x-slot:head>
         @include('partials.guide-hreflang', ['en' => '/faq'])
         <script type="application/ld+json">{!! \App\Support\Faq::jsonLd($items) !!}</script>

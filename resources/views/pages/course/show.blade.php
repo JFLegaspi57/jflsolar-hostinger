@@ -6,7 +6,7 @@
     $phone = $settings->phone_display ?? '';
 @endphp
 <x-site-layout :title="'Online course: '.Course::TITLE" :path="Course::PATH"
-    description="Learn to design solar PV systems the right way with JF Legaspi, in an online course for JFL Solar members.">
+    description="Learn to design Solar PV Systems the right way with JF Legaspi, in an online course for JFL Solar members.">
     @php $banner = Course::banner('course'); $heroIntro = 'Learn from the best... learn it the right way! A step-by-step online course by JF Legaspi, for JFL Solar members.'; @endphp
     @if ($banner)
         <x-page-hero eyebrow="Online course" :title="Course::TITLE" :intro="$heroIntro" :image="$banner['src']" :srcset="$banner['srcset']" imageAlt="Solar technicians installing solar panels on a large roof under a clear sky" focus="50% 40%" />
@@ -46,8 +46,8 @@
 
             <section class="{{ $card }}" aria-labelledby="about-h">
                 <h2 id="about-h" class="text-xl font-bold text-steel-950">About this course</h2>
-                <p class="mt-3 text-steel-800">How do you size and design a solar PV system that works for years, not just on paper? This course starts from the very source, the sun, and builds up step by step to designing complete solar PV systems.</p>
-                <p class="mt-3 text-steel-800">It is taught by JF Legaspi, founder of JFL Solar and former CTO of a European solar company, who designed commercial and industrial solar PV systems for more than three decades and is a regular resource person at solar PV seminars across the Philippines.</p>
+                <p class="mt-3 text-steel-800">How do you size and design a Solar PV System that works for years, not just on paper? This course starts from the very source, the sun, and builds up step by step to designing complete Solar PV Systems.</p>
+                <p class="mt-3 text-steel-800">It is taught by JF Legaspi, founder of JFL Solar and former CTO of a European solar company, who designed commercial and industrial Solar PV Systems for more than three decades and is a regular resource person at Solar PV seminars across the Philippines.</p>
                 <p class="mt-3 text-steel-800">Each lesson combines the original training slides with clear notes and worked calculations you can follow at your own pace, on your phone or computer.</p>
             </section>
 
@@ -55,7 +55,7 @@
                 <h2 id="lessons-h" class="text-xl font-bold text-steel-950">Lessons</h2>
                 @if (! $canView)
                     {{-- Visitors who are not signed in never see the lessons themselves, only what the course covers. --}}
-                    <p class="mt-3 text-steel-800">The course goes step by step: from how solar energy and solar panels work, to the types of solar PV systems, the tools and equipment, reading panel datasheets and temperature data, and on to sizing and designing complete solar PV systems.</p>
+                    <p class="mt-3 text-steel-800">The course goes step by step: from how solar energy and solar panels work, to the types of Solar PV Systems, the tools and equipment, reading panel datasheets and temperature data, and on to sizing and designing complete Solar PV Systems.</p>
                     <p class="mt-3 text-steel-800">Every lesson is in <strong>English and Tagalog</strong>, with slides, clear notes, worked calculations and questions to check your understanding. New lessons are added regularly.</p>
                     <p class="mt-3 font-semibold text-steel-950">Sign in or create a free account to see the lessons.</p>
                 @elseif ($lessons->isEmpty())
@@ -90,7 +90,7 @@
                             </li>
                         @endforeach
                     </ol>
-                    <p class="mt-2 text-sm text-steel-600">More lessons on designing solar PV systems will be added.</p>
+                    <p class="mt-2 text-sm text-steel-600">More lessons on designing Solar PV Systems will be added.</p>
                 @endif
             </section>
         </div>

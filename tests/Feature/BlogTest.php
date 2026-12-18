@@ -87,7 +87,7 @@ class BlogTest extends TestCase
 
         // A new post starts as a draft and is hidden.
         $this->actingAs($staff, 'web')->post('/admin/blog', [
-            'title' => 'Why we size solar PV systems around daytime use',
+            'title' => 'Why we size Solar PV Systems around daytime use',
             'excerpt' => 'Solar you use yourself saves more than solar you export.',
             'body' => "Most homes use the most power at night.\n## What you can do\n- Run the washing machine at noon\nTip: check your bill first.",
         ]);
@@ -116,7 +116,7 @@ class BlogTest extends TestCase
 
         // The blog page banner is now one of the post's photos (random from all published posts).
         $this->get('/blog')->assertSee('/media/blog/'.$post->id.'/', false)->assertDontSee('src="/images/blog-summit-1280.jpg"', false);
-        $this->get('/blog')->assertOk()->assertSee('Why we size solar PV systems around daytime use')->assertSee('Solar you use yourself saves more')
+        $this->get('/blog')->assertOk()->assertSee('Why we size Solar PV Systems around daytime use')->assertSee('Solar you use yourself saves more')
             ->assertDontSee('The first post is on the way.');
         $this->get('/blog/'.$post->slug)->assertOk()
             ->assertDontSee('By <a href="/about"', false)->assertDontSee('By JF Legaspi')
@@ -156,7 +156,7 @@ class BlogTest extends TestCase
     public function test_post_date_can_be_set_and_orders_the_list(): void
     {
         $staff = $this->staff();
-        $this->actingAs($staff, 'web')->post('/admin/blog', ['title' => 'Newer post', 'body' => 'A post written today about solar PV systems.', 'intent' => 'publish']);
+        $this->actingAs($staff, 'web')->post('/admin/blog', ['title' => 'Newer post', 'body' => 'A post written today about Solar PV Systems.', 'intent' => 'publish']);
         $this->actingAs($staff, 'web')->post('/admin/blog', ['title' => 'Who is JF Legaspi?', 'body' => 'An introduction written for the blog.', 'published_on' => '2024-06-01', 'intent' => 'publish']);
         $old = BlogPost::query()->where('title', 'Who is JF Legaspi?')->firstOrFail();
         $this->assertSame('2024-06-01', $old->published_at->timezone('Asia/Manila')->toDateString());
@@ -230,7 +230,7 @@ class BlogTest extends TestCase
     {
         $m = fn (string $alt, int $w = 1600) => new MediaAsset(['alt' => $alt, 'width' => $w]);
         $a = new BlogPost(['slug' => 'unparalleled-tech-support-first-solar-pv-installation']);
-        $a->photos = collect([$m('Doc Vitto with his new solar PV system'), $m('Wiring inside the panel'), $m('Battery rack')]);
+        $a->photos = collect([$m('Doc Vitto with his new Solar PV System'), $m('Wiring inside the panel'), $m('Battery rack')]);
         $a->cover = $a->photos->first();
         $b = new BlogPost(['slug' => 'jf-visit-to-dyness']);
         $b->photos = collect([$m('JF at Dyness'), $m('Dyness showroom')]);
@@ -245,7 +245,7 @@ class BlogTest extends TestCase
         $d->cover = $d->photos->first();
 
         $alts = \App\Support\Blog::bannerPhotos(collect([$a, $b, $c, $d]))->pluck('alt')->all();
-        $this->assertSame(['Doc Vitto with his new solar PV system', 'Dyness showroom', 'Team on the roof'], $alts);
+        $this->assertSame(['Doc Vitto with his new Solar PV System', 'Dyness showroom', 'Team on the roof'], $alts);
     }
 
     public function test_blog_list_does_not_show_view_counts(): void

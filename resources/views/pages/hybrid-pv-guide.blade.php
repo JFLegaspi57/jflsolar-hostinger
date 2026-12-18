@@ -9,12 +9,12 @@
     ];
 @endphp
 <x-site-layout title="How a Hybrid Solar PV System Works" path="/hybrid-pv-system-guide" :reviews-above-footer="false"
-    description="A technical guide to how a hybrid solar PV system works: solar array and MPPT, the hybrid inverter's converters, battery and BMS, power-flow priorities, operating modes, brownout backup, protection devices and losses.">
+    description="A technical guide to how a hybrid Solar PV System works: solar array and MPPT, the hybrid inverter's converters, battery and BMS, power-flow priorities, operating modes, brownout backup, protection devices and losses.">
     <x-slot:head>
         @include('partials.guide-styles')
         @include('partials.guide-hreflang', ['en' => '/hybrid-pv-system-guide'])
     </x-slot:head>
-    <x-page-hero eyebrow="Technical guide" title="How a hybrid solar PV system works"
+    <x-page-hero eyebrow="Technical guide" title="How a hybrid Solar PV System works"
         intro="From sunlight to socket: what each part does, what happens inside the hybrid inverter, how power is shared between your home, the battery and the grid, and how the system keeps the lights on during a brownout."
         image="/images/guide-hybrid-1280.jpg" srcset="/images/guide-hybrid-640.jpg 640w, /images/guide-hybrid-960.jpg 960w, /images/guide-hybrid-1280.jpg 1280w"
         imageAlt="Illustration: solar panels on a house feed a hybrid inverter with a battery, which powers the home and connects to the grid" focus="75% 60%" flip />
@@ -31,7 +31,7 @@
 
             <section aria-labelledby="short">
                 <h2 id="short">The short version</h2>
-                <p>A <strong>hybrid solar PV system</strong> combines solar panels, a battery and a connection to the utility grid, all managed by one <strong>hybrid inverter</strong>. During the day the panels power your home first, then charge the battery, and any surplus can be exported to the grid. At night the battery takes over. When the grid fails, the inverter disconnects from it and keeps your backup circuits running from the battery and panels.</p>
+                <p>A <strong>hybrid Solar PV System</strong> combines solar panels, a battery and a connection to the utility grid, all managed by one <strong>hybrid inverter</strong>. During the day the panels power your home first, then charge the battery, and any surplus can be exported to the grid. At night the battery takes over. When the grid fails, the inverter disconnects from it and keeps your backup circuits running from the battery and panels.</p>
                 <p>Technically, it is a <strong>DC-coupled</strong> system: the panels and the battery both connect to the inverter’s internal DC bus, and a single inverter stage turns that DC into 230 V, 60 Hz AC for your home.</p>
             </section>
 
@@ -39,7 +39,7 @@
                 <h2 id="parts">The parts of the system</h2>
                 <div class="hg-diagram mt-4">
                     <svg viewBox="0 0 760 430" role="img" aria-labelledby="dg-title dg-desc">
-                        <title id="dg-title">Hybrid solar PV system power-flow diagram</title>
+                        <title id="dg-title">Hybrid Solar PV System power-flow diagram</title>
                         <desc id="dg-desc">Solar panels and the battery connect on the DC side of the hybrid inverter. The inverter's AC side feeds a backup load panel directly and the main panel, which connects through the bi-directional meter to the grid. A generator can connect to the inverter's generator port. A current sensor on the grid line and the battery management system send data to the inverter.</desc>
                         {{-- PV array --}}
                         <rect class="box" x="20" y="20" width="170" height="80" rx="10"/>
@@ -97,7 +97,7 @@
                 </div>
                 <div class="hg-table-wrap mt-6">
                     <table class="hg-table">
-                        <caption class="sr-only">Main components of a hybrid solar PV system</caption>
+                        <caption class="sr-only">Main components of a hybrid Solar PV System</caption>
                         <thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Technical notes</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Solar PV array</th><td>Turns sunlight into DC electricity.</td><td>Panels wired in series “strings”; string voltage must stay inside the inverter’s MPPT and maximum DC voltage limits.</td></tr>
@@ -222,7 +222,7 @@
                 <p>No conversion is perfect. Typical losses in a well-built system:</p>
                 <div class="hg-table-wrap mt-3">
                     <table class="hg-table">
-                        <caption class="sr-only">Typical losses in a hybrid solar PV system</caption>
+                        <caption class="sr-only">Typical losses in a hybrid Solar PV System</caption>
                         <thead><tr><th scope="col">Loss</th><th scope="col">Typical size</th><th scope="col">How to reduce it</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Panel temperature</th><td>8–15% at midday in the Philippines</td><td>Panels with a low temperature coefficient; airflow under the panels.</td></tr>
@@ -241,7 +241,7 @@
                 <h2 id="compare">Hybrid vs on-grid vs off-grid</h2>
                 <div class="hg-table-wrap">
                     <table class="hg-table">
-                        <caption class="sr-only">Comparison of hybrid, on-grid and off-grid solar PV systems</caption>
+                        <caption class="sr-only">Comparison of hybrid, on-grid and off-grid Solar PV Systems</caption>
                         <thead><tr><th scope="col"></th><th scope="col">On-grid</th><th scope="col">Hybrid</th><th scope="col">Off-grid</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Battery</th><td>None</td><td>Yes</td><td>Yes (essential)</td></tr>
@@ -252,11 +252,11 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="mt-3">Read <a href="/grid-tied-pv-system-guide" class="inline">how a grid-tied solar PV system works</a>, see our <a href="/services#system-types" class="inline">system types</a>, the <a href="/packages?type=complete" class="inline">complete hybrid packages</a> and the inverter brands we carry, such as <a href="/brands/goodwe" class="inline">GoodWe</a>, <a href="/brands/solis" class="inline">Solis</a> and <a href="/brands/sungrow" class="inline">Sungrow</a>.</p>
+                <p class="mt-3">Read <a href="/grid-tied-pv-system-guide" class="inline">how a grid-tied Solar PV System works</a>, see our <a href="/services#system-types" class="inline">system types</a>, the <a href="/packages?type=complete" class="inline">complete hybrid packages</a> and the inverter brands we carry, such as <a href="/brands/goodwe" class="inline">GoodWe</a>, <a href="/brands/solis" class="inline">Solis</a> and <a href="/brands/sungrow" class="inline">Sungrow</a>.</p>
             </section>
 
             <section class="hg-note">
-                <h2>Planning a hybrid solar PV system?</h2>
+                <h2>Planning a hybrid Solar PV System?</h2>
                 <p>Send us your monthly bill and the appliances you want running during brownouts, and we’ll design the array, inverter, battery and protection for your home or business.</p>
                 <div class="mt-5 flex flex-col gap-2 sm:flex-row">
                     <a href="{{ Site::QUOTE_HREF }}" class="{{ Ui::button('primary', 'lg') }}">Inquire Now</a>

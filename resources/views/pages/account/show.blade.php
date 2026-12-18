@@ -68,7 +68,7 @@
                 @csrf
                 <div>
                     <h2 class="text-xl font-bold text-steel-950">Your cover photo</h2>
-                    <p class="mt-1 text-sm text-steel-600">Put any picture you like, like on Facebook: your solar PV system, your home, your team, your family. Only you and the JFL Solar team see it.</p>
+                    <p class="mt-1 text-sm text-steel-600">Put any picture you like, like on Facebook: your Solar PV System, your home, your team, your family. Only you and the JFL Solar team see it.</p>
                 </div>
                 <div>
                     <div class="acct-cover-preview" data-cover-preview>
@@ -265,7 +265,7 @@
             <section id="diy-tutorial" aria-labelledby="diy-tutorial-h" class="{{ $card }}">
                 <p class="text-sm font-semibold tracking-wide text-gold-800 uppercase">Video tutorial</p>
                 <h2 id="diy-tutorial-h" class="mt-1 text-xl font-bold text-steel-950">DIY Solar PV Installation</h2>
-                <p class="mt-2 text-steel-700">Install a 6kW GoodWe hybrid solar PV system step by step: mounting, DC connections, AC connections and commissioning, in five videos.</p>
+                <p class="mt-2 text-steel-700">Install a 6kW GoodWe hybrid Solar PV System step by step: mounting, DC connections, AC connections and commissioning, in five videos.</p>
                 <p class="mt-4"><a href="/account/diy-tutorial" class="{{ Ui::button('secondary') }}">Watch the tutorial</a></p>
             </section>
             <section id="orders" aria-labelledby="orders-h" class="{{ $card }}">

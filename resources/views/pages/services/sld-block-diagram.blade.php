@@ -14,11 +14,11 @@
     ];
 @endphp
 <x-site-layout title="SLD & Block Diagram" path="/services/sld-block-diagram" :reviews-above-footer="false"
-    description="Solar PV plans drawn the way they are done in the Philippines: single-line diagram, wiring and block diagram, design calculations and datasheets on A3 sheets, ready for the design professional's signature.">
+    description="Solar PV System Plans drawn the way they are done in the Philippines: single-line diagram, wiring and block diagram, design calculations and datasheets on A3 sheets, ready for the design professional's signature.">
     <x-page-hero eyebrow="Services" title="SLD & Block Diagram"
-        intro="Complete solar PV plans on A3 sheets: single-line diagram, wiring and block diagram, design calculations and datasheets, laid out with a title block ready for your design professional's signature and seal."
+        intro="Complete Solar PV System Plans on A3 sheets: single-line diagram, wiring and block diagram, design calculations and datasheets, laid out with a title block ready for your design professional's signature and seal."
         image="/images/service-sld-plan-1280.jpg" srcset="/images/service-sld-plan-640.jpg 640w, /images/service-sld-plan-960.jpg 960w, /images/service-sld-plan-1280.jpg 1280w, /images/service-sld-plan-1920.jpg 1920w"
-        imageAlt="Wiring diagram and block diagram of a 16 kW Solis hybrid solar PV system with three PV strings, rapid shutdown device, Dyness batteries and automatic transfer switch" focus="30% 45%" :tilt="false" protect />
+        imageAlt="Wiring diagram and block diagram of a 16 kW Solis hybrid Solar PV System with three PV strings, rapid shutdown device, Dyness batteries and automatic transfer switch" focus="30% 45%" :tilt="false" protect />
 
     <x-section labelledby="sheets-title">
         <x-section-heading id="sheets-title" eyebrow="What you get" title="A complete plan set" />
@@ -48,7 +48,7 @@
                 <x-section-heading id="for-title" eyebrow="Who it is for" title="Installers, owners and engineers" />
                 <ul class="mt-6 space-y-3 text-steel-700">
                     <li><strong class="text-steel-900">Installers</strong> who need proper plans for a client, a permit or a net-metering application.</li>
-                    <li><strong class="text-steel-900">Homeowners and businesses</strong> who want their solar PV system documented the right way.</li>
+                    <li><strong class="text-steel-900">Homeowners and businesses</strong> who want their Solar PV System documented the right way.</li>
                     <li><strong class="text-steel-900">Engineers</strong> who want drafting support for their own designs.</li>
                 </ul>
             </div>

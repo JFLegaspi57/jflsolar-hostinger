@@ -3,7 +3,7 @@
     use App\Support\Ui;
     // Tagalog version of pages/net-metering.blade.php. Technical and official terms stay in English, as they appear on utility forms.
 @endphp
-<x-site-layout title="Net Metering sa Pilipinas" path="/net-metering/tagalog" lang="fil" :reviews-above-footer="false" description="Paano gumagana ang net metering sa Pilipinas: sino ang puwedeng mag-apply, paano kinukuwenta ang kredito sa bill, ang karaniwang hakbang sa pag-apply, at paano sukatin ang solar PV system mo para pinakamalaki ang matipid.">
+<x-site-layout title="Net Metering sa Pilipinas" path="/net-metering/tagalog" lang="fil" :reviews-above-footer="false" description="Paano gumagana ang net metering sa Pilipinas: sino ang puwedeng mag-apply, paano kinukuwenta ang kredito sa bill, ang karaniwang hakbang sa pag-apply, at paano sukatin ang Solar PV System mo para pinakamalaki ang matipid.">
     <x-slot:head>
         @include('partials.net-metering-styles')
         @include('partials.guide-hreflang', ['en' => '/net-metering'])
@@ -40,7 +40,7 @@
                     <li>Paandarin ang malalaking load gaya ng washing machine, water pump o aircon habang may araw.</li>
                     <li>Magdagdag ng battery (hybrid system) para maipon ang sobrang solar sa tanghali para sa gabi at sa brownout.</li>
                 </ul>
-                <p class="mt-3">Gusto mo ng mas teknikal na paliwanag? Basahin kung paano gumagana ang <a href="/grid-tied-pv-system-guide/tagalog" class="inline">grid-tied</a> at ang <a href="/hybrid-pv-system-guide/tagalog" class="inline">hybrid</a> na solar PV system.</p>
+                <p class="mt-3">Gusto mo ng mas teknikal na paliwanag? Basahin kung paano gumagana ang <a href="/grid-tied-pv-system-guide/tagalog" class="inline">grid-tied</a> at ang <a href="/hybrid-pv-system-guide/tagalog" class="inline">hybrid</a> na Solar PV System.</p>
             </section>
 
             <section>

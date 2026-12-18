@@ -8,7 +8,7 @@
     $first = $packages->first();
 @endphp
 <x-site-layout title="Complete Package Pricing Explained" path="/packages/pricing" :reviews-above-footer="false"
-    description="Why JFL Solar's complete solar PV packages may look higher at first glance: more solar panels (kWp) and battery (kWh) per package, full safety devices, installation and free technical support. Compare price per kWp, not inverter size.">
+    description="Why JFL Solar's complete Solar PV packages may look higher at first glance: more solar panels (kWp) and battery (kWh) per package, full safety devices, installation and free technical support. Compare price per kWp, not inverter size.">
     @if ($cover)
         <x-page-hero eyebrow="Complete packages" title="Our package pricing, explained"
             intro="Why our complete packages can look higher at first glance, and what you actually get for the price."
@@ -21,8 +21,8 @@
 
             <section aria-labelledby="pp-first-look" class="{{ $card }}">
                 <h2 id="pp-first-look" class="text-2xl font-bold text-steel-950">Why our packages can look expensive at first</h2>
-                <p class="mt-3 text-steel-700">Most people compare solar PV packages by the inverter size: a 6kW against a 6kW. But the inverter size alone says very little about what you get. Two “6kW” packages can come with very different amounts of solar panels and battery, and those two make up most of the cost and most of the savings.</p>
-                <p class="mt-3 text-steel-700">Every solar PV system has three numbers worth comparing:</p>
+                <p class="mt-3 text-steel-700">Most people compare Solar PV packages by the inverter size: a 6kW against a 6kW. But the inverter size alone says very little about what you get. Two “6kW” packages can come with very different amounts of solar panels and battery, and those two make up most of the cost and most of the savings.</p>
+                <p class="mt-3 text-steel-700">Every Solar PV System has three numbers worth comparing:</p>
                 <ul class="mt-3 space-y-2 text-steel-700">
                     <li><b class="text-steel-950">Inverter (kW)</b>: how much power your home can draw at the same time.</li>
                     <li><b class="text-steel-950">Solar panels (kWp)</b>: how much energy you produce every day. More kWp means more kWh from the sun and a battery that still fills up on cloudy days.</li>
@@ -55,7 +55,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <p class="mt-4 text-steel-700">That works out to about <b class="text-steel-950">{{ Pricing::formatPhp(round($minPer, -3)) }} to {{ Pricing::formatPhp(round($maxPer, -3)) }} per kWp</b>, installed, with the battery included. Published 2026 price guides for the Philippines put a fully installed solar PV system at roughly ₱45,000 to ₱75,000 per kW, so our packages sit at the low end of that range, or just below it, while including more panels and battery than most.</p>
+                    <p class="mt-4 text-steel-700">That works out to about <b class="text-steel-950">{{ Pricing::formatPhp(round($minPer, -3)) }} to {{ Pricing::formatPhp(round($maxPer, -3)) }} per kWp</b>, installed, with the battery included. Published 2026 price guides for the Philippines put a fully installed Solar PV System at roughly ₱45,000 to ₱75,000 per kW, so our packages sit at the low end of that range, or just below it, while including more panels and battery than most.</p>
                     <p class="mt-3 text-sm text-steel-600">Prices shown are the current package prices on this website. The final price is confirmed after the site ocular inspection (see below).</p>
                 </section>
             @endif
@@ -103,7 +103,7 @@
 
             <section aria-labelledby="pp-next" class="rounded-[var(--radius-panel)] bg-steel-900 p-6 text-white sm:p-8">
                 <h2 id="pp-next" class="text-2xl font-bold">Not sure which size fits your home?</h2>
-                <p class="mt-2 text-steel-200">Tell us your monthly electric bill and we will recommend the right solar PV system and send you a detailed quotation.</p>
+                <p class="mt-2 text-steel-200">Tell us your monthly electric bill and we will recommend the right Solar PV System and send you a detailed quotation.</p>
                 <div class="mt-5 flex flex-wrap gap-3">
                     <a href="{{ Site::QUOTE_HREF }}" class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-gold-500 px-5 font-bold text-steel-950 hover:bg-gold-400">Get a quotation</a>
                     <a href="/packages?type=complete" class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-5 font-bold text-white" style="border:1px solid rgba(255,255,255,.45)">See complete packages</a>

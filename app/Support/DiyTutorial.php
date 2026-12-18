@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * The DIY solar PV installation tutorial (members only, /account/diy-tutorial):
+ * The DIY Solar PV installation tutorial (members only, /account/diy-tutorial):
  * the videos (unlisted YouTube links set in Admin → Page text → DIY Tutorial)
  * and the step-by-step narration of each part.
  */
@@ -15,11 +15,11 @@ final class DiyTutorial
     public static function videos(): array
     {
         return [
-            ['key' => 'intro', 'eyebrow' => 'Introduction', 'title' => 'The complete 6kW hybrid solar PV package', 'length' => '1:00',
+            ['key' => 'intro', 'eyebrow' => 'Introduction', 'title' => 'The complete 6kW hybrid Solar PV package', 'length' => '1:00',
                 'intro' => 'What is in the package, the ratings already calculated for you, and an overview of the four parts.',
                 'steps' => [
-                    'Install your own solar PV system with the JFL Solar DIY tutorial series: a 6kW GoodWe hybrid, 9.10 kWp of solar panels, and a 16.1 kWh battery, in a four-part video series.',
-                    'One-stop shop. The package is complete: everything for a 6kW hybrid solar PV system, from one supplier. Matched and tested equipment, so there is no guessing and there are no missing parts. Free technical support is included for our clients: commissioning, settings and troubleshooting.',
+                    'Install your own Solar PV System with the JFL Solar DIY tutorial series: a 6kW GoodWe hybrid, 9.10 kWp of solar panels, and a 16.1 kWh battery, in a four-part video series.',
+                    'One-stop shop. The package is complete: everything for a 6kW hybrid Solar PV System, from one supplier. Matched and tested equipment, so there is no guessing and there are no missing parts. Free technical support is included for our clients: commissioning, settings and troubleshooting.',
                     'What is in the package. 14 Jinko 650W solar panels, 9.10 kWp in total. The GoodWe GW6000-ES-C10 6kW hybrid inverter. The GoodWe Lynx A G4 16.1 kWh battery. The Jinlai mounting system, the Projoy RSD and the E-stop. The DC and AC enclosure with all safety devices and the ATS. Cables, 32mm HDPE conduit, the hinged cable tray and the grounding.',
                     'Already calculated. Every breaker, surge protector and cable is already sized and matched to this system, according to the GoodWe manual and our layout drawing. DC MCB 20A 2P 600V with a 600V DC SPD on each string. A 160A 2P DC MCCB for the battery. Two 50A 2P AC MCBs, one for back-up and one for the grid, with a 275V AC SPD. A 63A 2P ATS. Cables: 6mm² for PV, 50mm² for the battery, 10mm² for AC. No calculations needed: just install it, step by step.',
                     'The series. Part 1: mounting the solar panels and wiring the strings. Part 2: DC connections, the MPPT inputs and the battery. Part 3: AC connections, the back-up output, the grid input and the ATS. Part 4: commissioning, power-up, settings, and the SEMS+ app.',
@@ -77,7 +77,7 @@ final class DiyTutorial
                     'Step 7: SEMS+ app, create your plant. Download SEMS+ (Android 7.0 or later, iOS 15.1 or later), register and log in. Tap Create Plant: enter the name, the address and the capacity, 9.10 kWp, then tap Done. Tap Add Device: scan the inverter serial number, check the serial number and code, then tap Add Device.',
                     'Step 8: Wi-Fi dongle online. Go to Services, Local Access, Bluetooth, Search Device, and pick your inverter by its serial number. In Network Configuration, switch WLAN on, choose your 2.4 GHz Wi-Fi and enter the password. When the WLAN detection is OK, the dongle LED goes steady. You are online.',
                     'Step 9: Done, the system is running. Check the live PV, battery, grid and load values in SEMS+. Close the enclosure door and the cable tray cover. Hand over: show the owner the E-stop and the SEMS+ app.',
-                    'Your solar PV system is online. The DIY tutorial is complete, Parts 1 to 4. Free technical support for our clients: if you need help, call 0969 471 2098, and our engineers will assist you.',
+                    'Your Solar PV System is online. The DIY tutorial is complete, Parts 1 to 4. Free technical support for our clients: if you need help, call 0969 471 2098, and our engineers will assist you.',
                 ]],
         ];
     }

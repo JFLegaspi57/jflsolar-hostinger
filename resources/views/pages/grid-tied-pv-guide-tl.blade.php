@@ -11,12 +11,12 @@
     ];
 @endphp
 <x-site-layout title="Paano Gumagana ang Grid-Tied Solar PV System" path="/grid-tied-pv-system-guide/tagalog" lang="fil" :reviews-above-footer="false"
-    description="Teknikal na gabay sa Tagalog kung paano gumagana ang grid-tied (on-grid) solar PV system: solar array at MPPT, mga converter ng inverter, grid synchronisation, anti-islanding, pakikihati ng kuryente sa grid, net metering, export limit, proteksyon at mga loss.">
+    description="Teknikal na gabay sa Tagalog kung paano gumagana ang grid-tied (on-grid) Solar PV System: solar array at MPPT, mga converter ng inverter, grid synchronisation, anti-islanding, pakikihati ng kuryente sa grid, net metering, export limit, proteksyon at mga loss.">
     <x-slot:head>
         @include('partials.guide-styles')
         @include('partials.guide-hreflang', ['en' => '/grid-tied-pv-system-guide'])
     </x-slot:head>
-    <x-page-hero eyebrow="Teknikal na gabay" title="Paano gumagana ang grid-tied solar PV system"
+    <x-page-hero eyebrow="Teknikal na gabay" title="Paano gumagana ang grid-tied Solar PV System"
         intro="Ang pinakasimple at pinakatipid na paraan para bumaba ang bill mo sa kuryente: paano nagtutulungan ang mga panel, ang inverter at ang grid, ano ang nangyayari sa loob ng inverter, at bakit namamatay ang sistema kapag brownout."
         image="/images/guide-grid-tied-1280.jpg" srcset="/images/guide-grid-tied-640.jpg 640w, /images/guide-grid-tied-960.jpg 960w, /images/guide-grid-tied-1280.jpg 1280w"
         imageAlt="Larawan: solar panel sa bahay na konektado sa grid-tied inverter na nagpapatakbo ng bahay at nagpapadala ng sobra sa grid" focus="75% 60%" flip />
@@ -33,7 +33,7 @@
 
             <section aria-labelledby="short">
                 <h2 id="short">Ang maikling paliwanag</h2>
-                <p>Ang <strong>grid-tied solar PV system</strong> (tinatawag ding on-grid) ay binubuo ng mga solar panel at isang <strong>grid-tied inverter</strong> na nakakonekta sa main panel ng bahay mo, kasabay ng utility grid. Wala itong battery. Sa araw, inuuna ng mga appliance mo na gamitin ang solar; kapag mas malaki ang nagagawa ng mga panel kaysa sa ginagamit mo, lumalabas ang sobra papunta sa grid, at kapag mas maliit (o sa gabi), awtomatikong ang grid ang pumupuno sa kulang.</p>
+                <p>Ang <strong>grid-tied Solar PV System</strong> (tinatawag ding on-grid) ay binubuo ng mga solar panel at isang <strong>grid-tied inverter</strong> na nakakonekta sa main panel ng bahay mo, kasabay ng utility grid. Wala itong battery. Sa araw, inuuna ng mga appliance mo na gamitin ang solar; kapag mas malaki ang nagagawa ng mga panel kaysa sa ginagamit mo, lumalabas ang sobra papunta sa grid, at kapag mas maliit (o sa gabi), awtomatikong ang grid ang pumupuno sa kulang.</p>
                 <p>Sa teknikal na paliwanag, ang inverter ay gumagana bilang <strong>grid-following current source</strong>: sinusukat nito ang voltage at frequency ng grid at nagpapasok ng current na eksaktong sabay dito. Hindi ito gumagana nang walang grid, kaya namamatay ito kapag brownout.</p>
             </section>
 
@@ -41,7 +41,7 @@
                 <h2 id="parts">Mga bahagi ng sistema</h2>
                 <div class="hg-diagram mt-4">
                     <svg viewBox="0 0 760 380" role="img" aria-labelledby="dg-title dg-desc">
-                        <title id="dg-title">Diagram ng daloy ng kuryente sa grid-tied solar PV system</title>
+                        <title id="dg-title">Diagram ng daloy ng kuryente sa grid-tied Solar PV System</title>
                         <desc id="dg-desc">Ang mga solar panel ay nakakonekta sa grid-tied inverter sa pamamagitan ng DC isolator at rapid shutdown device. Ang AC output ng inverter ay dumadaan sa breaker papunta sa main panel, na nagpapakain sa mga load ng bahay at nakakonekta sa utility grid sa pamamagitan ng bi-directional meter. Nagpapadala ng data sa inverter ang current sensor sa linya ng grid para sa export limit.</desc>
                         <rect class="box" x="20" y="40" width="170" height="80" rx="10"/>
                         <text class="t" x="105" y="72" text-anchor="middle">Solar PV array</text>
@@ -87,7 +87,7 @@
                 </div>
                 <div class="hg-table-wrap mt-6">
                     <table class="hg-table">
-                        <caption class="sr-only">Mga pangunahing bahagi ng grid-tied solar PV system</caption>
+                        <caption class="sr-only">Mga pangunahing bahagi ng grid-tied Solar PV System</caption>
                         <thead><tr><th scope="col">Bahagi</th><th scope="col">Ano ang ginagawa</th><th scope="col">Teknikal na detalye</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Solar PV array</th><td>Ginagawang DC na kuryente ang sikat ng araw.</td><td>Naka-series ang mga panel sa mga “string”; dapat pasok ang voltage sa MPPT range at maximum DC input ng inverter kahit sa pinakamalamig na umaga.</td></tr>
@@ -161,7 +161,7 @@
                     <li><strong>Paghiwalay:</strong> bumubukas ang relay nito, karaniwang sa loob ng hindi hihigit sa mga dalawang segundo, at madalas ay mas mabilis pa.</li>
                     <li><strong>Muling pagkonekta:</strong> kapag bumalik ang grid at nanatili sa limit sa loob ng kinakailangang oras (madalas ilang minuto), awtomatiko itong kumokonekta ulit.</li>
                 </ol>
-                <div class="hg-note mt-4"><p><strong>Kailangan mo ba ng kuryente kapag brownout?</strong> Magdagdag ng battery gamit ang <a href="/hybrid-pv-system-guide/tagalog" class="inline">hybrid solar PV system</a>, o magkabit ng AC-coupled battery inverter sa kasalukuyang grid-tied system.</p></div>
+                <div class="hg-note mt-4"><p><strong>Kailangan mo ba ng kuryente kapag brownout?</strong> Magdagdag ng battery gamit ang <a href="/hybrid-pv-system-guide/tagalog" class="inline">hybrid Solar PV System</a>, o magkabit ng AC-coupled battery inverter sa kasalukuyang grid-tied system.</p></div>
             </section>
 
             <section aria-labelledby="export">
@@ -214,7 +214,7 @@
                 <h2 id="losses">Efficiency at mga loss</h2>
                 <div class="hg-table-wrap">
                     <table class="hg-table">
-                        <caption class="sr-only">Mga karaniwang loss sa grid-tied solar PV system</caption>
+                        <caption class="sr-only">Mga karaniwang loss sa grid-tied Solar PV System</caption>
                         <thead><tr><th scope="col">Loss</th><th scope="col">Karaniwang laki</th><th scope="col">Paano ito mababawasan</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Init ng panel</th><td>8–15% sa tanghali sa Pilipinas</td><td>Mga panel na mababa ang temperature coefficient; may daloy ng hangin sa ilalim ng mga panel.</td></tr>
@@ -233,7 +233,7 @@
                 <h2 id="compare">Grid-tied vs hybrid vs off-grid</h2>
                 <div class="hg-table-wrap">
                     <table class="hg-table">
-                        <caption class="sr-only">Paghahambing ng grid-tied, hybrid at off-grid na solar PV system</caption>
+                        <caption class="sr-only">Paghahambing ng grid-tied, hybrid at off-grid na Solar PV System</caption>
                         <thead><tr><th scope="col"></th><th scope="col">Grid-tied</th><th scope="col">Hybrid</th><th scope="col">Off-grid</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Battery</th><td>Wala</td><td>Mayroon</td><td>Mayroon (kailangang-kailangan)</td></tr>
@@ -244,11 +244,11 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="mt-3">Basahin kung <a href="/hybrid-pv-system-guide/tagalog" class="inline">paano gumagana ang hybrid solar PV system</a>, ihambing ang aming <a href="/services#system-types" class="inline">mga uri ng sistema</a>, o tingnan ang mga grid-tied inverter na dala namin mula sa <a href="/brands/solis" class="inline">Solis</a>.</p>
+                <p class="mt-3">Basahin kung <a href="/hybrid-pv-system-guide/tagalog" class="inline">paano gumagana ang hybrid Solar PV System</a>, ihambing ang aming <a href="/services#system-types" class="inline">mga uri ng sistema</a>, o tingnan ang mga grid-tied inverter na dala namin mula sa <a href="/brands/solis" class="inline">Solis</a>.</p>
             </section>
 
             <section class="hg-note">
-                <h2>Nagpaplano ng grid-tied solar PV system?</h2>
+                <h2>Nagpaplano ng grid-tied Solar PV System?</h2>
                 <p>Ipadala sa amin ang mga buwanang bill mo at kung kailan ka pinakamalakas gumamit ng kuryente sa araw, at kami ang magsusukat ng array at inverter para pinakamabilis bumawi ang puhunan, may net metering man o wala.</p>
                 <div class="mt-5 flex flex-col gap-2 sm:flex-row">
                     <a href="{{ Site::QUOTE_HREF }}" class="{{ Ui::button('primary', 'lg') }}">Humingi ng Quote</a>

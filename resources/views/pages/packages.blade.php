@@ -5,7 +5,7 @@
     $intro = match ($active) {
         'duo' => 'Duo Package Combos: a hybrid inverter and a battery, matched and ready to go (equipment only, no solar panels). Ideal for professional DIYers and installers. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
         'trio' => 'Trio Package Combos: the hybrid inverter, battery and solar panels in one bundle (equipment only). Ideal for professional DIYers and installers. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
-        'diy' => 'DIY Kit: every material of a complete hybrid solar PV system, ready to install (supply only, no installation). DIY or hire your own installer. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
+        'diy' => 'DIY Kit: every material of a complete hybrid Solar PV System, ready to install (supply only, no installation). DIY or hire your own installer. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
         'materials' => 'Includes three main components, the inverter, battery and solar panels only. A highly customizable bundle ideal for professional DIYers and professional installers. We’re offering technical assistance from installation, commissioning up to even troubleshooting of the system.',
         // Matches what the Complete packages list as included; no promises beyond that.
         'complete' => new \Illuminate\Support\HtmlString(e('Everything done for you: the inverter, battery and solar panels plus mounting, cables and safety devices, with site assessment, system design, installation and commissioning by our team. We’ll also show you how your system works and how to monitor it on the mobile app. The final price is confirmed after the site ocular inspection.').' <a href="/packages/pricing" class="pkg-intro-link">How our package pricing works →</a>'),
@@ -102,7 +102,7 @@
                 $groups = [
                     'duo' => ['Duo Package', 'Materials only', 'Hybrid inverter + battery, matched and ready to go. No solar panels.', '/packages?type=duo', '#ffb004', '#1f2733', '#ffb004'],
                     'trio' => ['Trio Package', 'Materials only', 'Hybrid inverter, battery and solar panels in one bundle.', '/packages?type=trio', '#475262', '#ffffff', '#475262'],
-                    'diy' => ['DIY Kit', 'Materials only', 'A complete hybrid solar PV system kit, ready to install: DIY or hire your own installer.', '/packages?type=diy', '#f5a000', '#1f2733', '#f5a000'],
+                    'diy' => ['DIY Kit', 'Materials only', 'A complete hybrid Solar PV System kit, ready to install: DIY or hire your own installer.', '/packages?type=diy', '#f5a000', '#1f2733', '#f5a000'],
                     'introductory' => ['Introductory Package', 'Complete, with installation', 'Entry-level price: fewer panels and batteries to start with. Add more later, up to the Full Package.', '/packages?type=introductory', '#fff4d9', '#8a5300', '#e8a93a'],
                     'full' => ['Full Package', 'Complete, with installation', 'The full solar array and battery storage, sized for your whole household use.', '/packages?type=full', '#1f2a3c', '#ffb800', '#1f2a3c'],
                     'other' => ['Other packages', '', '', null, '#f0f2f5', '#1f2733', '#c3cad3'],

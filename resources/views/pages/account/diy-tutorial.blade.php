@@ -1,12 +1,12 @@
-{{-- DIY solar PV installation tutorial: the videos and their steps (signed-in members only). --}}
+{{-- DIY Solar PV installation tutorial: the videos and their steps (signed-in members only). --}}
 @php
     use App\Support\DiyTutorial;
     use App\Support\Site;
     $card = 'rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5 sm:p-8';
 @endphp
 <x-site-layout title="DIY Solar PV Installation Tutorial" path="/account/diy-tutorial" :noindex="true" :reviews-above-footer="false">
-    <x-page-hero eyebrow="DIY video tutorial" title="Install your own solar PV system"
-        intro="A 6kW GoodWe hybrid solar PV system, step by step: 14 × Jinko 650W solar panels (9.10 kWp), the GoodWe GW6000-ES-C10 hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery."
+    <x-page-hero eyebrow="DIY video tutorial" title="Install your own Solar PV System"
+        intro="A 6kW GoodWe hybrid Solar PV System, step by step: 14 × Jinko 650W solar panels (9.10 kWp), the GoodWe GW6000-ES-C10 hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery."
         image="/images/diy-tutorial-hero-1280.jpg" srcset="/images/diy-tutorial-hero-640.jpg 640w, /images/diy-tutorial-hero-960.jpg 960w, /images/diy-tutorial-hero-1280.jpg 1280w, /images/diy-tutorial-hero-1600.jpg 1600w"
         imageAlt="The GoodWe 6kW hybrid inverter and the GoodWe Lynx A G4 16.1 kWh battery installed on a wall, next to 14 Jinko 650W solar panels on a roof" focus="0% 50%">
         <p class="mt-5 text-lg font-semibold text-gold-400">Comes with a professionally designed diagram upon purchase.</p>
@@ -23,7 +23,7 @@
                 </section>
                 <section class="rounded-[var(--radius-panel)] border border-gold-500 bg-gold-50 p-5 sm:p-8">
                     <h2 class="text-lg font-bold text-steel-950">Important: safety first</h2>
-                    <p class="mt-2 text-steel-800">Hire a <strong>licensed electrician</strong> to do the installation, and have it <strong>checked by an electrical engineer</strong> before power-up. DC and AC voltages in a solar PV system can kill.</p>
+                    <p class="mt-2 text-steel-800">Hire a <strong>licensed electrician</strong> to do the installation, and have it <strong>checked by an electrical engineer</strong> before power-up. DC and AC voltages in a Solar PV System can kill.</p>
                 </section>
             </div>
 
