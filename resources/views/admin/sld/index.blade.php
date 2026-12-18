@@ -12,7 +12,7 @@
                         <span class="min-w-0">
                             <span class="block font-bold text-steel-950">{{ SldRequests::reference($r) }} · {{ $r->owner }}</span>
                             <span class="block text-sm text-steel-700">{{ $r->location }} · {{ $r->system }}</span>
-                            <span class="block text-sm text-steel-600">{{ $r->plan_type === 'sealed' ? 'Signed and sealed (price on request)' : \App\Support\SldRequests::peso(\App\Support\SldRequests::priceOf($r)).' plan set · '.$r->pay_method.' ref. '.$r->pay_ref }} · {{ \Illuminate\Support\Carbon::parse($r->created_at)->timezone('Asia/Manila')->format('j M Y, g:i A') }}</span>
+                            <span class="block text-sm text-steel-600">{{ $r->plan_type === 'jfl' ? 'Free with JFL Solar materials · order/quotation no. '.$r->pay_ref.' · check the purchase' : ($r->plan_type === 'sealed' ? 'Signed and sealed (price on request)' : \App\Support\SldRequests::peso(\App\Support\SldRequests::priceOf($r)).' plan set · '.$r->pay_method.' ref. '.$r->pay_ref) }} · {{ \Illuminate\Support\Carbon::parse($r->created_at)->timezone('Asia/Manila')->format('j M Y, g:i A') }}</span>
                         </span>
                         <span class="rounded-full border border-steel-300 px-3 py-1 text-sm font-semibold {{ $r->status === 'new' ? 'bg-steel-900 text-white' : 'text-steel-800' }}">{{ SldRequests::STATUSES[$r->status] ?? $r->status }}</span>
                     </a>

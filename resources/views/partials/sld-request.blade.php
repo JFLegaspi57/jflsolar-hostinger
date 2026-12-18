@@ -7,15 +7,15 @@
 <section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request" data-price="{{ $sldFee }}" data-ask="{{ $sldAsk }}">
   <div class="sm-head">
     <p class="sm-eyebrow">For members</p>
-    <h2 id="sm-title">Request your solar PV plans</h2>
+    <h2 id="sm-title">Make your solar PV plans</h2>
     @if (($sldSlots ?? 0) > 0)
-    <p class="sm-offer"><b>Launch offer: half price</b> Plan set for <b>{{ $sldFee }}</b> instead of ₱5,000 for the first 100 members · <b>{{ $sldSlots }}</b> {{ $sldSlots === 1 ? 'slot' : 'slots' }} left</p>
+    <p class="sm-offer"><b>Launch offer: half price</b> Plan set for <b>{{ $sldFee }}</b> instead of ₱5,000 for the first 100 members · <b>{{ $sldSlots }}</b> {{ $sldSlots === 1 ? 'slot' : 'slots' }} left<br><b>FREE</b> when you buy your inverter, solar panels and batteries, or a full system, from JFL Solar</p>
     @endif
     <p class="sm-lead">Fill in the form below and your PV-1 to PV-3 plan sheets, in our plan template, draw themselves as you type. Here is how it works:</p>
   </div>
   <ol class="sm-how" aria-label="How it works">
     <li><b>1</b><span><strong>Fill in the form</strong>Your system, equipment, breakers and site. Your PV-1 to PV-3 sheets draw themselves as you type.</span></li>
-    <li><b>2</b><span><strong>Choose your plan set</strong>Plan set for {{ $sldFee }}, or signed and sealed by a licensed electrical engineer.</span></li>
+    <li><b>2</b><span><strong>Choose your plan set</strong>Free when you buy your materials from us. Otherwise {{ $sldFee }}, or signed and sealed by a licensed electrical engineer.</span></li>
     <li><b>3</b><span><strong>Pay and send</strong>Pay by GCash or bank transfer, enter the reference number, attach the receipt and send.</span></li>
     <li><b>4</b><span><strong>Receive your plans</strong>We check your payment and send PV-1 to PV-3 as a PDF to your email and your account within 2 to 3 working days.</span></li>
   </ol>
@@ -157,10 +157,12 @@
       </fieldset>
       <fieldset>
         <legend>12. Your plan set</legend>
-        <div class="sm-choice sm-choice2">
+        <div class="sm-choice">
+          <label><input type="radio" name="planType" value="jfl"> <span><b>Free with our materials</b><small>you bought your inverter, solar panels and batteries, or a full system, from JFL Solar</small></span></label>
           <label><input type="radio" name="planType" value="standard" checked> <span><b>Plan set</b><small>PV-1 to PV-3 as a PDF · {{ $sldFee }}</small></span></label>
           <label><input type="radio" name="planType" value="sealed"> <span><b>Signed and sealed</b><small>reviewed, signed and sealed by a licensed electrical engineer · price on request</small></span></label>
         </div>
+        <label class="sm-f" id="sm-jfl" hidden>Your JFL Solar order, quotation or receipt number<input name="jflOrder" maxlength="40" placeholder="e.g. the number on your quotation or receipt"></label>
         <p class="sm-hint">Signed and sealed plans are ready for your LGU permit or utility application. The price depends on your project, so we talk it over with you personally: send the request, or {{ $sldAsk }}.</p>
       </fieldset>
     </form>
@@ -173,7 +175,7 @@
         </div>
         <div class="sm-sheet" id="sm-sheet" title="Tap to see it bigger"></div>
         <div class="sm-btns">
-          <button type="button" class="sm-btn sm-pri" id="sm-send">Request the full plan set · <span class="sm-price">{{ $sldFee }}</span></button>
+          <button type="button" class="sm-btn sm-pri" id="sm-send">Get the full plan set · <span class="sm-price">{{ $sldFee }}</span></button>
           <button type="button" class="sm-btn" id="sm-pdf">Download sample (PDF)</button>
           <button type="button" class="sm-btn" id="sm-png">Download sample sheet (PNG)</button>
           <button type="button" class="sm-btn" id="sm-big">View full size</button>
@@ -209,8 +211,8 @@
   <div class="sm-gate">
     <p><strong class="text-steel-950">For members only.</strong> Sign in or create your account to fill in the form and see your PV-1 to PV-3 sheets draw themselves.</p>
     <div class="flex flex-wrap gap-3">
-      <a href="/login?next={{ rawurlencode('/services/sld-block-diagram#sld-maker') }}" class="{{ \App\Support\Ui::button('primary') }}">Sign in</a>
-      <a href="/signup?next={{ rawurlencode('/services/sld-block-diagram#sld-maker') }}" class="{{ \App\Support\Ui::button('secondary') }}">Create an account</a>
+      <a href="/login?next={{ rawurlencode(request()->getRequestUri().'#sld-maker') }}" class="{{ \App\Support\Ui::button('primary') }}">Sign in</a>
+      <a href="/signup?next={{ rawurlencode(request()->getRequestUri().'#sld-maker') }}" class="{{ \App\Support\Ui::button('secondary') }}">Create an account</a>
     </div>
   </div>
   @endif
