@@ -95,3 +95,4 @@
 @media(min-width:1024px){.sm-sheet{display:flex;justify-content:center;background:#fff}.sm-sheet svg{width:auto!important;max-width:100%;height:auto!important;max-height:calc(100vh - 300px);margin:0 auto}}
 .sm-offer{display:inline-block;margin:0 0 14px;padding:10px 16px;border-radius:10px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:15px;line-height:1.4}
 .sm-offer b:first-child{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#b45309}
+.sm-fromcalc{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#dcfce7;border:1px solid #22c55e;color:#14532d;font-size:15px}

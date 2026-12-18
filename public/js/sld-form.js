@@ -114,6 +114,27 @@
         }, function () { pinNote.textContent = 'Location not shared. Paste a Google Maps link instead.'; }, { enableHighAccuracy: true, timeout: 15000 });
     });
     perInputs(); totals(); autoRatings(); sheet.innerHTML = render();
+    // From the PV System Calculator: carry the system type, panels, inverter and batteries into the form.
+    (function () {
+        var q = new URLSearchParams(location.search); if (q.get('from') !== 'calculator') return;
+        var num = function (k) { return parseFloat(q.get(k)) || 0; };
+        var tp = { grid: 'gridtie', hybrid: 'hybrid', offgrid: 'offgrid' }[q.get('type')], r = tp && f.querySelector('input[name="type"][value="' + tp + '"]');
+        if (r) r.checked = true;
+        function pick(k, test) { return CAT[k].filter(test)[0]; }
+        function model(n, p) { if (p) { f.elements[n].value = p.name; onModel({ target: f.elements[n] }, false); } }
+        var pw = num('panelW'), pn = Math.round(num('panels')), ikw = num('invKw'), bu = num('batUnit'), bn = Math.round(num('batUnits'));
+        if (pw) { model('panelModel', pick('panel', function (x) { return x.w === pw; })); setv('panelWatts', pw); }
+        if (ikw) { model('inverterModel', pick('inverter', function (x) { return x.kw === ikw && (tp === 'offgrid' ? x.type === 'offgrid' : x.type === 'hybrid' && tp === 'hybrid'); })); setv('inverterKw', ikw * Math.max(1, num('invCount'))); }
+        if (bu && tp !== 'gridtie') { model('batteryModel', pick('battery', function (x) { return Math.abs(x.kwh - bu) < 0.05; })); setv('batteryKwh', bu); setv('batteries', Math.max(1, bn)); }
+        if (pn > 0) {
+            var n = Math.min(8, Math.max(1, Math.ceil(pn / 10)));
+            setv('strings', n); perInputs();
+            [].slice.call(per.querySelectorAll('input')).forEach(function (i, k) { i.value = Math.floor(pn / n) + (k < pn % n ? 1 : 0); });
+        }
+        input(); totals(); autoRatings(); sheet.innerHTML = render();
+        var head = document.querySelector('#sld-maker .sm-lead');
+        if (head) head.insertAdjacentHTML('afterend', '<p class="sm-fromcalc">✓ Filled in from your PV System Calculator results: check the models and the panels per string, then add your site details.</p>');
+    })();
     [].slice.call(document.querySelectorAll('.sm-tab')).forEach(function (t) {
         t.addEventListener('click', function () {
             cur = t.dataset.sheet;
@@ -209,6 +230,10 @@
             var first = f.elements[bad[0]]; first.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { first.focus({ preventScroll: true }); }, 400);
             return;
         }
+        if (radio('planType') === 'jfl') {
+            var ord = f.elements.jflOrder; if (!ord.value.trim()) { note.textContent = 'Please enter your JFL Solar order, quotation or receipt number.'; ord.scrollIntoView({ behavior: 'smooth', block: 'center' }); ord.focus({ preventScroll: true }); return; }
+            note.textContent = window.JflSldSend ? 'Sending…' : 'Sample page: on the website this sends your request to JFL Solar.'; if (window.JflSldSend) window.JflSldSend(input(), window.JflSld.summary(input()), send, note); return;
+        }
         if (radio('planType') === 'sealed') { note.textContent = window.JflSldSend ? 'Sending…' : 'Sample page: on the website this sends your request to JFL Solar, and we contact you to talk about the signed and sealed price.'; if (window.JflSldSend) window.JflSldSend(input(), window.JflSld.summary(input()), send, note); return; }
         var pay = document.getElementById('sm-pay'); pay.hidden = false;
         note.textContent = 'All set. Pay below, then send your request.';
@@ -218,9 +243,10 @@
     var ASK = (document.getElementById('sld-maker') || { dataset: {} }).dataset.ask || 'call us at 0969 471 2098';
     var FEE = (document.getElementById('sld-maker') || {}).dataset ? (document.getElementById('sld-maker').dataset.price || '₱5,000') : '₱5,000';
     function price() {
-        var sealed = radio('planType') === 'sealed';
-        [].slice.call(document.querySelectorAll('#sm-send .sm-price')).forEach(function (e) { e.textContent = sealed ? 'price on request' : FEE; });
-        document.getElementById('sm-fee').innerHTML = sealed ? '<b>Signed and sealed plan set: price on request.</b> We talk it over with you personally, then the plans are reviewed, signed and sealed by a licensed electrical engineer. Questions? ' + ASK.charAt(0).toUpperCase() + ASK.slice(1) + '.' : '<b>Full plan set: ' + FEE + '</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional\'s signature and seal.';
+        var sealed = radio('planType') === 'sealed', jfl = radio('planType') === 'jfl';
+        document.getElementById('sm-jfl').hidden = !jfl;
+        [].slice.call(document.querySelectorAll('#sm-send .sm-price')).forEach(function (e) { e.textContent = jfl ? 'free' : sealed ? 'price on request' : FEE; });
+        document.getElementById('sm-fee').innerHTML = jfl ? '<b>Plan set: free</b> with your JFL Solar materials (inverter, solar panels and batteries, or a full system). Enter your order, quotation or receipt number and send; we check your purchase.' : sealed ? '<b>Signed and sealed plan set: price on request.</b> We talk it over with you personally, then the plans are reviewed, signed and sealed by a licensed electrical engineer. Questions? ' + ASK.charAt(0).toUpperCase() + ASK.slice(1) + '.' : '<b>Full plan set: ' + FEE + '</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional\'s signature and seal.';
         document.getElementById('sm-pay').hidden = true;
     }
     f.addEventListener('change', function (e) { if (e.target.name === 'planType') price(); });
@@ -245,9 +271,10 @@
         fd.append('_token', token);
         fd.append('data', JSON.stringify(data));
         fd.append('summary', JSON.stringify(summary));
-        fd.append('plan_type', inp.planType === 'sealed' || (f.querySelector('input[name="planType"]:checked') || {}).value === 'sealed' ? 'sealed' : 'standard');
-        fd.append('pay_method', (f.elements.payMethod || {}).value || '');
-        fd.append('pay_ref', ((f.elements.payRef || {}).value || '').trim());
+        var pt = (f.querySelector('input[name="planType"]:checked') || {}).value;
+        fd.append('plan_type', pt === 'sealed' || pt === 'jfl' ? pt : 'standard');
+        fd.append('pay_method', pt === 'jfl' ? '' : (f.elements.payMethod || {}).value || '');
+        fd.append('pay_ref', ((pt === 'jfl' ? f.elements.jflOrder : f.elements.payRef) || {}).value.trim());
         [].slice.call((f.elements.photos || {}).files || []).slice(0, 8).forEach(function (file) { fd.append('photos[]', file); });
         if (f.elements.payProof && f.elements.payProof.files[0]) fd.append('pay_proof', f.elements.payProof.files[0]);
         if (f.elements.coLogo && f.elements.coLogo.files[0]) fd.append('logo', f.elements.coLogo.files[0]);
@@ -259,7 +286,7 @@
                 btn.disabled = false;
                 if (!res.ok || !res.j.ok) { note.textContent = (res.j && res.j.message) || 'Sorry, the request could not be sent. Please try again, or ' + ((document.getElementById('sld-maker') || { dataset: {} }).dataset.ask || 'call us at 0969 471 2098') + '.'; return; }
                 var done = document.createElement('div'); done.className = 'sm-done'; done.setAttribute('role', 'status');
-                done.innerHTML = '<b>Thank you! Your request ' + res.j.reference + ' is sent.</b><br>' + (res.j.sealed ? 'We will contact you to talk about the signed and sealed plans.' : 'We check your payment, then send your plan set to your email and your account within 2 to 3 working days.');
+                done.innerHTML = '<b>Thank you! Your request ' + res.j.reference + ' is sent.</b><br>' + (res.j.sealed ? 'We will contact you to talk about the signed and sealed plans.' : pt === 'jfl' ? 'We check your purchase, then send your plan set to your email and your account within 2 to 3 working days.' : 'We check your payment, then send your plan set to your email and your account within 2 to 3 working days.');
                 note.textContent = ''; note.parentNode.insertBefore(done, note);
                 document.getElementById('sm-pay').hidden = true;
                 done.scrollIntoView({ behavior: 'smooth', block: 'center' });
