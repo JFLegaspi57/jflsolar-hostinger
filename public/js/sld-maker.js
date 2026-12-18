@@ -529,8 +529,8 @@ window.JflSldCatalog = {
         // 1: wiring diagram (equipment pictures): drawn by the JFL Solar team; a sample from our plan template shows what it looks like
         if (input.blank) return wrapBlank(s + titleBlock(read({}), { blank: true }, 'PV-1', ['• WIRING DIAGRAM', '• BLOCK DIAGRAM', '• LEGENDS']));
         s += secTitle(420, 66, 1, 'WIRING DIAGRAM', 190);
-        s += '<image href="' + WD + '" x="22" y="90" width="806" height="640" preserveAspectRatio="xMidYMid meet" opacity="0.35"/>';
-        s += '<rect x="225" y="330" width="400" height="58" rx="6" fill="#fff" stroke="#111" stroke-width="1.2"/>' + tx(425, 352, 'SAMPLE FROM OUR PLAN TEMPLATE', 11, 'middle', 'bold') + tx(425, 368, 'Your wiring diagram is drawn by the JFL Solar team from your answers,', 7, 'middle') + tx(425, 378, 'with the same equipment pictures, in the full plan set.', 7, 'middle');
+        s += '<image href="' + WD + '" x="22" y="90" width="806" height="640" preserveAspectRatio="xMidYMid meet"/>';
+        // (no sample box on screen: the downloads carry the sample notice)
         // 2: block diagram
         s += ln(835, 37.6, 835, 738, 0.8);
         s += secTitle(1010, 66, 2, 'BLOCK DIAGRAM', 170) + '<g transform="translate(842,92) scale(0.93)">' + blockDiagram(v, 0, 0) + '</g>';
@@ -747,7 +747,7 @@ window.JflSldCatalog = {
         c2 += secTitle(205, 412, 5, 'CONCRETE SERVICE ENTRANCE POST DETAILS', 300) + '<image href="' + POST + '" x="18" y="432" width="384" height="304"/>';
         c2 += secTitle(620, 412, 6, 'GENERAL NOTES', 130) + notesBlock(v, 415, 440);
         c2 += secTitle(1030, 412, 7, 'VICINITY MAP', 110) + vicinity(input, 880, 440, 285, 290);
-        s += '<g opacity="0.35">' + c2 + '</g>' + sampleBox(595, 262, 'Your single-line diagram is completed by the JFL Solar team from your answers,', 'with the notes and vicinity map, in the full plan set.');
+        s += c2;
         s += titleBlock(v, input, 'PV-2', ['• SINGLE-LINE DIAGRAM', '• POST DETAILS • VICINITY MAP', '• GENERAL NOTES']);
         return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1191 842" width="1191" height="842" font-family="Arial, Helvetica, sans-serif" style="display:block;width:100%;height:auto;background:#fff"><rect width="1191" height="842" fill="#fff"/>' + s + '</svg>';
     }
@@ -838,7 +838,7 @@ window.JflSldCatalog = {
             [ 'Inverter to main panel: ' + run + ' m, ' + ws + 'mm² THHN copper (' + (RCU[ws] || '—') + ' Ω/km)', 'I = ' + fmt(v.invKw * 1000) + ' W ÷ 230 V = ' + fmt(I, 2) + ' A', 'Vd = 2 × L × I × R = 2 × ' + run + ' × ' + fmt(I, 2) + ' × ' + (RCU[ws] || 0) + ' ÷ 1000 = ' + fmt(vd2, 2) + ' V', '%Vd = ' + fmt(vd2, 2) + ' ÷ 230 × 100 = ' + fmt(vd2 / 230 * 100, 2) + ' %  (PEC: max. 5% in any circuit)'].forEach(function (t, i) { s += tx(895, vy + 14 + i * 8, t, 5.8); });
         } else s += tx(895, vy + 14, 'Enter the inverter-to-main-panel cable run in the form to compute the voltage drop.', 5.8);
         s += tx(895, vy + 60, 'FULL LOAD CURRENT: IFLA = ' + (v.invKw ? fmt(v.invKw * 1000) + ' W ÷ 230 V = ' + fmt(I, 2) + ' A; × 125% = ' + fmt(I * 1.25, 2) + ' A' : '—'), 5.8);
-        s = s0 + '<g opacity="0.35">' + s + '</g>' + sampleBox(595, 395, 'Your design analysis, specifications and schedule of loads are completed', 'by the JFL Solar team from your answers, in the full plan set.');
+        s = s0 + s;
         s += titleBlock(v, input, 'PV-3', ['• ANALYSIS & CALCULATION', '• DATA SHEET & SPECIFICATIONS', '• SCHEDULE OF LOADS']);
         return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1191 842" width="1191" height="842" font-family="Arial, Helvetica, sans-serif" style="display:block;width:100%;height:auto;background:#fff"><rect width="1191" height="842" fill="#fff"/>' + s + '</svg>';
     }
