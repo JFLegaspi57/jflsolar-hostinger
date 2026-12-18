@@ -215,10 +215,11 @@
         pay.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     // plan set type and price
+    var FEE = (document.getElementById('sld-maker') || {}).dataset ? (document.getElementById('sld-maker').dataset.price || '₱5,000') : '₱5,000';
     function price() {
         var sealed = radio('planType') === 'sealed';
-        [].slice.call(document.querySelectorAll('#sm-send .sm-price')).forEach(function (e) { e.textContent = sealed ? 'price on request' : '₱5,000'; });
-        document.getElementById('sm-fee').innerHTML = sealed ? '<b>Signed and sealed plan set: price on request.</b> We talk it over with you personally, then the plans are reviewed, signed and sealed by a licensed electrical engineer. Call Sales at 0969 471 2098.' : '<b>Full plan set: ₱5,000</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional\'s signature and seal.';
+        [].slice.call(document.querySelectorAll('#sm-send .sm-price')).forEach(function (e) { e.textContent = sealed ? 'price on request' : FEE; });
+        document.getElementById('sm-fee').innerHTML = sealed ? '<b>Signed and sealed plan set: price on request.</b> We talk it over with you personally, then the plans are reviewed, signed and sealed by a licensed electrical engineer. Call Sales at 0969 471 2098.' : '<b>Full plan set: ' + FEE + '</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional\'s signature and seal.';
         document.getElementById('sm-pay').hidden = true;
     }
     f.addEventListener('change', function (e) { if (e.target.name === 'planType') price(); });

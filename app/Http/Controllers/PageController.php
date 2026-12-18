@@ -81,7 +81,7 @@ class PageController extends Controller
     {
         $member = \App\Support\Members::current();
 
-        return view('pages.services.sld-block-diagram', ['settings' => PublicContent::settings(), 'member' => $member, 'pay' => $member ? \App\Support\QuotationPayment::get() : []]);
+        return view('pages.services.sld-block-diagram', ['settings' => PublicContent::settings(), 'member' => $member, 'pay' => $member ? \App\Support\QuotationPayment::get() : [], 'sldPrice' => \App\Support\SldRequests::price(), 'sldSlots' => \App\Support\SldRequests::slotsLeft()]);
     }
 
     public function about(): View

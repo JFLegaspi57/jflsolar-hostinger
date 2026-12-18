@@ -22,6 +22,46 @@ final class SldRequests
 
     public const PRICE = 5000;
 
+    /** Launch offer: half price for the first 100 plan sets (cancelled requests don't count). */
+    public const LAUNCH_PRICE = 2500;
+
+    public const LAUNCH_SLOTS = 100;
+
+    public static function launchUsed(): int
+    {
+        try {
+            self::ensureTable();
+
+            return DB::table(self::TABLE)->where('plan_type', 'standard')->where('status', '!=', 'cancelled')->count();
+        } catch (\Throwable) {
+            return 0;
+        }
+    }
+
+    public static function slotsLeft(): int
+    {
+        return max(0, self::LAUNCH_SLOTS - self::launchUsed());
+    }
+
+    /** Price of a new plan set right now. */
+    public static function price(): int
+    {
+        return self::slotsLeft() > 0 ? self::LAUNCH_PRICE : self::PRICE;
+    }
+
+    /** Price the member was asked to pay for a saved request. */
+    public static function priceOf(object $r): int
+    {
+        $d = json_decode((string) ($r->data ?? ''), true);
+
+        return (int) (is_array($d) && ! empty($d['_price']) ? $d['_price'] : self::PRICE);
+    }
+
+    public static function peso(int $n): string
+    {
+        return '₱'.number_format($n);
+    }
+
     public const STATUSES = ['new' => 'New', 'paid' => 'Payment confirmed', 'drawing' => 'Drawing', 'sent' => 'Plans sent', 'cancelled' => 'Cancelled'];
 
     public static function ensureTable(): void
