@@ -209,17 +209,18 @@
             var first = f.elements[bad[0]]; first.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { first.focus({ preventScroll: true }); }, 400);
             return;
         }
-        if (radio('planType') === 'sealed') { note.textContent = window.JflSldSend ? 'Sending…' : 'Sample page: on the website this sends your request to JFL Solar, and Sales calls you to talk about the signed and sealed price.'; if (window.JflSldSend) window.JflSldSend(input(), window.JflSld.summary(input()), send, note); return; }
+        if (radio('planType') === 'sealed') { note.textContent = window.JflSldSend ? 'Sending…' : 'Sample page: on the website this sends your request to JFL Solar, and we contact you to talk about the signed and sealed price.'; if (window.JflSldSend) window.JflSldSend(input(), window.JflSld.summary(input()), send, note); return; }
         var pay = document.getElementById('sm-pay'); pay.hidden = false;
         note.textContent = 'All set. Pay below, then send your request.';
         pay.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     // plan set type and price
+    var ASK = (document.getElementById('sld-maker') || { dataset: {} }).dataset.ask || 'call us at 0969 471 2098';
     var FEE = (document.getElementById('sld-maker') || {}).dataset ? (document.getElementById('sld-maker').dataset.price || '₱5,000') : '₱5,000';
     function price() {
         var sealed = radio('planType') === 'sealed';
         [].slice.call(document.querySelectorAll('#sm-send .sm-price')).forEach(function (e) { e.textContent = sealed ? 'price on request' : FEE; });
-        document.getElementById('sm-fee').innerHTML = sealed ? '<b>Signed and sealed plan set: price on request.</b> We talk it over with you personally, then the plans are reviewed, signed and sealed by a licensed electrical engineer. Call Sales at 0969 471 2098.' : '<b>Full plan set: ' + FEE + '</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional\'s signature and seal.';
+        document.getElementById('sm-fee').innerHTML = sealed ? '<b>Signed and sealed plan set: price on request.</b> We talk it over with you personally, then the plans are reviewed, signed and sealed by a licensed electrical engineer. Questions? ' + ASK.charAt(0).toUpperCase() + ASK.slice(1) + '.' : '<b>Full plan set: ' + FEE + '</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional\'s signature and seal.';
         document.getElementById('sm-pay').hidden = true;
     }
     f.addEventListener('change', function (e) { if (e.target.name === 'planType') price(); });
@@ -256,9 +257,9 @@
             .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
             .then(function (res) {
                 btn.disabled = false;
-                if (!res.ok || !res.j.ok) { note.textContent = (res.j && res.j.message) || 'Sorry, the request could not be sent. Please try again, or call Sales at 0969 471 2098.'; return; }
+                if (!res.ok || !res.j.ok) { note.textContent = (res.j && res.j.message) || 'Sorry, the request could not be sent. Please try again, or ' + ((document.getElementById('sld-maker') || { dataset: {} }).dataset.ask || 'call us at 0969 471 2098') + '.'; return; }
                 var done = document.createElement('div'); done.className = 'sm-done'; done.setAttribute('role', 'status');
-                done.innerHTML = '<b>Thank you! Your request ' + res.j.reference + ' is sent.</b><br>' + (res.j.sealed ? 'Our Sales team will call you to talk about the signed and sealed plans.' : 'We check your payment, then send your plan set to your email and your account within 2 to 3 working days.');
+                done.innerHTML = '<b>Thank you! Your request ' + res.j.reference + ' is sent.</b><br>' + (res.j.sealed ? 'We will contact you to talk about the signed and sealed plans.' : 'We check your payment, then send your plan set to your email and your account within 2 to 3 working days.');
                 note.textContent = ''; note.parentNode.insertBefore(done, note);
                 document.getElementById('sm-pay').hidden = true;
                 done.scrollIntoView({ behavior: 'smooth', block: 'center' });

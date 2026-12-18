@@ -40,7 +40,7 @@
 
     @include('partials.sld-request')
 
-    @include('partials.service-cta', ['ctaTitle' => 'Questions about your plans? Talk to us in real time.', 'ctaText' => 'Not sure about a rating, a string or your ATS? Chat with Buckny, or talk to a real person about your single-line diagram, block diagram and plan set.', 'ctaButton' => 'Talk to Us'])
+    @include('partials.service-cta', ['ctaTitle' => 'Questions about your plans? Talk to us in real time.', 'ctaText' => 'Not sure about a rating, a string or your ATS? Talk to a real person about your single-line diagram, block diagram and plan set.', 'ctaButton' => 'Talk to Us', 'ctaChat' => true])
 
     <x-section labelledby="for-title">
         <div class="grid gap-10 lg:grid-cols-2">
