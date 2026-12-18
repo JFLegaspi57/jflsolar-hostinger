@@ -86,7 +86,10 @@
                 @endif
             </div>
             @if (session('account_status') || session('status_error'))<div class="mb-4">@include('partials.account-flash')</div>@endif
-            @include('pages.course.donate', ['tl' => $tl, 'class' => 'mb-8', 'inLesson' => true])
+            {{-- GCash box: at the top of Lesson 1 only; in every other lesson it sits at the bottom, under the questions. --}}
+            @if ($position === 1)
+                @include('pages.course.donate', ['tl' => $tl, 'class' => 'mb-8', 'inLesson' => true])
+            @endif
             @if ($staffPreview)
                 <p class="mb-6 rounded-[var(--radius-control)] border border-[#f0d39a] bg-warn-50 p-3 text-sm font-semibold text-warn-800">Staff preview{{ $lesson->status !== 'published' ? ' (draft: not visible to members yet)' : '' }}{{ $tl ? ' · Tagalog version' : '' }}.</p>
             @endif
@@ -213,6 +216,9 @@
             </script>
             @if ($result && $result['total'] > 0)
                 @include('pages.course.quiz-summary', ['r' => $result, 'tl' => $tl])
+            @endif
+            @if ($position !== 1)
+                @include('pages.course.donate', ['tl' => $tl, 'class' => 'mt-10', 'inLesson' => true])
             @endif
             <p class="lesson-print-note" style="display: none">This lesson cannot be printed.</p>
             <p class="lesson-shield-note" aria-live="polite">{{ $tl ? 'Nakatago ang aralin habang hindi aktibo ang window o habang may screenshot. Pindutin ang pahina para magpatuloy.' : 'The lesson is hidden while this window is not active or a screenshot is being taken. Click the page to continue.' }}</p>
