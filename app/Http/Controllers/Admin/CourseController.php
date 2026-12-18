@@ -286,7 +286,9 @@ class CourseController extends Controller
             return back()->with('status_error', 'Write a title and a message.');
         }
         \App\Support\MemberMessages::ensureTable();
-        $ids = \App\Support\CourseResults::studentIds();
+        $ids = $request->input('audience') === 'members'
+            ? \App\Models\Member::query()->pluck('id')->map(fn ($v) => (int) $v)->all()
+            : \App\Support\CourseResults::studentIds();
         $has = \Illuminate\Support\Facades\DB::table('member_messages')->where('title', mb_substr($title, 0, 200))->pluck('member_id')->map(fn ($v) => (int) $v)->flip();
         $rows = [];
         foreach ($ids as $id) {
@@ -298,6 +300,6 @@ class CourseController extends Controller
             \Illuminate\Support\Facades\DB::table('member_messages')->insert($chunk);
         }
 
-        return back()->with('status', 'Message added to the accounts of '.count($rows).' students.');
+        return back()->with('status', 'Message added to the accounts of '.count($rows).($request->input('audience') === 'members' ? ' members.' : ' students.'));
     }
 }
