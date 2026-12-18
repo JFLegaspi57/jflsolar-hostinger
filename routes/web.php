@@ -59,6 +59,7 @@ Route::get('/grid-tied-pv-system-guide/tagalog', [PageController::class, 'gridTi
 Route::get('/brands', [PageController::class, 'brands']);
 Route::get('/brands/{slug}', [PageController::class, 'brand'])->where('slug', \App\Support\BrandArticles::slugPattern());
 // Old address: keep shared links working (query string carried over).
+Route::get('/sld', fn () => redirect('/services/sld-block-diagram', 301)); // short link for posts
 Route::get('/solar-calculator', fn (Request $r) => redirect()->to('/pv-calculator'.(($q = (string) $r->server('QUERY_STRING')) !== '' ? '?'.$q : ''), 301));
 // Time-on-page reports from the page's own timing script (admin → Visitors). Sent with
 // navigator.sendBeacon, so no CSRF token (see bootstrap/app.php); it can only fill in a
