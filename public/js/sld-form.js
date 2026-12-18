@@ -222,7 +222,7 @@
             .catch(function () { busy(btn, false); note.textContent = 'Sorry, the picture could not be made on this browser.'; });
     });
     var send = document.getElementById('sm-send');
-    var REQ = { owner: "the owner's full name", contact: 'a mobile number', email: 'an email address', address: 'the installation site address', location: 'the city / municipality and province', pin: 'the location pin for the vicinity map' };
+    var REQ = { owner: "the owner's full name", contact: 'a mobile number', email: 'an email address', address: 'the installation site address', location: 'the city / municipality and province' };
     function missing() {
         var bad = [];
         Object.keys(REQ).forEach(function (n) {

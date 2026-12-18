@@ -32,9 +32,9 @@
         </div>
         <label class="sm-f"><span>Installation site address <b class="sm-req" aria-hidden="true">*</b></span><input name="address" required aria-required="true" maxlength="120" placeholder="house no., street, subdivision, barangay"></label>
         <label class="sm-f"><span>City / municipality and province <b class="sm-req" aria-hidden="true">*</b></span><input name="location" required aria-required="true" maxlength="60" placeholder="e.g. Dasmariñas, Cavite"></label>
-        <div class="sm-f"><span>Location pin, for the vicinity map <b class="sm-req" aria-hidden="true">*</b></span>
+        <div class="sm-f"><span>Location pin, for the vicinity map <small>(optional)</small></span>
           <div class="sm-pin">
-            <input name="pin" required aria-required="true" maxlength="300" placeholder="paste a Google Maps link, or use the button" aria-label="Google Maps link or coordinates">
+            <input name="pin" maxlength="300" placeholder="paste a Google Maps link, or use the button" aria-label="Google Maps link or coordinates">
             <button type="button" class="sm-btn" id="sm-here">Use my location</button>
           </div>
           <small class="sm-hint" id="sm-pinnote">Stand at the site and tap “Use my location”, or open Google Maps, drop a pin on the house and paste the link.</small>
