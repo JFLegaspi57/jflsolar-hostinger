@@ -18,10 +18,10 @@
                 @if ($next)<input type="hidden" name="next" value="{{ $next }}">@endif
                 <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" value=""></label></div>
 
-                <x-form-field id="s-name" label="Your name" :error="$err('name')" required>
-                    <input id="s-name" name="name" type="text" autocomplete="name" value="{{ old('name') }}" maxlength="100" required {{ $aria('s-name', 'name') }} class="{{ $input }}">
+                <x-form-field id="s-name" label="Full name" hint="Your real first and last name, e.g. Juan Dela Cruz." :error="$err('name')" required>
+                    <input id="s-name" name="name" type="text" autocomplete="name" value="{{ old('name') }}" maxlength="100" required aria-describedby="s-name-hint{{ $err('name') ? ' s-name-error' : '' }}" @if ($err('name')) aria-invalid="true" @endif class="{{ $input }}">
                 </x-form-field>
-                <x-form-field id="s-email" label="Email" hint="You sign in with this email." :error="$err('email')" required>
+                <x-form-field id="s-email" label="Email" hint="Your real email address. You sign in with it, and we send your account and order emails to it." :error="$err('email')" required>
                     <input id="s-email" name="email" type="email" autocomplete="email" spellcheck="false" value="{{ old('email') }}" maxlength="254" required aria-describedby="s-email-hint{{ $err('email') ? ' s-email-error' : '' }}" @if ($err('email')) aria-invalid="true" @endif class="{{ $input }}">
                 </x-form-field>
                 <x-form-field id="s-phone" label="Mobile or phone (optional)" hint="Filled in for you at checkout." :error="$err('phone')">

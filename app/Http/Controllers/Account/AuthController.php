@@ -35,7 +35,7 @@ class AuthController extends Controller
     {
         Members::ensureTables();
         $values = [
-            'name' => trim(Input::str($request, 'name')),
+            'name' => \App\Support\SignupCheck::cleanName(Input::str($request, 'name')),
             'email' => mb_strtolower(trim(Input::str($request, 'email'))),
             'phone' => trim(Input::str($request, 'phone')),
             'newsletter' => $request->input('newsletter') === '1' ? '1' : '',
@@ -52,11 +52,12 @@ class AuthController extends Controller
         RateLimiter::hit($limit, 3600);   // every attempt counts, so the form can't be used to test many emails
 
         $errors = [];
-        if (mb_strlen($values['name']) < 2 || mb_strlen($values['name']) > 100) {
-            $errors['name'] = 'Please enter your name.';
+        // Strict sign-up: a real full name (first and last name) and a real email address that can receive mail.
+        if ($problem = \App\Support\SignupCheck::nameProblem($values['name'])) {
+            $errors['name'] = $problem;
         }
-        if (! filter_var($values['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($values['email']) > 254) {
-            $errors['email'] = 'Please enter a valid email address.';
+        if ($problem = \App\Support\SignupCheck::emailProblem($values['email'])) {
+            $errors['email'] = $problem;
         }
         $digits = preg_replace('/\D/', '', $values['phone']);
         if ($values['phone'] !== '' && (! preg_match('/^[0-9+()\s-]{7,30}$/', $values['phone']) || strlen($digits) < 7 || strlen($digits) > 15)) {
