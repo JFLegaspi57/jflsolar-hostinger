@@ -18,6 +18,7 @@ Route::get('/services/consultation', [PageController::class, 'serviceConsultatio
 Route::get('/services/training-seminars', [PageController::class, 'serviceTraining']);
 Route::get('/services/training-seminars/{slug}', [PageController::class, 'seminar']);
 Route::get('/services/sld-block-diagram', [PageController::class, 'serviceSld']);
+Route::post('/services/sld-block-diagram/request', [\App\Http\Controllers\SldRequestController::class, 'store'])->middleware('throttle:account');
 Route::get('/about', [PageController::class, 'about']);
 Route::get('/about/our-logo', fn () => view('pages.our-logo'));
 Route::get('/job-opening', fn () => view('pages.careers'));
@@ -336,6 +337,10 @@ Route::prefix('admin')->group(function () {
         Route::get('quotations/{id}/delivery-receipt', [Admin\StaffQuoteController::class, 'deliveryReceipt'])->whereNumber('id');
         Route::post('quotations/{id}/duplicate', [Admin\StaffQuoteController::class, 'duplicate'])->whereNumber('id');
         Route::post('quotations/{id}/delete', [Admin\StaffQuoteController::class, 'destroy'])->whereNumber('id');
+        Route::get('plan-requests', [Admin\SldRequestController::class, 'index']);
+        Route::get('plan-requests/{id}', [Admin\SldRequestController::class, 'show'])->whereNumber('id');
+        Route::post('plan-requests/{id}', [Admin\SldRequestController::class, 'update'])->whereNumber('id');
+        Route::get('plan-requests/{id}/file/{name}', [Admin\SldRequestController::class, 'file'])->whereNumber('id')->where('name', '[0-9]{2}-[A-Za-z0-9-]+\\.[a-z]{3,4}');
         Route::get('inquiries', [Admin\InquiryController::class, 'index']);
         Route::post('inquiries/delete', [Admin\InquiryController::class, 'destroyMany']);
         Route::post('inquiries/email-link', [Admin\InquiryController::class, 'emailLink']);

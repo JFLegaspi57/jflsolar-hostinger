@@ -6,6 +6,7 @@
         ['/admin/visitors', 'Visitors', false],
         ['/admin/inquiries', 'Inquiries', false],
         ['/admin/quotations', 'Quotations', false],
+        ['/admin/plan-requests', 'Plan requests', false],
         ['/admin/installation-fees', 'Installation fees', false],
         ['/admin/chats', 'Buckny chats', false],
         ['/admin/orders', 'Orders', false],
@@ -28,6 +29,7 @@
     ];
     $active = fn ($href) => $href === '/admin' ? request()->is('admin') : request()->is(ltrim($href, '/'), ltrim($href, '/').'/*');
     $newInquiries = \App\Models\Inquiry::query()->where('status', 'new')->count();
+    $newPlans = \App\Support\SldRequests::newCount();
     $forumPending = \App\Support\Forum::pendingCount();
     $blogWaiting = \App\Support\BlogComments::waitingCount();
     $membersOnline = \App\Support\Members::online()->count();
@@ -86,6 +88,9 @@
                                     @endif
                                     @if ($href === '/admin/chats')
                                         <span data-new-chats class="rounded-full bg-white px-2 text-xs font-bold text-steel-950 tabular" @unless ($newChats) hidden @endunless>{{ $newChats }}<span class="sr-only"> new</span></span>
+                                    @endif
+                                    @if ($href === '/admin/plan-requests' && $newPlans)
+                                        <span class="rounded-full bg-white px-2 text-xs font-bold text-steel-950 tabular">{{ $newPlans }}<span class="sr-only"> new</span></span>
                                     @endif
                                     @if ($href === '/admin/inquiries' && $newInquiries)
                                         <span class="rounded-full bg-white px-2 text-xs font-bold text-steel-950 tabular">{{ $newInquiries }}<span class="sr-only"> new</span></span>
