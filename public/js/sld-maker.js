@@ -676,7 +676,7 @@ window.JflSldCatalog = {
         }
         // ---- 5. batteries ----
         if (hasBat) {
-            var bx = 236, by = 410, bmc = rt(R.batMccb).a || 0;
+            var bx = 236, by = 492, bmc = rt(R.batMccb).a || 0;
             s += wMccb(bx, by, 50, 44, (bmc ? bmc + 'A' : '') + ' DC') + wtx(bx + 25, by + 54, (bmc ? bmc + 'AT ' : '') + '2P DC-MCCB', 4.8, 'middle', 'bold') + wtx(bx + 25, by + 60, '(BATTERY)', 4.8, 'middle');
             var nb = Math.min(v.batts, 6), bw = 34, bh2 = 52, bx0 = 40, byy = 664, bRun = iB + 8 + n * 2.4;
             for (i = 0; i < nb; i++) s += wBattery(bx0 + i * (bw + 10), byy, bw, bh2, v.battKwh ? fmt(v.battKwh, 2) + 'kWh' : '');
@@ -686,8 +686,8 @@ window.JflSldCatalog = {
             var bxr = bx0 + 2 + (nb - 1) * (bw + 10) + bw;
             s += wPath([[bx0 + bw * 0.3, byy], [bx0 + bw * 0.3, 656], [bx + 15, 656], [bx + 15, by + 44]], BK, 1.3);
             s += wPath([[bx0 + bw * 0.7, byy], [bx0 + bw * 0.7, 652], [bx + 35, 652], [bx + 35, by + 44]], RD, 1.3);
-            s += wPath([[bx + 15, by], [bx + 15, 402], [310, 402], [310, bRun], [tX(tIdx('BAT−')), bRun], [tX(tIdx('BAT−')), iB - 4]], BK, 1.3);
-            s += wPath([[bx + 35, by], [bx + 35, 398], [314, 398], [314, bRun + 3], [tX(tIdx('BAT+')), bRun + 3], [tX(tIdx('BAT+')), iB - 4]], RD, 1.3);
+            s += wPath([[bx + 15, by], [bx + 15, by - 8], [310, by - 8], [310, bRun], [tX(tIdx('BAT−')), bRun], [tX(tIdx('BAT−')), iB - 4]], BK, 1.3);
+            s += wPath([[bx + 35, by], [bx + 35, by - 12], [314, by - 12], [314, bRun + 3], [tX(tIdx('BAT+')), bRun + 3], [tX(tIdx('BAT+')), iB - 4]], RD, 1.3);
             for (i = 1; i < nb; i++) s += L(bx0 + (i - 1) * (bw + 10) + bw + 4, byy + 14, bx0 + i * (bw + 10), byy + 14, RD, 0.9) + L(bx0 + (i - 1) * (bw + 10) + bw + 4, byy + 20, bx0 + i * (bw + 10), byy + 20, BK, 0.9);
             if (v.batts > nb) s += wtx(bxr + 4, byy + 8, '+ ' + (v.batts - nb) + ' MORE IN PARALLEL', 4.8);
         }
@@ -1047,11 +1047,11 @@ window.JflSldCatalog = {
     }
     function watermark(svg, who) {   // light diagonal marks over an on-screen sheet: a screenshot stays marked and traceable
         var t1 = 'JFL SOLAR PREVIEW · NOT FOR CONSTRUCTION', t2 = who ? String(who).slice(0, 60) : 'www.jflsolar.ph', g = '';
-        for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) {
-            var x = 200 + c * 400 + (r % 2) * 200, y = 150 + r * 200;
+        [[330, 300], [860, 300], [595, 590]].forEach(function (p) {
+            var x = p[0], y = p[1];
             g += '<g transform="rotate(-28 ' + x + ' ' + y + ')"><text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="22" font-weight="bold" letter-spacing="2">' + esc(t1) + '</text><text x="' + x + '" y="' + (y + 24) + '" text-anchor="middle" font-size="15">' + esc(t2) + '</text></g>';
-        }
-        var mark = '<g fill="#1f2a3c" opacity="0.13" pointer-events="none" font-family="Arial, Helvetica, sans-serif">' + g + '</g>';
+        });
+        var mark = '<g fill="#1f2a3c" opacity="0.11" pointer-events="none" font-family="Arial, Helvetica, sans-serif">' + g + '</g>';
         var i = svg.lastIndexOf('</svg>');
         return i < 0 ? svg : svg.slice(0, i) + mark + svg.slice(i);
     }
