@@ -32,10 +32,28 @@
             .calc-grid { grid-template-columns: minmax(0, 1fr); }
             .calc-grid fieldset { min-width: 0; }
             @media (min-width: 1024px) { .calc-grid { grid-template-columns: minmax(0, 1fr) 20rem; } }
+            /* look: numbered steps, a richer results card, the PV-1 preview */
+            .calc-step { display: flex; align-items: center; gap: .75rem; }
+            .calc-step-n { display: inline-flex; flex: 0 0 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: 999px; background: var(--color-gold-500); color: var(--color-steel-950); font-weight: 800; font-size: 1.05rem; box-shadow: 0 2px 0 rgb(0 0 0 / .08); }
+            .calc-inputs > fieldset, .calc-inputs > details { border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; padding: 1.25rem; box-shadow: 0 1px 2px rgb(16 24 40 / .04); }
+            @media (min-width: 640px) { .calc-inputs > fieldset, .calc-inputs > details { padding: 1.5rem 1.75rem; } }
+            .calc-inputs > details { background: var(--color-steel-50); }
+            .calc-results { background: radial-gradient(120% 60% at 100% 0%, rgb(245 168 0 / .18), transparent 60%), var(--color-steel-950) !important; border-top: 4px solid var(--color-gold-500); box-shadow: 0 18px 40px -18px rgb(15 23 42 / .55); }
+            @media (min-width: 1024px) { .calc-results { position: sticky; top: 6rem; } }
+            .calc-results dl > div { border-left: 3px solid rgb(245 168 0 / .55); padding-left: .75rem; }
+.calc-pv1-grid { display: grid; gap: 2rem; align-items: start; grid-template-columns: minmax(0, 1fr); }
+            @media (min-width: 1024px) { .calc-pv1-grid { grid-template-columns: minmax(0, 1fr) 20rem; } .calc-pv1-cta { margin-top: 4rem; } }
+            .calc-pv1 { border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; padding: .5rem; box-shadow: 0 12px 30px -16px rgb(15 23 42 / .35); overflow: hidden; }
+            .calc-pv1 svg { display: block; width: 100%; height: auto; }
+            @keyframes cpvdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+            @keyframes cpvfade { from { opacity: 0; } to { opacity: 1; } }
+            .cpv-draw path, .cpv-draw line, .cpv-draw rect, .cpv-draw circle { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cpvdraw 1.8s ease-in-out both; }
+            .cpv-draw text, .cpv-draw image { animation: cpvfade .7s 1s both; }
+            @media (prefers-reduced-motion: reduce) { .cpv-draw * { animation: none !important; stroke-dasharray: none !important; } }
             .calc-print-only { display: none; }
             @media print {
                 @page { size: A4; margin: 12mm; }
-                header, footer, .calc-noprint, section[aria-labelledby="page-hero-title"], section[aria-labelledby="method-title"], [aria-label="Proposal preview notice"] { display: none !important; }
+                header, footer, .calc-noprint, .calc-pv1-section, section[aria-labelledby="page-hero-title"], section[aria-labelledby="method-title"], [aria-label="Proposal preview notice"] { display: none !important; }
                 .calc-print-only { display: block !important; }
                 /* Printed estimate: the result only (no calculator inputs), in dark text on white. */
                 .calc-inputs, .calc-results [data-print] { display: none !important; }
@@ -74,7 +92,7 @@
             <div class="calc-inputs min-w-0 space-y-10">
                 {{-- 1. System type --}}
                 <fieldset>
-                    <legend class="{{ $legend }}">1. Choose a system type</legend>
+                    <legend class="{{ $legend }} calc-step"><span class="calc-step-n" aria-hidden="true">1</span><span><span class="sr-only">1. </span>Choose a system type</span></legend>
                     <p class="{{ $hint }}">Not sure? Hybrid suits most homes that want backup during brownouts.</p>
                     <div class="mt-4 grid gap-3 md:grid-cols-3">
                         @foreach (Calc::TYPES as $key => $t)
@@ -88,7 +106,7 @@
 
                 {{-- 2. Usage --}}
                 <fieldset>
-                    <legend class="{{ $legend }}">2. Tell us how much electricity you use</legend>
+                    <legend class="{{ $legend }} calc-step"><span class="calc-step-n" aria-hidden="true">2</span><span><span class="sr-only">2. </span>Tell us how much electricity you use</span></legend>
                     <div class="mt-4 calc-seg" role="radiogroup" aria-label="Estimate from">
                         <label><input type="radio" name="mode" value="bill" @checked($in['mode'] === 'bill') data-mode>My monthly bill</label>
                         <label><input type="radio" name="mode" value="appliances" @checked($in['mode'] === 'appliances') data-mode>My appliances</label>
@@ -154,8 +172,8 @@
                 </fieldset>
 
                 {{-- 3. Advanced --}}
-                <details class="rounded-[var(--radius-panel)] border border-steel-200 bg-steel-50 p-4" open>
-                    <summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-steel-900">Advanced settings</summary>
+                <details open>
+                    <summary class="inline-flex min-h-11 cursor-pointer items-center gap-3 font-semibold text-steel-900"><span class="calc-step-n" aria-hidden="true">3</span> Advanced settings</summary>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         @php
                             $stock = \App\Support\SolarCalculator::stock();
@@ -274,6 +292,84 @@
             </aside>
         </form>
     </x-section>
+
+    @if ($submitted && $r)
+        @php
+            $pvType = ['grid' => 'gridtie', 'hybrid' => 'hybrid', 'offgrid' => 'offgrid'][$in['type']] ?? 'hybrid';
+            $pvInput = [
+                'type' => $pvType, 'panels' => (int) $r['panels'], 'panelWatts' => (float) $r['panel'],
+                'invKw' => (float) ($r['inverter']['kw'] ?? 0), 'invCount' => (int) ($r['inverter']['count'] ?? 1),
+                'batUnit' => $r['battery'] > 0 ? (float) $r['unit'] : 0, 'batUnits' => $r['battery'] > 0 ? (int) $r['units'] : 0,
+            ];
+            $planPrice = \App\Support\SldRequests::price();
+        @endphp
+        <x-section labelledby="pv1-title">
+            <div class="calc-pv1-section calc-pv1-grid">
+                <div class="min-w-0">
+                    <p class="text-sm font-semibold tracking-wide uppercase" style="color:#a16207">Your Solar PV System Plans</p>
+                    <h2 id="pv1-title" class="mt-1 text-3xl font-extrabold text-steel-950">Sheet PV-1, drawn from your results</h2>
+                    <p class="mt-2 max-w-2xl text-steel-700">The wiring diagram, block diagram and legends of the {{ $n($r['kwp'], 2) }} kWp system above. Tap the sheet to see it full size.</p>
+                    <div class="calc-pv1 mt-6"><div id="calc-pv1" role="img" aria-label="PV-1 sheet: wiring diagram and block diagram of your {{ $n($r['kwp'], 2) }} kWp Solar PV System"></div></div>
+                </div>
+                <aside class="calc-pv1-cta rounded-[var(--radius-panel)] border border-gold-300 bg-gold-50 p-6">
+                    <p class="text-lg font-extrabold text-steel-950">Get the full plan set</p>
+                    <p class="mt-2 text-steel-700">PV-1 to PV-3, clear and complete: wiring diagram, single-line diagram, design analysis and schedule of loads, with your name and site.</p>
+                    <p class="mt-3 text-2xl font-extrabold text-steel-950 tabular">{{ \App\Support\SldRequests::peso($planPrice) }}</p>
+                    @if (\App\Support\SldRequests::slotsLeft() > 0)<p class="text-sm text-steel-600">Launch price for the first {{ \App\Support\SldRequests::LAUNCH_SLOTS }} plan sets</p>@endif
+                    <p class="mt-2 text-sm font-semibold text-steel-800">FREE when you buy your materials from us.</p>
+                    <a href="{{ $planHref }}" class="{{ Ui::button('primary', 'md', 'mt-5 w-full') }}">Make Your Solar PV System Plans</a>
+                </aside>
+            </div>
+        </x-section>
+        <script src="/js/sld-maker.js?v={{ filemtime(public_path('js/sld-maker.js')) }}"></script>
+        <script>
+            (function () {
+                var box = document.getElementById('calc-pv1'); if (!box || !window.JflSld) return;
+                var q = @json($pvInput), CAT = window.JflSldCatalog || { panel: [], inverter: [], battery: [] };
+                function pick(list, test) { return (list || []).filter(test)[0] || null; }
+                var pn = Math.max(1, q.panels), n = Math.min(8, Math.max(1, Math.ceil(pn / 10))), per = [];
+                for (var k = 0; k < n; k++) per.push(Math.floor(pn / n) + (k < pn % n ? 1 : 0));
+                var pnl = pick(CAT.panel, function (x) { return x.w === q.panelWatts; });
+                var inv = pick(CAT.inverter, function (x) { return x.kw === q.invKw && (q.type === 'offgrid' ? x.type === 'offgrid' : q.type === 'hybrid' ? x.type === 'hybrid' : true); });
+                var bat = q.batUnit ? pick(CAT.battery, function (x) { return Math.abs(x.kwh - q.batUnit) < 0.05; }) : null;
+                var kw = q.invKw * Math.max(1, q.invCount);
+                function up(a, list) { for (var i = 0; i < list.length; i++) if (list[i] >= a) return list[i]; return list[list.length - 1]; }
+                var acA = up(kw * 1000 / 230 * 1.25, [32, 40, 50, 63, 80, 100, 125, 160]), batA = up(kw * 1000 / 48 * 1.25, [100, 125, 160, 200, 250, 300, 400]);
+                var input = {
+                    type: q.type, strings: n, perString: per, panelWatts: q.panelWatts, panelModel: pnl ? pnl.name : '',
+                    inverterKw: kw, inverterModel: inv ? inv.name : '', mppt: inv && inv.mppt ? inv.mppt : Math.min(2, n),
+                    batteries: q.batUnits, batteryKwh: q.batUnit, batteryModel: bat ? bat.name : '', batteryVoltage: bat ? bat.v : '',
+                    rsd: true, ats: q.type === 'hybrid', netMetering: q.type !== 'offgrid',
+                    dcMcb: '20A, 2P, 600V DC', dcSpd: '600V DC', batMccb: batA + 'A, 2P, DC', acSpd: '275V',
+                    backupMcb: acA + 'A, 2P', gridMcb: up(acA * 1.6, [40, 50, 63, 80, 100, 125, 160]) + 'A, 2P', atsRating: up(acA * 1.6, [40, 63, 80, 100, 125, 160]) + 'A, 2P'
+                };
+                box.innerHTML = window.JflSld.sheet(input);
+                var svg = box.querySelector('svg');
+                function drawIn() {
+                    if (!svg || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+                    var els = svg.querySelectorAll('path,line,rect,circle');
+                    [].forEach.call(els, function (e, i) { e.setAttribute('pathLength', '1'); e.style.animationDelay = ((i % 60) * 0.015) + 's'; });
+                    svg.classList.add('cpv-draw');
+                    setTimeout(function () { svg.classList.remove('cpv-draw'); [].forEach.call(els, function (e) { e.removeAttribute('pathLength'); e.style.animationDelay = ''; }); }, 3300);
+                }
+                if ('IntersectionObserver' in window) {
+                    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); drawIn(); } }, { threshold: 0.2 });
+                    io.observe(box);
+                } else drawIn();
+                box.style.cursor = 'zoom-in';
+                box.addEventListener('click', function () {
+                    var z = document.createElement('div');
+                    z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'PV-1 sheet, full size');
+                    z.style.cssText = 'position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.88);overflow:auto;padding:16px;cursor:zoom-out';
+                    z.innerHTML = '<div style="min-width:1100px;max-width:1800px;margin:0 auto;background:#fff">' + box.innerHTML + '</div>';
+                    document.body.appendChild(z);
+                    var close = function () { z.remove(); document.removeEventListener('keydown', esc); };
+                    var esc = function (e) { if (e.key === 'Escape') close(); };
+                    z.addEventListener('click', close); document.addEventListener('keydown', esc);
+                });
+            })();
+        </script>
+    @endif
 
     <x-section tone="muted" labelledby="method-title">
         <x-section-heading id="method-title" eyebrow="How it works" title="How we estimate your system" intro="A first-pass sizing, the same way we start before a site visit. You can change the assumptions under Advanced settings." />
