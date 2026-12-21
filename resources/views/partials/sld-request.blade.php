@@ -124,7 +124,7 @@
       <fieldset>
         <legend>8. Service entrance and roof</legend>
         <div class="sm-2">
-          <label class="sm-f">kWh meter number<input name="meterNo" maxlength="30" placeholder="on the meter or the electric bill"></label>
+          <label class="sm-f">kWh meter number (optional)<input name="meterNo" maxlength="30" placeholder="optional: on the meter or the electric bill"></label>
           <label class="sm-f">Main breaker rating<input name="mainBreaker" maxlength="30" placeholder="e.g. 60 A, 2P"></label>
         </div>
         <div class="sm-2">
