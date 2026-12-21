@@ -177,7 +177,6 @@
           <button type="button" class="sm-btn sm-pri" id="sm-send">Get the full plan set · <span class="sm-price">{{ $sldFee }}</span></button>
           <button type="button" class="sm-btn" id="sm-pdf">Download sample (PDF)</button>
           <button type="button" class="sm-btn" id="sm-png">Download sample sheet (PNG)</button>
-          <button type="button" class="sm-btn" id="sm-big">View full size</button>
         </div>
         <p class="sm-fee" id="sm-fee"><b>Full plan set: {{ $sldFee }}</b> (VAT exclusive). Sheets PV-1 to PV-3 as a PDF, ready for your design professional's signature and seal.</p>
         <div class="sm-pay" id="sm-pay" hidden>

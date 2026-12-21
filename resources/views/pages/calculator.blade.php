@@ -308,7 +308,7 @@
                 <div class="min-w-0">
                     <p class="text-sm font-semibold tracking-wide uppercase" style="color:#a16207">Your Solar PV System Plans</p>
                     <h2 id="pv1-title" class="mt-1 text-3xl font-extrabold text-steel-950">Sheet PV-1, drawn from your results</h2>
-                    <p class="mt-2 max-w-2xl text-steel-700">The wiring diagram, block diagram and legends of the {{ $n($r['kwp'], 2) }} kWp system above. Tap the sheet to see it full size.</p>
+                    <p class="mt-2 max-w-2xl text-steel-700">The wiring diagram, block diagram and legends of the {{ $n($r['kwp'], 2) }} kWp system above.</p>
                     <div class="calc-pv1 mt-6"><div id="calc-pv1" role="img" aria-label="PV-1 sheet: wiring diagram and block diagram of your {{ $n($r['kwp'], 2) }} kWp Solar PV System"></div></div>
                 </div>
                 <aside class="calc-pv1-cta rounded-[var(--radius-panel)] border border-gold-300 bg-gold-50 p-6">
@@ -356,17 +356,6 @@
                     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); drawIn(); } }, { threshold: 0.2 });
                     io.observe(box);
                 } else drawIn();
-                box.style.cursor = 'zoom-in';
-                box.addEventListener('click', function () {
-                    var z = document.createElement('div');
-                    z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'PV-1 sheet, full size');
-                    z.style.cssText = 'position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.88);overflow:auto;padding:16px;cursor:zoom-out';
-                    z.innerHTML = '<div style="min-width:1100px;max-width:1800px;margin:0 auto;background:#fff">' + box.innerHTML + '</div>';
-                    document.body.appendChild(z);
-                    var close = function () { z.remove(); document.removeEventListener('keydown', esc); };
-                    var esc = function (e) { if (e.key === 'Escape') close(); };
-                    z.addEventListener('click', close); document.addEventListener('keydown', esc);
-                });
             })();
         </script>
     @endif

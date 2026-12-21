@@ -157,17 +157,8 @@
         });
     });
 
-    // bigger view
-    function zoom() {
-        var z = document.createElement('div'); z.className = 'sm-zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Block diagram, full size');
-        z.innerHTML = sheet.innerHTML; document.body.appendChild(z);
-        var close = function () { z.remove(); document.removeEventListener('keydown', esc); };
-        var esc = function (e) { if (e.key === 'Escape') close(); };
-        z.addEventListener('click', close); document.addEventListener('keydown', esc);
-    }
-    sheet.addEventListener('click', zoom);
-    document.getElementById('sm-big').addEventListener('click', zoom);
-    var fab = document.getElementById('sm-fab'); if (fab) fab.addEventListener('click', zoom);
+    // no full-size view of the sheets (owner's choice): the button on phones only scrolls to the sheet
+    var fab = document.getElementById('sm-fab'); if (fab) fab.addEventListener('click', function () { sheet.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 
     function fileBase() { var i = input(), s = window.JflSld.summary(i); var kwp = (s[0][1].match(/= ([\d.,]+) kWp/) || [0, ''])[1]; return (i.owner ? i.owner.replace(/[\\/:*?"<>|]/g, '') + ' - ' : '') + kwp + ' kWp Solar PV System - Plan Sheets (Sample)'; }
     function toCanvas(scale, svgText, clear) {

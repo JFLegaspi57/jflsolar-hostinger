@@ -28,7 +28,7 @@
 .sm-yn label{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
 .sm-yn input{width:18px;height:18px;accent-color:var(--navy)}
 .sm-sticky{position:sticky;top:90px}
-.sm-sheet{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(15,23,42,.08);cursor:zoom-in}
+.sm-sheet{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(15,23,42,.08)}
 .sm-sheet svg{display:block;width:100%;height:auto}
 .sm-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .sm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
