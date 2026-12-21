@@ -10,6 +10,8 @@ final class Site
 
     public const NAME = 'JFL Solar';
     public const TAGLINE = 'PV System Solutions';
+    /** Full company name: home page title and link previews. */
+    public const COMPANY = 'JFL Solar & Renewables Corp.';
     public const AUDIENCES = 'For residential, industrial and commercial';
     public const DESCRIPTION = 'Solar PV installation, consultancy and equipment distribution for homes and businesses across the Philippines.';
 

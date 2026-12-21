@@ -1,17 +1,17 @@
 @props(['title' => null, 'description' => \App\Support\Site::DESCRIPTION, 'path' => '/', 'noindex' => false, 'reviewsAboveFooter' => true, 'lang' => 'en-PH', 'shareImage' => null])
 @php
     use App\Support\Site;
-    $fullTitle = $path === '/' || ! $title ? Site::NAME.' — '.Site::TAGLINE : $title.' | '.Site::NAME;
+    $fullTitle = $path === '/' || ! $title ? Site::COMPANY : $title.' | '.Site::NAME;
     $canonical = Site::url($path === '/' ? '/' : $path);
     // Link previews (Facebook, Messenger, Viber...): the page's own main photo when it has one, else the site picture.
-    $shareW = 1200; $shareH = 630; $shareAlt = Site::NAME.' — '.Site::TAGLINE;
+    $shareW = 1200; $shareH = 630; $shareAlt = Site::COMPANY;
     if ($shareImage && $shareImage->kind === 'image' && $shareImage->width && $shareImage->height) {
         $share = Site::url('/share/'.$shareImage->storage_key.'.jpg');
         $shareW = min($shareImage->bestWidth(1200), $shareImage->width);
         $shareH = (int) round($shareW * $shareImage->height / $shareImage->width);
         $shareAlt = $shareImage->alt ?: ($title ?: $shareAlt);
     } else {
-        $share = Site::url('/og-image.png');
+        $share = Site::url('/og-image.png?v=2');
     }
     $robots = ($noindex || ! Site::allowsIndexing()) ? 'noindex, nofollow' : 'index, follow';
 @endphp
