@@ -61,7 +61,7 @@
 </div>
 <p>Once again, maraming salamat po! We are truly grateful for your trust and support.</p>
 <p>Learn from the best... learn it the right way!</p>
-<p>Warm regards,<br><b>JF Legaspi</b><br>and the whole JFL Solar team<br>{!! $link('/', 'www.jflsolar.ph') !!}</p>
+<p>Warm regards,<br><b>JFL Solar Team</b><br>{!! $link('/', 'www.jflsolar.ph') !!}</p>
 <p style="margin-top:24px;font-size:12px;color:#6b7280;">You are receiving this email because you created a member account on jflsolar.ph.@if ($unsubscribeUrl) To stop our promos and news, <a href="{{ $unsubscribeUrl }}" style="color:#6b7280;">unsubscribe here</a>.@else You can choose whether you receive our promos and news on your <a href="{{ $u('/account') }}" style="color:#6b7280;">account page</a>.@endif</p>
 </div>
 </body>

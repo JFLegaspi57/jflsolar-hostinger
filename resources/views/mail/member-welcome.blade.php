@@ -78,8 +78,7 @@ Once again, maraming salamat po! We are truly grateful for your trust and suppor
 Learn from the best... learn it the right way!
 
 Warm regards,
-JF Legaspi
-and the whole JFL Solar team
+JFL Solar Team
 www.jflsolar.ph
 
 You are receiving this email because you created a member account on jflsolar.ph.@if ($unsubscribeUrl) To stop our promos and news: {{ $unsubscribeUrl }}@else You can choose whether you receive our promos and news on your account page: {{ $u('/account') }}@endif
