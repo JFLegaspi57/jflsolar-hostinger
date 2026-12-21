@@ -66,7 +66,8 @@
         if (file.size > 2 * 1024 * 1024) { note.textContent = 'Please use a logo under 2 MB.'; this.value = ''; return; }
         var r = new FileReader(); r.onload = function () { logoData = r.result; redraw(); }; r.readAsDataURL(file);
     });
-    function render(n, inp) { return window.JflSld[{ '1': 'sheet', '2': 'sheet2', '3': 'sheet3' }[n || cur]](inp || input()); }
+    var MARK = (document.getElementById('sld-maker') || { dataset: {} }).dataset.mark || '';
+    function render(n, inp) { var svg = window.JflSld[{ '1': 'sheet', '2': 'sheet2', '3': 'sheet3' }[n || cur]](inp || input()); return window.JflSld.watermark ? window.JflSld.watermark(svg, MARK) : svg; }
     function totals() {
         var n = [].slice.call(per.querySelectorAll('input')).reduce(function (a, i) { return a + (parseInt(i.value, 10) || 0); }, 0);
         var w = num0('panelWatts'); f.elements.panelTotal.value = n + ' panels' + (w ? ' = ' + (n * w / 1000).toFixed(2) + ' kWp' : '');

@@ -1045,6 +1045,16 @@ window.JflSldCatalog = {
     function overlay() {   // the message box alone, drawn sharp over a blurred sheet in the downloads
         return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1191 842" width="1191" height="842" font-family="Arial, Helvetica, sans-serif">' + '<rect x="330" y="330" width="530" height="104" rx="8" fill="#fff" stroke="#1f2a3c" stroke-width="1.5"/>' + tx(595, 360, 'SAMPLE SHEET', 18, 'middle', 'bold', '#1f2a3c') + tx(595, 382, 'The content of this sheet appears only after you fill in the form', 10.5, 'middle', null, '#1f2a3c') + tx(595, 397, 'and pay for your plan set.', 10.5, 'middle', null, '#1f2a3c') + tx(595, 420, 'www.jflsolar.ph/services/sld-block-diagram', 9, 'middle', 'bold', '#92400e') + '</svg>';
     }
-    var api = { overlay: overlay, sheet3: sheet3, sheet2: sheet2, sheet: sheet, draw: draw, summary: function (i) { return summary(read(i)); }, W: 1191, H: 842 };
+    function watermark(svg, who) {   // light diagonal marks over an on-screen sheet: a screenshot stays marked and traceable
+        var t1 = 'JFL SOLAR PREVIEW · NOT FOR CONSTRUCTION', t2 = who ? String(who).slice(0, 60) : 'www.jflsolar.ph', g = '';
+        for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) {
+            var x = 200 + c * 400 + (r % 2) * 200, y = 150 + r * 200;
+            g += '<g transform="rotate(-28 ' + x + ' ' + y + ')"><text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="22" font-weight="bold" letter-spacing="2">' + esc(t1) + '</text><text x="' + x + '" y="' + (y + 24) + '" text-anchor="middle" font-size="15">' + esc(t2) + '</text></g>';
+        }
+        var mark = '<g fill="#1f2a3c" opacity="0.13" pointer-events="none" font-family="Arial, Helvetica, sans-serif">' + g + '</g>';
+        var i = svg.lastIndexOf('</svg>');
+        return i < 0 ? svg : svg.slice(0, i) + mark + svg.slice(i);
+    }
+    var api = { watermark: watermark, overlay: overlay, sheet3: sheet3, sheet2: sheet2, sheet: sheet, draw: draw, summary: function (i) { return summary(read(i)); }, W: 1191, H: 842 };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.JflSld = api;
 })(this);
