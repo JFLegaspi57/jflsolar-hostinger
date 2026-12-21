@@ -30,6 +30,22 @@ class AccountController extends Controller
         return view('pages.account.subpage', ['section' => 'orders', 'heading' => 'Your Orders', 'path' => '/account/orders', 'orders' => $orders]);
     }
 
+    /** Downloads: every product datasheet and user manual on the website, by brand (signed-in members only). */
+    public function downloads(): View
+    {
+        Members::current() ?? abort(redirect('/login?next=%2Faccount%2Fdownloads'));
+        $products = \App\Support\PublicContent::snapshot()['products']
+            ->filter(fn ($p) => $p->datasheet || $p->manual)
+            ->sortBy(fn ($p) => mb_strtolower(($p->category?->name ?? '').' '.$p->name));
+        $brands = $products->groupBy(fn ($p) => trim((string) $p->brand) !== '' ? trim((string) $p->brand) : 'Other')
+            ->sortKeys(SORT_NATURAL | SORT_FLAG_CASE);
+        if ($brands->has('Other')) {
+            $brands = $brands->except('Other')->put('Other', $brands->get('Other'));
+        }
+
+        return view('pages.account.downloads', ['brands' => $brands, 'count' => $products->count()]);
+    }
+
     /** Online Course on its own page: the member's course record (from the Account menu). */
     public function course(): View
     {
