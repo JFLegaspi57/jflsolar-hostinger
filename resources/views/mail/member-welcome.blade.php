@@ -7,6 +7,8 @@ When we started JFL Solar, our goal was simple: to help Filipinos build Solar PV
 What our website can do for you, at a glance:
 - Shop Online: add solar panels, inverters, batteries and parts to your cart. Order online, pay at pickup.
 - Instant quotation: pick a Solar PV package, customize it and download your quotation (PDF) in seconds.
+- NEW, Make your Solar PV System Plans (members): your SLD, block diagram and site plans (PV-1 to PV-3), drawn as you type. Only ₱2,500 for the first 100 plan sets, and FREE when you buy your materials from us.
+- PV Calculator: find out how much solar you need, then turn the result into your plans in one click.
 - Build Your Own: choose your inverter, panels and battery. Every part shows its price as you go.
 - Make your own quotation (members): list the materials you need at today's website prices and send it for a formal quotation.
 - Price list (members): all our products in one PDF, updated every Sunday.
@@ -32,8 +34,10 @@ Sign in and open the Account menu at the top of the page. From there you can go 
   {{ $u('/blog') }}
 
 3. PLAN YOUR SOLAR PV SYSTEM
-- PV Calculator: get an idea of how much solar you need.
+- PV Calculator: get an idea of how much solar you need, then press Make Your Solar PV System Plans to turn the result into your plans.
   {{ $u('/pv-calculator') }}
+- NEW: Make your Solar PV System Plans (members): your single line diagram (SLD), block diagram and site plans (PV-1 to PV-3), drawn as you type. Only ₱2,500 for the first 100 plan sets, and free when you buy your materials from us.
+  {{ $u('/services/sld-block-diagram') }}
 - Packages: Materials Only bundles (Duo and Trio Package Combos), Build Your Own with a price for every part, and Complete packages with installation. You can also compare packages side by side.
   {{ $u('/packages') }}
 - Instant quotation: pick a Solar PV package, customize it and download your quotation (PDF) in seconds.
