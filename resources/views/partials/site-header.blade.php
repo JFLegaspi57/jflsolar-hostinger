@@ -50,6 +50,7 @@
         ['/account/course', 'Online Course'],
         ['/account/diy-tutorial', 'Tutorials'],
         ['/account/orders', 'Your Orders'],
+        ['/account/downloads', 'Downloads'],
         ['/forum', 'Forum'],
         // Staff only (signed in to the admin as well): the staff-only Installation fees page.
         auth('web')->check() ? ['/installation-fees', 'Installation Fees (staff)'] : null,
