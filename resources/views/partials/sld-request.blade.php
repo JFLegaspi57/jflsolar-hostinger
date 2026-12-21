@@ -4,7 +4,7 @@
 {{-- SLD & Block Diagram page: members fill in the plan request form; PV-1 to PV-3 draw themselves (public/js/sld-maker.js, sld-form.js). --}}
 <link rel="stylesheet" href="/css/sld-form.css?v={{ filemtime(public_path('css/sld-form.css')) }}">
 <section class="py-16 sm:py-20 lg:py-24" style="background:#f1f5f9"><div class="w-full sm-wide">
-<section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request" data-price="{{ $sldFee }}" data-ask="{{ $sldAsk }}">
+<section class="sm" id="sld-maker" aria-labelledby="sm-title" data-endpoint="/services/sld-block-diagram/request" data-price="{{ $sldFee }}" data-ask="{{ $sldAsk }}" data-mark="{{ $member?->email }}">
   <div class="sm-head">
     <p class="sm-eyebrow">For members</p>
     <h2 id="sm-title">Make your Solar PV System Plans</h2>

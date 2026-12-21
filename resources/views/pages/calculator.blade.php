@@ -334,7 +334,7 @@
                 var bat = q.batUnit ? pick(CAT.battery, function (x) { return Math.abs(x.kwh - q.batUnit) < 0.05; }) : null;
                 var kw = q.invKw * Math.max(1, q.invCount);
                 function up(a, list) { for (var i = 0; i < list.length; i++) if (list[i] >= a) return list[i]; return list[list.length - 1]; }
-                var acA = up(kw * 1000 / 230 * 1.25, [32, 40, 50, 63, 80, 100, 125, 160]), batA = up(kw * 1000 / 48 * 1.25, [100, 125, 160, 200, 250, 300, 400]);
+                var acA = up(kw * 1000 / 230 * 1.25, [32, 40, 50, 63, 80, 100, 125, 160]), batA = up(kw * 1000 / 51.2 * 1.25, [100, 125, 160, 200, 250, 300, 400]);
                 var input = {
                     type: q.type, strings: n, perString: per, panelWatts: q.panelWatts, panelModel: pnl ? pnl.name : '',
                     inverterKw: kw, inverterModel: inv ? inv.name : '', mppt: inv && inv.mppt ? inv.mppt : Math.min(2, n),
@@ -343,7 +343,8 @@
                     dcMcb: '20A, 2P, 600V DC', dcSpd: '600V DC', batMccb: batA + 'A, 2P, DC', acSpd: '275V',
                     backupMcb: acA + 'A, 2P', gridMcb: up(acA * 1.6, [40, 50, 63, 80, 100, 125, 160]) + 'A, 2P', atsRating: up(acA * 1.6, [40, 63, 80, 100, 125, 160]) + 'A, 2P'
                 };
-                box.innerHTML = window.JflSld.sheet(input);
+                var sheetSvg = window.JflSld.sheet(input);
+                box.innerHTML = window.JflSld.watermark ? window.JflSld.watermark(sheetSvg, @json(optional(\App\Support\Members::current())->email ?? '')) : sheetSvg;
                 var svg = box.querySelector('svg');
                 function drawIn() {
                     if (!svg || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
