@@ -23,7 +23,7 @@ class Product extends Model
     }
 
     /** Products that show the "✨ Latest" badge (card and product page), by slug: newly added models. */
-    public const LATEST = ['goodwe-gw16k-es-g30-hybrid-inverter'];
+    public const LATEST = ['goodwe-gw16k-es-g30-hybrid-inverter', 'alpsolarr-livo-16e-16kwh-battery'];
 
     public function isLatest(): bool
     {
