@@ -99,11 +99,21 @@
         .new-arrival-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .85rem; border-radius: 999px; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); }
         .new-arrival-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .75rem; margin-top: 1rem; padding: .7rem 1rem; border-radius: .9rem; background: #1f2a3c; color: #fff; }
         .new-arrival-price b { font-size: 1.75rem; line-height: 1.1; }
+        /* Comes alive when scrolled into view: picture slides in from the left, text from the right, then the picture floats gently. */
+        .new-arrival [data-na-anim] { opacity: 0; transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+        .new-arrival .new-arrival-poster[data-na-anim] { transform: translateX(-40px) scale(.96); }
+        .new-arrival .new-arrival-text[data-na-anim] { transform: translateX(40px); transition-delay: .15s; }
+        .new-arrival.is-in [data-na-anim] { opacity: 1; transform: none; }
+        .new-arrival.is-in .new-arrival-poster img { animation: naFloat 5s ease-in-out 1.2s infinite; }
+        .new-arrival.is-in .new-arrival-pill { animation: naPulse 2.4s ease-in-out 1s infinite; }
+        @keyframes naFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes naPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, .45); } 50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); } }
+        @media (prefers-reduced-motion: reduce) { .new-arrival [data-na-anim] { opacity: 1; transform: none; transition: none; } .new-arrival.is-in .new-arrival-poster img, .new-arrival.is-in .new-arrival-pill { animation: none; } }
         .new-arrival-price span { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffb004; }
     </style>
-    <section aria-labelledby="new-arrival-title" class="new-arrival">
+    <section aria-labelledby="new-arrival-title" class="new-arrival" data-new-arrival>
         <x-container class="new-arrival-grid py-12 sm:py-14">
-            <div>
+            <div class="new-arrival-text" data-na-anim>
                 <p class="new-arrival-pill">✨ New · Latest model</p>
                 <h2 id="new-arrival-title" class="mt-4 text-3xl font-extrabold text-steel-950">GoodWe 16kW Hybrid Inverter</h2>
                 <p class="mt-2 font-semibold text-steel-600">ES G3 Series · GW16K-ES-G30 · Single phase · 48 V battery</p>
@@ -120,14 +130,23 @@
                     <a href="/products/goodwe-lynx-a-g4-16kwh-battery" class="{{ \App\Support\Ui::button('secondary', 'md') }}">GoodWe Lynx A G4 Battery</a>
                 </div>
             </div>
-            <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" class="new-arrival-poster overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
+            <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" data-na-anim class="new-arrival-poster overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
                 <picture>
-                    <source type="image/webp" srcset="/images/new-goodwe-16kw-sq-720.webp 720w, /images/new-goodwe-16kw-sq-1080.webp 1080w" sizes="(min-width: 900px) 30rem, 100vw">
-                    <img src="/images/new-goodwe-16kw-sq-1080.jpg" srcset="/images/new-goodwe-16kw-sq-720.jpg 720w, /images/new-goodwe-16kw-sq-1080.jpg 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1080" loading="lazy" decoding="async" alt="GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 48 V battery">
+                    <source type="image/webp" srcset="/images/new-goodwe-16kw-sq-720.webp?v=2 720w, /images/new-goodwe-16kw-sq-1080.webp?v=2 1080w" sizes="(min-width: 900px) 30rem, 100vw">
+                    <img src="/images/new-goodwe-16kw-sq-1080.jpg?v=2" srcset="/images/new-goodwe-16kw-sq-720.jpg?v=2 720w, /images/new-goodwe-16kw-sq-1080.jpg?v=2 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1080" loading="lazy" decoding="async" alt="GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 48 V battery">
                 </picture>
             </a>
         </x-container>
     </section>
+
+    <script>
+    (() => {
+        const sec = document.querySelector('[data-new-arrival]'); if (!sec) return;
+        if (!('IntersectionObserver' in window)) { sec.classList.add('is-in'); return; }
+        const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }); }, { threshold: 0.2 });
+        io.observe(sec);
+    })();
+    </script>
 
     {{-- What's Hot: the current featured promo poster, just before the customer reviews. --}}
     {{-- Side by side (900px and wider): the text is scaled to the poster's height at every width, so the badge is level with
@@ -266,13 +285,20 @@
         @keyframes hsfade { from { opacity: 0 } to { opacity: 1 } }
         .hs-draw path, .hs-draw line, .hs-draw polyline, .hs-draw polygon, .hs-draw rect, .hs-draw circle, .hs-draw ellipse { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hsdraw 1.8s ease-in-out both; }
         .hs-draw text, .hs-draw image { animation: hsfade .7s 1s both; }
+        /* Comes alive in view: text slides in, "drawn as you type" types itself out, the sheet rises in and draws itself. */
+        .home-sld [data-hs-anim] { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+        .home-sld .home-sld-sheet[data-hs-anim] { transform: translateY(30px) scale(.97); transition-delay: .15s; }
+        .home-sld.is-in [data-hs-anim] { opacity: 1; transform: none; }
+        .hs-type.is-typing::after { content: ""; display: inline-block; width: .08em; height: .9em; margin-left: .06em; background: currentColor; vertical-align: -.08em; animation: hsCaret .7s steps(1) infinite; }
+        @keyframes hsCaret { 50% { opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .home-sld [data-hs-anim] { opacity: 1; transform: none; transition: none; } .hs-type.is-typing::after { display: none; } }
         .home-sld-offer { display: inline-block; border-radius: .75rem; background: #ffb004; color: #1f2733; padding: .75rem 1rem; line-height: 1.35; }
     </style>
     <section aria-labelledby="home-sld-title" class="home-sld text-steel-950" data-home-sld>
         <x-container class="home-sld-grid py-12 sm:py-14">
-            <div>
+            <div data-hs-anim>
                 <p class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold tracking-wide text-steel-950 uppercase" style="background: #ffaf00">New for members</p>
-                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-steel-950 sm:text-4xl">Make your Solar PV System Plans, <span class="text-gold-800">drawn as you type</span></h2>
+                <h2 id="home-sld-title" class="mt-4 text-3xl font-extrabold text-steel-950 sm:text-4xl">Make your Solar PV System Plans, <span class="hs-type text-gold-800" data-hs-type>drawn as you type</span></h2>
                 <p class="mt-3 max-w-xl text-steel-700">Fill in your solar panels, inverter, batteries and site, and your PV-1 to PV-3 sheets draw themselves in our plan template: wiring and block diagram, single-line diagram and design analysis.</p>
                 @if ($sldSlotsHome > 0)
                     <p class="home-sld-offer mt-5"><strong>Launch offer: {{ $sldFeeHome }}</strong> instead of ₱5,000 for the first 100 members · {{ $sldSlotsHome }} {{ $sldSlotsHome === 1 ? 'slot' : 'slots' }} left</p>
@@ -285,12 +311,25 @@
                     <a href="/pv-calculator" class="{{ Ui::button('secondary', 'md') }}">Size It First: PV Calculator</a>
                 </div>
             </div>
-            <a href="/services/sld-block-diagram#sld-maker" class="home-sld-sheet" data-home-sld-sheet aria-label="Sample PV-2 sheet: single-line diagram. Make your Solar PV System Plans.">
+            <a href="/services/sld-block-diagram#sld-maker" class="home-sld-sheet" data-hs-anim data-home-sld-sheet aria-label="Sample PV-2 sheet: single-line diagram. Make your Solar PV System Plans.">
                 <img src="/images/sld-sample-pv2.svg?v={{ filemtime(public_path('images/sld-sample-pv2.svg')) }}" width="1191" height="842" loading="lazy" decoding="async" alt="Sample PV-2 plan sheet with a single-line diagram, from the JFL Solar plan template">
             </a>
         </x-container>
     </section>
     <script>
+        (function () {
+            var sec = document.querySelector('[data-home-sld]'); if (!sec) return;
+            var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!('IntersectionObserver' in window) || reduce) { sec.classList.add('is-in'); return; }
+            var t = sec.querySelector('[data-hs-type]'), full = t ? t.textContent : '';
+            if (t) { t.setAttribute('aria-label', full); t.textContent = ''; t.classList.add('is-typing'); }
+            var io = new IntersectionObserver(function (es) {
+                if (!es[0].isIntersecting) return; io.disconnect(); sec.classList.add('is-in');
+                if (!t) return; var i = 0;
+                setTimeout(function step() { t.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(step, 70); else setTimeout(function () { t.classList.remove('is-typing'); t.removeAttribute('aria-label'); }, 1400); }, 600);
+            }, { threshold: 0.25 });
+            io.observe(sec);
+        })();
         (function () {
             var box = document.querySelector('[data-home-sld-sheet]');
             if (!box || !window.fetch || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
