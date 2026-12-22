@@ -279,7 +279,8 @@
     <style>
         .home-sld { background-color: #e3e7ec; background-image: linear-gradient(rgba(51,63,79,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(51,63,79,.06) 1px, transparent 1px); background-size: 48px 48px; }
         .home-sld-grid { display: grid; gap: 2rem; }
-        @media (min-width: 900px) { .home-sld-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; } }
+        /* Wide screens: the sample sheet on the LEFT, so it alternates with the DIYer's Favorite poster (on the right) above it. */
+        @media (min-width: 900px) { .home-sld-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; } .home-sld-grid > .home-sld-sheet { order: -1; } }
         .home-sld-sheet { display: block; background: #fff; border-radius: var(--radius-panel); padding: .6rem; box-shadow: 0 14px 32px rgb(31 39 51 / .18); border: 1px solid #c9d0d9; }
         .home-sld-sheet svg, .home-sld-sheet img { display: block; width: 100%; height: auto; }
         @keyframes hsdraw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
