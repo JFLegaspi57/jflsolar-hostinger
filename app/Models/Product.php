@@ -22,6 +22,14 @@ class Product extends Model
         return in_array($this->slug, self::HOT_SELLING, true);
     }
 
+    /** Products that show the "✨ Latest" badge (card and product page), by slug: newly added models. */
+    public const LATEST = ['goodwe-gw16k-es-g30-hybrid-inverter'];
+
+    public function isLatest(): bool
+    {
+        return in_array($this->slug, self::LATEST, true);
+    }
+
     protected function casts(): array
     {
         return [
