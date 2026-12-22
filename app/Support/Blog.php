@@ -120,6 +120,9 @@ final class Blog
         $posts = BlogPost::query()->where('status', 'published')
             ->when(Site::isProduction(), fn ($q) => $q->where('is_sample', false))
             ->orderByDesc('published_at')->orderByDesc('created_at')->get();
+        // Newest first by the date the visitor SEES (the date label, e.g. "14 December 2026" or "10–14 November 2026",
+        // when one is set), so a post published later but dated earlier does not jump ahead of a newer story.
+        $posts = $posts->sortByDesc(fn (BlogPost $p) => self::sortDate($p).'|'.str_pad((string) (($p->published_at ?? $p->created_at)?->getTimestamp() ?? 0), 12, '0', STR_PAD_LEFT))->values();
 
         return self::withImages($posts);
     }
@@ -213,6 +216,21 @@ final class Blog
     }
 
     /** Date shown on a post, e.g. "12 November 2026", or its own label such as "10–14 November 2026". */
+    /** The shown date as Y-m-d for ordering: the last date in the label (the end of a range), else the published date. */
+    private static function sortDate(BlogPost $p): string
+    {
+        $label = trim((string) $p->date_label);
+        if ($label !== '' && preg_match_all('/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/', str_replace(['–', '—'], ' ', $label), $m, PREG_SET_ORDER)) {
+            $last = end($m);
+            $d = \DateTime::createFromFormat('!j F Y', $last[1].' '.$last[2].' '.$last[3]);
+            if ($d) {
+                return $d->format('Y-m-d');
+            }
+        }
+
+        return ($p->published_at ?? $p->created_at)?->timezone('Asia/Manila')->format('Y-m-d') ?? '0000-00-00';
+    }
+
     public static function date(BlogPost $p): string
     {
         if (($label = trim((string) $p->date_label)) !== '') {
