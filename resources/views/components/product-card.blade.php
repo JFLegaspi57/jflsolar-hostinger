@@ -16,6 +16,8 @@
         @endif
         @if ($product->isHotSelling())
             <x-hot-badge style="position: absolute; top: .65rem; left: .65rem; z-index: 3" />
+        @elseif ($product->isLatest())
+            <x-latest-badge style="position: absolute; top: .65rem; left: .65rem; z-index: 3" />
         @endif
     </div>
     <div class="flex flex-1 flex-col p-4">
