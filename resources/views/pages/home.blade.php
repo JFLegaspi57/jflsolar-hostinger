@@ -122,8 +122,8 @@
             </div>
             <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" class="new-arrival-poster overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
                 <picture>
-                    <source type="image/webp" srcset="/images/new-goodwe-16kw-sq-720.webp 720w, /images/new-goodwe-16kw-sq-1080.webp 1080w" sizes="(min-width: 900px) 30rem, 100vw">
-                    <img src="/images/new-goodwe-16kw-sq-1080.jpg" srcset="/images/new-goodwe-16kw-sq-720.jpg 720w, /images/new-goodwe-16kw-sq-1080.jpg 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1080" loading="lazy" decoding="async" alt="GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 48 V battery">
+                    <source type="image/webp" srcset="/images/new-goodwe-16kw-sq-720.webp?v=2 720w, /images/new-goodwe-16kw-sq-1080.webp?v=2 1080w" sizes="(min-width: 900px) 30rem, 100vw">
+                    <img src="/images/new-goodwe-16kw-sq-1080.jpg?v=2" srcset="/images/new-goodwe-16kw-sq-720.jpg?v=2 720w, /images/new-goodwe-16kw-sq-1080.jpg?v=2 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1080" loading="lazy" decoding="async" alt="GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 48 V battery">
                 </picture>
             </a>
         </x-container>
