@@ -65,8 +65,10 @@
                 @endforeach
             </ul>
         @elseif ($g['type'] === 'photo')
-            <figure style="margin: 1.5rem auto; max-width: 30rem">
-                <x-media-image :asset="$g['asset']" sizes="(min-width: 640px) 30rem, 100vw" fit="contain" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="height: auto" />
+            <figure style="margin: 1.5rem 0; width: 100%">
+                <a href="{{ $g['asset']->url($g['asset']->bestWidth(2400)) }}" target="_blank" rel="noopener" title="Open full size">
+                    <x-media-image :asset="$g['asset']" sizes="(min-width: 1024px) 760px, 100vw" fit="contain" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="height: auto" />
+                </a>
                 @if ($g['asset']->caption)<figcaption class="mt-2 text-center text-sm text-steel-600">{{ $g['asset']->caption }}</figcaption>@endif
             </figure>
         @elseif ($g['type'] === 'video')
