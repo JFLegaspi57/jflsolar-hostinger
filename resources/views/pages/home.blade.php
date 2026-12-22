@@ -352,123 +352,144 @@
         })();
     </script>
 
-    {{-- Latest blog posts (newest first), right under the packages. --}}
+    {{-- Latest blog posts (newest first) as photo cards on a strip that scrolls slowly from right to left by itself.
+         Stops while hovered, touched or focused; visitors can swipe or use the arrows. --}}
     @if ($latestPosts->isNotEmpty())
         <x-section labelledby="blog-title" data-latest-blog>
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <x-section-heading id="blog-title" eyebrow="Blog" title="Latest from our blog" intro="Notes, lessons and stories from the field: Solar PV Systems, projects and operations." />
                 <a href="/blog" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All blog posts</a>
             </div>
-            @php $post = $latestPosts->first(); @endphp
-            <style>.blog-latest-photo { aspect-ratio: 3 / 2; } @media (min-width: 768px) { .blog-latest-photo { aspect-ratio: auto; min-height: 20rem; } }</style>
-            <article class="group relative mt-10 grid overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white md:grid-cols-2">
-                @if ($post->cover)
-                    <div class="blog-latest-photo overflow-hidden bg-steel-100">
-                        <x-media-image :asset="$post->cover" sizes="(min-width: 768px) 600px, 100vw" class="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]" style="object-position: {{ \App\Support\Blog::focus($post->cover) }}" />
-                    </div>
-                @endif
-                <div class="flex flex-col justify-center p-6 sm:p-8">
-                    <p class="text-xs font-semibold tracking-wide text-steel-600 uppercase"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ \App\Support\Blog::date($post) }}</time></p>
-                    <h3 class="mt-2 text-2xl font-bold text-steel-950"><a href="/blog/{{ $post->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $post->title }}</a></h3>
-                    @if ($post->excerpt)<p class="mt-3 text-steel-600">{{ $post->excerpt }}</p>@endif
-                    <p class="mt-5 text-sm font-semibold text-steel-900">Read more <span aria-hidden="true">→</span></p>
+            <div class="sc mt-10" data-scroller aria-label="Latest blog posts">
+                <div class="sc-track" data-sc-track>
+                    @foreach ($latestPosts as $i => $post)
+                        <article class="sc-card group relative overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white">
+                            <div class="sc-photo bg-steel-100">
+                                @if ($post->cover)
+                                    <x-media-image :asset="$post->cover" sizes="360px" class="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" style="object-position: {{ \App\Support\Blog::focus($post->cover) }}" />
+                                @else
+                                    <x-placeholder-image label="Blog photo" />
+                                @endif
+                                <span class="sc-chip"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ \App\Support\Blog::date($post) }}</time></span>
+                                @if ($i === 0)<span class="sc-new">Newest</span>@endif
+                            </div>
+                            <div class="p-5">
+                                <h3 class="sc-title text-lg font-bold text-steel-950"><a href="/blog/{{ $post->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $post->title }}</a></h3>
+                                @if ($post->excerpt)<p class="sc-text mt-2 text-sm text-steel-600">{{ $post->excerpt }}</p>@endif
+                                <p class="mt-4 text-sm font-semibold text-steel-900">Read more <span aria-hidden="true">→</span></p>
+                            </div>
+                        </article>
+                    @endforeach
                 </div>
-            </article>
+                <div class="sc-nav"><button type="button" class="sc-btn" data-sc-prev aria-label="Scroll back">‹</button><button type="button" class="sc-btn" data-sc-next aria-label="Scroll forward">›</button></div>
+            </div>
         </x-section>
     @endif
 
     {{-- The "Two pathways" panels (I want solar installed / I'm buying equipment) were removed from the home page at JF's request (Dec 2026); their texts stay in Page text. --}}
 
-    {{-- Project installations: one project at a time, changing every few seconds (the latest project first),
-         with arrows and dots. Stops while hovered or focused, and for visitors who prefer reduced motion. --}}
+    {{-- Project installations: photo cards with the system size and town on the photo, on a strip that scrolls
+         slowly from left to right by itself (the latest project first). Stops while hovered, touched or focused. --}}
     @if ($installProjects->isNotEmpty())
         <x-section labelledby="latest-project-title" data-latest-project>
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <x-section-heading id="latest-project-title" eyebrow="Projects" title="Project installations" />
                 <a href="/projects" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All projects</a>
             </div>
-            <style>
-                .pj-slides { position: relative; display: grid; }
-                .pj-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
-                .pj-slide.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease; }
-                .pj-slide.is-on .pj-photo img { animation: pjZoom 7s ease-out both; }
-                @keyframes pjZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
-                .pj-photo { position: relative; aspect-ratio: 3 / 2; } @media (min-width: 768px) { .pj-photo { aspect-ratio: auto; min-height: 22rem; } }
-                .pj-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-                .pj-nav { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 1.25rem; }
-                .pj-btn { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #c9ced6; background: #fff; color: #1f2733; font-size: 1.25rem; }
-                .pj-btn:hover { background: #fff4d6; border-color: #ffb004; }
-                .pj-dot { width: .6rem; height: .6rem; border-radius: 999px; background: #c9ced6; border: 0; padding: 0; transition: width .3s, background .3s; }
-                .pj-dot[aria-current="true"] { width: 1.6rem; background: #ffb004; }
-                @media (prefers-reduced-motion: reduce) { .pj-slide, .pj-slide.is-on { transition: none; } .pj-slide.is-on .pj-photo img { animation: none; } }
-            </style>
-            <div class="mt-10" data-pj-carousel aria-roledescription="carousel" aria-label="Project installations">
-                <div class="pj-slides">
+            <div class="sc mt-10" data-scroller data-sc-dir="right" aria-label="Project installations">
+                <div class="sc-track" data-sc-track>
                     @foreach ($installProjects as $i => $lp)
-                        @php $lpSize = $lp->system_size_confirmed ? \App\Support\Pricing::formatCapacity($lp->system_size_kwp, 'kWp') : null; @endphp
-                        <article class="pj-slide group relative grid overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white md:grid-cols-2 {{ $i === 0 ? 'is-on' : '' }}" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ $installProjects->count() }}" @if ($i !== 0) aria-hidden="true" @endif>
-                            <div class="pj-photo overflow-hidden bg-steel-100">
+                        @php $lpSize = $lp->system_size_confirmed ? \App\Support\Pricing::formatCapacity($lp->system_size_kwp, 'kWp') : null; $lpType = \App\Support\Labels::PROJECT_TYPE[$lp->project_type] ?? ''; @endphp
+                        <article class="sc-card sc-card-pj group relative overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white">
+                            <div class="sc-photo sc-photo-pj bg-steel-100">
                                 @if ($lp->cover)
-                                    <x-media-image :asset="$lp->cover" sizes="(min-width: 768px) 600px, 100vw" :priority="$i === 0" class="h-full w-full" />
+                                    <x-media-image :asset="$lp->cover" sizes="400px" class="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" />
                                 @else
                                     <x-placeholder-image label="Project photo pending" />
                                 @endif
+                                <div class="sc-shade" aria-hidden="true"></div>
+                                @if ($i === 0)<span class="sc-new">Latest project</span>@endif
+                                <div class="sc-over">
+                                    @if ($lpSize)<p class="sc-big tabular">{{ $lpSize }}</p>@endif
+                                    <p class="sc-where">{{ $lpType }}@if ($lp->location)<span aria-hidden="true"> · </span>{{ $lp->location }}@endif</p>
+                                </div>
                             </div>
-                            <div class="flex flex-col justify-center p-6 sm:p-8">
-                                <p class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide text-steel-600 uppercase">
-                                    <span>{{ \App\Support\Labels::PROJECT_TYPE[$lp->project_type] ?? '' }}</span>
-                                    @if ($lp->location)<span aria-hidden="true">·</span><span class="normal-case tracking-normal">{{ $lp->location }}</span>@endif
-                                    @if ($lpSize)<span aria-hidden="true">·</span><span class="tabular">{{ $lpSize }}</span>@endif
-                                </p>
-                                <h3 class="mt-2 text-2xl font-bold text-steel-950"><a href="/projects/{{ $lp->slug }}" class="after:absolute after:inset-0 hover:underline" @if ($i !== 0) tabindex="-1" @endif>{{ $lp->title }}</a></h3>
-                                @if ($lp->summary)<p class="mt-3 text-steel-600">{{ $lp->summary }}</p>@endif
-                                <p class="mt-5 text-sm font-semibold text-steel-900">View project <span aria-hidden="true">→</span></p>
+                            <div class="p-5">
+                                <h3 class="sc-title text-lg font-bold text-steel-950"><a href="/projects/{{ $lp->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $lp->title }}</a></h3>
+                                <p class="mt-3 text-sm font-semibold text-steel-900">View project <span aria-hidden="true">→</span></p>
                             </div>
                         </article>
                     @endforeach
                 </div>
-                @if ($installProjects->count() > 1)
-                    <div class="pj-nav">
-                        <button type="button" class="pj-btn" data-pj-prev aria-label="Previous project">‹</button>
-                        @foreach ($installProjects as $i => $lp)
-                            <button type="button" class="pj-dot" data-pj-dot="{{ $i }}" aria-label="Show project {{ $i + 1 }}" aria-current="{{ $i === 0 ? 'true' : 'false' }}"></button>
-                        @endforeach
-                        <button type="button" class="pj-btn" data-pj-next aria-label="Next project">›</button>
-                    </div>
-                    <script>
-                    (() => {
-                        const root = document.currentScript.closest('[data-pj-carousel]');
-                        const slides = [...root.querySelectorAll('.pj-slide')], dots = [...root.querySelectorAll('[data-pj-dot]')];
-                        let at = 0, timer = null;
-                        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                        const show = (n) => {
-                            at = (n + slides.length) % slides.length;
-                            slides.forEach((s, i) => {
-                                const on = i === at;
-                                s.classList.toggle('is-on', on);
-                                on ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true');
-                                s.querySelectorAll('a').forEach((a) => on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'));
-                                if (on) s.querySelectorAll('img[loading="lazy"]').forEach((im) => im.loading = 'eager');
-                            });
-                            dots.forEach((d, i) => d.setAttribute('aria-current', i === at ? 'true' : 'false'));
-                            // Load the next photo ahead of time.
-                            slides[(at + 1) % slides.length].querySelectorAll('img[loading="lazy"]').forEach((im) => im.loading = 'eager');
-                        };
-                        const start = () => { if (!reduce && !timer) timer = setInterval(() => show(at + 1), 6000); };
-                        const stop = () => { clearInterval(timer); timer = null; };
-                        root.querySelector('[data-pj-prev]').addEventListener('click', () => { stop(); show(at - 1); start(); });
-                        root.querySelector('[data-pj-next]').addEventListener('click', () => { stop(); show(at + 1); start(); });
-                        dots.forEach((d, i) => d.addEventListener('click', () => { stop(); show(i); start(); }));
-                        root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', start);
-                        root.addEventListener('focusin', stop); root.addEventListener('focusout', start);
-                        // Only runs while the section is on screen.
-                        new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? start() : stop()), { threshold: 0.3 }).observe(root);
-                    })();
-                    </script>
-                @endif
+                <div class="sc-nav"><button type="button" class="sc-btn" data-sc-prev aria-label="Scroll back">‹</button><button type="button" class="sc-btn" data-sc-next aria-label="Scroll forward">›</button></div>
             </div>
         </x-section>
     @endif
+
+    <style>
+        .sc { position: relative; }
+        .sc-track { display: flex; gap: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: .25rem .25rem 1rem; }
+        .sc-track::-webkit-scrollbar { display: none; }
+        .sc-card { flex: 0 0 min(80vw, 21rem); box-shadow: 0 8px 22px rgb(31 39 51 / .08); transition: transform .3s ease, box-shadow .3s ease; }
+        .sc-card-pj { flex-basis: min(84vw, 24rem); }
+        .sc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgb(31 39 51 / .16); }
+        .sc-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+        .sc-photo-pj { aspect-ratio: 4 / 3; }
+        .sc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .sc-chip { position: absolute; left: .75rem; bottom: .75rem; border-radius: 999px; background: rgb(255 255 255 / .94); color: #1f2733; font-size: .75rem; font-weight: 700; padding: .25rem .65rem; }
+        .sc-new { position: absolute; left: .75rem; top: .75rem; border-radius: 999px; background: #ffb004; color: #1f2733; font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .25rem .6rem; }
+        .sc-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(15 23 34 / .78)); }
+        .sc-over { position: absolute; left: 1rem; right: 1rem; bottom: .85rem; color: #fff; }
+        .sc-big { font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+        .sc-where { font-size: .85rem; font-weight: 600; opacity: .95; }
+        .sc-title, .sc-text { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+        .sc-title { -webkit-line-clamp: 2; } .sc-text { -webkit-line-clamp: 3; }
+        .sc-nav { display: flex; justify-content: center; gap: .75rem; margin-top: .75rem; }
+        .sc-btn { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #c9ced6; background: #fff; color: #1f2733; font-size: 1.25rem; }
+        .sc-btn:hover { background: #fff4d6; border-color: #ffb004; }
+        @media (prefers-reduced-motion: reduce) { .sc-card, .sc-card:hover { transition: none; transform: none; } }
+    </style>
+    <script>
+    (() => {
+        // Each strip drifts on its own (blog right-to-left, projects left-to-right) and loops without end:
+        // the cards are copied once so the strip can wrap around. Hover, touch or focus stops it; the arrows jump one card.
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelectorAll('[data-scroller]').forEach((root) => {
+            const track = root.querySelector('[data-sc-track]');
+            const cards = [...track.children];
+            const nav = root.querySelector('.sc-nav');
+            if (track.scrollWidth <= track.clientWidth + 4) { nav.hidden = true; return; } // everything fits: nothing to scroll
+            cards.forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.setAttribute('inert', ''); k.querySelectorAll('img').forEach((im) => im.loading = 'eager'); track.appendChild(k); });
+            const loop = () => track.children[cards.length].offsetLeft - cards[0].offsetLeft; // width of one full set
+            const dir = root.dataset.scDir === 'right' ? -1 : 1; // 1: content moves right to left
+            let pos = dir === 1 ? 0 : loop(), paused = false, visible = false, hold = 0, last = 0;
+            track.scrollLeft = pos;
+            const wrap = () => { const L = loop(); if (pos >= L) pos -= L; if (pos < 0) pos += L; };
+            const tick = (t) => {
+                const dt = last ? Math.min(t - last, 50) : 0; last = t;
+                if (!paused && visible && !reduce && Date.now() > hold) {
+                    if (Math.abs(track.scrollLeft - Math.round(pos)) > 2) pos = track.scrollLeft; // the visitor swiped
+                    pos += dir * dt * 0.035; wrap(); track.scrollLeft = pos;
+                }
+                requestAnimationFrame(tick);
+            };
+            const step = (n) => {
+                const w = cards[0].getBoundingClientRect().width + 20;
+                pos = track.scrollLeft; if (n < 0 && pos < w) { pos += loop(); track.scrollLeft = pos; }
+                hold = Date.now() + 2500; pos += n * w;
+                track.scrollTo({ left: pos, behavior: reduce ? 'auto' : 'smooth' });
+                setTimeout(() => { pos = track.scrollLeft; wrap(); track.scrollLeft = pos; }, 700);
+            };
+            root.querySelector('[data-sc-prev]').addEventListener('click', () => step(-1));
+            root.querySelector('[data-sc-next]').addEventListener('click', () => step(1));
+            track.addEventListener('mouseenter', () => paused = true); track.addEventListener('mouseleave', () => { paused = false; pos = track.scrollLeft; });
+            track.addEventListener('touchstart', () => paused = true, { passive: true }); track.addEventListener('touchend', () => { hold = Date.now() + 2500; paused = false; pos = track.scrollLeft; }, { passive: true });
+            track.addEventListener('focusin', () => paused = true); track.addEventListener('focusout', () => { paused = false; pos = track.scrollLeft; });
+            new IntersectionObserver((es) => es.forEach((e) => visible = e.isIntersecting), { threshold: 0.1 }).observe(root);
+            requestAnimationFrame(tick);
+        });
+    })();
+    </script>
 
     {{-- How a project works, right after Project installations. --}}
     {{-- Process --}}
@@ -532,8 +553,8 @@
         const targets = [];
         sections.forEach((sec) => {
             // Headings and intro text first, then each card in a grid one after another.
-            // The project slideshow animates itself, so it is left out.
-            const cards = [...sec.querySelectorAll('[data-poster-card], article, .grid > li, .grid > div, ul.grid > li')].filter((c) => !c.closest('[data-pj-carousel]'));
+            // The scrolling strips (blog, projects) move by themselves, so their cards are left out.
+            const cards = [...sec.querySelectorAll('[data-poster-card], article, .grid > li, .grid > div, ul.grid > li')].filter((c) => !c.closest('[data-pj-carousel]') && !c.closest('[data-scroller]'));
             const cardSet = new Set(cards);
             const blocks = [...sec.querySelectorAll('h2, h2 + p, .section-heading, picture, img')].filter((el) => ![...cardSet].some((c) => c.contains(el)));
             if (!cards.length && !blocks.length) { sec.dataset.reveal = ''; targets.push(sec); return; }

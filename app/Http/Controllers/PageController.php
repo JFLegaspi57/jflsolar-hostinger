@@ -36,8 +36,8 @@ class PageController extends Controller
             // "Project installations" under the two pathways: a slideshow of all projects, starting with the latest
             // one added (a new project leads automatically), then the rest in the Projects page order.
             'installProjects' => self::latestFirst($s['projects']),
-            // The newest blog post, shown under "Start from a package"; a new post replaces it automatically.
-            'latestPosts' => rescue(fn () => \App\Support\Blog::published()->take(1), collect(), false),
+            // The 8 newest blog posts, on the scrolling strip under "Start from a package"; new posts lead automatically.
+            'latestPosts' => rescue(fn () => \App\Support\Blog::published()->take(8)->values(), collect(), false),
             'why' => $s['blocks']->where('section', 'why')->values(),
         ]);
     }
