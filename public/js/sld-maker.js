@@ -503,7 +503,7 @@ window.JflSldCatalog = {
             [function (cx, cy) { return mcbV(cx, cy - 5.5); }, 'MOLDED CASE CIRCUIT BREAKER (MCCB)'],
             [function (cx, cy) { return spd2(cx, cy - 5); }, 'SURGE PROTECTION DEVICE (SPD)'],
             [function (cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#fff" stroke="#111" stroke-width="1"/>' + tx(cx, cy + 2.5, 'M', 6.5, 'middle', 'bold'); }, 'KILOWATT-HOUR / NET METER'],
-            [function (cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="none" stroke="#111" stroke-width="1"/>'; }, 'CT SENSOR (ARROW TO INVERTER)'],
+            [function (cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="none" stroke="#111" stroke-width="1"/>'; }, 'CT SENSOR (ARROW TO GRID)'],
             [function (cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#fff" stroke="#111" stroke-width="1"/>' + tx(cx, cy + 2.5, 'G', 6.5, 'middle', 'bold'); }, 'GENERATOR'],
             [function (cx, cy) { return gnd2(cx, cy - 5); }, 'GROUNDING / EQUIPMENT GROUNDING'],
             [function (cx, cy) { return L(cx - 10, cy, cx + 10, cy, '#111', 1.1); }, 'POWER CONDUCTOR'],
@@ -835,7 +835,7 @@ window.JflSldCatalog = {
             }
             // CT, meter, service entrance
             s += L(843.9, gridY, 875, gridY) + '<circle cx="878.9" cy="' + gridY + '" r="4.5" fill="none" stroke="#111" stroke-width="1"/>' + P('M876,' + (gridY + 7) + ' l-5,2 l5,2 M871,' + (gridY + 9) + ' L885,' + (gridY + 9), '#111', 0.9) + L(883.4, gridY, 950.6, gridY);
-            s += tx(899.3, 163.2, 'CT ARROW POINTING', 5.2, 'middle') + tx(899.3, 168.7, 'TO INVERTER', 5.2, 'middle');
+            s += tx(899.3, 163.2, 'CT ARROW POINTING', 5.2, 'middle') + tx(899.3, 168.7, 'TO THE GRID', 5.2, 'middle');
             s += P('M' + invR + ',' + (invT + 4) + ' L590,' + (invT + 4) + ' L590,107 L878.9,107 L878.9,' + (gridY - 4.5), '#111', 0.8, '1.5 1.5') + tx(724.9, 104, 'CT CABLE', 5.2, 'middle');
             s += '<circle cx="956.4" cy="' + gridY + '" r="7.5" fill="#fff" stroke="#111" stroke-width="1.1"/>' + tx(956.4, gridY + 2.8, 'M', 7.5, 'middle', 'bold') + L(963.9, gridY, 1033.5, gridY) + L(1033.5, gridY, 1033.5, 103) + L(1033.5, 103, 1050, 103);
             s += tx(968, 137, v.nm ? 'NET METER (BIDIRECTIONAL)' : 'KILOWATT-HOUR METER', 6.2);
@@ -910,7 +910,7 @@ window.JflSldCatalog = {
         var so = ['1. UTILITY HAS 24 HOURS UNRESTRICTED ACCESS TO ALL PV SYSTEM COMPONENTS LOCATED AT SERVICE ENTRANCE.', '2. MODULES SHALL CONFORM TO IEC 61215 AND IEC 61730.', '3. CONDUCTORS EXPOSED TO SUNLIGHT SHALL BE LISTED AS SUNLIGHT RESISTANT AS PER PEC.', '4. CONDUCTORS EXPOSED TO WET LOCATION SHALL BE SUITABLE FOR USE ON WET LOCATION AS PER PEC.'];
         var k = 5;
         if (v.type !== 'offgrid') so.push((k++) + (v.nm ? '. THE INVERTER EXPORTS TO THE GRID UNDER A NET-METERING AGREEMENT WITH THE LOCAL POWER COMPANY (BIDIRECTIONAL METER).' : '. THE INVERTER SHALL BE SET TO ZERO EXPORT. THE CT ON THE GRID LINE MEASURES IMPORT AND EXPORT FOR THIS CONTROL.'));
-        if (v.type === 'hybrid') so.push((k++) + '. A CT SENSOR SHALL BE CLAMPED ON THE LINE CONDUCTOR RIGHT AFTER THE KILOWATT-HOUR METER, WITH ITS ARROW POINTING TO THE INVERTER.');
+        if (v.type === 'hybrid') so.push((k++) + '. A CT SENSOR SHALL BE CLAMPED ON THE LINE CONDUCTOR RIGHT AFTER THE KILOWATT-HOUR METER, WITH ITS ARROW POINTING TO THE GRID (HOUSE → GRID, AS THE INVERTER MANUAL SAYS).');
         if (v.rsd) so.push((k++) + '. THE RSD 230V AC SUPPLY SHALL BE TAPPED RIGHT AFTER THE ' + (bk ? bk + 'AT ' : '') + 'INVERTER ' + (v.type === 'gridtie' ? 'AC OUTPUT' : 'BACKUP OUTPUT') + ' MCB THROUGH THE NC E-STOP.', '      PRESSING THE E-STOP SHUTS DOWN THE PV STRINGS.');
         so.push((k++) + '. WARNING SIGNS SHALL BE MOUNTED ON OR ADJACENT TO THE VISIBLE DISCONNECTION DEVICES.');
         if (v.ats) so.push((k++) + '. A ' + ats.p + ' ' + (ats.a ? ats.a + 'A ' : '') + 'INTERLOCKED ATS FEEDS THE MDP: N = INVERTER BACK-UP OUTPUT (PRIORITY); R = UTILITY GRID (BACKUP).');
