@@ -22,7 +22,7 @@ final class NewsletterAuto
     /** Newsletters per rolling 24 hours: Gmail allows about 500 a day; info@jflsolar.ph is on Hostinger Standard Business Email (3,000 a day), so leave room for replies. */
     public static function dailyLimit(): int
     {
-        return WelcomeEmail::viaGmail() ? 450 : 2500;
+        return ! Campaigns::viaMailbox() && WelcomeEmail::viaGmail() ? 450 : 2500;
     }
 
     public static function on(string $slug): bool

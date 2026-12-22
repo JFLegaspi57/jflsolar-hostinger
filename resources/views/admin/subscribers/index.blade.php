@@ -15,7 +15,10 @@
     @if ($campaigns)
     <section id="newsletters" aria-labelledby="nl-h" class="mb-5 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4">
         <h2 id="nl-h" class="font-bold text-steel-950">Newsletters</h2>
-        <p class="mt-1 text-sm text-steel-700">One email per subscriber, with their own unsubscribe link, sent from {{ $welcome['from'] ?? 'the website mailbox' }}. "Send to everyone" keeps going in batches until all have it, or until the mail server stops it (for example a daily sending limit); press it again later to continue.</p>
+        <p class="mt-1 text-sm text-steel-700">One email per subscriber, with their own unsubscribe link, sent from <strong>{{ \App\Support\Campaigns::fromAddress() ?? 'the website mailbox' }}</strong> (up to {{ \App\Support\NewsletterAuto::dailyLimit() }} a day). "Send to everyone" keeps going in batches until all have it, or until the mail server stops it (for example a daily sending limit); press it again later to continue.</p>
+        @if (auth('web')->user()?->isOwner())
+            <form method="post" action="/admin/subscribers/newsletter-sender" class="mt-2">@csrf<input type="hidden" name="mailbox" value="{{ \App\Support\Campaigns::viaMailbox() ? '0' : '1' }}"><button type="submit" class="min-h-10 rounded-full border border-steel-400 px-4 text-sm font-semibold">{{ \App\Support\Campaigns::viaMailbox() ? 'Send newsletters from Gmail instead' : 'Send newsletters from '.(config('mail.from.address') ?: 'the website mailbox').' (Hostinger)' }}</button></form>
+        @endif
         <ul class="mt-3 grid gap-3">
             @foreach ($campaigns as $slug => $c)
                 @php $sentN = \App\Support\Campaigns::sentCount($slug); $leftN = \App\Support\Campaigns::waitingCount($slug); @endphp
