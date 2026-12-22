@@ -65,10 +65,25 @@
                 @endforeach
             </ul>
         @elseif ($g['type'] === 'photo')
+            @once
+                <style>
+                    .ip-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+                    .ip-dialog { max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; padding: 1rem; border: 0; background: transparent; }
+                    .ip-dialog::backdrop { background: rgb(10 14 20 / .92); }
+                    .ip-dialog[open] { display: flex; align-items: center; justify-content: center; }
+                    .ip-dialog img { max-width: min(96vw, 110rem); max-height: 88vh; width: auto; height: auto; border-radius: .5rem; background: #fff; }
+                    .ip-close { position: fixed; top: 1rem; right: 1rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.9rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; font-weight: 700; cursor: pointer; }
+                    .ip-close:hover, .ip-close:focus-visible { background: rgb(255 255 255 / .25); }
+                </style>
+            @endonce
             <figure style="margin: 1.5rem 0; width: 100%">
-                <a href="{{ $g['asset']->url($g['asset']->bestWidth(2400)) }}" target="_blank" rel="noopener" title="Open full size">
+                <button type="button" class="ip-open" aria-label="Open the picture full size" onclick="this.nextElementSibling.showModal()">
                     <x-media-image :asset="$g['asset']" sizes="(min-width: 1024px) 760px, 100vw" fit="contain" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="height: auto" />
-                </a>
+                </button>
+                <dialog class="ip-dialog" aria-label="{{ $g['asset']->alt }}" onclick="if (event.target === this) this.close()">
+                    <img src="{{ $g['asset']->url($g['asset']->bestWidth(2400)) }}" alt="{{ $g['asset']->alt }}" loading="lazy" />
+                    <button type="button" class="ip-close" onclick="this.closest('dialog').close()"><span aria-hidden="true">✕</span> Close</button>
+                </dialog>
                 @if ($g['asset']->caption)<figcaption class="mt-2 text-center text-sm text-steel-600">{{ $g['asset']->caption }}</figcaption>@endif
             </figure>
         @elseif ($g['type'] === 'video')
