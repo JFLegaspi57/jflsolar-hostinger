@@ -88,6 +88,47 @@
     @include('partials.hero-tilt')
     @include('partials.job-opening-strip')
 
+    {{-- New arrival: GoodWe 16kW hybrid inverter (ES G3), just before What's Hot. Phones: text, then the whole poster.
+         900px and wider: text left, portrait poster right. The poster is never cropped. --}}
+    <style>
+        .new-arrival { background: linear-gradient(160deg, #f3f7ff 0%, #ffffff 60%, #fff8e8 100%); }
+        .new-arrival-grid { display: grid; gap: 2rem; align-items: center; }
+        @media (min-width: 900px) { .new-arrival-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+        .new-arrival-poster { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+        .new-arrival-poster img { display: block; width: 100%; height: auto; }
+        .new-arrival-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .85rem; border-radius: 999px; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); }
+        .new-arrival-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .75rem; margin-top: 1rem; padding: .7rem 1rem; border-radius: .9rem; background: #1f2a3c; color: #fff; }
+        .new-arrival-price b { font-size: 1.75rem; line-height: 1.1; }
+        .new-arrival-price span { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffb004; }
+    </style>
+    <section aria-labelledby="new-arrival-title" class="new-arrival">
+        <x-container class="new-arrival-grid py-12 sm:py-14">
+            <div>
+                <p class="new-arrival-pill">✨ New · Latest model</p>
+                <h2 id="new-arrival-title" class="mt-4 text-3xl font-extrabold text-steel-950">GoodWe 16kW Hybrid Inverter</h2>
+                <p class="mt-2 font-semibold text-steel-600">ES G3 Series · GW16K-ES-G30 · Single phase · 48 V battery</p>
+                <p class="mt-3 max-w-xl text-steel-700">Made for big homes and small businesses: power the whole house from one single-phase hybrid inverter, with room for more solar and more batteries.</p>
+                <ul class="mt-3 text-steel-700" style="display: grid; gap: .15rem">
+                    <li>Up to <strong>32 kW of solar</strong> (200% oversizing), 3 MPPTs</li>
+                    <li><strong>2 battery inputs</strong>, 350 A total charge and discharge</li>
+                    <li>Backup switching under 4 ms · up to 10 units in parallel</li>
+                    <li><strong>10-year replacement warranty</strong> on both inverter and battery when paired with a GoodWe Lynx A G4</li>
+                </ul>
+                <div class="new-arrival-price"><span>Introductory price · limited time</span><b>₱106,000</b><em class="text-sm not-italic text-steel-300">VAT exclusive</em></div>
+                <div class="mt-5 flex flex-wrap gap-3">
+                    <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" class="{{ \App\Support\Ui::button('primary', 'md') }}">View the 16kW inverter</a>
+                    <a href="/products/goodwe-lynx-a-g4-16kwh-battery" class="{{ \App\Support\Ui::button('secondary', 'md') }}">GoodWe Lynx A G4 Battery</a>
+                </div>
+            </div>
+            <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" class="new-arrival-poster overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
+                <picture>
+                    <source type="image/webp" srcset="/images/new-goodwe-16kw-720.webp 720w, /images/new-goodwe-16kw-1080.webp 1080w" sizes="(min-width: 900px) 30rem, 100vw">
+                    <img src="/images/new-goodwe-16kw-1080.jpg" srcset="/images/new-goodwe-16kw-720.jpg 720w, /images/new-goodwe-16kw-1080.jpg 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1350" loading="lazy" decoding="async" alt="New, latest model: GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 48 V battery. 32 kW solar input with 200% PV oversizing and 3 MPPTs, 2 battery inputs (175 A each, 350 A total), backup under 4 ms with 17.6 kVA output, up to 10 units in parallel. 10 years replacement warranty on both inverter and battery when paired with a GoodWe Lynx A G4 battery. Introductory price ₱106,000, limited time only, per piece, VAT exclusive.">
+                </picture>
+            </a>
+        </x-container>
+    </section>
+
     {{-- What's Hot: the current featured promo poster, just before the customer reviews. --}}
     {{-- Side by side (900px and wider): the text is scaled to the poster's height at every width, so the badge is level with
          the poster's top and the buttons with its bottom. Phones and small tablets: text above, whole poster below.
