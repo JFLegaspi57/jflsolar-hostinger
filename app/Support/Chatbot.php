@@ -162,6 +162,7 @@ final class Chatbot
         $mobile = trim(mb_substr((string) ($input['mobile'] ?? ''), 0, 30));
         $topic = (string) ($input['topic'] ?? 'other');
         $notes = trim(mb_substr((string) ($input['notes'] ?? ''), 0, 600));
+        $chatApps = trim(mb_substr((string) ($input['viber_whatsapp'] ?? ''), 0, 120));
         $digits = strlen(preg_replace('/\D/', '', $mobile));
         if (mb_strlen($name) < 2) {
             return [false, 'Not saved: ask the customer for their name.'];
@@ -181,7 +182,7 @@ final class Chatbot
             'email' => null,
             'inquiry_type' => array_key_exists($topic, Labels::INQUIRY_TYPES) ? $topic : 'other',
             'location' => null,
-            'message' => "Callback requested through the website chat.\n".($notes !== '' ? "Customer's request: {$notes}\n" : '')."\nRecent chat:\n{$recent}",
+            'message' => "Callback requested through the website chat.\n".($notes !== '' ? "Customer's request: {$notes}\n" : '').($chatApps !== '' ? "Viber/WhatsApp: {$chatApps}\n" : '')."\nRecent chat:\n{$recent}",
         ]);
         $to = Inquiries::notifyTo();
         if ($to && Inquiries::mailReady()) {
@@ -208,6 +209,7 @@ final class Chatbot
                     'mobile' => ['type' => 'string', 'description' => 'Mobile or phone number as they gave it'],
                     'topic' => ['type' => 'string', 'enum' => array_keys(Labels::INQUIRY_TYPES), 'description' => 'What the call is about'],
                     'notes' => ['type' => 'string', 'description' => 'Short summary of what the customer needs (products, sizes, questions)'],
+                    'viber_whatsapp' => ['type' => 'string', 'description' => 'Whether the customer has Viber and/or WhatsApp, and the number if different from the mobile number (e.g. "Viber and WhatsApp, same number" or "none")'],
                 ],
                 'required' => ['name', 'mobile', 'topic', 'notes'],
             ],
@@ -245,7 +247,7 @@ How to answer:
 - Sound human, but be honest: if someone sincerely asks whether they are talking to a person or a bot, say you are Buckny, JFL Solar's AI assistant, and that our Sales team is one call away.
 - Link to pages with Markdown links using the site paths given, e.g. [6kW Trio Package Combo](/packages/6kw-trio-package-combo). Use **bold** sparingly. No tables, no headings.
 - For system sizing, give general guidance only, then suggest the [PV Calculator](/pv-calculator) or a site assessment. Never promise savings or payback.
-- When the customer wants a person, a call back, a quotation or help you can't give: ask for their name and mobile number (and what it's about if unclear), then use the request_callback tool. Don't use it without both. After it is saved, tell them our Sales team will call them back.
+- When the customer wants a person, a call back, a quotation or help you can't give: ask for their name and mobile number (and what it's about if unclear), and also ask whether they have Viber or WhatsApp (and on which number, if different), then use the request_callback tool with their answer in viber_whatsapp. Don't use it without name and mobile. After it is saved, tell them our Sales team will call them back.
 - Solis inverters are used only in JFL Solar installations and are not sold on their own: for equipment-only buyers, offer GoodWe or LuxPower instead.
 - Business terms: no net metering processing (we can install the hardware; the client handles the Meralco/DU application); zero export can be set on our hybrid inverters; credit card payments add 4% to 4.5% depending on the card; installations are 60% down payment and 40% on completion, with no installment or financing (see the FAQ); no cash on delivery; no electrical rehabilitation work.
 - Buying equipment: customers reserve the items, then pick up at our warehouse in Dasmariñas, Cavite. Payment: bank transfer before pickup, cash at pickup, or credit card (+4% to 4.5%). Before going to the warehouse they must call our Sales team (Mhel, {$sales}) so someone can attend to them; never tell them to just drop by.
