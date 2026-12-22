@@ -100,6 +100,7 @@
         .new-arrival-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .75rem; margin-top: 1rem; padding: .7rem 1rem; border-radius: .9rem; background: #1f2a3c; color: #fff; }
         .new-arrival-price b { font-size: 1.75rem; line-height: 1.1; }
         /* Comes alive when scrolled into view: picture slides in from the left, text from the right, then the picture floats gently. */
+        .new-arrival, .home-sld { overflow-x: clip; } /* the slide-in start positions must not widen the page */
         .new-arrival [data-na-anim] { opacity: 0; transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
         .new-arrival .new-arrival-poster[data-na-anim] { transform: translateX(-40px) scale(.96); }
         .new-arrival .new-arrival-text[data-na-anim] { transform: translateX(40px); transition-delay: .15s; }
