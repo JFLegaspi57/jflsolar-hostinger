@@ -18,7 +18,7 @@ class CampaignMail extends Mailable
     public function envelope(): Envelope
     {
         $subject = Campaigns::get($this->slug)['subject'] ?? Site::NAME;
-        if (\App\Support\WelcomeEmail::viaGmail()) {
+        if (! Campaigns::viaMailbox() && \App\Support\WelcomeEmail::viaGmail()) {
             return new Envelope(from: new Address((string) config('mail.mailers.gmail.username'), Site::NAME), subject: $subject);
         }
         $s = PublicContent::settings();

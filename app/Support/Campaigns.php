@@ -138,8 +138,31 @@ final class Campaigns
         }
     }
 
+    /** Newsletters go out from the website mailbox (info@jflsolar.ph) instead of Gmail, when the owner switched it on. Gmail stays saved for the welcome email. */
+    public static function viaMailbox(): bool
+    {
+        return is_file(storage_path('app/newsletters-via-mailbox')) && Inquiries::mailReady();
+    }
+
+    public static function setViaMailbox(bool $on): void
+    {
+        $f = storage_path('app/newsletters-via-mailbox');
+        if ($on) {
+            @mkdir(dirname($f), 0755, true);
+            file_put_contents($f, now()->toIso8601String());
+        } else {
+            @unlink($f);
+        }
+    }
+
+    /** The address subscribers see the newsletter from. */
+    public static function fromAddress(): ?string
+    {
+        return self::viaMailbox() ? (config('mail.from.address') ?: null) : WelcomeEmail::fromAddress();
+    }
+
     private static function mailer()
     {
-        return Mail::mailer(WelcomeEmail::viaGmail() ? 'gmail' : null);
+        return Mail::mailer(! self::viaMailbox() && WelcomeEmail::viaGmail() ? 'gmail' : null);
     }
 }

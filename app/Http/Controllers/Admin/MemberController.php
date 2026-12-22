@@ -228,6 +228,21 @@ class MemberController extends Controller
     }
 
     /** Switches a newsletter's automatic sending on or off (a few emails at a time until everyone has it). */
+    public function newsletterSender(Request $request): \Illuminate\Http\RedirectResponse
+    {
+        abort_unless(auth('web')->user()?->isOwner(), 403);
+        $on = $request->input('mailbox') === '1';
+        if ($on && ! \App\Support\Inquiries::mailReady()) {
+            return redirect('/admin/subscribers#newsletters')->with('status_error', 'The website mailbox is not set up yet: save the info@jflsolar.ph mailbox password first.');
+        }
+        \App\Support\Campaigns::setViaMailbox($on);
+        \Illuminate\Support\Facades\Cache::forget('newsletter-auto-pause');
+
+        return redirect('/admin/subscribers#newsletters')->with('status', $on
+            ? 'Newsletters now go out from '.\App\Support\Campaigns::fromAddress().' (up to '.\App\Support\NewsletterAuto::dailyLimit().' a day). Gmail stays saved for the welcome email.'
+            : 'Newsletters go out from Gmail again.');
+    }
+
     public function campaignAuto(Request $request, string $slug): \Illuminate\Http\RedirectResponse
     {
         abort_unless(\App\Support\Campaigns::get($slug), 404);
