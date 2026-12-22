@@ -88,12 +88,12 @@
     @include('partials.hero-tilt')
     @include('partials.job-opening-strip')
 
-    {{-- New arrival: GoodWe 16kW hybrid inverter (ES G3), just before What's Hot. Phones: text, then the whole poster.
-         900px and wider: text left, portrait poster right. The poster is never cropped. --}}
+    {{-- New arrival: GoodWe 16kW hybrid inverter (ES G3), just before What's Hot. Phones: text, then the whole square product picture.
+         900px and wider: picture left, text right (the mirror of What's Hot). The picture is never cropped. --}}
     <style>
         .new-arrival { background: linear-gradient(160deg, #f3f7ff 0%, #ffffff 60%, #fff8e8 100%); }
         .new-arrival-grid { display: grid; gap: 2rem; align-items: center; }
-        @media (min-width: 900px) { .new-arrival-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+        @media (min-width: 900px) { .new-arrival-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .new-arrival-poster { order: -1; } } /* poster on the left, the mirror of What's Hot */
         .new-arrival-poster { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
         .new-arrival-poster img { display: block; width: 100%; height: auto; }
         .new-arrival-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .85rem; border-radius: 999px; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); }
@@ -122,8 +122,8 @@
             </div>
             <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" class="new-arrival-poster overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
                 <picture>
-                    <source type="image/webp" srcset="/images/new-goodwe-16kw-720.webp 720w, /images/new-goodwe-16kw-1080.webp 1080w" sizes="(min-width: 900px) 30rem, 100vw">
-                    <img src="/images/new-goodwe-16kw-1080.jpg" srcset="/images/new-goodwe-16kw-720.jpg 720w, /images/new-goodwe-16kw-1080.jpg 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1350" loading="lazy" decoding="async" alt="New, latest model: GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 48 V battery. 32 kW solar input with 200% PV oversizing and 3 MPPTs, 2 battery inputs (175 A each, 350 A total), backup under 4 ms with 17.6 kVA output, up to 10 units in parallel. 10 years replacement warranty on both inverter and battery when paired with a GoodWe Lynx A G4 battery. Introductory price ₱106,000, limited time only, per piece, VAT exclusive.">
+                    <source type="image/webp" srcset="/images/new-goodwe-16kw-sq-720.webp 720w, /images/new-goodwe-16kw-sq-1080.webp 1080w" sizes="(min-width: 900px) 30rem, 100vw">
+                    <img src="/images/new-goodwe-16kw-sq-1080.jpg" srcset="/images/new-goodwe-16kw-sq-720.jpg 720w, /images/new-goodwe-16kw-sq-1080.jpg 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1080" loading="lazy" decoding="async" alt="GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 48 V battery">
                 </picture>
             </a>
         </x-container>
