@@ -409,6 +409,8 @@ class PageController extends Controller
             'tagalog' => $tagalog, 'tl' => $tl,
             'reactions' => \App\Support\BlogComments::counts($post), 'myReaction' => \App\Support\BlogComments::memberReaction($post, $member),
             'comments' => \App\Support\BlogComments::visible($post, $member),
+            // Every other published post, newest first, listed under Reactions & comments for easy browsing.
+            'morePosts' => rescue(fn () => \App\Support\Blog::published()->reject(fn ($p) => $p->getKey() === $post->getKey())->values(), collect(), false),
         ]);
     }
 

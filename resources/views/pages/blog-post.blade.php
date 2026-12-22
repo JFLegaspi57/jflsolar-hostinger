@@ -70,12 +70,18 @@
             .bp-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 2.9rem; min-height: 2.9rem; padding: 0 .9rem; border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; background: rgb(255 255 255 / .08); color: #fff; font-weight: 700; cursor: pointer; }
             .bp-btn:hover, .bp-btn:focus-visible { background: rgb(255 255 255 / .2); }
             .bp-close { position: fixed; top: 1rem; right: 1rem; }
+            /* "More from the blog" under Reactions & comments: every other post, so readers can keep browsing. */
+            .bp-more { margin-top: 2rem; border-top: 1px solid var(--color-steel-200); padding-top: 1.5rem; }
+            .bp-more-link { display: flex; align-items: center; gap: .75rem; padding: .5rem; border-radius: .75rem; text-decoration: none; }
+            .bp-more-link:hover, .bp-more-link:focus-visible { background: var(--color-steel-50, #f5f7fa); }
+            .bp-more-thumb { flex: 0 0 4.5rem; width: 4.5rem; height: 3.25rem; overflow: hidden; border-radius: .5rem; background: var(--color-steel-100, #eef1f5); }
+            .bp-more-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .9rem; font-weight: 700; line-height: 1.3; color: var(--color-steel-950); }
+            .bp-more-link:hover .bp-more-title { text-decoration: underline; }
             /* Post + comments side by side on wide screens; comments below the post on phones. */
             .bp-layout { display: grid; gap: 2.5rem; }
             @media (min-width: 1024px) {
                 .bp-layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
-                .bp-aside { position: sticky; top: 6rem; }
-                .bp-aside.has-video { position: static; }
+                .bp-aside { position: static; }
                 .bp-video-inline { display: none; }
             }
             @media (max-width: 1023.98px) {
@@ -217,6 +223,30 @@
             @endif
             @if ($post->status === 'published')
             @include('partials.blog-comments')
+            @endif
+            @if (($morePosts ?? collect())->isNotEmpty())
+                <nav class="bp-more" aria-labelledby="bp-more-title">
+                    <h2 id="bp-more-title" class="text-lg font-extrabold text-steel-950">{{ $tagalog ? 'Iba pang post sa blog' : 'More from the blog' }}</h2>
+                    <ul class="mt-3 space-y-1">
+                        @foreach ($morePosts as $mp)
+                            @php $mpTl = $tagalog && \App\Support\Blog::tagalog($mp); @endphp
+                            <li>
+                                <a href="/blog/{{ $mp->slug }}{{ $mpTl ? '/tagalog' : '' }}" class="bp-more-link">
+                                    <span class="bp-more-thumb">
+                                        @if ($mp->cover)
+                                            <x-media-image :asset="$mp->cover" sizes="72px" class="h-full w-full" style="object-position: {{ \App\Support\Blog::focus($mp->cover) }}" />
+                                        @endif
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="bp-more-title">{{ $mpTl ? (\App\Support\Blog::tagalog($mp)['title'] ?? $mp->title) : $mp->title }}</span>
+                                        <span class="mt-0.5 block text-xs text-steel-600">{{ $tagalog ? \App\Support\Blog::dateTl($mp) : \App\Support\Blog::date($mp) }}</span>
+                                    </span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <a href="/blog" class="mt-3 inline-block text-sm font-semibold text-steel-900 underline">{{ $tagalog ? 'Lahat ng post' : 'All posts' }} <span aria-hidden="true">→</span></a>
+                </nav>
             @endif
         </aside>
         </div>
