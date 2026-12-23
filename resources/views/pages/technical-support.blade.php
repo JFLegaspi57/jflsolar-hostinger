@@ -25,7 +25,7 @@
                 <h2 id="hours-title" class="flex items-center gap-3 text-2xl font-extrabold text-steel-950"><span class="{{ $ic }}"><x-icon name="check" class="size-5" /></span>Support hours</h2>
                 <dl class="mt-5 space-y-3 text-steel-800">
                     <div class="flex justify-between gap-4 border-b border-steel-200 pb-3"><dt class="font-semibold">Monday to Friday</dt><dd class="tabular">8:30 AM to 5:00 PM</dd></div>
-                    <div class="flex justify-between gap-4 border-b border-steel-200 pb-3"><dt class="font-semibold">Saturday</dt><dd>From 8:30 AM, closes earlier</dd></div>
+                    <div class="flex justify-between gap-4 border-b border-steel-200 pb-3"><dt class="font-semibold">Saturday</dt><dd class="tabular">8:30 AM to 3:00 PM</dd></div>
                     <div class="flex justify-between gap-4"><dt class="font-semibold">Sunday</dt><dd>Closed</dd></div>
                 </dl>
                 <p class="mt-4 text-sm text-steel-600">Philippine time. Our engineers rest on weekends, so messages sent outside these hours are answered on the next working day.</p>
