@@ -389,6 +389,7 @@ TXT;
     /** Public pages whose own wording Buckny reads (path => view). */
     public const PAGES = [
         '/services' => 'pages.services',
+        '/services/installation' => 'pages.services.installation',
         '/services/consultation' => 'pages.services.consultation',
         '/services/training-seminars' => 'pages.services.training-seminars',
         '/services/sld-block-diagram' => 'pages.services.sld-block-diagram',

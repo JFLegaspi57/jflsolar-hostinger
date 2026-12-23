@@ -1,0 +1,72 @@
+@php
+    use App\Support\Services;
+    use App\Support\Ui;
+    $card = 'rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6';
+    $includes = [
+        ['Site survey and design', 'We inspect your roof or site, check the structure, shading and wiring route, then design the Solar PV System and its plans.'],
+        ['Mounting and solar panels', 'Railings, L-feet and clamps fixed properly to your roof, and the solar panels installed in neat, even strings.'],
+        ['Inverter and battery', 'The hybrid, grid-tied or off-grid inverter and the 51.2V battery mounted, connected and labelled.'],
+        ['Wiring and protection', 'DC and AC wiring sized to the system, with breakers, surge protection devices and grounding done to code.'],
+        ['Commissioning', 'We switch the system on, test it, and set the inverter and battery parameters for how you use power.'],
+        ['Handover and support', 'We show you how the system and its monitoring app work, and stay with you for after-sales technical support.'],
+    ];
+@endphp
+<x-site-layout title="Solar PV Installation" path="/services/installation" :reviews-above-footer="false"
+    description="Complete Solar PV System installation for homes and businesses: site survey, design, mounting, inverter and battery, wiring and protection, commissioning and after-sales support.">
+    <x-page-hero eyebrow="Services" title="Solar PV Installation"
+        intro="From site survey to switch-on: our team designs and installs your Solar PV System properly, then stays with you after handover."
+        image="/images/services-rooftop-1280.jpg" srcset="/images/services-rooftop-640.jpg 640w, /images/services-rooftop-960.jpg 960w, /images/services-rooftop-1280.jpg 1280w"
+        imageAlt="JFL Solar installer walking along a newly installed rooftop solar array under a blue sky" focus="45% 55%" />
+
+    <x-section labelledby="inc-title">
+        <x-section-heading id="inc-title" eyebrow="What's included" title="A complete installation, done right" />
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            @foreach ($includes as [$t, $b])
+                <section class="{{ $card }}">
+                    <h3 class="text-xl font-bold text-steel-950">{{ $t }}</h3>
+                    <p class="mt-2 text-steel-700">{{ $b }}</p>
+                </section>
+            @endforeach
+        </div>
+    </x-section>
+
+    <x-section tone="muted" labelledby="steps-title">
+        <x-section-heading id="steps-title" eyebrow="How it works" title="From first call to switch-on" />
+        <ol class="mt-10 space-y-0 border-l-2 border-steel-300">
+            @foreach (Services::processSteps() as $i => $step)
+                <li class="relative pb-8 pl-8 last:pb-0">
+                    <span aria-hidden="true" class="absolute top-0 -left-[1.05rem] inline-flex size-8 items-center justify-center rounded-full bg-steel-900 font-display text-sm font-bold text-gold-400 tabular">{{ $i + 1 }}</span>
+                    <h3 class="text-xl font-bold text-steel-950"><span class="sr-only">Step {{ $i + 1 }}: </span>{{ $step['title'] }}</h3>
+                    <p class="mt-1 max-w-2xl text-steel-700">{{ $step['body'] }}</p>
+                </li>
+            @endforeach
+        </ol>
+    </x-section>
+
+    <x-section labelledby="good-title">
+        <x-section-heading id="good-title" eyebrow="Good to know" title="Payment and warranty" />
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Payment</h3><p class="mt-2 text-steel-700">60% down payment, 40% upon completion. Straight payment only; no installment plans.</p></section>
+            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Equipment warranty</h3><p class="mt-2 text-steel-700">GoodWe inverters and batteries: 5 years replacement, or 10 years on both when paired with a GoodWe Lynx battery.</p></section>
+            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Workmanship</h3><p class="mt-2 text-steel-700">1 year workmanship warranty on our installation.</p></section>
+            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Net metering</h3><p class="mt-2 text-steel-700">We install the hardware net metering needs. The application with Meralco or your electric cooperative is yours to file.</p></section>
+        </div>
+    </x-section>
+
+    @if ($projects->isNotEmpty())
+        <x-section tone="muted" labelledby="proj-title">
+            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <x-section-heading id="proj-title" eyebrow="Our installations" title="Solar PV Systems we have installed" />
+                <a href="/projects" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All projects</a>
+            </div>
+            <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                @foreach ($projects as $p)
+                    <x-project-card :project="$p" />
+                @endforeach
+            </div>
+        </x-section>
+    @endif
+
+    @include('partials.service-cta', ['ctaTitle' => 'Get your Solar PV System installed', 'ctaText' => 'Tell us about your property and your bills, and we will set up a site survey. Try the PV Calculator for a first estimate.'])
+    @include('partials.page-motion')
+</x-site-layout>
