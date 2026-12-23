@@ -14,7 +14,7 @@
 @endphp
 <x-site-layout title="Technical Support" path="/technical-support" :reviews-above-footer="false"
     description="JFL Solar technical support for customers who bought their Solar PV equipment from us: installation guidance, inverter and battery settings, troubleshooting. Monday to Saturday.">
-    <x-page-hero eyebrow="Help" title="Technical Support"
+    <x-page-hero eyebrow="About us" title="Technical Support"
         intro="Bought your materials from JFL Solar? Our free technical support helps you install, set up and troubleshoot your Solar PV System."
         image="/images/services-rooftop-1280.jpg" srcset="/images/services-rooftop-640.jpg 640w, /images/services-rooftop-960.jpg 960w, /images/services-rooftop-1280.jpg 1280w"
         imageAlt="JFL Solar installer walking along a newly installed rooftop solar array under a blue sky" focus="45% 55%" flip />

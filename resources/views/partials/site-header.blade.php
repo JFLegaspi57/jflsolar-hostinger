@@ -8,7 +8,7 @@
     $member = \App\Support\Members::current();
     $productCategories = PublicContent::snapshot()['categories'];
     $currentCategory = request()->is('products') ? (string) request()->query('category', '') : '';
-    $isActive = fn (string $href) => request()->is(ltrim($href, '/')) || request()->is(ltrim($href, '/').'/*') || ($href === '/about' && request()->is('contact', 'blog', 'blog/*', 'payment-methods', 'delivery-rates'));
+    $isActive = fn (string $href) => request()->is(ltrim($href, '/')) || request()->is(ltrim($href, '/').'/*') || ($href === '/about' && request()->is('contact', 'blog', 'blog/*', 'payment-methods', 'technical-support', 'delivery-rates'));
     $currentPackageType = request()->is('packages') ? (string) request()->query('type', '') : '';
     // Drop-down sub-menus under a main menu item: [aria label, "all" link or null, items].
     $subMenus = [];
@@ -39,7 +39,6 @@
         ]],
     ]];
     $subMenus['/faq'] = ['FAQ and guides', ['/faq', 'Frequently Asked Questions', request()->is('faq')], [
-        ['/technical-support', 'Technical support', request()->is('technical-support')],
         ['/net-metering', 'Net metering guide', request()->is('net-metering', 'net-metering/*')],
         ['/hybrid-pv-system-guide', 'How hybrid PV systems work', request()->is('hybrid-pv-system-guide', 'hybrid-pv-system-guide/*')],
         ['/grid-tied-pv-system-guide', 'How grid-tied PV systems work', request()->is('grid-tied-pv-system-guide', 'grid-tied-pv-system-guide/*')],
