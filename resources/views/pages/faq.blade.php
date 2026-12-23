@@ -33,11 +33,29 @@
             @else
                 <p class="mb-4 text-sm"><a href="/lang/fil?back=/faq" hreflang="fil" lang="fil" class="font-semibold text-steel-900 underline underline-offset-2">Basahin ang FAQ sa Tagalog</a></p>
             @endif
+        <div class="border-t border-steel-200">
+            @foreach ($items as $i => $it)
+                <details class="faq-item" id="q{{ $i + 1 }}" @if ($i === 0) open @endif>
+                    <summary>
+                        <span>{{ $it['q'] }}</span>
+                        <svg class="faq-chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </summary>
+                    <div class="faq-body">
+                        <p>{{ $it['a'] }}</p>
+                        @if ($it['link'])
+                            <a href="{{ $it['link'][0] }}" class="faq-link">{{ $it['link'][1] }} <x-icon name="arrow" class="size-4" /></a>
+                        @endif
+                    </div>
+                </details>
+            @endforeach
+        </div>
+        </div>
+        <div style="align-self: start">
         @unless ($tl)
             @php($asker = \App\Support\Members::current())
             @php($field = 'mt-1 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-3 py-2.5')
-            <section id="ask" aria-labelledby="ask-title" class="mb-8 rounded-[var(--radius-panel)] border border-gold-300 bg-gold-50 p-6" style="scroll-margin-top: 6rem">
-                <h2 id="ask-title" class="text-2xl font-extrabold text-steel-950">Ask a question</h2>
+            <section id="ask" aria-labelledby="ask-title" class="mb-6 rounded-[var(--radius-panel)] border border-gold-300 bg-gold-50 p-6" style="scroll-margin-top: 6rem">
+                <h2 id="ask-title" class="text-xl font-bold text-steel-950">Ask a question</h2>
                 <p class="mt-1 text-steel-700">Type your question. If we already answered it, the answer shows up right away. If not, send it to us: we reply by email, and good questions are added to this FAQ.</p>
                 @if (session('faq_sent'))
                     <p role="status" class="mt-4 rounded-[var(--radius-control)] border px-3 py-2 text-steel-900" style="border-color:#86efac;background:#f0fdf4">Thank you! Your question was sent. We will reply by email.</p>
@@ -48,7 +66,7 @@
                     @if ($asker)
                         <p class="text-sm text-steel-600">Asking as <strong class="text-steel-900">{{ $asker->name }}</strong> ({{ $asker->email }})</p>
                     @else
-                        <div class="grid gap-3 sm:grid-cols-2">
+                        <div class="grid gap-3">
                             <label class="block text-sm font-semibold text-steel-900">Name<input name="name" value="{{ old('name') }}" maxlength="100" autocomplete="name" required class="{{ $field }}"></label>
                             <label class="block text-sm font-semibold text-steel-900">Email<input type="email" name="email" value="{{ old('email') }}" maxlength="254" autocomplete="email" required class="{{ $field }}"></label>
                         </div>
@@ -92,24 +110,7 @@
             });
             </script>
         @endunless
-        <div class="border-t border-steel-200">
-            @foreach ($items as $i => $it)
-                <details class="faq-item" id="q{{ $i + 1 }}" @if ($i === 0) open @endif>
-                    <summary>
-                        <span>{{ $it['q'] }}</span>
-                        <svg class="faq-chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-                    </summary>
-                    <div class="faq-body">
-                        <p>{{ $it['a'] }}</p>
-                        @if ($it['link'])
-                            <a href="{{ $it['link'][0] }}" class="faq-link">{{ $it['link'][1] }} <x-icon name="arrow" class="size-4" /></a>
-                        @endif
-                    </div>
-                </details>
-            @endforeach
-        </div>
-        </div>
-        <aside aria-labelledby="faq-contact" style="align-self: start" class="rounded-[var(--radius-panel)] border border-steel-200 bg-steel-50 p-6">
+        <aside aria-labelledby="faq-contact" class="rounded-[var(--radius-panel)] border border-steel-200 bg-steel-50 p-6">
             <h2 id="faq-contact" class="text-xl font-bold text-steel-950">{{ $tl ? 'May tanong ka pa?' : 'Still have a question?' }}</h2>
             <p class="mt-2 text-steel-700">{{ $tl ? 'Kausapin ang team namin.' : 'Talk to our team.' }} {{ $settings->business_hours ? ($tl ? 'Bukas kami '.$settings->business_hours.'.' : 'We are open '.$settings->business_hours.'.') : '' }}</p>
             <ul class="mt-4 space-y-2">
@@ -123,7 +124,7 @@
                 @endforeach
             </ul>
             <a href="{{ Site::QUOTE_HREF }}" class="{{ Ui::button('primary', 'lg', 'mt-5 w-full') }}">Inquire Now</a>
-            @unless ($tl)<a href="#ask" class="{{ Ui::button('secondary', 'lg', 'mt-3 w-full') }}">Ask a question</a>@endunless
         </aside>
+        </div>
     </x-container>
 </x-site-layout>
