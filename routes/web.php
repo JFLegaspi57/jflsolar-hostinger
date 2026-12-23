@@ -50,6 +50,7 @@ Route::get('/lang/{lang}', function (\Illuminate\Http\Request $request, string $
 })->whereIn('lang', ['en', 'fil']);
 Route::get('/faq', [PageController::class, 'faq']);
 Route::get('/faq/tagalog', [PageController::class, 'faqTagalog']);
+Route::post('/faq/ask', \App\Http\Controllers\FaqAskController::class);
 Route::get('/delivery-rates', [PageController::class, 'deliveryRates']);
 Route::get('/payment-methods', [PageController::class, 'paymentMethods']);
 Route::get('/net-metering', [PageController::class, 'netMetering']);
@@ -352,6 +353,8 @@ Route::prefix('admin')->group(function () {
         Route::get('inquiries/{inquiry}', [Admin\InquiryController::class, 'show'])->whereNumber('inquiry');
         Route::post('inquiries/{inquiry}', [Admin\InquiryController::class, 'update'])->whereNumber('inquiry');
         Route::post('inquiries/{inquiry}/delete', [Admin\InquiryController::class, 'destroy'])->whereNumber('inquiry');
+        Route::post('inquiries/{inquiry}/add-faq', [Admin\InquiryController::class, 'addFaq'])->whereNumber('inquiry');
+        Route::post('faq-extra/{index}/delete', [Admin\InquiryController::class, 'removeFaq'])->whereNumber('index');
 
         Route::get('templates', [Admin\TemplateController::class, 'index']);
         Route::post('templates', [Admin\TemplateController::class, 'store']);

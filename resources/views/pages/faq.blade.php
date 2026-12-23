@@ -49,6 +49,65 @@
                 </details>
             @endforeach
         </div>
+        @unless ($tl)
+            @php($asker = \App\Support\Members::current())
+            @php($field = 'mt-1 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-3 py-2.5')
+            <section id="ask" aria-labelledby="ask-title" class="mt-10 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6" style="scroll-margin-top: 6rem">
+                <h2 id="ask-title" class="text-2xl font-extrabold text-steel-950">Ask a question</h2>
+                <p class="mt-1 text-steel-700">Type your question. If we already answered it, the answer shows up right away. If not, send it to us: we reply by email, and good questions are added to this FAQ.</p>
+                @if (session('faq_sent'))
+                    <p role="status" class="mt-4 rounded-[var(--radius-control)] border px-3 py-2 text-steel-900" style="border-color:#86efac;background:#f0fdf4">Thank you! Your question was sent. We will reply by email.</p>
+                @endif
+                <form method="post" action="/faq/ask" class="mt-4 space-y-3" novalidate>
+                    @csrf
+                    <div style="position: absolute; left: -9999px" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+                    @if ($asker)
+                        <p class="text-sm text-steel-600">Asking as <strong class="text-steel-900">{{ $asker->name }}</strong> ({{ $asker->email }})</p>
+                    @else
+                        <div class="grid gap-3 sm:grid-cols-2">
+                            <label class="block text-sm font-semibold text-steel-900">Name<input name="name" value="{{ old('name') }}" maxlength="100" autocomplete="name" required class="{{ $field }}"></label>
+                            <label class="block text-sm font-semibold text-steel-900">Email<input type="email" name="email" value="{{ old('email') }}" maxlength="254" autocomplete="email" required class="{{ $field }}"></label>
+                        </div>
+                        @error('name', 'ask')<p class="text-sm" style="color:#b91c1c">{{ $message }}</p>@enderror
+                        @error('email', 'ask')<p class="text-sm" style="color:#b91c1c">{{ $message }}</p>@enderror
+                    @endif
+                    <label class="block text-sm font-semibold text-steel-900">Your question<textarea name="question" rows="3" maxlength="1000" required data-faq-ask class="{{ $field }}">{{ old('question') }}</textarea></label>
+                    @error('question', 'ask')<p class="text-sm" style="color:#b91c1c">{{ $message }}</p>@enderror
+                    <div data-faq-match hidden class="rounded-[var(--radius-control)] border border-gold-300 bg-gold-50 p-4" aria-live="polite"></div>
+                    <button type="submit" class="{{ Ui::button('primary', 'lg') }}">Send my question</button>
+                </form>
+            </section>
+            <script>
+            (() => {
+                const box = document.querySelector('[data-faq-ask]'), out = document.querySelector('[data-faq-match]');
+                if (!box || !out) return;
+                const stop = new Set('the a an and or of to in on for is are be it its this that with what how can do does did i my we you your our cannot will would should could from at by as about if when which who why there their they them me have has had not no yes so than then also any much many more most some very just get got please po ba ang ng mga sa na ko mo ka'.split(' '));
+                const words = (t) => (t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+/g) || []).filter((w) => w.length > 2 && !stop.has(w));
+                const stem = (w) => w.replace(/(ing|ers|er|es|s)$/, '');
+                const items = [...document.querySelectorAll('.faq-item')].map((d) => ({ d, q: d.querySelector('summary span').textContent, a: d.querySelector('.faq-body p').textContent,
+                    qw: new Set(words(d.querySelector('summary span').textContent).map(stem)), aw: new Set(words(d.querySelector('.faq-body').textContent).map(stem)) }));
+                let t;
+                const run = () => {
+                    const w = [...new Set(words(box.value).map(stem))];
+                    if (w.length < 2) { out.hidden = true; return; }
+                    const scored = items.map((it) => ({ it, s: w.reduce((n, x) => n + (it.qw.has(x) ? 2 : 0) + (it.aw.has(x) ? 1 : 0), 0) }))
+                        .filter((x) => x.s >= Math.max(3, Math.ceil(w.length * 0.9))).sort((a, b) => b.s - a.s).slice(0, 3);
+                    if (!scored.length) { out.hidden = true; return; }
+                    out.replaceChildren();
+                    const h = document.createElement('p'); h.className = 'font-bold text-steel-950'; h.textContent = 'This may answer your question:'; out.append(h);
+                    scored.forEach(({ it }) => {
+                        const q = document.createElement('a'); q.href = '#' + it.d.id; q.className = 'mt-3 block font-semibold text-steel-950 underline'; q.textContent = it.q;
+                        q.addEventListener('click', () => { it.d.open = true; });
+                        const a = document.createElement('p'); a.className = 'mt-1 text-steel-700'; a.textContent = it.a;
+                        out.append(q, a);
+                    });
+                    out.hidden = false;
+                };
+                box.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 250); });
+                run();
+            })();
+            </script>
+        @endunless
         </div>
         <aside aria-labelledby="faq-contact" style="align-self: start" class="rounded-[var(--radius-panel)] border border-steel-200 bg-steel-50 p-6">
             <h2 id="faq-contact" class="text-xl font-bold text-steel-950">{{ $tl ? 'May tanong ka pa?' : 'Still have a question?' }}</h2>

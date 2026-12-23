@@ -42,6 +42,9 @@ final class Faq
                 'link' => self::LINKS[$i] ?? null,
             ];
         }
+        foreach (FaqExtra::all() as $x) {
+            $out[] = ['q' => $x['q'], 'a' => $x['a'], 'link' => null];
+        }
 
         return $out;
     }

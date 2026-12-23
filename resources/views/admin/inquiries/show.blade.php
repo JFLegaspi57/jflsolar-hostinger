@@ -42,6 +42,25 @@
                 <textarea id="notes" name="staff_notes" rows="5" maxlength="4000" aria-describedby="notes-hint" class="mt-2 w-full rounded-[var(--radius-control)] border border-steel-500 px-3 py-2">{{ old('staff_notes', $i->staff_notes) }}</textarea>
                 <button type="submit" class="{{ $btn }} mt-2 border border-steel-300 bg-white text-steel-900 hover:border-steel-900">Save notes</button>
             </form>
+            @if ($i->inquiry_type === 'faq')
+                <form method="post" action="/admin/inquiries/{{ $i->id }}/add-faq" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4">
+                    @csrf
+                    <h2 class="font-bold text-steel-950">Add to the FAQ</h2>
+                    <p class="text-sm text-steel-600">If the question is worth sharing, write the answer; it appears on the FAQ page right away.</p>
+                    <label for="faq_q" class="mt-3 block text-sm font-semibold">Question</label>
+                    <textarea id="faq_q" name="faq_q" rows="2" maxlength="300" class="mt-1 w-full rounded-[var(--radius-control)] border border-steel-500 px-3 py-2">{{ old('faq_q', $i->message) }}</textarea>
+                    <label for="faq_a" class="mt-2 block text-sm font-semibold">Answer</label>
+                    <textarea id="faq_a" name="faq_a" rows="5" maxlength="3000" class="mt-1 w-full rounded-[var(--radius-control)] border border-steel-500 px-3 py-2">{{ old('faq_a') }}</textarea>
+                    <button type="submit" class="{{ $btn }} mt-2 bg-steel-900 text-white hover:bg-steel-800">Add to FAQ</button>
+                    @php($extra = \App\Support\FaqExtra::all())
+                    @if ($extra)
+                        <details class="mt-3 text-sm"><summary class="cursor-pointer font-semibold">Questions already added ({{ count($extra) }})</summary>
+                            <ul class="mt-2 space-y-2">@foreach ($extra as $k => $x)<li class="flex items-start justify-between gap-2"><span>{{ $x['q'] }}</span><button type="submit" form="faq-del-{{ $k }}" class="shrink-0 underline">Remove</button></li>@endforeach</ul>
+                        </details>
+                    @endif
+                </form>
+                @foreach (\App\Support\FaqExtra::all() as $k => $x)<form id="faq-del-{{ $k }}" method="post" action="/admin/faq-extra/{{ $k }}/delete">@csrf</form>@endforeach
+            @endif
             <x-admin.confirm :action="'/admin/inquiries/'.$i->id.'/delete'" title="Delete this inquiry permanently?" confirm-label="Delete permanently" label="Delete" :fields="['back' => $i->status]">
                 <p>The inquiry from {{ $i->name }}, with their contact details and message, is removed for good. This can’t be undone.</p>
             </x-admin.confirm>
