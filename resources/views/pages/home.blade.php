@@ -65,15 +65,43 @@
                     (() => {
                         const box = document.getElementById('live-stats');
                         const fmt = new Intl.NumberFormat('en-PH');
+                        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        const cells = () => document.querySelectorAll('#live-stats [data-stat], #live-stats-2 [data-stat]');
+                        // Numbers roll up to their value (ease-out); live updates roll from the old number to the new one.
+                        const roll = (el, to, dur) => {
+                            const from = Number(el.dataset.shown ?? 0);
+                            el.dataset.shown = to;
+                            if (still || from === to) { el.textContent = fmt.format(to); return; }
+                            const t0 = performance.now();
+                            const step = (t) => {
+                                const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+                                el.textContent = fmt.format(Math.round(from + (to - from) * e));
+                                if (k < 1) requestAnimationFrame(step);
+                            };
+                            requestAnimationFrame(step);
+                        };
+                        const start = () => {
+                            for (const el of cells()) {
+                                const v = Number(el.textContent.replace(/[^0-9]/g, ''));
+                                if (!Number.isFinite(v)) continue;
+                                if (!still) el.textContent = '0';
+                                el.dataset.shown = 0;
+                                roll(el, v, 1800);
+                            }
+                        };
+                        if ('IntersectionObserver' in window) {
+                            const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); start(); } });
+                            io.observe(box);
+                        } else start();
                         const refresh = async () => {
                             if (document.hidden) return;
                             try {
                                 const r = await fetch('/stats/visitors', { headers: { Accept: 'application/json' }, cache: 'no-store' });
                                 if (!r.ok) return;
                                 const d = await r.json();
-                                for (const el of document.querySelectorAll('#live-stats [data-stat], #live-stats-2 [data-stat]')) {
+                                for (const el of cells()) {
                                     const v = d[el.dataset.stat];
-                                    if (Number.isFinite(v)) el.textContent = fmt.format(v);
+                                    if (Number.isFinite(v) && el.dataset.shown !== undefined) roll(el, v, 900);
                                 }
                             } catch (e) {}
                         };
