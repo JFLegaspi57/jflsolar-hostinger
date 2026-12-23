@@ -563,7 +563,9 @@
             // The scrolling strips (blog, projects) move by themselves, so their cards are left out.
             const cards = [...sec.querySelectorAll('[data-poster-card], article, .grid > li, .grid > div, ul.grid > li')].filter((c) => !c.closest('[data-pj-carousel]') && !c.closest('[data-scroller]'));
             const cardSet = new Set(cards);
-            const blocks = [...sec.querySelectorAll('h2, h2 + p, .section-heading, picture, img')].filter((el) => ![...cardSet].some((c) => c.contains(el)));
+            // Pictures inside the sideways strips (blog, projects) are left alone: off to the side they never "come into
+            // view" vertically, so they stayed invisible (blank cards) and their copies were never watched at all.
+            const blocks = [...sec.querySelectorAll('h2, h2 + p, .section-heading, picture, img')].filter((el) => !el.closest('[data-scroller]') && ![...cardSet].some((c) => c.contains(el)));
             if (!cards.length && !blocks.length) { sec.dataset.reveal = ''; targets.push(sec); return; }
             blocks.forEach((el, i) => { if (!el.closest('[data-reveal]')) { el.dataset.reveal = el.tagName === 'IMG' || el.tagName === 'PICTURE' ? 'zoom' : ''; el.style.setProperty('--reveal-delay', (i * 0.08) + 's'); targets.push(el); } });
             cards.filter((c) => !cards.some((o) => o !== c && o.contains(c))).forEach((el, i) => { el.dataset.reveal = ''; el.style.setProperty('--reveal-delay', (0.1 + (i % 3) * 0.12) + 's'); targets.push(el); });
