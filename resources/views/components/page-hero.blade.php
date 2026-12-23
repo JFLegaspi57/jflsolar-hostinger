@@ -41,6 +41,18 @@
                 fetchpriority="high" decoding="async" alt="{{ $imageAlt }}" style="object-position: {{ $focus }}@if ($protect); -webkit-touch-callout: none; user-select: none @endif" class="absolute inset-0 h-full w-full object-cover"
                 @if ($protect) draggable="false" oncontextmenu="return false" @endif />
         </picture>
+        @php
+            // Drifting clouds: a photo with sky gets "<name>-sky.jpg" (sky strip) and "<name>-fg.webp" (photo, sky faded out) beside it.
+            $skyBase = preg_match('#^/images/(.+)-\d+\.jpg$#', (string) $image, $mm) ? $mm[1] : null;
+            $skyFg = $skyBase ? public_path('images/'.$skyBase.'-fg.webp') : null;
+            $skyStrip = $skyBase ? public_path('images/'.$skyBase.'-sky.jpg') : null;
+            $skyDims = ($skyFg && is_file($skyFg) && is_file($skyStrip)) ? [@getimagesize($skyFg), @getimagesize($skyStrip)] : null;
+        @endphp
+        @if ($skyDims && $skyDims[0] && $skyDims[1])
+            <canvas data-hero-sky data-sky="/images/{{ $skyBase }}-sky.jpg" data-fg="/images/{{ $skyBase }}-fg.webp" data-w="{{ $skyDims[0][0] }}" data-h="{{ $skyDims[0][1] }}" data-sh="{{ $skyDims[1][1] }}" data-pos="{{ $focus }}"
+                aria-hidden="true" class="absolute inset-0 h-full w-full" style="opacity: 0; transition: opacity .6s; pointer-events: none"></canvas>
+            @include('partials.hero-sky')
+        @endif
         @if ($tilt)<div aria-hidden="true" class="hero-glare absolute inset-0"></div>@endif
         <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-steel-950 to-transparent lg:hidden"></div>
         <div aria-hidden="true" class="hero-fade absolute inset-0 hidden bg-gradient-to-r from-transparent from-55% to-steel-950 lg:block"></div>
