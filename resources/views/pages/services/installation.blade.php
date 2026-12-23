@@ -30,29 +30,6 @@
         </div>
     </x-section>
 
-    <x-section tone="muted" labelledby="steps-title">
-        <x-section-heading id="steps-title" eyebrow="How it works" title="From first call to switch-on" />
-        <ol class="mt-10 space-y-0 border-l-2 border-steel-300">
-            @foreach (Services::processSteps() as $i => $step)
-                <li class="relative pb-8 pl-8 last:pb-0">
-                    <span aria-hidden="true" class="absolute top-0 -left-[1.05rem] inline-flex size-8 items-center justify-center rounded-full bg-steel-900 font-display text-sm font-bold text-gold-400 tabular">{{ $i + 1 }}</span>
-                    <h3 class="text-xl font-bold text-steel-950"><span class="sr-only">Step {{ $i + 1 }}: </span>{{ $step['title'] }}</h3>
-                    <p class="mt-1 max-w-2xl text-steel-700">{{ $step['body'] }}</p>
-                </li>
-            @endforeach
-        </ol>
-    </x-section>
-
-    <x-section labelledby="good-title">
-        <x-section-heading id="good-title" eyebrow="Good to know" title="Payment and warranty" />
-        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Payment</h3><p class="mt-2 text-steel-700">60% down payment, 40% upon completion. Straight payment only; no installment plans.</p></section>
-            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Equipment warranty</h3><p class="mt-2 text-steel-700">GoodWe inverters and batteries: 5 years replacement, or 10 years on both when paired with a GoodWe Lynx battery.</p></section>
-            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Workmanship</h3><p class="mt-2 text-steel-700">1 year workmanship warranty on our installation.</p></section>
-            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Net metering</h3><p class="mt-2 text-steel-700">We install the hardware net metering needs. The application with Meralco or your electric cooperative is yours to file.</p></section>
-        </div>
-    </x-section>
-
     @if ($projects->isNotEmpty())
         <x-section tone="muted" labelledby="proj-title">
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -66,6 +43,30 @@
             </div>
         </x-section>
     @endif
+
+    <x-section labelledby="steps-title">
+        <x-section-heading id="steps-title" eyebrow="How it works" title="From first call to switch-on" />
+        <ol class="mt-10 space-y-0 border-l-2 border-steel-300">
+            @foreach (Services::processSteps() as $i => $step)
+                <li class="relative pb-8 pl-8 last:pb-0">
+                    <span aria-hidden="true" class="absolute top-0 -left-[1.05rem] inline-flex size-8 items-center justify-center rounded-full bg-steel-900 font-display text-sm font-bold text-gold-400 tabular">{{ $i + 1 }}</span>
+                    <h3 class="text-xl font-bold text-steel-950"><span class="sr-only">Step {{ $i + 1 }}: </span>{{ $step['title'] }}</h3>
+                    <p class="mt-1 max-w-2xl text-steel-700">{{ $step['body'] }}</p>
+                </li>
+            @endforeach
+        </ol>
+    </x-section>
+
+    <x-section tone="muted" labelledby="good-title">
+        <x-section-heading id="good-title" eyebrow="Good to know" title="Payment and warranty" />
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Payment</h3><p class="mt-2 text-steel-700">60% down payment, 40% upon completion. Straight payment only; no installment plans.</p></section>
+            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Equipment warranty</h3><p class="mt-2 text-steel-700">GoodWe inverters and batteries: 5 years replacement, or 10 years on both when paired with a GoodWe Lynx battery.</p></section>
+            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Workmanship</h3><p class="mt-2 text-steel-700">1 year workmanship warranty on our installation.</p></section>
+            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Net metering</h3><p class="mt-2 text-steel-700">We install the hardware net metering needs. The application with Meralco or your electric cooperative is yours to file.</p></section>
+        </div>
+    </x-section>
+
 
     @include('partials.service-cta', ['ctaTitle' => 'Get your Solar PV System installed', 'ctaText' => 'Tell us about your property and your bills, and we will set up a site survey. Try the PV Calculator for a first estimate.'])
     @include('partials.page-motion')
