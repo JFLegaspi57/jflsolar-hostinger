@@ -23,6 +23,9 @@
 <x-site-layout title="PV System Calculator" path="/pv-calculator" :reviews-above-footer="false" description="Estimate the solar panels, inverter and battery your home or business needs from your monthly electricity bill or appliance list, then request a JFL Solar quotation.">
     <x-slot:head>
         <style>
+            /* same blueprint-grid background as the home page Solar PV System Plans section */
+            section[aria-labelledby="calc-title"] { background-color: #e3e7ec; background-image: linear-gradient(rgba(51,63,79,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(51,63,79,.06) 1px, transparent 1px); background-size: 48px 48px; }
+            @media print { section[aria-labelledby="calc-title"] { background: #fff !important; } }
             .calc-card { border: 1px solid var(--color-steel-200); border-radius: 1.1rem; background: #fff; padding: 1.25rem; box-shadow: 0 1px 2px rgb(16 24 40 / .04); min-width: 0; }
             @media (min-width: 640px) { .calc-card { padding: 1.75rem 1.9rem; } }
             .calc-step { display: flex; align-items: center; gap: .75rem; font-size: 1.35rem; font-weight: 800; color: var(--color-steel-950); }
