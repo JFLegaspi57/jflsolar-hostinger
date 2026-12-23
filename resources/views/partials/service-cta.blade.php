@@ -2,7 +2,7 @@
 {{-- Closing call-to-action shared by the Services sub-pages. $ctaTitle, $ctaText; $ctaChat = true sends questions to WhatsApp/Viber instead of Sales. --}}
 @php($wa = ! empty($ctaChat) && $settings->whatsapp_enabled && $settings->whatsapp_e164 ? $settings->whatsapp_e164 : null)
 @php($vb = ! empty($ctaChat) && $settings->viber_enabled && $settings->viber_e164 ? $settings->viber_e164 : null)
-<x-section tone="cta" labelledby="svc-cta-title">
+<x-section :tone="$ctaTone ?? 'cta'" labelledby="svc-cta-title">
     <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div>
             <h2 id="svc-cta-title" class="text-3xl font-extrabold text-steel-950">{{ $ctaTitle }}</h2>

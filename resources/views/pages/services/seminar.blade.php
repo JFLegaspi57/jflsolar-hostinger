@@ -98,5 +98,5 @@
         <p class="mt-6 max-w-3xl text-lg text-steel-700">Get a head start with our online course <a href="{{ \App\Support\Course::PATH }}" class="font-semibold text-steel-900 underline">{{ \App\Support\Course::TITLE }}</a>, or read our guides on <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">hybrid</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">grid-tied</a> Solar PV Systems.</p>
     </x-section>
 
-    @include('partials.service-cta', ['ctaTitle' => ($over || $full) ? 'Invite JF to your seminar' : 'Join the seminar', 'ctaText' => ($over || $full) ? 'Tell us about your audience, the topics you need and the date and venue you have in mind.' : 'Send us an inquiry to reserve your slot or ask about the seminar.'])
+    @include('partials.service-cta', ['ctaTone' => 'white', 'ctaTitle' => ($over || $full) ? 'Invite JF to your seminar' : 'Join the seminar', 'ctaText' => ($over || $full) ? 'Tell us about your audience, the topics you need and the date and venue you have in mind.' : 'Send us an inquiry to reserve your slot or ask about the seminar.'])
 </x-site-layout>
