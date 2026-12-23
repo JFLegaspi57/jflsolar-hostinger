@@ -29,7 +29,7 @@
         blocks.forEach((el, i) => { if (!el.closest('[data-reveal]')) { el.dataset.reveal = el.tagName === 'IMG' || el.tagName === 'PICTURE' ? 'zoom' : ''; el.style.setProperty('--reveal-delay', (i * 0.08) + 's'); targets.push(el); } });
         cards.forEach((el, i) => {
             el.dataset.reveal = ''; el.style.setProperty('--reveal-delay', (0.1 + (i % 3) * 0.12) + 's');
-            if (/radius-panel/.test(el.className) || el.tagName === 'ARTICLE') el.dataset.hover = '';
+            if (/radius-panel/.test(el.className) || el.tagName === 'ARTICLE' || el.querySelector(':scope > article, :scope > [class*="radius-panel"]')) el.dataset.hover = '';
             // Once it has landed, hover reacts at once (no stagger delay).
             el.addEventListener('transitionend', (ev) => { if (ev.propertyName === 'opacity' && el.classList.contains('is-in')) el.style.setProperty('--reveal-delay', '0s'); });
             targets.push(el);
