@@ -15,14 +15,15 @@
         <x-section-heading id="list-title" eyebrow="Our services" title="Choose a service" />
         <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach ([
-                ['/services/installation', 'Installation', 'Complete Solar PV System installation, from site survey and design to commissioning and after-sales support.', 'services-rooftop-640.jpg'],
-                ['/services/supply', 'Supply', 'Solar panels, inverters, 51.2V batteries, mounting and protection from our warehouse in Dasmariñas, Cavite.', 'packages-stock-640.jpg'],
-                ['/services/consultation', 'Consultation', 'Expert advice for homes, businesses and installers: how much solar and battery you really need.', 'service-consultation-banner-640.jpg'],
-                ['/services/training-seminars', 'Training & Seminars', 'Learn from the best... learn it the right way! Solar PV training for installers, engineers and students.', 'service-training-center-640.jpg'],
-                ['/services/sld-block-diagram', 'SLD & Block Diagram', 'Single Line Diagrams and block diagrams for your Solar PV System plans and permits.', 'service-sld-plan-640.jpg'],
+                ['/services/installation', 'Installation', 'Complete Solar PV System installation, from site survey and design to commissioning and after-sales support.', '/images/services-rooftop-640.jpg'],
+                ['/services/supply', 'Supply', 'Solar panels, inverters, 51.2V batteries, mounting and protection from our warehouse in Dasmariñas, Cavite.', '/images/packages-stock-640.jpg'],
+                ['/services/consultation', 'Consultation', 'Expert advice for homes, businesses and installers: how much solar and battery you really need.', '/images/service-consultation-banner-640.jpg'],
+                ['/services/training-seminars', 'Training & Seminars', 'Learn from the best... learn it the right way! Solar PV training for installers, engineers and students.', '/images/service-training-center-640.jpg'],
+                ['/services/sld-block-diagram', 'SLD & Block Diagram', 'Single Line Diagrams and block diagrams for your Solar PV System plans and permits.', '/images/service-sld-plan-640.jpg'],
+                ['/courses/solar-pv-system-design', 'Online Course', 'Learn Solar PV System design step by step with JF Legaspi, online at your own pace. For JFL Solar members.', \App\Support\Course::hasBanner('course') ? '/courses/banners/course-640.jpg' : '/images/training-photo-01-640.jpg'],
             ] as [$href, $name, $body, $img])
                 <a href="{{ $href }}" class="group flex flex-col overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="box-shadow: 0 1px 2px rgb(0 0 0 / .05)">
-                    <img src="/images/{{ $img }}" alt="" loading="lazy" class="w-full object-cover" style="aspect-ratio: 16 / 9">
+                    <img src="{{ $img }}" alt="" loading="lazy" class="w-full object-cover" style="aspect-ratio: 16 / 9">
                     <span class="flex flex-1 flex-col p-6">
                         <span class="text-xl font-bold text-steel-950">{{ $name }}</span>
                         <span class="mt-2 flex-1 text-steel-700">{{ $body }}</span>
