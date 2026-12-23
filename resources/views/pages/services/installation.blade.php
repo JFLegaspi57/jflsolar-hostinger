@@ -3,12 +3,12 @@
     use App\Support\Ui;
     $card = 'rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6';
     $includes = [
-        ['Site survey and design', 'We inspect your roof or site, check the structure, shading and wiring route, then design the Solar PV System and its plans.'],
-        ['Mounting and solar panels', 'Railings, L-feet and clamps fixed properly to your roof, and the solar panels installed in neat, even strings.'],
-        ['Inverter and battery', 'The hybrid, grid-tied or off-grid inverter and the 51.2V battery mounted, connected and labelled.'],
-        ['Wiring and protection', 'DC and AC wiring sized to the system, with breakers, surge protection devices and grounding done to code.'],
-        ['Commissioning', 'We switch the system on, test it, and set the inverter and battery parameters for how you use power.'],
-        ['Handover and support', 'We show you how the system and its monitoring app work, and stay with you for after-sales technical support.'],
+        ['search', 'Site survey and design', 'We inspect your roof or site, check the structure, shading and wiring route, then design the Solar PV System and its plans.'],
+        ['panel', 'Mounting and solar panels', 'Railings, L-feet and clamps fixed properly to your roof, and the solar panels installed in neat, even strings.'],
+        ['battery', 'Inverter and battery', 'The hybrid, grid-tied or off-grid inverter and the 51.2V battery mounted, connected and labelled.'],
+        ['bolt', 'Wiring and protection', 'DC and AC wiring sized to the system, with breakers, surge protection devices and grounding done to code.'],
+        ['check', 'Commissioning', 'We switch the system on, test it, and set the inverter and battery parameters for how you use power.'],
+        ['tools', 'Handover and support', 'We show you how the system and its monitoring app work, and stay with you for after-sales technical support.'],
     ];
 @endphp
 <x-site-layout title="Solar PV Installation" path="/services/installation" :reviews-above-footer="false"
@@ -21,9 +21,9 @@
     <x-section labelledby="inc-title">
         <x-section-heading id="inc-title" eyebrow="What's included" title="A complete installation, done right" />
         <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            @foreach ($includes as [$t, $b])
+            @foreach ($includes as [$icon, $t, $b])
                 <section class="{{ $card }}">
-                    <h3 class="text-xl font-bold text-steel-950">{{ $t }}</h3>
+                    <h3 class="flex items-center gap-3 text-xl font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon :name="$icon" class="size-5" /></span>{{ $t }}</h3>
                     <p class="mt-2 text-steel-700">{{ $b }}</p>
                 </section>
             @endforeach
