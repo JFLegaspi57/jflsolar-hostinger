@@ -253,7 +253,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="mt-3">Basahin kung <a href="/grid-tied-pv-system-guide/tagalog" class="inline">paano gumagana ang grid-tied Solar PV System</a>, at tingnan ang aming <a href="/services/installation#system-types" class="inline">mga uri ng sistema</a>, ang <a href="/packages?type=complete" class="inline">complete hybrid packages</a> at ang mga brand ng inverter na dala namin, gaya ng <a href="/brands/goodwe" class="inline">GoodWe</a>, <a href="/brands/solis" class="inline">Solis</a> at <a href="/brands/sungrow" class="inline">Sungrow</a>.</p>
+                <p class="mt-3">Basahin kung <a href="/grid-tied-pv-system-guide/tagalog" class="inline">paano gumagana ang grid-tied Solar PV System</a>, at tingnan ang aming <a href="/services/installation#system-types" class="inline">mga uri ng sistema</a>, ang <a href="/packages?type=complete" class="inline">complete hybrid packages</a> at ang mga brand ng inverter na dala namin, gaya ng <a href="/brands/goodwe" class="inline">GoodWe</a>, <a href="/brands/solis" class="inline">Solis</a> at <a href="/brands/luxpower" class="inline">LuxPower</a>.</p>
             </section>
 
             <section class="hg-note">
