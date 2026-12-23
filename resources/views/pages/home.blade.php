@@ -25,7 +25,7 @@
                 const W = 1280, H = 577, SH = 270, SPEED = 12, POS = [0.05, 0.55];
                 const sky = new Image(), fg = new Image(); let left = 2, on = true, t0 = 0;
                 const ready = () => { if (--left === 0) { c.style.opacity = '1'; requestAnimationFrame(draw); } };
-                sky.onload = ready; fg.onload = ready; sky.src = '/images/home-roof2-sky.jpg'; fg.src = '/images/home-roof2-fg.webp';
+                sky.onload = ready; fg.onload = ready; sky.src = '/images/home-roof2-sky.jpg'; fg.src = '/images/home-roof2-fg2.webp';
                 const x = c.getContext('2d');
                 function draw(ms) {
                     if (!on) return;
