@@ -2,12 +2,14 @@
 @php
     $tl = ! empty($tl);
     $links = $tl ? [
+        ['/technical-support', 'Technical support'],
         ['/net-metering/tagalog', 'Gabay sa net metering'],
         ['/hybrid-pv-system-guide/tagalog', 'Paano gumagana ang hybrid Solar PV System'],
         ['/grid-tied-pv-system-guide/tagalog', 'Paano gumagana ang grid-tied Solar PV System'],
         ['/off-grid-pv-system-guide/tagalog', 'Paano gumagana ang off-grid Solar PV System'],
         ['/faq/tagalog', 'Mga madalas itanong (FAQ)'],
     ] : [
+        ['/technical-support', 'Technical support'],
         ['/net-metering', 'Net metering guide'],
         ['/hybrid-pv-system-guide', 'How a hybrid Solar PV System works'],
         ['/grid-tied-pv-system-guide', 'How a grid-tied Solar PV System works'],

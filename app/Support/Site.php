@@ -42,6 +42,7 @@ final class Site
         ['href' => '/faq', 'label' => 'FAQ'],
         ['href' => '/delivery-rates', 'label' => 'Delivery rates'],
         ['href' => '/forum', 'label' => 'Forum'],
+        ['href' => '/technical-support', 'label' => 'Technical support'],
         ['href' => '/net-metering', 'label' => 'Net metering guide'],
         ['href' => '/hybrid-pv-system-guide', 'label' => 'How hybrid PV systems work'],
         ['href' => '/grid-tied-pv-system-guide', 'label' => 'How grid-tied PV systems work'],

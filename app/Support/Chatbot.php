@@ -401,6 +401,7 @@ TXT;
         '/net-metering' => 'pages.net-metering',
         '/hybrid-pv-system-guide' => 'pages.hybrid-pv-guide',
         '/grid-tied-pv-system-guide' => 'pages.grid-tied-pv-guide',
+        '/technical-support' => 'pages.technical-support',
         '/off-grid-pv-system-guide' => 'pages.off-grid-pv-guide',
         '/off-grid-pv-system-guide/tagalog' => 'pages.off-grid-pv-guide-tl',
     ];

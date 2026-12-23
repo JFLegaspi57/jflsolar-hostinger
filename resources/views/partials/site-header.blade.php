@@ -39,6 +39,7 @@
         ]],
     ]];
     $subMenus['/faq'] = ['FAQ and guides', ['/faq', 'Frequently Asked Questions', request()->is('faq')], [
+        ['/technical-support', 'Technical support', request()->is('technical-support')],
         ['/net-metering', 'Net metering guide', request()->is('net-metering', 'net-metering/*')],
         ['/hybrid-pv-system-guide', 'How hybrid PV systems work', request()->is('hybrid-pv-system-guide', 'hybrid-pv-system-guide/*')],
         ['/grid-tied-pv-system-guide', 'How grid-tied PV systems work', request()->is('grid-tied-pv-system-guide', 'grid-tied-pv-system-guide/*')],
