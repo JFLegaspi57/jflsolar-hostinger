@@ -42,6 +42,28 @@ class InquiryController extends Controller
         return view('admin.inquiries.show', ['inquiry' => $inquiry]);
     }
 
+    /** Adds a member's question (with staff's answer) to the public FAQ. */
+    public function addFaq(Request $request, Inquiry $inquiry): RedirectResponse
+    {
+        $q = trim((string) $request->input('faq_q'));
+        $a = trim((string) $request->input('faq_a'));
+        if (mb_strlen($q) < 5 || mb_strlen($q) > 300 || mb_strlen($a) < 5 || mb_strlen($a) > 3000) {
+            return back()->withInput()->with('status_error', 'Write the question (up to 300 characters) and the answer (up to 3,000).');
+        }
+        \App\Support\FaqExtra::add($q, $a);
+        $inquiry->forceFill(['status' => 'handled'])->save();
+        \App\Support\PublicContent::flush();
+
+        return redirect('/admin/inquiries/'.$inquiry->id)->with('status', 'Added to the FAQ and marked handled.');
+    }
+
+    public function removeFaq(int $index): RedirectResponse
+    {
+        \App\Support\FaqExtra::remove($index);
+
+        return back()->with('status', 'Removed from the FAQ.');
+    }
+
     public function update(Request $request, Inquiry $inquiry): RedirectResponse
     {
         $data = [];
