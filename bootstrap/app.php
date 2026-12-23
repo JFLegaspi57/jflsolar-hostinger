@@ -13,6 +13,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(\App\Http\Middleware\ServerTiming::class);   // Server-Timing header: where the server spends its time
         $middleware->append(SecurityHeaders::class);
         $middleware->web(append: [\App\Http\Middleware\CountVisitors::class, \App\Http\Middleware\PreferredLanguage::class, \App\Http\Middleware\SendNewsletters::class]);
         $middleware->validateCsrfTokens(except: ['pv', 'webhooks/paymongo', 'webhooks/hostinger-mail', 'webhooks/inventory']);   // time-on-page beacon; PayMongo webhook (signature-checked); Hostinger mail webhook (bearer secret)
