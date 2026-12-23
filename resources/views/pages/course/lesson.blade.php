@@ -76,7 +76,7 @@
         <x-page-header :eyebrow="$eyebrow" :title="$title" :intro="$summary ?: null" />
     @endif
     <x-container class="py-10 sm:py-14">
-        <div class="mx-auto max-w-3xl">
+        <div>
             <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <a href="{{ Course::PATH }}" class="inline-flex min-h-11 items-center text-sm font-semibold text-steel-700 underline hover:text-steel-950">← {{ $tl ? 'Lahat ng aralin' : 'All lessons' }}</a>
                 @if ($tl)
