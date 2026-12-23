@@ -78,7 +78,7 @@
                             let last = 0;
                             const step = (t) => {
                                 const dt = t - t0;
-                                if (t - last >= 55 || dt >= dur) {
+                                if (t - last >= 90 || dt >= dur) {
                                     last = t;
                                     let out = '';
                                     for (let i = 0; i < n; i++) {
@@ -96,7 +96,7 @@
                                 const v = Number(el.textContent.replace(/[^0-9]/g, ''));
                                 if (!Number.isFinite(v)) continue;
                                 el.dataset.shown = '';
-                                roll(el, v, 1600);
+                                roll(el, v, 3500);
                             }
                         };
                         if ('IntersectionObserver' in window) {
@@ -111,7 +111,7 @@
                                 const d = await r.json();
                                 for (const el of cells()) {
                                     const v = d[el.dataset.stat];
-                                    if (Number.isFinite(v) && el.dataset.shown !== undefined) roll(el, v, 800);
+                                    if (Number.isFinite(v) && el.dataset.shown !== undefined) roll(el, v, 1800);
                                 }
                             } catch (e) {}
                         };
