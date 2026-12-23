@@ -23,7 +23,7 @@ class CourseController extends Controller
             $paidNote = Course::confirmPending($request->query('paid'), $member->id) ? 'paid' : 'pending';
         }
 
-        // Not linked from the public menus: members reach the course from their account page.
+        // Linked from the Services menu and Services page (Dec 2026); lessons stay members-only.
         return response()->view('pages.course.show', [
             'settings' => PublicContent::settings(),
             'member' => $member,
