@@ -5,12 +5,12 @@
     .hero-tilt .hero-media { overflow: hidden; perspective: 1100px; }
     .hero-tilt .hero-glare { opacity: 0; pointer-events: none; }
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-        .hero-tilt .hero-media img {
+        .hero-tilt .hero-media img, .hero-tilt .hero-media canvas {
             transform: rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translate3d(var(--shift-x, 0px), var(--shift-y, 0px), 0) scale(var(--tilt-zoom, 1));
             transition: transform .7s cubic-bezier(.2, .7, .2, 1);
             will-change: transform;
         }
-        .hero-tilt.is-tilting .hero-media img { transition-duration: .15s; }
+        .hero-tilt.is-tilting .hero-media img, .hero-tilt.is-tilting .hero-media canvas { transition-duration: .15s; }
         .hero-tilt .hero-glare {
             background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgb(255 255 255 / .22), transparent 45%);
             mix-blend-mode: soft-light; transition: opacity .5s;
