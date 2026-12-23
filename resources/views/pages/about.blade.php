@@ -112,4 +112,5 @@
         </x-section>
     @endif
 
+    @include('partials.page-motion')
 </x-site-layout>

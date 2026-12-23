@@ -166,4 +166,5 @@
             window.addEventListener('hashchange', openHash); openHash();
         })();
     </script>
+    @include('partials.page-motion')
 </x-site-layout>
