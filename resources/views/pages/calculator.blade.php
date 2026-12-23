@@ -468,24 +468,56 @@
     @endif
 
     <x-section tone="muted" labelledby="method-title">
-        <x-section-heading id="method-title" eyebrow="How it works" title="How we estimate your system" intro="A first-pass sizing, the same way we start before a site visit. You can change the assumptions under Advanced settings." />
-        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            @foreach ([
-                ['Daily energy use', 'From your bill: bill ÷ rate ÷ 30 days, split into day and night use. From appliances: watts × quantity × hours, added up for day and night.'],
-                ['Panels', 'Energy needed ÷ (peak sun hours × efficiency) gives the array size, rounded up to whole panels. Battery systems add enough to recharge the battery; off-grid adds 25% for cloudy days.'],
-                ['Inverter', 'The smallest standard size that matches the panels. If you listed appliances, it must also carry about 80% of them running at once.'],
-                ['Battery', 'Hybrid batteries cover your evening use. Off-grid batteries hold your full daily use for the number of days you choose. Usable capacity is taken as 90%.'],
-                ['Indicative price', 'Scaled from the installed prices of our listed packages of the same system type (price per kWp × your system size). Roof type, wiring distance and site conditions can move the final price either way.'],
-                ['Savings', 'Solar first powers what you use during the day. Hybrid systems store the extra for the evening. With grid-tied and hybrid systems, any excess is exported and credited at the lower net-metering rate.'],
-                ['What it doesn\'t include', 'Roof direction, shading, wiring distance and local weather. These are checked during the site assessment, and the final design and price come with your quotation.'],
-            ] as [$title, $body])
-                <section class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6">
-                    <h3 class="text-lg font-bold text-steel-950">{{ $title }}</h3>
-                    <p class="mt-2 text-steel-700">{{ $body }}</p>
-                </section>
+        <x-section-heading id="method-title" eyebrow="How it works" title="How we estimate your system" intro="A first-pass sizing in six steps, the same way we start before a site visit. You can change the assumptions under More options." />
+        @php
+            $ico = [
+                'use' => '<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z" fill="#ffb004"/>',
+                'panel' => '<rect x="3" y="6" width="18" height="12" rx="1.5" fill="#2b3a52"/><path d="M3 10h18M3 14h18M9 6v12M15 6v12" stroke="#7d8da6"/>',
+                'inv' => '<rect x="6" y="3" width="12" height="18" rx="2" fill="#e3e7ec" stroke="#333f4f" stroke-width="1.5"/><rect x="9" y="9" width="6" height="4" rx="1" fill="#1f2733"/>',
+                'bat' => '<rect x="7" y="4" width="10" height="17" rx="2" fill="#e3e7ec" stroke="#333f4f" stroke-width="1.5"/><rect x="9" y="12" width="6" height="7" rx="1" fill="#ffb004"/><path d="M10 2h4" stroke="#333f4f" stroke-width="2"/>',
+                'save' => '<circle cx="12" cy="12" r="9" fill="#ffb004"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2733">₱</text>',
+                'price' => '<path d="M4 12V4h8l8 8-8 8z" fill="#e3e7ec" stroke="#333f4f" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.6" fill="#333f4f"/>',
+            ];
+            $steps = [
+                ['use', 'Your daily energy use', 'From your bill: bill ÷ rate ÷ 30 days, split into day and night use. From appliances: watts × quantity × hours, added up.', 'kWh a day'],
+                ['panel', 'Solar panels', 'Energy needed ÷ (peak sun hours × efficiency), rounded up to whole panels. Battery systems add enough to recharge the battery; off-grid adds 25% for cloudy days.', 'Number of panels'],
+                ['inv', 'Inverter', 'The smallest standard size that matches the panels. With an appliance list, it must also carry about 80% of them running at once.', 'kW size'],
+                ['bat', 'Battery', 'Hybrid: enough to cover your evening use. Off-grid: your full daily use for the days you choose. 90% of the battery is counted as usable.', 'kWh of storage'],
+                ['save', 'Savings', 'Solar first powers what you use by day. Hybrid stores the extra for the evening. Any excess is exported and credited at the lower net-metering rate.', '₱ saved a month'],
+                ['price', 'Indicative price', 'Scaled from our listed packages of the same system type (price per kWp × your system size). Roof, wiring distance and site conditions can move it either way.', '₱ installed'],
+            ];
+        @endphp
+        <style>
+            .calc-how { display: grid; gap: 1rem; margin-top: 2.5rem; grid-template-columns: minmax(0, 1fr); counter-reset: how; }
+            @media (min-width: 700px) { .calc-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+            @media (min-width: 1100px) { .calc-how { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+            .calc-how > li { position: relative; list-style: none; border-radius: 1rem; background: #fff; border: 1px solid var(--color-steel-200); padding: 1.25rem 1.25rem 1.1rem; box-shadow: 0 6px 18px -12px rgb(31 39 51 / .3); }
+            .calc-how-top { display: flex; align-items: center; gap: .75rem; }
+            .calc-how-ico { flex: 0 0 2.75rem; height: 2.75rem; border-radius: .8rem; background: var(--color-gold-50); display: inline-flex; align-items: center; justify-content: center; }
+            .calc-how-ico svg { width: 1.6rem; height: 1.6rem; }
+            .calc-how-n { position: absolute; top: .9rem; right: 1rem; font-size: 1.8rem; font-weight: 800; color: var(--color-steel-200); line-height: 1; }
+            .calc-how-out { display: inline-block; margin-top: .75rem; border-radius: 999px; background: var(--color-steel-100); color: var(--color-steel-800); font-size: .78rem; font-weight: 700; padding: .2rem .65rem; }
+        </style>
+        <ol class="calc-how">
+            @foreach ($steps as $k => [$icon, $title, $body, $out])
+                <li>
+                    <span class="calc-how-n" aria-hidden="true">{{ $k + 1 }}</span>
+                    <div class="calc-how-top">
+                        <span class="calc-how-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{!! $ico[$icon] !!}</svg></span>
+                        <h3 class="text-lg font-bold text-steel-950" style="padding-right:2rem">{{ $title }}</h3>
+                    </div>
+                    <p class="mt-3 text-steel-700">{{ $body }}</p>
+                    <span class="calc-how-out">Gives you: {{ $out }}</span>
+                </li>
             @endforeach
+        </ol>
+        <div class="mt-6 flex gap-3 rounded-2xl border border-gold-300 bg-gold-50 p-5">
+            <span aria-hidden="true" class="text-2xl" style="line-height:1">📋</span>
+            <div>
+                <p class="font-bold text-steel-950">What the calculator can't see</p>
+                <p class="mt-1 text-steel-700">Roof direction, shading, wiring distance and local weather. We check these during the site assessment, and the final design and price come with your quotation. Results are estimates for planning only, not a binding offer.</p>
+            </div>
         </div>
-        <p class="mt-8 max-w-3xl text-sm text-steel-600">Results are estimates for planning only and are not a binding offer. Actual production depends on roof orientation, shading, weather and the equipment chosen.</p>
     </x-section>
 
     {{-- Printed estimate only: company addresses and contact details, same as the Make a Quotation print footer. --}}
