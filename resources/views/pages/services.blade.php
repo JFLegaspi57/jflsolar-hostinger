@@ -10,6 +10,13 @@
         image="/images/services-rooftop-1280.jpg" srcset="/images/services-rooftop-640.jpg 640w, /images/services-rooftop-960.jpg 960w, /images/services-rooftop-1280.jpg 1280w"
         imageAlt="JFL Solar installer walking along a newly installed rooftop solar array under a blue sky" focus="45% 55%" :flip="true" />
 
+    <style>
+        #our-services a img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+        #our-services a:hover img, #our-services a:focus-visible img { transform: scale(1.06); }
+        #our-services .svc-more span { display: inline-block; transition: transform .3s ease; }
+        #our-services a:hover .svc-more span, #our-services a:focus-visible .svc-more span { transform: translateX(6px); }
+        @media (prefers-reduced-motion: reduce) { #our-services a img, #our-services .svc-more span { transition: none; } }
+    </style>
     {{-- Services hub: one card per service page (Dec 2026). --}}
     <x-section labelledby="list-title" id="our-services">
         <x-section-heading id="list-title" eyebrow="Our services" title="Choose a service" />
@@ -27,21 +34,12 @@
                     <span class="flex flex-1 flex-col p-6">
                         <span class="text-xl font-bold text-steel-950">{{ $name }}</span>
                         <span class="mt-2 flex-1 text-steel-700">{{ $body }}</span>
-                        <span class="mt-4 font-semibold text-steel-900 underline">Learn more →</span>
+                        <span class="svc-more mt-4 font-semibold text-steel-900 underline">Learn more <span aria-hidden="true">→</span></span>
                     </span>
                 </a>
             @endforeach
         </div>
     </x-section>
 
-    <x-section tone="cta" labelledby="cta-title">
-        <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div>
-                <h2 id="cta-title" class="text-3xl font-extrabold text-steel-950">{{ $t('services.cta.title') }}</h2>
-                <p class="mt-2 text-steel-800">{{ $t('services.cta.text') }} {{ $t('services.cta.call') }} <a href="{{ Site::telHref($settings->phone_e164) }}" class="font-semibold text-steel-950 underline">{{ $settings->phone_display }}</a>.</p>
-            </div>
-        </div>
-        <p class="mt-6 text-sm text-steel-700">{{ $t('services.cta.equipment') }} <a href="/products" class="font-semibold text-steel-950 underline">{{ $t('services.cta.equipment_link') }}</a>.</p>
-    </x-section>
     @include('partials.page-motion')
 </x-site-layout>
