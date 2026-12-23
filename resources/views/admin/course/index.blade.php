@@ -11,7 +11,7 @@
         <x-slot:action><a href="{{ Course::PATH }}" target="_blank" rel="noopener" class="{{ $btn }} border border-steel-400 text-steel-900">View course page</a></x-slot:action>
     </x-admin.page-title>
 
-    @php($newPassers = \App\Support\CourseResults::newPassers())
+    @php $newPassers = \App\Support\CourseResults::newPassers(); @endphp
     @if ($newPassers)
         <section class="mb-6 rounded-[var(--radius-panel)] border-2 border-gold-500 bg-gold-50 p-5" aria-labelledby="newpass-h">
             <h2 id="newpass-h" class="text-lg font-bold text-steel-950">🎓 New course passers ({{ count($newPassers) }})</h2>
