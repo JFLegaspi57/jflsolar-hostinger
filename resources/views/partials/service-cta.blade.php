@@ -21,5 +21,5 @@
         <a href="{{ $ctaHref ?? Site::QUOTE_HREF }}" class="{{ Ui::button('primary', 'lg') }}">{{ $ctaButton ?? 'Inquire Now' }}</a>
         @endif
     </div>
-    <p class="mt-6 text-sm text-steel-400">See all our <a href="/services" class="font-semibold text-white underline">services</a>, our <a href="/projects" class="font-semibold text-white underline">installations</a> and the <a href="/products" class="font-semibold text-white underline">products we supply</a>.</p>
+    <p class="mt-6 text-sm text-steel-400">See all our <a href="/services" class="font-semibold text-white underline">services</a>, our <a href="/projects" class="font-semibold text-white underline">installations</a> and the <a href="/services/supply" class="font-semibold text-white underline">products we supply</a>.</p>
 </x-section>

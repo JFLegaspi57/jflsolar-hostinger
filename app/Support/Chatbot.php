@@ -390,6 +390,7 @@ TXT;
     public const PAGES = [
         '/services' => 'pages.services',
         '/services/installation' => 'pages.services.installation',
+        '/services/supply' => 'pages.services.supply',
         '/services/consultation' => 'pages.services.consultation',
         '/services/training-seminars' => 'pages.services.training-seminars',
         '/services/sld-block-diagram' => 'pages.services.sld-block-diagram',
