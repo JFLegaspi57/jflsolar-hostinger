@@ -1,12 +1,12 @@
 @php
     $card = 'rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6';
     $helps = [
-        ['Bill and load review', 'We go through your electricity bills and the appliances you run during the day and at night, so the system is sized to how you really use power.'],
-        ['System type and sizing', 'On-grid, hybrid or off-grid: we explain the trade-offs and size the inverter, the Solar PV array and the battery to your needs and budget.'],
-        ['Equipment selection', 'Inverters, batteries, solar panels and protection devices that are compatible with each other and right for your site.'],
-        ['Second opinion on a quotation', 'Bring a quotation from any supplier. We explain what is in it, what is missing and whether the design makes sense.'],
-        ['Existing Solar PV Systems', 'Troubleshooting, inverter and battery parameter settings, adding batteries, and upgrading or expanding a system.'],
-        ['Net metering', 'Guidance on connecting your system to the grid and applying for net metering with Meralco or your electric cooperative.'],
+        ['chart', 'Bill and load review', 'We go through your electricity bills and the appliances you run during the day and at night, so the system is sized to how you really use power.'],
+        ['sun', 'System type and sizing', 'On-grid, hybrid or off-grid: we explain the trade-offs and size the inverter, the Solar PV array and the battery to your needs and budget.'],
+        ['panel', 'Equipment selection', 'Inverters, batteries, solar panels and protection devices that are compatible with each other and right for your site.'],
+        ['file', 'Second opinion on a quotation', 'Bring a quotation from any supplier. We explain what is in it, what is missing and whether the design makes sense.'],
+        ['tools', 'Existing Solar PV Systems', 'Troubleshooting, inverter and battery parameter settings, adding batteries, and upgrading or expanding a system.'],
+        ['bolt', 'Net metering', 'Guidance on connecting your system to the grid and applying for net metering with Meralco or your electric cooperative.'],
     ];
     $steps = [
         ['Tell us about your project', 'Call us or send an inquiry with your location, your latest electricity bills and what you want the system to do.'],
@@ -25,9 +25,9 @@
     <x-section labelledby="help-title">
         <x-section-heading id="help-title" eyebrow="What we can help you with" title="Clear answers before you invest" />
         <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            @foreach ($helps as [$t, $b])
+            @foreach ($helps as [$icon, $t, $b])
                 <section class="{{ $card }}">
-                    <h3 class="text-xl font-bold text-steel-950">{{ $t }}</h3>
+                    <h3 class="flex items-center gap-3 text-xl font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon :name="$icon" class="size-5" /></span>{{ $t }}</h3>
                     <p class="mt-2 text-steel-700">{{ $b }}</p>
                 </section>
             @endforeach
