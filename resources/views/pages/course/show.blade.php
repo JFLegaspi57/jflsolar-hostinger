@@ -14,7 +14,7 @@
         <x-page-header eyebrow="Online course" :title="Course::TITLE" :intro="$heroIntro" />
     @endif
     <x-container class="py-10 sm:py-14">
-        <div class="mx-auto max-w-4xl space-y-8">
+        <div class="space-y-8">
             @include('partials.account-flash')
             @if ($paidNote === 'paid')
                 <p role="status" class="rounded-[var(--radius-control)] border border-[#b7e2c6] bg-ok-50 p-4 font-semibold text-ok-700">Thank you! Your payment is confirmed and the course is unlocked{{ $paidUntil ? ' until '.$paidUntil->timezone('Asia/Manila')->format('j F Y') : '' }}.</p>
@@ -75,9 +75,9 @@
                             @endif
                         </div>
                     @endif
-                    <ol class="mt-4 divide-y divide-steel-200">
+                    <ol class="mt-4 grid lg:grid-cols-2" style="column-gap: 2.5rem">
                         @foreach ($lessons as $l)
-                            <li class="flex gap-4 py-4">
+                            <li class="flex gap-4 border-b border-steel-200 py-4">
                                 <span class="grid size-9 shrink-0 place-items-center rounded-full bg-steel-900 font-bold text-white">{{ $loop->iteration }}</span>
                                 <div class="min-w-0 flex-1">
                                     <a href="{{ Course::PATH }}/{{ $l->slug }}" class="text-lg font-bold text-steel-950 underline-offset-2 hover:underline">{{ $l->title }}</a>
