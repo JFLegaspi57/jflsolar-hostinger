@@ -402,6 +402,7 @@ TXT;
         '/hybrid-pv-system-guide' => 'pages.hybrid-pv-guide',
         '/grid-tied-pv-system-guide' => 'pages.grid-tied-pv-guide',
         '/off-grid-pv-system-guide' => 'pages.off-grid-pv-guide',
+        '/off-grid-pv-system-guide/tagalog' => 'pages.off-grid-pv-guide-tl',
     ];
 
     /** The readable text of a page's main content (menus, scripts and forms left out). */
