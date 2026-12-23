@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banner demo – banana tree in a breeze</title>
+<style>body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0}.wrap{max-width:1280px;margin:0 auto;padding:20px}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;color:#94a3b8;font-size:14px}canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}</style></head>
+<body><div class="wrap"><h1>Banner demo: banana tree and bushes swaying in a breeze</h1><p>Demo only. The Contact page banner is not changed.</p><canvas id="c" width="1280" height="569"></canvas></div>
+<script>
+{
+const c=document.getElementById('c'),x=c.getContext('2d'),img=new Image(),leaf=new Image();let n=2;
+const go=()=>{if(--n===0)requestAnimationFrame(draw)};img.onload=leaf.onload=go;img.src='/images/contact-site-1280.jpg';leaf.src='/images/contact-site-leaves.webp';
+const R=[[0,150,150,2.2,.4],[215,425,425,3.2,1.6]];
+function draw(ms){const t=ms/1000,gust=.55+.45*Math.sin(t*.6);x.drawImage(img,0,0);
+ for(const [y0,y1,an,a,ph] of R)for(let y=y0;y<y1;y+=3){const k=Math.max(0,(an-y)/(an-y0));x.drawImage(leaf,0,y,1280,3,gust*k*(a*Math.sin(t*1.7+ph+y*.035)+a*.45*Math.sin(t*2.9+y*.08)),y,1280,3);}
+ requestAnimationFrame(draw);}
+}
+</script></body></html>
