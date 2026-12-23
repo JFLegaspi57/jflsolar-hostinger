@@ -63,7 +63,7 @@
 
             <section>
                 <h2>Nagpaplano ng sistemang nakakonekta sa grid?</h2>
-                <p>Gamitin ang libre naming <a href="/pv-calculator" class="inline">PV Calculator</a> para sa unang tantya batay sa buwanang bill mo, basahin ang tungkol sa <a href="/services#system-types" class="inline">on-grid, hybrid at off-grid na sistema</a>, o kausapin kami tungkol sa plano mo.</p>
+                <p>Gamitin ang libre naming <a href="/pv-calculator" class="inline">PV Calculator</a> para sa unang tantya batay sa buwanang bill mo, basahin ang tungkol sa <a href="/services/installation#system-types" class="inline">on-grid, hybrid at off-grid na sistema</a>, o kausapin kami tungkol sa plano mo.</p>
                 <div class="mt-5 flex flex-col gap-2 sm:flex-row">
                     <a href="{{ Site::QUOTE_HREF }}" class="{{ Ui::button('primary', 'lg') }}">Humingi ng Quote</a>
                     <a href="{{ Site::telHref($settings->phone_e164) }}" class="{{ Ui::button('secondary', 'lg') }}"><x-icon name="phone" class="size-4" /> Tumawag sa {{ $settings->phone_display }}</a>

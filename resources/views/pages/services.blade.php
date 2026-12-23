@@ -34,22 +34,6 @@
         </div>
     </x-section>
 
-    <x-section labelledby="types-title" id="system-types">
-        <x-section-heading id="types-title" :eyebrow="$t('services.types.eyebrow')" :title="$t('services.types.title')" :intro="$t('services.types.intro')" />
-        <div class="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-steel-200 lg:grid-cols-3">
-            @foreach (Services::systemTypes() as $st)
-                <section aria-labelledby="type-{{ $st['key'] }}" class="bg-white p-6 sm:p-8">
-                    <p class="text-sm font-semibold tracking-wide text-gold-800 uppercase">{{ $st['lead'] }}</p>
-                    <h3 id="type-{{ $st['key'] }}" class="mt-1 text-2xl font-extrabold text-steel-950">{{ $st['title'] }}</h3>
-                    <p class="mt-3 text-steel-700">{{ $st['body'] }}</p>
-                    <p class="mt-4 border-t border-steel-200 pt-4 text-sm text-steel-600"><strong class="text-steel-900">{{ $t('services.types.suits_label') }} </strong>{{ $st['suits'] }}</p>
-                </section>
-            @endforeach
-        </div>
-        <p class="mt-6 max-w-3xl text-sm text-steel-600">{{ $t('services.types.note') }}</p>
-        <p class="mt-3 max-w-3xl text-sm text-steel-600">Want to send your extra solar power to the grid? Read our <a href="/net-metering" class="font-semibold text-steel-900 underline">net metering guide</a>, <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">how a hybrid Solar PV System works</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">how a grid-tied Solar PV System works</a>, or see the <a href="/faq" class="font-semibold text-steel-900 underline">frequently asked questions</a>.</p>
-    </x-section>
-
     <x-section tone="cta" labelledby="cta-title">
         <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>

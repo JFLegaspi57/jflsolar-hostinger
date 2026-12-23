@@ -68,6 +68,22 @@
     </x-section>
 
 
+    <x-section labelledby="types-title" id="system-types">
+        <x-section-heading id="types-title" :eyebrow="\App\Support\PageText::get('services.types.eyebrow')" :title="\App\Support\PageText::get('services.types.title')" :intro="\App\Support\PageText::get('services.types.intro')" />
+        <div class="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-steel-200 lg:grid-cols-3">
+            @foreach (Services::systemTypes() as $st)
+                <section aria-labelledby="type-{{ $st['key'] }}" class="bg-white p-6 sm:p-8">
+                    <p class="text-sm font-semibold tracking-wide text-gold-800 uppercase">{{ $st['lead'] }}</p>
+                    <h3 id="type-{{ $st['key'] }}" class="mt-1 text-2xl font-extrabold text-steel-950">{{ $st['title'] }}</h3>
+                    <p class="mt-3 text-steel-700">{{ $st['body'] }}</p>
+                    <p class="mt-4 border-t border-steel-200 pt-4 text-sm text-steel-600"><strong class="text-steel-900">{{ \App\Support\PageText::get('services.types.suits_label') }} </strong>{{ $st['suits'] }}</p>
+                </section>
+            @endforeach
+        </div>
+        <p class="mt-6 max-w-3xl text-sm text-steel-600">{{ \App\Support\PageText::get('services.types.note') }}</p>
+        <p class="mt-3 max-w-3xl text-sm text-steel-600">Want to send your extra solar power to the grid? Read our <a href="/net-metering" class="font-semibold text-steel-900 underline">net metering guide</a>, <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">how a hybrid Solar PV System works</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">how a grid-tied Solar PV System works</a>, or see the <a href="/faq" class="font-semibold text-steel-900 underline">frequently asked questions</a>.</p>
+    </x-section>
+
     @include('partials.service-cta', ['ctaTitle' => 'Get your Solar PV System installed', 'ctaText' => 'Tell us about your property and your bills, and we will set up a site survey. Try the PV Calculator for a first estimate.'])
     @include('partials.page-motion')
 </x-site-layout>
