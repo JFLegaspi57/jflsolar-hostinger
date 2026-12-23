@@ -455,10 +455,17 @@
             }, { passive: true });
             const step = (n) => {
                 const w = cards[0].getBoundingClientRect().width + 20;
+                if (busy) return;
                 busy = true; hold = Date.now() + 2500;
-                pos = centre(track.scrollLeft); track.scrollLeft = pos; pos += n * w;
-                track.scrollTo({ left: pos, behavior: reduce ? 'auto' : 'smooth' });
-                setTimeout(() => { busy = false; pos = centre(track.scrollLeft); track.scrollLeft = pos; }, 700);
+                const from = centre(track.scrollLeft), to = from + n * w, t0 = performance.now(), dur = reduce ? 0 : 450;
+                // Animated by hand: some browsers ignore or cut short a smooth scrollTo while the strip is moving.
+                const frame = (t) => {
+                    const k = dur ? Math.min(Math.max(t - t0, 0) / dur, 1) : 1, e = 1 - Math.pow(1 - k, 3);
+                    track.scrollLeft = from + (to - from) * e;
+                    if (k < 1) return requestAnimationFrame(frame);
+                    pos = centre(to); track.scrollLeft = pos; busy = false;
+                };
+                requestAnimationFrame(frame);
             };
             root.querySelector('[data-sc-prev]').addEventListener('click', () => step(-1));
             root.querySelector('[data-sc-next]').addEventListener('click', () => step(1));
