@@ -49,14 +49,14 @@
         <p class="mt-3 max-w-3xl text-sm text-steel-600">Want to send your extra solar power to the grid? Read our <a href="/net-metering" class="font-semibold text-steel-900 underline">net metering guide</a>, <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">how a hybrid Solar PV System works</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">how a grid-tied Solar PV System works</a>, or see the <a href="/faq" class="font-semibold text-steel-900 underline">frequently asked questions</a>.</p>
     </x-section>
 
-    <x-section tone="dark" labelledby="cta-title">
+    <x-section tone="cta" labelledby="cta-title">
         <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
-                <h2 id="cta-title" class="text-3xl font-extrabold text-white">{{ $t('services.cta.title') }}</h2>
-                <p class="mt-2 text-steel-300">{{ $t('services.cta.text') }} {{ $t('services.cta.call') }} <a href="{{ Site::telHref($settings->phone_e164) }}" class="font-semibold text-white underline">{{ $settings->phone_display }}</a>.</p>
+                <h2 id="cta-title" class="text-3xl font-extrabold text-steel-950">{{ $t('services.cta.title') }}</h2>
+                <p class="mt-2 text-steel-800">{{ $t('services.cta.text') }} {{ $t('services.cta.call') }} <a href="{{ Site::telHref($settings->phone_e164) }}" class="font-semibold text-steel-950 underline">{{ $settings->phone_display }}</a>.</p>
             </div>
         </div>
-        <p class="mt-6 text-sm text-steel-400">{{ $t('services.cta.equipment') }} <a href="/products" class="font-semibold text-white underline">{{ $t('services.cta.equipment_link') }}</a>.</p>
+        <p class="mt-6 text-sm text-steel-700">{{ $t('services.cta.equipment') }} <a href="/products" class="font-semibold text-steel-950 underline">{{ $t('services.cta.equipment_link') }}</a>.</p>
     </x-section>
     @include('partials.page-motion')
 </x-site-layout>
