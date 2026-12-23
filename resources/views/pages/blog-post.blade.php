@@ -254,6 +254,30 @@
                     <a href="/blog" class="mt-3 inline-block text-sm font-semibold text-steel-900 underline">{{ $tagalog ? 'Lahat ng post' : 'All posts' }} <span aria-hidden="true">→</span></a>
                 </nav>
             @endif
+            @if (($draftPosts ?? collect())->isNotEmpty())
+                {{-- Staff only: unpublished drafts, so the team can read them before their planned date. --}}
+                <nav class="bp-more mt-6" aria-labelledby="bp-drafts-title">
+                    <h2 id="bp-drafts-title" class="text-lg font-extrabold text-steel-950">{{ $tagalog ? 'Mga darating na post' : 'Upcoming posts' }} <span class="text-xs font-semibold text-steel-500">(staff only)</span></h2>
+                    <ul class="mt-3 space-y-1">
+                        @foreach ($draftPosts as $dp)
+                            @php $dpTl = $tagalog && \App\Support\Blog::tagalog($dp); @endphp
+                            <li>
+                                <a href="/blog/{{ $dp->slug }}{{ $dpTl ? '/tagalog' : '' }}" class="bp-more-link">
+                                    <span class="bp-more-thumb">
+                                        @if ($dp->cover)
+                                            <x-media-image :asset="$dp->cover" sizes="72px" :admin="true" class="h-full w-full" style="object-position: {{ \App\Support\Blog::focus($dp->cover) }}" />
+                                        @endif
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="bp-more-title">{{ $dpTl ? (\App\Support\Blog::tagalog($dp)['title'] ?? $dp->title) : $dp->title }}</span>
+                                        <span class="mt-0.5 block text-xs text-steel-600">{{ $tagalog ? 'Nakatakda:' : 'Planned:' }} {{ $tagalog ? \App\Support\Blog::dateTl($dp) : \App\Support\Blog::date($dp) }}</span>
+                                    </span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </nav>
+            @endif
         </aside>
         </div>
     </x-container>

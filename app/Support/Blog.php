@@ -133,6 +133,15 @@ final class Blog
     }
 
     /** A post that is not published yet (draft), for signed-in staff to preview at its own address. */
+    /** Drafts not yet published, the next planned date first, each with ->cover and ->photos (staff only). */
+    public static function drafts(): Collection
+    {
+        self::ensureTables();
+        $posts = BlogPost::query()->where('status', 'draft')->orderByRaw('published_at is null')->orderBy('published_at')->orderBy('created_at')->get();
+
+        return self::withImages($posts);
+    }
+
     public static function findUnpublished(string $slug): ?BlogPost
     {
         self::ensureTables();

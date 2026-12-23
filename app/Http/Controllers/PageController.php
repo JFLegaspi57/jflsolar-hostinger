@@ -428,6 +428,8 @@ class PageController extends Controller
             'comments' => \App\Support\BlogComments::visible($post, $member),
             // Every other published post, newest first, listed under Reactions & comments for easy browsing.
             'morePosts' => rescue(fn () => \App\Support\Blog::published()->reject(fn ($p) => $p->getKey() === $post->getKey())->values(), collect(), false),
+            // Staff only: the drafts waiting for their planned date, listed under "More from the blog".
+            'draftPosts' => auth('web')->check() ? rescue(fn () => \App\Support\Blog::drafts()->reject(fn ($p) => $p->getKey() === $post->getKey())->values(), collect(), false) : collect(),
         ]);
     }
 
