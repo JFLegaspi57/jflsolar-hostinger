@@ -18,7 +18,7 @@
                 ['/account/quotation', \App\Support\Quotations::NAME, request()->is('account/quotation', 'account/quotation/*')]]];
     }
     $subMenus['/services'] = ['Our services', ['/services', 'All Services', request()->is('services')], [
-        ['/projects', 'Installation', false],
+        ['/services#installation', 'Installation', false],
         ['/products', 'Supply', false],
         ['/services/consultation', 'Consultation', request()->is('services/consultation')],
         ['/services/training-seminars', 'Training & Seminars', request()->is('services/training-seminars', 'services/training-seminars/*')],
