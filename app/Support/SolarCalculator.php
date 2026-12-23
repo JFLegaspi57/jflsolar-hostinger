@@ -47,7 +47,7 @@ final class SolarCalculator
     public const EXTRA_ROWS = 3;
 
     public const DEFAULTS = [
-        'type' => 'hybrid', 'mode' => 'bill', 'bill' => 8000, 'rate' => 12.5, 'day' => 50,
+        'type' => 'hybrid', 'mode' => 'bill', 'bill' => 8000, 'rate' => 14, 'day' => 50,
         'sun' => 4.5, 'eff' => 80, 'panel' => 620, 'unit' => 16, 'export' => 6, 'days' => 1,
     ];
 
