@@ -25,7 +25,10 @@
     $description = $excerpt ?: \Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $text), 155);
     // The cover (thumbnail) is the banner at the top; all photos, cover first, are in the gallery and the pop-up viewer.
     $more = collect([$post->cover])->filter()->concat($post->photos->reject(fn ($m) => $post->cover && $m->id === $post->cover->id))->values();
-    $viewer = $more->map(fn ($m) => ['src' => $m->url($m->bestWidth(1280)), 'alt' => $m->alt, 'caption' => (string) $m->caption])->all();
+    // A draft is seen only by signed-in staff (preview): its pictures come from the staff media route,
+    // because the public /media route serves only published records' pictures.
+    $am = $post->status !== 'published';
+    $viewer = $more->map(fn ($m) => ['src' => $m->url($m->bestWidth(1280), $am), 'alt' => $m->alt, 'caption' => (string) $m->caption])->all();
     $offset = 0;
     // Visitors who are not signed in: the first two paragraphs only, no photo gallery.
     $fullAccess = $fullAccess ?? true;
@@ -124,7 +127,7 @@
         <script type="application/ld+json">{!! json_encode(array_filter($jsonLd) + ['isAccessibleForFree' => false], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     </x-slot:head>
     @if ($post->cover)
-        <x-page-hero eyebrow="Blog" :title="$title" :image="$post->cover->url($post->cover->bestWidth(1280))" :srcset="$post->cover->srcset()"
+        <x-page-hero eyebrow="Blog" :title="$title" :image="$post->cover->url($post->cover->bestWidth(1280), $am)" :srcset="$post->cover->srcset($am)"
             :image-alt="$post->cover->alt" :focus="$heroFocus" :flip="true" protect tall title-class="text-3xl leading-[1.08] font-extrabold sm:text-4xl" />
     @else
         <x-page-header eyebrow="Blog" :title="$title" />
@@ -203,7 +206,7 @@
                         <li>
                             <figure>
                                 <button type="button" data-photo="{{ $i + $offset }}" class="bp-open bp-photo relative block w-full overflow-hidden rounded-[var(--radius-panel)] bg-steel-100">
-                                    <x-media-image :asset="$img" sizes="(min-width: 640px) 250px, 50vw" draggable="false" style="display: block; width: 100%; height: auto" />
+                                    <x-media-image :asset="$img" :admin="$am" sizes="(min-width: 640px) 250px, 50vw" draggable="false" style="display: block; width: 100%; height: auto" />
                                     <span class="bp-shield" aria-hidden="true"></span>
                                     <span class="sr-only">{{ $tagalog ? 'Palakihin ang larawan' : 'Enlarge photo' }}: {{ $img->alt }}</span>
                                 </button>
