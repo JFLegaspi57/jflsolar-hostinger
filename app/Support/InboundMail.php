@@ -195,8 +195,8 @@ final class InboundMail
         if (! $p['email'] || str_ends_with($p['email'], '@'.self::OWN_DOMAIN)) {
             return null;
         }
-        // Blocked senders (JF, Dec 2026): bounce notices from the mail relay never become inquiries.
-        if (str_ends_with($p['email'], '@mailchannels.net') || str_ends_with($p['email'], '.mailchannels.net')) {
+        // Blocked senders (JF, Dec 2026): bounce notices from the mail relay (mailchannels.net) and Boxbe waitlist notices (boxbe.com) never become inquiries.
+        if (preg_match('/[@.](mailchannels\.net|boxbe\.com)$/', $p['email'])) {
             return null;
         }
         // Hostinger may deliver the same event again (same id): handle it once.
