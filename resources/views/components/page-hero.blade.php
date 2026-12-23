@@ -53,6 +53,13 @@
                 aria-hidden="true" class="absolute inset-0 h-full w-full" style="opacity: 0; transition: opacity .6s; pointer-events: none"></canvas>
             @include('partials.hero-sky')
         @endif
+        @php $animCfg = $skyBase && is_file(public_path('images/'.$skyBase.'-anim.json')) ? '/images/'.$skyBase.'-anim.json' : null; @endphp
+        @if ($animCfg)
+            {{-- Breeze movement on parts of the photo (e.g. loose plastic wrap); see partials/hero-anim. --}}
+            <canvas data-hero-anim data-src="{{ $image }}" data-cfg="{{ $animCfg }}" data-pos="{{ $focus }}"
+                aria-hidden="true" class="absolute inset-0 h-full w-full" style="opacity: 0; transition: opacity .6s; pointer-events: none"></canvas>
+            @include('partials.hero-anim')
+        @endif
         @if ($tilt)<div aria-hidden="true" class="hero-glare absolute inset-0"></div>@endif
         <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-steel-950 to-transparent lg:hidden"></div>
         <div aria-hidden="true" class="hero-fade absolute inset-0 hidden bg-gradient-to-r from-transparent from-55% to-steel-950 lg:block"></div>
