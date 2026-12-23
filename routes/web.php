@@ -53,6 +53,7 @@ Route::get('/faq/tagalog', [PageController::class, 'faqTagalog']);
 Route::post('/faq/ask', \App\Http\Controllers\FaqAskController::class);
 Route::get('/delivery-rates', [PageController::class, 'deliveryRates']);
 Route::get('/payment-methods', [PageController::class, 'paymentMethods']);
+Route::get('/technical-support', [PageController::class, 'technicalSupport']);
 Route::get('/net-metering', [PageController::class, 'netMetering']);
 Route::get('/net-metering/tagalog', [PageController::class, 'netMeteringTagalog']);
 Route::get('/hybrid-pv-system-guide', [PageController::class, 'hybridGuide']);
