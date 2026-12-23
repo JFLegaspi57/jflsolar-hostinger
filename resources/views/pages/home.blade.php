@@ -65,15 +65,53 @@
                     (() => {
                         const box = document.getElementById('live-stats');
                         const fmt = new Intl.NumberFormat('en-PH');
+                        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        const cells = () => document.querySelectorAll('#live-stats [data-stat], #live-stats-2 [data-stat]');
+                        // Airport departure-board effect: every digit spins through random digits, then settles on the
+                        // right one, left to right. Live updates do the same, quicker.
+                        const roll = (el, to, dur) => {
+                            const target = fmt.format(to);
+                            const was = el.dataset.shown;
+                            el.dataset.shown = to;
+                            if (still || String(was) === String(to)) { el.textContent = target; return; }
+                            const t0 = performance.now(), n = target.length, gap = dur / Math.max(n, 1);
+                            let last = 0;
+                            const step = (t) => {
+                                const dt = t - t0;
+                                if (t - last >= 55 || dt >= dur) {
+                                    last = t;
+                                    let out = '';
+                                    for (let i = 0; i < n; i++) {
+                                        const c = target[i];
+                                        out += (/[0-9]/.test(c) && dt < gap * (i + 1)) ? String(Math.floor(Math.random() * 10)) : c;
+                                    }
+                                    el.textContent = out;
+                                }
+                                if (dt < dur) requestAnimationFrame(step); else el.textContent = target;
+                            };
+                            requestAnimationFrame(step);
+                        };
+                        const start = () => {
+                            for (const el of cells()) {
+                                const v = Number(el.textContent.replace(/[^0-9]/g, ''));
+                                if (!Number.isFinite(v)) continue;
+                                el.dataset.shown = '';
+                                roll(el, v, 1600);
+                            }
+                        };
+                        if ('IntersectionObserver' in window) {
+                            const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); start(); } });
+                            io.observe(box);
+                        } else start();
                         const refresh = async () => {
                             if (document.hidden) return;
                             try {
                                 const r = await fetch('/stats/visitors', { headers: { Accept: 'application/json' }, cache: 'no-store' });
                                 if (!r.ok) return;
                                 const d = await r.json();
-                                for (const el of document.querySelectorAll('#live-stats [data-stat], #live-stats-2 [data-stat]')) {
+                                for (const el of cells()) {
                                     const v = d[el.dataset.stat];
-                                    if (Number.isFinite(v)) el.textContent = fmt.format(v);
+                                    if (Number.isFinite(v) && el.dataset.shown !== undefined) roll(el, v, 800);
                                 }
                             } catch (e) {}
                         };
