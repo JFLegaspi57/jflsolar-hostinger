@@ -59,6 +59,11 @@ class PageController extends Controller
     }
 
     /** Services sub-pages (Services menu): Consultation, Training & Seminars, SLD & Block Diagram. */
+    public function serviceInstallation(): View
+    {
+        return view('pages.services.installation', ['settings' => PublicContent::settings(), 'projects' => self::latestFirst(PublicContent::snapshot()['projects'])->take(6)]);
+    }
+
     public function serviceConsultation(): View
     {
         return view('pages.services.consultation', ['settings' => PublicContent::settings()]);
@@ -521,7 +526,7 @@ class PageController extends Controller
     public function sitemap(): Response
     {
         $s = PublicContent::snapshot();
-        $urls = collect(['/', '/services', '/services/consultation', '/services/training-seminars', ...array_map(fn ($s) => \App\Support\Seminars::BASE.'/'.$s, array_keys(\App\Support\Seminars::ALL)), '/services/sld-block-diagram', '/packages', '/packages/build-your-own', '/products', '/projects', '/pv-calculator', '/faq', '/faq/tagalog', '/delivery-rates', '/payment-methods', '/brands', '/net-metering', '/net-metering/tagalog', '/hybrid-pv-system-guide', '/hybrid-pv-system-guide/tagalog', '/grid-tied-pv-system-guide', '/grid-tied-pv-system-guide/tagalog', ...array_map(fn ($s) => '/brands/'.$s, array_keys(\App\Support\BrandArticles::available())), '/about', '/about/our-logo', '/job-opening', '/contact', '/privacy', '/terms'])->map(fn ($p) => ['loc' => Site::url($p === '/' ? '/' : $p), 'lastmod' => null]);
+        $urls = collect(['/', '/services', '/services/installation', '/services/consultation', '/services/training-seminars', ...array_map(fn ($s) => \App\Support\Seminars::BASE.'/'.$s, array_keys(\App\Support\Seminars::ALL)), '/services/sld-block-diagram', '/packages', '/packages/build-your-own', '/products', '/projects', '/pv-calculator', '/faq', '/faq/tagalog', '/delivery-rates', '/payment-methods', '/brands', '/net-metering', '/net-metering/tagalog', '/hybrid-pv-system-guide', '/hybrid-pv-system-guide/tagalog', '/grid-tied-pv-system-guide', '/grid-tied-pv-system-guide/tagalog', ...array_map(fn ($s) => '/brands/'.$s, array_keys(\App\Support\BrandArticles::available())), '/about', '/about/our-logo', '/job-opening', '/contact', '/privacy', '/terms'])->map(fn ($p) => ['loc' => Site::url($p === '/' ? '/' : $p), 'lastmod' => null]);
         foreach ([['packages', '/packages/'], ['products', '/products/'], ['projects', '/projects/']] as [$key, $prefix]) {
             foreach ($s[$key]->where('is_sample', false) as $item) {
                 $urls->push(['loc' => Site::url($prefix.$item->slug), 'lastmod' => $item->updated_at?->toAtomString()]);
