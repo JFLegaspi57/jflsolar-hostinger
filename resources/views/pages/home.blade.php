@@ -427,7 +427,12 @@
             const cards = [...track.children];
             const nav = root.querySelector('.sc-nav');
             if (track.scrollWidth <= track.clientWidth + 4) { nav.hidden = true; return; } // everything fits: nothing to scroll
-            cards.forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.setAttribute('inert', ''); k.querySelectorAll('img').forEach((im) => im.loading = 'eager'); track.appendChild(k); });
+            // The copies stay clickable (the projects strip starts on them), but screen readers and the Tab key skip them.
+            cards.forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('a, button').forEach((el) => el.tabIndex = -1); track.appendChild(k); });
+            // Pictures in a sideways strip are off screen until it drifts to them, so lazy loading would leave blank
+            // cards: as soon as the strip is near the screen, every picture in it is loaded (the copies share the cache).
+            const loadAll = () => track.querySelectorAll('img[loading="lazy"]').forEach((im) => im.loading = 'eager');
+            new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { loadAll(); ob.disconnect(); } }, { rootMargin: '600px 0px' }).observe(root);
             const loop = () => track.children[cards.length].offsetLeft - cards[0].offsetLeft; // width of one full set
             const dir = root.dataset.scDir === 'right' ? -1 : 1; // 1: content moves right to left
             let pos = dir === 1 ? 0 : loop(), paused = false, visible = false, hold = 0, last = 0;
