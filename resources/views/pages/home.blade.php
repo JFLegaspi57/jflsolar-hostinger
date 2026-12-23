@@ -427,31 +427,38 @@
             const cards = [...track.children];
             const nav = root.querySelector('.sc-nav');
             if (track.scrollWidth <= track.clientWidth + 4) { nav.hidden = true; return; } // everything fits: nothing to scroll
-            // The copies stay clickable (the projects strip starts on them), but screen readers and the Tab key skip them.
-            cards.forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('a, button').forEach((el) => el.tabIndex = -1); track.appendChild(k); });
+            // Endless strip: two copies of the cards follow the originals (three sets in a row), and the strip is always
+            // kept in the middle set, so scrolling, swiping or the arrows can go left or right forever.
+            // The copies stay clickable, but screen readers and the Tab key skip them.
+            for (let n = 0; n < 2; n++) cards.forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('a, button').forEach((el) => el.tabIndex = -1); track.appendChild(k); });
             // Pictures in a sideways strip are off screen until it drifts to them, so lazy loading would leave blank
             // cards: as soon as the strip is near the screen, every picture in it is loaded (the copies share the cache).
             const loadAll = () => track.querySelectorAll('img[loading="lazy"]').forEach((im) => im.loading = 'eager');
             new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { loadAll(); ob.disconnect(); } }, { rootMargin: '600px 0px' }).observe(root);
             const loop = () => track.children[cards.length].offsetLeft - cards[0].offsetLeft; // width of one full set
             const dir = root.dataset.scDir === 'right' ? -1 : 1; // 1: content moves right to left
-            let pos = dir === 1 ? 0 : loop(), paused = false, visible = false, hold = 0, last = 0;
+            const centre = (x) => { const L = loop(); while (x < L * 0.5) x += L; while (x >= L * 1.5) x -= L; return x; };
+            let pos = loop(), paused = false, visible = false, hold = 0, last = 0, busy = false, idle = 0;
             track.scrollLeft = pos;
-            const wrap = () => { const L = loop(); if (pos >= L) pos -= L; if (pos < 0) pos += L; };
             const tick = (t) => {
                 const dt = last ? Math.min(t - last, 50) : 0; last = t;
-                if (!paused && visible && !reduce && Date.now() > hold) {
+                if (!paused && visible && !reduce && !busy && Date.now() > hold) {
                     if (Math.abs(track.scrollLeft - Math.round(pos)) > 2) pos = track.scrollLeft; // the visitor swiped
-                    pos += dir * dt * 0.035; wrap(); track.scrollLeft = pos;
+                    pos = centre(pos + dir * dt * 0.035); track.scrollLeft = pos;
                 }
                 requestAnimationFrame(tick);
             };
+            // After the visitor scrolls or swipes (and the strip has come to rest), jump back into the middle set.
+            track.addEventListener('scroll', () => {
+                clearTimeout(idle);
+                idle = setTimeout(() => { if (busy) return; const x = centre(track.scrollLeft); if (Math.abs(x - track.scrollLeft) > 1) track.scrollLeft = x; pos = track.scrollLeft; }, 150);
+            }, { passive: true });
             const step = (n) => {
                 const w = cards[0].getBoundingClientRect().width + 20;
-                pos = track.scrollLeft; if (n < 0 && pos < w) { pos += loop(); track.scrollLeft = pos; }
-                hold = Date.now() + 2500; pos += n * w;
+                busy = true; hold = Date.now() + 2500;
+                pos = centre(track.scrollLeft); track.scrollLeft = pos; pos += n * w;
                 track.scrollTo({ left: pos, behavior: reduce ? 'auto' : 'smooth' });
-                setTimeout(() => { pos = track.scrollLeft; wrap(); track.scrollLeft = pos; }, 700);
+                setTimeout(() => { busy = false; pos = centre(track.scrollLeft); track.scrollLeft = pos; }, 700);
             };
             root.querySelector('[data-sc-prev]').addEventListener('click', () => step(-1));
             root.querySelector('[data-sc-next]').addEventListener('click', () => step(1));
