@@ -25,6 +25,20 @@
                 </section>
             @endforeach
         </div>
+        @if (($projects ?? collect())->isNotEmpty())
+            <div class="mt-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <div>
+                    <p class="text-sm font-semibold tracking-wide uppercase" style="color:#a16207">Our installations</p>
+                    <h3 class="mt-1 text-2xl font-extrabold text-steel-950 sm:text-3xl">Solar PV Systems we have installed</h3>
+                </div>
+                <a href="/projects" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All projects</a>
+            </div>
+            <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                @foreach ($projects as $p)
+                    <x-project-card :project="$p" />
+                @endforeach
+            </div>
+        @endif
     </x-section>
 
     <x-section tone="muted" labelledby="process-title" id="consultancy">

@@ -55,7 +55,7 @@ class PageController extends Controller
 
     public function services(): View
     {
-        return view('pages.services', ['settings' => PublicContent::settings()]);
+        return view('pages.services', ['settings' => PublicContent::settings(), 'projects' => self::latestFirst(PublicContent::snapshot()['projects'])->take(6)]);
     }
 
     /** Services sub-pages (Services menu): Consultation, Training & Seminars, SLD & Block Diagram. */
