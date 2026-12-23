@@ -401,6 +401,7 @@ TXT;
         '/net-metering' => 'pages.net-metering',
         '/hybrid-pv-system-guide' => 'pages.hybrid-pv-guide',
         '/grid-tied-pv-system-guide' => 'pages.grid-tied-pv-guide',
+        '/off-grid-pv-system-guide' => 'pages.off-grid-pv-guide',
     ];
 
     /** The readable text of a page's main content (menus, scripts and forms left out). */

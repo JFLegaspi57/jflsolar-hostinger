@@ -42,6 +42,7 @@
         ['/net-metering', 'Net metering guide', request()->is('net-metering', 'net-metering/*')],
         ['/hybrid-pv-system-guide', 'How hybrid PV systems work', request()->is('hybrid-pv-system-guide', 'hybrid-pv-system-guide/*')],
         ['/grid-tied-pv-system-guide', 'How grid-tied PV systems work', request()->is('grid-tied-pv-system-guide', 'grid-tied-pv-system-guide/*')],
+        ['/off-grid-pv-system-guide', 'How off-grid PV systems work', request()->is('off-grid-pv-system-guide')],
     ]];
     // Sub-menu under "Account" for signed-in members: shortcuts to the sections of the account page.
     $accountMenu = $member ? array_values(array_filter([
