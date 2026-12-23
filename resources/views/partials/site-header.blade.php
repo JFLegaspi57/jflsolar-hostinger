@@ -78,12 +78,13 @@
                     @foreach (Site::NAV as $item)
                         @php $active = $isActive($item['href']); $sub = $subMenus[$item['href']] ?? null; $dropdown = (bool) $sub; @endphp
                         <li @if ($dropdown) class="nav-dd relative" @endif>
-                            <a href="{{ $item['href'] }}" @if ($active) aria-current="page" @endif
+                            @php $navTag = $item['href'] === '/services' ? 'button' : 'a'; @endphp
+                            <{{ $navTag }} @if ($navTag === 'a') href="{{ $item['href'] }}" @else type="button" style="cursor: default" @endif @if ($active) aria-current="page" @endif
                                 class="relative inline-flex min-h-11 items-center px-3 text-[0.95rem] font-semibold whitespace-nowrap transition-colors {{ $active ? 'text-steel-950' : 'text-steel-700 hover:text-steel-950' }}">
                                 {{ $item['label'] }}
                                 @if ($dropdown)<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: .85rem; height: .85rem; margin-left: .2rem"><path d="M6 9l6 6 6-6"/></svg>@endif
                                 @if ($active)<span aria-hidden="true" class="absolute inset-x-3 bottom-1 h-[3px] rounded bg-gold-500"></span>@endif
-                            </a>
+                            </{{ $navTag }}>
                             @if ($dropdown)
                                 <div class="nav-dd-menu">
                                     <ul aria-label="{{ $sub[0] }}" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-2 shadow-2xl">
@@ -190,11 +191,15 @@
                         <ul>
                             @foreach (Site::NAV as $item)
                                 <li>
+                                    @if ($item['href'] === '/services')
+                                        <span class="flex min-h-12 items-center px-3 text-lg font-semibold text-steel-950">{{ $item['label'] }}</span>
+                                    @else
                                     <a href="{{ $item['href'] }}" data-close-dialog @if ($isActive($item['href'])) aria-current="page" @endif
                                         class="flex min-h-12 items-center justify-between rounded-[var(--radius-control)] px-3 text-lg font-semibold hover:bg-steel-50 aria-[current=page]:bg-gold-50 aria-[current=page]:text-steel-950">
                                         {{ $item['label'] }}
                                         <x-icon name="arrow" class="size-4 text-steel-400" />
                                     </a>
+                                    @endif
                                     @if ($sub = $subMenus[$item['href']] ?? null)
                                         <ul aria-label="{{ $sub[0] }}" class="mb-1 border-l border-steel-200" style="margin-left: .75rem; padding-left: .5rem">
                                             @if ($sub[1])

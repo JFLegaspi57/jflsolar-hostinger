@@ -10,7 +10,7 @@ final class Services
 {
     private const SERVICE_LINKS = [
         ['icon' => 'tools', 'href' => '/services/installation'],
-        ['icon' => 'bolt', 'href' => '/services#consultancy'],
+        ['icon' => 'bolt', 'href' => '/services/consultation'],
         ['icon' => 'battery', 'href' => '/services/supply'],
     ];
 
