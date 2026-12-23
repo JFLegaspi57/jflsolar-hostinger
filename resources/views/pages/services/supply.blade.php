@@ -29,7 +29,9 @@
                 @continue(! $byCategory->has($c->id))
                 @php
                     $items = $byCategory->get($c->id);
-                    $pick = $items->first(fn ($p) => $p->isHotSelling()) ?? $items->firstWhere('featured', true) ?? $items->first();
+                    $goodwe = in_array($c->slug, ['inverters', 'batteries'], true) ? $items->filter(fn ($p) => strcasecmp((string) $p->brand, 'GoodWe') === 0) : collect();
+                    $pool = $goodwe->isNotEmpty() ? $goodwe : $items;
+                    $pick = $pool->first(fn ($p) => $p->isHotSelling()) ?? $pool->firstWhere('featured', true) ?? $pool->first();
                     $img = $pick->images->firstWhere('is_cover', true) ?? $pick->images->first();
                 @endphp
                 <a href="/products?category={{ $c->slug }}#categories" class="group flex flex-col overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="box-shadow: 0 1px 2px rgb(0 0 0 / .05)">
