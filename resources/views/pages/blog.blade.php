@@ -27,6 +27,10 @@
                             @endif
                             <div class="flex flex-1 flex-col p-5">
                                 <p class="text-xs font-semibold tracking-wide text-steel-600 uppercase"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ Blog::date($post) }}</time></p>
+                                @if (is_array($views ?? null))
+                                    @php $v = $views[$post->slug] ?? ['views' => 0, 'readers' => 0]; @endphp
+                                    <p class="mt-1 text-xs font-semibold text-steel-700" title="Only signed-in staff see this"><span aria-hidden="true">👁</span> {{ number_format($v['views']) }} {{ $v['views'] === 1 ? 'view' : 'views' }} · {{ number_format($v['readers']) }} {{ $v['readers'] === 1 ? 'reader' : 'readers' }} <span class="font-normal text-steel-500">(staff only)</span></p>
+                                @endif
                                 <h2 class="mt-2 text-lg font-bold text-steel-950">
                                     <a href="/blog/{{ $post->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $post->title }}</a>
                                 </h2>

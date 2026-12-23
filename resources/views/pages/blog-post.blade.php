@@ -135,6 +135,9 @@
             {{-- No author byline on posts (owner's choice); only the date is shown. --}}
             <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
                 <p class="text-sm font-semibold text-steel-600"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ $tagalog ? Blog::dateTl($post) : Blog::date($post) }}</time></p>
+                @if (is_array($viewStats ?? null))
+                    <p class="text-sm font-semibold text-steel-700" title="Only signed-in staff see this"><span aria-hidden="true">👁</span> {{ number_format($viewStats['views']) }} {{ $viewStats['views'] === 1 ? 'view' : 'views' }} · {{ number_format($viewStats['readers']) }} {{ $viewStats['readers'] === 1 ? 'reader' : 'readers' }} <span class="font-normal text-steel-500">(staff only)</span></p>
+                @endif
                 @if ($tagalog)
                     <a href="/lang/en?back={{ $enPath }}" class="bp-lang" hreflang="en" lang="en"><span aria-hidden="true">🌐</span> Read in English</a>
                 @elseif ($tl)
