@@ -44,12 +44,14 @@
 
     <x-section tone="muted" labelledby="why-title">
         <x-section-heading id="why-title" eyebrow="Why JFL Solar" title="Why work with us" />
-        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ([
+                ['check', 'Tested by us', 'We only sell products we have tested ourselves: JF Legaspi himself and the JFL Solar team.'],
                 ['tools', 'Free technical support', 'Buy your materials from us and get free help after the sale: installation guidance, inverter and battery settings, and troubleshooting.'],
                 ['bolt', 'Experience from Europe', 'JF Legaspi designed and managed commercial and industrial Solar PV installations as CTO of a solar company in Europe.'],
-                ['check', 'GoodWe award', 'Sustainable Energy Impact award, received at the GoodWe Global Installer Summit 2026 at GoodWe headquarters.'],
-                ['battery', 'Our own Training Center', 'Learn from the best... learn it the right way! Hands-on Solar PV training at our Training Center in Dasmariñas, Cavite.'],
+                ['sun', 'GoodWe award', 'Sustainable Energy Impact award, received at the GoodWe Global Installer Summit 2026 at GoodWe headquarters.'],
+                ['bulb', 'Our own Training Center', 'Learn from the best... learn it the right way! Hands-on Solar PV training at our Training Center in Dasmariñas, Cavite.'],
+                ['warehouse', 'Pick up or delivery', 'Reserve your order and pick it up at our warehouse in Dasmariñas, Cavite, or have it delivered by Lalamove.'],
             ] as [$icon, $title, $body])
                 <section class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6">
                     <span class="inline-flex size-11 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon :name="$icon" class="size-5" /></span>
