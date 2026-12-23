@@ -1,4 +1,4 @@
-{{-- Page motion for content pages (Services and its sub-pages): sections, headings, pictures and cards fade and
+{{-- Page motion for content pages (Services and its sub-pages, and the About us pages): sections, headings, pictures and cards fade and
      slide in as they come into view (and play again when scrolled back up), and cards lift with a gold edge on hover.
      The page banner (first section) stays put. Off for "reduce motion"; without JavaScript everything just shows. --}}
 <style>
@@ -14,7 +14,11 @@
     const main = document.getElementById('main');
     if (!main) return;
     document.documentElement.classList.add('js-reveal');
-    const sections = [...main.querySelectorAll(':scope > section, :scope > div > section')].filter((s) => !s.querySelector('#page-hero-title'));
+    // Sections of the page; pages built from a plain container (no sections) use their top-level blocks instead.
+    // The page banner or header (the part with the page title) stays put.
+    let sections = [...main.querySelectorAll(':scope > section, :scope > div > section')];
+    sections = sections.concat([...main.children].filter((el) => /^(DIV|ARTICLE)$/.test(el.tagName) && !el.querySelector('section')));
+    sections = sections.filter((s) => !s.querySelector('#page-hero-title, h1'));
     const targets = [];
     sections.forEach((sec) => {
         // Cards: boxed panels, grid items and articles (the outermost ones only).

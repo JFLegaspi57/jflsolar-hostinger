@@ -69,4 +69,5 @@
             </section>
         </div>
     </x-container>
+    @include('partials.page-motion')
 </x-site-layout>
