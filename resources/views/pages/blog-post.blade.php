@@ -128,9 +128,9 @@
     </x-slot:head>
     @if ($post->cover)
         @php
-            // A title written "First line: second line" shows on two lines in the banner (the colon stays for screen readers).
+            // A title written "Title: subtitle" shows the subtitle on a smaller second line in the banner (the colon stays for screen readers).
             $heroTitle = str_contains($title, ': ')
-                ? new \Illuminate\Support\HtmlString(e(\Illuminate\Support\Str::before($title, ': ')).'<span class="sr-only">:</span><br>'.e(\Illuminate\Support\Str::after($title, ': ')))
+                ? new \Illuminate\Support\HtmlString(e(\Illuminate\Support\Str::before($title, ': ')).'<span class="sr-only">:</span><span class="mt-2 block text-lg leading-snug font-semibold text-white/90 sm:text-2xl">'.e(\Illuminate\Support\Str::after($title, ': ')).'</span>')
                 : $title;
         @endphp
         <x-page-hero eyebrow="Blog" :title="$heroTitle" :image="$post->cover->url($post->cover->bestWidth(1280), $am)" :srcset="$post->cover->srcset($am)"
