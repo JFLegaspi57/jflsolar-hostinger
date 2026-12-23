@@ -15,7 +15,7 @@ final class Lang
     public const COOKIE = 'lang';
 
     /** English pages that have a Filipino version at "<path>/tagalog". */
-    public const TAGALOG_PAGES = ['/faq', '/net-metering', '/hybrid-pv-system-guide', '/grid-tied-pv-system-guide'];
+    public const TAGALOG_PAGES = ['/faq', '/net-metering', '/hybrid-pv-system-guide', '/grid-tied-pv-system-guide', '/off-grid-pv-system-guide'];
 
     public static function current(?Request $request = null): string
     {

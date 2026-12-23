@@ -12,13 +12,17 @@
     description="A technical guide to how an off-grid (independent power) Solar PV System works: solar array and MPPT, the grid-forming inverter, the 51.2V battery bank, sizing from your loads, generator backup, protection and the trade-offs against hybrid and grid-tied systems.">
     <x-slot:head>
         @include('partials.guide-styles')
+        @include('partials.guide-hreflang', ['en' => '/off-grid-pv-system-guide'])
     </x-slot:head>
     <x-page-hero eyebrow="Technical guide" title="How an off-grid Solar PV System works"
         intro="Independent power with no utility connection: how the panels, the inverter and the battery bank keep your home or site running day and night, and how to size one properly."
         image="/images/services-rooftop-1280.jpg" srcset="/images/services-rooftop-640.jpg 640w, /images/services-rooftop-960.jpg 960w, /images/services-rooftop-1280.jpg 1280w"
         imageAlt="JFL Solar installer walking along a newly installed rooftop solar array under a blue sky" focus="45% 55%" flip />
     <x-container class="py-10 sm:py-14">
+    <div class="gd-layout">
         <div class="hg space-y-10 text-steel-800" style="max-width: 48rem">
+            <p class="text-sm"><a href="/lang/fil?back=/off-grid-pv-system-guide" hreflang="fil" lang="fil" class="inline">Basahin ang gabay na ito sa Tagalog</a></p>
+
             <nav aria-label="On this page" class="hg-toc hg-note">
                 <p class="font-bold text-steel-950">On this page</p>
                 <ul class="mt-1 grid sm:grid-cols-2" style="column-gap: 1.5rem">
@@ -186,5 +190,7 @@
 
             <p class="border-t border-steel-200 pt-4 text-sm text-steel-600">This guide describes how typical off-grid systems work; exact limits and settings differ by brand and model, so always follow the manufacturer’s datasheet and manual and the Philippine Electrical Code. Last updated December 2026.</p>
         </div>
+    @include('partials.guide-sidebar', ['tl' => false])
+    </div>
     </x-container>
 </x-site-layout>

@@ -20,6 +20,7 @@
         image="/images/guide-grid-tied-1280.jpg" srcset="/images/guide-grid-tied-640.jpg 640w, /images/guide-grid-tied-960.jpg 960w, /images/guide-grid-tied-1280.jpg 1280w"
         imageAlt="Illustration: solar panels on a house feed a grid-tied inverter that powers the home and sends extra power to the grid" focus="75% 60%" flip />
     <x-container class="py-10 sm:py-14">
+    <div class="gd-layout">
         <div class="hg space-y-10 text-steel-800" style="max-width: 48rem">
             <p class="text-sm"><a href="/lang/fil?back=/grid-tied-pv-system-guide" hreflang="fil" lang="fil" class="inline">Basahin ang gabay na ito sa Tagalog</a></p>
 
@@ -257,5 +258,7 @@
 
             <p class="border-t border-steel-200 pt-4 text-sm text-steel-600">This guide describes how typical grid-tied inverters work; exact limits, timings and settings differ by brand, model and utility, so always follow the manufacturer’s datasheet and manual, your utility’s requirements and the Philippine Electrical Code. Last updated November 2026.</p>
         </div>
+    @include('partials.guide-sidebar', ['tl' => false])
+    </div>
     </x-container>
 </x-site-layout>

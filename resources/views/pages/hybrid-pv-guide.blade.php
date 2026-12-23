@@ -19,6 +19,7 @@
         image="/images/guide-hybrid-1280.jpg" srcset="/images/guide-hybrid-640.jpg 640w, /images/guide-hybrid-960.jpg 960w, /images/guide-hybrid-1280.jpg 1280w"
         imageAlt="Illustration: solar panels on a house feed a hybrid inverter with a battery, which powers the home and connects to the grid" focus="75% 60%" flip />
     <x-container class="py-10 sm:py-14">
+    <div class="gd-layout">
         <div class="hg space-y-10 text-steel-800" style="max-width: 48rem">
             <p class="text-sm"><a href="/lang/fil?back=/hybrid-pv-system-guide" hreflang="fil" lang="fil" class="inline">Basahin ang gabay na ito sa Tagalog</a></p>
 
@@ -266,5 +267,7 @@
 
             <p class="border-t border-steel-200 pt-4 text-sm text-steel-600">This guide describes how typical residential hybrid inverters work; exact limits, timings and mode names differ by brand and model, so always follow the manufacturer’s datasheet and manual and the Philippine Electrical Code. Last updated November 2026.</p>
         </div>
+    @include('partials.guide-sidebar', ['tl' => false])
+    </div>
     </x-container>
 </x-site-layout>

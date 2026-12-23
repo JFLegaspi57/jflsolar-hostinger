@@ -11,6 +11,7 @@
         image="/images/guide-net-metering-1280.jpg" srcset="/images/guide-net-metering-640.jpg 640w, /images/guide-net-metering-960.jpg 960w, /images/guide-net-metering-1280.jpg 1280w"
         imageAlt="Illustration: a house with solar panels sends extra power through a two-way meter to the grid and earns peso credits" focus="75% 60%" flip />
     <x-container class="py-10 sm:py-14">
+    <div class="gd-layout">
         <div class="nm max-w-3xl space-y-10 text-steel-800">
             <p class="text-sm"><a href="/lang/fil?back=/net-metering" hreflang="fil" lang="fil" class="inline">Basahin ang gabay na ito sa Tagalog</a></p>
 
@@ -70,5 +71,7 @@
 
             <p class="border-t border-steel-200 pt-4 text-sm text-steel-600">Sources: Department of Energy, <a href="https://prod-cms.doe.gov.ph/documents/d/guest/the-5-ws-of-net-metering-primer-" target="_blank" rel="noopener" class="inline">The 5 W’s of Net Metering</a> (primer); Republic Act No. 9513. Last checked October 2026. This guide is general information; your utility’s current rules apply.</p>
         </div>
+    @include('partials.guide-sidebar', ['tl' => false])
+    </div>
     </x-container>
 </x-site-layout>
