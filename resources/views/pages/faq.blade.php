@@ -49,11 +49,13 @@
                 </details>
             @endforeach
         </div>
+        </div>
+        <div style="align-self: start">
         @unless ($tl)
             @php($asker = \App\Support\Members::current())
             @php($field = 'mt-1 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-3 py-2.5')
-            <section id="ask" aria-labelledby="ask-title" class="mt-10 rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6" style="scroll-margin-top: 6rem">
-                <h2 id="ask-title" class="text-2xl font-extrabold text-steel-950">Ask a question</h2>
+            <section id="ask" aria-labelledby="ask-title" class="mb-6 rounded-[var(--radius-panel)] border border-gold-300 bg-gold-50 p-6" style="scroll-margin-top: 6rem">
+                <h2 id="ask-title" class="text-xl font-bold text-steel-950">Ask a question</h2>
                 <p class="mt-1 text-steel-700">Type your question. If we already answered it, the answer shows up right away. If not, send it to us: we reply by email, and good questions are added to this FAQ.</p>
                 @if (session('faq_sent'))
                     <p role="status" class="mt-4 rounded-[var(--radius-control)] border px-3 py-2 text-steel-900" style="border-color:#86efac;background:#f0fdf4">Thank you! Your question was sent. We will reply by email.</p>
@@ -64,7 +66,7 @@
                     @if ($asker)
                         <p class="text-sm text-steel-600">Asking as <strong class="text-steel-900">{{ $asker->name }}</strong> ({{ $asker->email }})</p>
                     @else
-                        <div class="grid gap-3 sm:grid-cols-2">
+                        <div class="grid gap-3">
                             <label class="block text-sm font-semibold text-steel-900">Name<input name="name" value="{{ old('name') }}" maxlength="100" autocomplete="name" required class="{{ $field }}"></label>
                             <label class="block text-sm font-semibold text-steel-900">Email<input type="email" name="email" value="{{ old('email') }}" maxlength="254" autocomplete="email" required class="{{ $field }}"></label>
                         </div>
@@ -78,7 +80,7 @@
                 </form>
             </section>
             <script>
-            (() => {
+            document.addEventListener('DOMContentLoaded', () => {
                 const box = document.querySelector('[data-faq-ask]'), out = document.querySelector('[data-faq-match]');
                 if (!box || !out) return;
                 const stop = new Set('the a an and or of to in on for is are be it its this that with what how can do does did i my we you your our cannot will would should could from at by as about if when which who why there their they them me have has had not no yes so than then also any much many more most some very just get got please po ba ang ng mga sa na ko mo ka'.split(' '));
@@ -105,11 +107,10 @@
                 };
                 box.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 250); });
                 run();
-            })();
+            });
             </script>
         @endunless
-        </div>
-        <aside aria-labelledby="faq-contact" style="align-self: start" class="rounded-[var(--radius-panel)] border border-steel-200 bg-steel-50 p-6">
+        <aside aria-labelledby="faq-contact" class="rounded-[var(--radius-panel)] border border-steel-200 bg-steel-50 p-6">
             <h2 id="faq-contact" class="text-xl font-bold text-steel-950">{{ $tl ? 'May tanong ka pa?' : 'Still have a question?' }}</h2>
             <p class="mt-2 text-steel-700">{{ $tl ? 'Kausapin ang team namin.' : 'Talk to our team.' }} {{ $settings->business_hours ? ($tl ? 'Bukas kami '.$settings->business_hours.'.' : 'We are open '.$settings->business_hours.'.') : '' }}</p>
             <ul class="mt-4 space-y-2">
@@ -124,5 +125,6 @@
             </ul>
             <a href="{{ Site::QUOTE_HREF }}" class="{{ Ui::button('primary', 'lg', 'mt-5 w-full') }}">Inquire Now</a>
         </aside>
+        </div>
     </x-container>
 </x-site-layout>
