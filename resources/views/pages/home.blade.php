@@ -354,40 +354,6 @@
         })();
     </script>
 
-    {{-- Latest blog posts (newest first) as photo cards on a strip that scrolls slowly from right to left by itself.
-         Stops while hovered, touched or focused; visitors can swipe or use the arrows. --}}
-    @if ($latestPosts->isNotEmpty())
-        <x-section labelledby="blog-title" data-latest-blog>
-            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <x-section-heading id="blog-title" eyebrow="Blog" title="Latest from our blog" intro="Notes, lessons and stories from the field: Solar PV Systems, projects and operations." />
-                <a href="/blog" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All blog posts</a>
-            </div>
-            <div class="sc mt-10" data-scroller aria-label="Latest blog posts">
-                <div class="sc-track" data-sc-track>
-                    @foreach ($latestPosts as $i => $post)
-                        <article class="sc-card group relative overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white">
-                            <div class="sc-photo bg-steel-100">
-                                @if ($post->cover)
-                                    <x-media-image :asset="$post->cover" sizes="360px" class="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" style="object-position: {{ \App\Support\Blog::focus($post->cover) }}" />
-                                @else
-                                    <x-placeholder-image label="Blog photo" />
-                                @endif
-                                <span class="sc-chip"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ \App\Support\Blog::date($post) }}</time></span>
-                                @if ($i === 0)<span class="sc-new">Newest</span>@endif
-                            </div>
-                            <div class="p-5">
-                                <h3 class="sc-title text-lg font-bold text-steel-950"><a href="/blog/{{ $post->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $post->title }}</a></h3>
-                                @if ($post->excerpt)<p class="sc-text mt-2 text-sm text-steel-600">{{ $post->excerpt }}</p>@endif
-                                <p class="mt-4 text-sm font-semibold text-steel-900">Read more <span aria-hidden="true">→</span></p>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-                <div class="sc-nav"><button type="button" class="sc-btn" data-sc-prev aria-label="Scroll back">‹</button><button type="button" class="sc-btn" data-sc-next aria-label="Scroll forward">›</button></div>
-            </div>
-        </x-section>
-    @endif
-
     {{-- The "Two pathways" panels (I want solar installed / I'm buying equipment) were removed from the home page at JF's request (Dec 2026); their texts stay in Page text. --}}
 
     {{-- Project installations: photo cards with the system size and town on the photo, on a strip that scrolls
@@ -452,7 +418,7 @@
         @media (prefers-reduced-motion: reduce) { .sc-card, .sc-card:hover { transition: none; transform: none; } }
     </style>
     <script>
-    (() => {
+    document.addEventListener('DOMContentLoaded', () => {
         // Each strip drifts on its own (blog right-to-left, projects left-to-right) and loops without end:
         // the cards are copied once so the strip can wrap around. Hover, touch or focus stops it; the arrows jump one card.
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -490,7 +456,7 @@
             new IntersectionObserver((es) => es.forEach((e) => visible = e.isIntersecting), { threshold: 0.1 }).observe(root);
             requestAnimationFrame(tick);
         });
-    })();
+    });
     </script>
 
     {{-- How a project works, right after Project installations. --}}
@@ -508,7 +474,41 @@
         </ol>
     </x-section>
 
-    {{-- Congratulations to the online course graduates, right after How a project works. --}}
+    {{-- Latest blog posts, right after How a project works (JF, Dec 2026). Newest first as photo cards on a strip that scrolls slowly from right to left by itself.
+         Stops while hovered, touched or focused; visitors can swipe or use the arrows. --}}
+    @if ($latestPosts->isNotEmpty())
+        <x-section labelledby="blog-title" data-latest-blog>
+            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <x-section-heading id="blog-title" eyebrow="Blog" title="Latest from our blog" intro="Notes, lessons and stories from the field: Solar PV Systems, projects and operations." />
+                <a href="/blog" class="{{ Ui::button('secondary', 'md', 'self-start md:self-auto') }}">All blog posts</a>
+            </div>
+            <div class="sc mt-10" data-scroller aria-label="Latest blog posts">
+                <div class="sc-track" data-sc-track>
+                    @foreach ($latestPosts as $i => $post)
+                        <article class="sc-card group relative overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white">
+                            <div class="sc-photo bg-steel-100">
+                                @if ($post->cover)
+                                    <x-media-image :asset="$post->cover" sizes="360px" class="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" style="object-position: {{ \App\Support\Blog::focus($post->cover) }}" />
+                                @else
+                                    <x-placeholder-image label="Blog photo" />
+                                @endif
+                                <span class="sc-chip"><time datetime="{{ $post->published_at?->timezone('Asia/Manila')->toDateString() }}">{{ \App\Support\Blog::date($post) }}</time></span>
+                                @if ($i === 0)<span class="sc-new">Newest</span>@endif
+                            </div>
+                            <div class="p-5">
+                                <h3 class="sc-title text-lg font-bold text-steel-950"><a href="/blog/{{ $post->slug }}" class="after:absolute after:inset-0 hover:underline">{{ $post->title }}</a></h3>
+                                @if ($post->excerpt)<p class="sc-text mt-2 text-sm text-steel-600">{{ $post->excerpt }}</p>@endif
+                                <p class="mt-4 text-sm font-semibold text-steel-900">Read more <span aria-hidden="true">→</span></p>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+                <div class="sc-nav"><button type="button" class="sc-btn" data-sc-prev aria-label="Scroll back">‹</button><button type="button" class="sc-btn" data-sc-next aria-label="Scroll forward">›</button></div>
+            </div>
+        </x-section>
+    @endif
+
+    {{-- Congratulations to the online course graduates, right after the latest blog posts. --}}
     @include('partials.course-graduates')
 
     {{-- Customer reviews, right after the graduates (on other pages they sit above the footer). --}}
