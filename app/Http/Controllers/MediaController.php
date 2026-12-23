@@ -17,10 +17,16 @@ class MediaController extends Controller
      */
     public function public(string $path): BinaryFileResponse
     {
-        [$asset, $file, $type] = $this->resolve($path);
-        abort_unless(MediaStore::isPublic($asset), 404);
+        // A "not found" must never be kept by the CDN: during a deploy a picture can be missing for a moment,
+        // and a cached 404 would leave it blank on the website for a long time afterwards.
+        try {
+            [$asset, $file, $type] = $this->resolve($path);
+            abort_unless(MediaStore::isPublic($asset), 404);
 
-        return $this->send($asset, $file, $type, self::PUBLIC_CACHE);
+            return $this->send($asset, $file, $type, self::PUBLIC_CACHE);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            throw new \Symfony\Component\HttpKernel\Exception\HttpException($e->getStatusCode(), $e->getMessage(), $e, ['Cache-Control' => 'no-store, max-age=0']);
+        }
     }
 
     /**
