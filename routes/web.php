@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'home']);
 Route::get('/services', [PageController::class, 'services']);
 Route::get('/services/installation', [PageController::class, 'serviceInstallation']);
+Route::get('/services/supply', [PageController::class, 'serviceSupply']);
 Route::get('/services/consultation', [PageController::class, 'serviceConsultation']);
 Route::get('/services/training-seminars', [PageController::class, 'serviceTraining']);
 Route::get('/services/training-seminars/{slug}', [PageController::class, 'seminar']);

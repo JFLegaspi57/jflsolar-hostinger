@@ -19,7 +19,7 @@
     }
     $subMenus['/services'] = ['Our services', ['/services', 'All Services', request()->is('services')], [
         ['/services/installation', 'Installation', request()->is('services/installation')],
-        ['/products', 'Supply', false],
+        ['/services/supply', 'Supply', request()->is('services/supply')],
         ['/services/consultation', 'Consultation', request()->is('services/consultation')],
         ['/services/training-seminars', 'Training & Seminars', request()->is('services/training-seminars', 'services/training-seminars/*')],
         ['/services/sld-block-diagram', 'SLD & Block Diagram', request()->is('services/sld-block-diagram')],

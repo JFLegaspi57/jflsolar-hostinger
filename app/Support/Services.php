@@ -9,9 +9,9 @@ namespace App\Support;
 final class Services
 {
     private const SERVICE_LINKS = [
-        ['icon' => 'tools', 'href' => '/services#installation'],
+        ['icon' => 'tools', 'href' => '/services/installation'],
         ['icon' => 'bolt', 'href' => '/services#consultancy'],
-        ['icon' => 'battery', 'href' => '/products'],
+        ['icon' => 'battery', 'href' => '/services/supply'],
     ];
 
     /** @return list<array{key: string, icon: string, href: string, title: string, body: string, cta: string}> */
