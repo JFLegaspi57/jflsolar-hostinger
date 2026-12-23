@@ -41,6 +41,7 @@ final class PublicContent
         if (self::$memo !== null) {
             return self::$memo;
         }
+        ScheduledPrices::applyDue();
         // The cache holds plain column arrays (the cache refuses to unserialize
         // objects); models are rebuilt from them on each request.
         $rows = Cache::rememberForever(self::CACHE_KEY, fn () => self::load());
