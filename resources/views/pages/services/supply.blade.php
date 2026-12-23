@@ -17,6 +17,11 @@
             #supply-cards a:hover .sc-img img, #supply-cards a:focus-visible .sc-img img { transform: scale(1.06); }
             #supply-cards .svc-more span { display: inline-block; transition: transform .3s ease; }
             #supply-cards a:hover .svc-more span, #supply-cards a:focus-visible .svc-more span { transform: translateX(6px); }
+            .brand-chip { transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease, background-color .25s ease, border-color .25s ease; animation: chipIn .5s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+            .brand-chip:hover, .brand-chip:focus-visible { transform: translateY(-4px) scale(1.06); background: var(--color-gold-500); border-color: var(--color-gold-500); color: var(--color-steel-950); box-shadow: 0 10px 20px -10px rgb(15 23 42 / .45); }
+            .brand-chip:active { transform: translateY(-1px) scale(.98); }
+            @keyframes chipIn { from { opacity: 0; transform: translateY(12px); } }
+            @media (prefers-reduced-motion: reduce) { .brand-chip { transition: none; animation: none; } .brand-chip:hover { transform: none; } }
             @media (prefers-reduced-motion: reduce) { #supply-cards a .sc-img img, #supply-cards .svc-more span { transition: none; } }
         </style>
         <div id="supply-cards" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -45,7 +50,7 @@
             <h3 class="mt-12 text-lg font-bold text-steel-950">Brands we carry</h3>
             <div class="mt-3 flex flex-wrap gap-2">
                 @foreach ($brands as $b)
-                    <a href="/products?brand={{ rawurlencode($b) }}#categories" class="inline-flex min-h-11 items-center rounded-full border border-steel-300 bg-white px-4 text-sm font-semibold text-steel-900">{{ $b }}</a>
+                    <a href="/products?brand={{ rawurlencode($b) }}#categories" class="brand-chip inline-flex min-h-11 items-center rounded-full border border-steel-300 bg-white px-4 text-sm font-semibold text-steel-900" style="--i: {{ $loop->index }}">{{ $b }}</a>
                 @endforeach
             </div>
         @endif
@@ -62,6 +67,6 @@
         <p class="mt-6 max-w-3xl text-sm text-steel-600">Prices are VAT exclusive; 12% VAT is added. Need a full set? See our <a href="/packages" class="font-semibold text-steel-900 underline">packages</a> or build your own with <a href="/account/quotation" class="font-semibold text-steel-900 underline">Make a Quotation</a>.</p>
     </x-section>
 
-    @include('partials.service-cta', ['ctaTitle' => 'Need help choosing?', 'ctaText' => 'Tell us what you are building and we will help you pick the right solar panels, inverter and battery.'])
+    @include('partials.service-cta', ['ctaTone' => 'white', 'ctaTitle' => 'Need help choosing?', 'ctaText' => 'Tell us what you are building and we will help you pick the right solar panels, inverter and battery.'])
     @include('partials.page-motion')
 </x-site-layout>
