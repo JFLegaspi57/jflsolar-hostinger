@@ -243,7 +243,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="mt-3">Read <a href="/hybrid-pv-system-guide" class="inline">how a hybrid Solar PV System works</a>, compare our <a href="/services/installation#system-types" class="inline">system types</a>, or see the grid-tied inverters we carry from <a href="/brands/solis" class="inline">Solis</a>.</p>
+                <p class="mt-3">Read <a href="/hybrid-pv-system-guide" class="inline">how a hybrid Solar PV System works</a>, compare our <a href="/services/installation#system-types" class="inline">system types</a>, or see the <a href="/products?category=inverters#categories" class="inline">inverters we carry</a>.</p>
             </section>
 
             <section class="hg-note">

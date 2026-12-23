@@ -6,7 +6,7 @@
         ['panel', 'Equipment selection', 'Inverters, batteries, solar panels and protection devices that are compatible with each other and right for your site.'],
         ['file', 'Second opinion on a quotation', 'Bring a quotation from any supplier. We explain what is in it, what is missing and whether the design makes sense.'],
         ['tools', 'Existing Solar PV Systems', 'Troubleshooting, inverter and battery parameter settings, adding batteries, and upgrading or expanding a system.'],
-        ['bolt', 'Net metering', 'Guidance on connecting your system to the grid and applying for net metering with Meralco or your electric cooperative.'],
+        ['bolt', 'Net metering', 'We explain how net metering works and install the hardware it needs. We do not process net metering applications or documents; you apply directly with Meralco or your electric cooperative.'],
     ];
     $steps = [
         ['Tell us about your project', 'Call us or send an inquiry with your location, your latest electricity bills and what you want the system to do.'],

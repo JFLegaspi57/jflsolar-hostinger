@@ -244,7 +244,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="mt-3">Basahin kung <a href="/hybrid-pv-system-guide/tagalog" class="inline">paano gumagana ang hybrid Solar PV System</a>, ihambing ang aming <a href="/services/installation#system-types" class="inline">mga uri ng sistema</a>, o tingnan ang mga grid-tied inverter na dala namin mula sa <a href="/brands/solis" class="inline">Solis</a>.</p>
+                <p class="mt-3">Basahin kung <a href="/hybrid-pv-system-guide/tagalog" class="inline">paano gumagana ang hybrid Solar PV System</a>, ihambing ang aming <a href="/services/installation#system-types" class="inline">mga uri ng sistema</a>, o tingnan ang mga <a href="/products?category=inverters#categories" class="inline">inverter na dala namin</a>.</p>
             </section>
 
             <section class="hg-note">

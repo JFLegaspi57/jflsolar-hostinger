@@ -252,7 +252,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="mt-3">Read <a href="/grid-tied-pv-system-guide" class="inline">how a grid-tied Solar PV System works</a>, see our <a href="/services/installation#system-types" class="inline">system types</a>, the <a href="/packages?type=complete" class="inline">complete hybrid packages</a> and the inverter brands we carry, such as <a href="/brands/goodwe" class="inline">GoodWe</a>, <a href="/brands/solis" class="inline">Solis</a> and <a href="/brands/sungrow" class="inline">Sungrow</a>.</p>
+                <p class="mt-3">Read <a href="/grid-tied-pv-system-guide" class="inline">how a grid-tied Solar PV System works</a>, see our <a href="/services/installation#system-types" class="inline">system types</a>, the <a href="/packages?type=complete" class="inline">complete hybrid packages</a> and the inverter brands we carry, such as <a href="/brands/goodwe" class="inline">GoodWe</a> and <a href="/brands/luxpower" class="inline">LuxPower</a>.</p>
             </section>
 
             <section class="hg-note">
