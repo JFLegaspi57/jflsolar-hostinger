@@ -38,15 +38,15 @@
         <x-section-heading id="who-title" eyebrow="Who we advise" title="Homes, businesses and installers" />
         <div class="mt-10 grid gap-6 md:grid-cols-3">
             <section class="{{ $card }}">
-                <h3 class="text-xl font-bold text-steel-950">Homeowners</h3>
+                <h3 class="flex items-center gap-3 text-xl font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon name="building" class="size-5" /></span>Homeowners</h3>
                 <p class="mt-2 text-steel-700">Lower bills and, with a battery, power during brownouts. We help you decide how much solar and battery you really need.</p>
             </section>
             <section class="{{ $card }}">
-                <h3 class="text-xl font-bold text-steel-950">Businesses and industry</h3>
+                <h3 class="flex items-center gap-3 text-xl font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon name="warehouse" class="size-5" /></span>Businesses and industry</h3>
                 <p class="mt-2 text-steel-700">JF Legaspi designed and managed mostly commercial and industrial Solar PV installations as CTO of a solar company in Europe. That experience goes into every commercial project we advise on.</p>
             </section>
             <section class="{{ $card }}">
-                <h3 class="text-xl font-bold text-steel-950">Installers and new Solar PV companies</h3>
+                <h3 class="flex items-center gap-3 text-xl font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon name="tools" class="size-5" /></span>Installers and new Solar PV companies</h3>
                 <p class="mt-2 text-steel-700">Starting out or taking on a bigger project? Clients who buy their materials from us get free technical support, from installation guidance and commissioning to parameter settings and troubleshooting.</p>
             </section>
         </div>
