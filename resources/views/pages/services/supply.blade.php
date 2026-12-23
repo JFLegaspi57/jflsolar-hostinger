@@ -5,16 +5,10 @@
 @endphp
 <x-site-layout title="Solar PV Supply" path="/services/supply" :reviews-above-footer="false"
     description="Solar PV equipment supply from our warehouse in Dasmariñas, Cavite: solar panels, inverters, 51.2V batteries, mounting and protection, with free technical support for buyers.">
-    {{-- Taller banner on this page so the whole stack (boxes and crates) shows. --}}
-    <style>
-        section.hero-tall .hero-media img { object-fit: contain !important; object-position: left center !important; }
-        @media (min-width: 64rem) { section.hero-tall { min-height: min(46rem, 88vh); } }
-        @media (max-width: 63.99rem) { section.hero-tall .hero-media { height: auto; aspect-ratio: 8 / 9; } }
-    </style>
     <x-page-hero eyebrow="Services" title="Solar PV Supply"
         intro="Solar panels, inverters, 51.2V batteries, mounting and protection, from our warehouse in Dasmariñas, Cavite. For Pro-DIYers, installers and Solar PV companies, with free technical support."
-        image="/images/supply-stack4-1280.jpg" srcset="/images/supply-stack4-640.jpg 640w, /images/supply-stack4-960.jpg 960w, /images/supply-stack4-1280.jpg 1280w, /images/supply-stack4-1920.jpg 1920w"
-        imageAlt="GoodWe batteries and crated battery packs on pallets in the JFL Solar warehouse in Dasmariñas" focus="50% 30%" :tall="true" />
+        image="/images/supply-boxes-1280.jpg" srcset="/images/supply-boxes-640.jpg 640w, /images/supply-boxes-960.jpg 960w, /images/supply-boxes-1280.jpg 1280w, /images/supply-boxes-1920.jpg 1920w"
+        imageAlt="Stacks of GoodWe inverter boxes and other stock at JFL Solar in Dasmariñas" focus="50% 50%" />
 
     <x-section labelledby="cat-title">
         <x-section-heading id="cat-title" eyebrow="What we supply" title="Our products" intro="Choose a category to see all its products, prices and datasheets." />
