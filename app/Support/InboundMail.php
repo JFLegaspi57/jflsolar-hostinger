@@ -188,11 +188,15 @@ final class InboundMail
         return trim(html_entity_decode(strip_tags((string) $html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 
-    /** Save an email as a new inquiry. Returns null when skipped (no sender, own domain, or a repeat delivery). */
+    /** Save an email as a new inquiry. Returns null when skipped (no sender, own domain, a blocked sender, or a repeat delivery). */
     public static function store(array $payload): ?Inquiry
     {
         $p = self::parse($payload);
         if (! $p['email'] || str_ends_with($p['email'], '@'.self::OWN_DOMAIN)) {
+            return null;
+        }
+        // Blocked senders (JF, Dec 2026): bounce notices from the mail relay never become inquiries.
+        if (str_ends_with($p['email'], '@mailchannels.net') || str_ends_with($p['email'], '.mailchannels.net')) {
             return null;
         }
         // Hostinger may deliver the same event again (same id): handle it once.
