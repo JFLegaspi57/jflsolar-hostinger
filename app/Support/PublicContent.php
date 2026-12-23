@@ -84,32 +84,47 @@ final class PublicContent
         $production = Site::isProduction();
         $visible = fn ($r) => $r->status === 'published' && (! $production || ! $r->is_sample);
         $media = $raw['media'];
+        // Group the pictures by owner once. Filtering the whole media list again for every package,
+        // product and project took over half a second per page once the site had many products and photos.
+        $byPackage = $byProduct = $byProject = [];
+        foreach ($media as $m) {
+            if ($m->package_id !== null) {
+                $byPackage[$m->package_id][] = $m;
+            }
+            if ($m->product_id !== null) {
+                $byProduct[$m->product_id][] = $m;
+            }
+            if ($m->project_id !== null) {
+                $byProject[$m->project_id][] = $m;
+            }
+        }
+        $own = fn (array $index, $id) => new \Illuminate\Database\Eloquent\Collection($index[$id] ?? []);
 
         $categories = $raw['categories']->where('status', 'published')->values();
         $categoryById = $categories->keyBy('id');
 
-        $packages = $raw['packages']->filter($visible)->map(function (Package $p) use ($media, $today) {
+        $packages = $raw['packages']->filter($visible)->map(function (Package $p) use ($byPackage, $own, $today) {
             $p = clone $p;
             $p->promo_state = $p->promoState($today);
-            $p->images = $media->where('package_id', $p->id)->where('kind', 'image')->values();
+            $p->images = $own($byPackage, $p->id)->where('kind', 'image')->values();
 
             return $p;
         })->reject(fn ($p) => $p->promo_state === 'ended' && $p->hide_when_expired)->values();
 
-        $products = $raw['products']->filter($visible)->filter(fn ($p) => $categoryById->has($p->category_id))->map(function (Product $p) use ($media, $categoryById) {
+        $products = $raw['products']->filter($visible)->filter(fn ($p) => $categoryById->has($p->category_id))->map(function (Product $p) use ($byProduct, $own, $categoryById) {
             $p = clone $p;
-            $own = $media->where('product_id', $p->id);
+            $mine = $own($byProduct, $p->id);
             $p->setRelation('category', $categoryById->get($p->category_id));
-            $p->images = $own->where('kind', 'image')->values();
-            $p->datasheet = $own->firstWhere('kind', 'datasheet');
-            $p->manual = $own->firstWhere('kind', 'manual');
+            $p->images = $mine->where('kind', 'image')->values();
+            $p->datasheet = $mine->firstWhere('kind', 'datasheet');
+            $p->manual = $mine->firstWhere('kind', 'manual');
 
             return $p;
         })->values();
 
-        $projects = $raw['projects']->filter($visible)->map(function (Project $p) use ($media) {
+        $projects = $raw['projects']->filter($visible)->map(function (Project $p) use ($byProject, $own) {
             $p = clone $p;
-            $p->photos = $media->where('project_id', $p->id)->where('kind', 'image')->values();
+            $p->photos = $own($byProject, $p->id)->where('kind', 'image')->values();
             $p->cover = $p->photos->firstWhere('is_cover', true) ?? $p->photos->first();
 
             return $p;
