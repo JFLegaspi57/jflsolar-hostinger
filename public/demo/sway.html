@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banner demo – swaying leaves</title>
+<style>body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0}.wrap{max-width:1280px;margin:0 auto;padding:20px}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;color:#94a3b8;font-size:14px}canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}</style></head>
+<body><div class="wrap"><h1>Banner demo: banana leaves and bushes swaying in a breeze</h1><p>Demo only. The website banner is not changed.</p><canvas id="c" width="1280" height="577"></canvas></div>
+<script>
+{
+const c=document.getElementById('c'),x=c.getContext('2d'),base=new Image(),leaf=new Image();let left=2;
+const go=()=>{if(--left===0)requestAnimationFrame(draw)};base.onload=leaf.onload=go;base.src='/images/delivery-truck-1280.jpg';leaf.src='/images/delivery-truck-leaves.webp';
+const LH=300,STEP=3;
+function draw(ms){
+  const t=ms/1000;
+  x.drawImage(base,0,0);
+  const gust=0.6+0.4*Math.sin(t*0.45);            // the breeze comes and goes
+  for(let y=0;y<LH;y+=STEP){
+    const k=Math.max(0,1-y/260);                    // tops move most, the ground not at all
+    const dx=gust*k*(2.6*Math.sin(t*1.7+y*0.035)+1.2*Math.sin(t*2.9+y*0.08));
+    x.drawImage(leaf,0,y,1280,STEP,dx,y,1280,STEP);
+  }
+  requestAnimationFrame(draw);
+}
+}
+</script></body></html>
