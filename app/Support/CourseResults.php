@@ -132,6 +132,30 @@ final class CourseResults
     }
 
     /**
+     * New passers for staff: members who finished every lesson but have no certificate number yet, so they are not on the
+     * graduates card. Newest first.
+     *
+     * @return list<array{id: int, name: string, email: string, finishedAt: ?string, grade: ?float}>
+     */
+    public static function newPassers(): array
+    {
+        try {
+            $has = DB::table('course_certificates')->pluck('member_id')->flip();
+            $out = [];
+            foreach (self::overview()['ranking'] as $r) {
+                if ($r['finished'] && ! isset($has[$r['id']])) {
+                    $out[] = ['id' => (int) $r['id'], 'name' => (string) $r['name'], 'email' => (string) (DB::table('members')->where('id', $r['id'])->value('email') ?? ''), 'finishedAt' => $r['finishedAt'] ?? null, 'grade' => $r['grade'] ?? null];
+                }
+            }
+            usort($out, fn ($a, $b) => strcmp((string) $b['finishedAt'], (string) $a['finishedAt']));
+
+            return $out;
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
+    /**
      * The online course graduates for the public congratulations card: members with a certificate number who passed
      * every lesson (test accounts left out), highest course grade first. Kept for 5 minutes; cleared by forgetGraduates().
      *
@@ -176,6 +200,13 @@ final class CourseResults
     public static function forgetGraduates(): void
     {
         Cache::forget('course-graduates-v2');
+        Cache::forget('course-new-passers-count');
+    }
+
+    /** Number of new passers for the admin menu badge (kept 5 minutes). */
+    public static function newPassersCount(): int
+    {
+        return (int) Cache::remember('course-new-passers-count', 300, fn () => count(self::newPassers()));
     }
 
     /** Staff tool: the member starts the course over (all answers, opened lessons and the last lesson seen are removed). */

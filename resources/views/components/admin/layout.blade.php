@@ -29,6 +29,7 @@
     ];
     $active = fn ($href) => $href === '/admin' ? request()->is('admin') : request()->is(ltrim($href, '/'), ltrim($href, '/').'/*');
     $newInquiries = \App\Models\Inquiry::query()->where('status', 'new')->count();
+    $newPassers = request()->is('admin/course*') ? 0 : \App\Support\CourseResults::newPassersCount();
     $newPlans = \App\Support\SldRequests::newCount();
     $forumPending = \App\Support\Forum::pendingCount();
     $blogWaiting = \App\Support\BlogComments::waitingCount();
@@ -91,6 +92,9 @@
                                     @endif
                                     @if ($href === '/admin/plan-requests' && $newPlans)
                                         <span class="rounded-full bg-white px-2 text-xs font-bold text-steel-950 tabular">{{ $newPlans }}<span class="sr-only"> new</span></span>
+                                    @endif
+                                    @if ($href === '/admin/course' && $newPassers)
+                                        <span class="rounded-full bg-gold-500 px-2 text-xs font-bold text-steel-950 tabular">{{ $newPassers }}<span class="sr-only"> new passers</span></span>
                                     @endif
                                     @if ($href === '/admin/inquiries' && $newInquiries)
                                         <span class="rounded-full bg-white px-2 text-xs font-bold text-steel-950 tabular">{{ $newInquiries }}<span class="sr-only"> new</span></span>
