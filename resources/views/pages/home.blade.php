@@ -15,6 +15,38 @@
                     alt="Two JFL Solar technicians in hard hats and safety vests installing panels on a large commercial rooftop"
                     class="absolute inset-0 h-full w-full object-cover" style="object-position: 5% 55%" />
             </picture>
+            {{-- Slowly drifting clouds: the sky is redrawn on a canvas behind the photo's roof, people and buildings
+                 (sky cut out). Starts only once both images are loaded; off for reduced motion and when scrolled away. --}}
+            <canvas data-hero-sky aria-hidden="true" class="absolute inset-0 h-full w-full" style="opacity: 0; transition: opacity .6s"></canvas>
+            <script>
+            (() => {
+                const c = document.querySelector('[data-hero-sky]');
+                if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { c && c.remove(); return; }
+                const W = 1280, H = 577, SH = 270, SPEED = 12, POS = [0.05, 0.55];
+                const sky = new Image(), fg = new Image(); let left = 2, on = true, t0 = 0;
+                const ready = () => { if (--left === 0) { c.style.opacity = '1'; requestAnimationFrame(draw); } };
+                sky.onload = ready; fg.onload = ready; sky.src = '/images/home-roof2-sky.jpg'; fg.src = '/images/home-roof2-fg.webp';
+                const x = c.getContext('2d');
+                function draw(ms) {
+                    if (!on) return;
+                    const r = c.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+                    const cw = Math.max(1, Math.round(r.width * d)), ch = Math.max(1, Math.round(r.height * d));
+                    if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+                    // Same crop as the photo (object-fit: cover, object-position 5% 55%).
+                    const s = Math.max(cw / W, ch / H), ox = (cw - W * s) * POS[0], oy = (ch - H * s) * POS[1];
+                    x.setTransform(s, 0, 0, s, ox, oy);
+                    const off = ((ms - t0) / 1000 * SPEED) % (2 * W);
+                    for (let i = -1; i < 2; i++) {
+                        const sx = i * 2 * W - off;
+                        x.drawImage(sky, sx, 0, W, SH);
+                        x.save(); x.translate(sx + 2 * W, 0); x.scale(-1, 1); x.drawImage(sky, 0, 0, W, SH); x.restore();
+                    }
+                    x.drawImage(fg, 0, 0, W, H);
+                    requestAnimationFrame(draw);
+                }
+                new IntersectionObserver((es) => { const was = on; on = es.some((e) => e.isIntersecting); if (on && !was && left === 0) requestAnimationFrame(draw); }).observe(c);
+            })();
+            </script>
             <div aria-hidden="true" class="hero-glare absolute inset-0"></div>
             <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-steel-950 to-transparent lg:hidden"></div>
             <div aria-hidden="true" class="absolute inset-0 hidden bg-gradient-to-r from-transparent from-55% to-steel-950 lg:block"></div>
