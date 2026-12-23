@@ -7,8 +7,8 @@
     description="Solar PV equipment supply from our warehouse in Dasmariñas, Cavite: solar panels, inverters, 51.2V batteries, mounting and protection, with free technical support for buyers.">
     <x-page-hero eyebrow="Services" title="Solar PV Supply"
         intro="Solar panels, inverters, 51.2V batteries, mounting and protection, from our warehouse in Dasmariñas, Cavite. For Pro-DIYers, installers and Solar PV companies, with free technical support."
-        image="/images/packages-stock-1280.jpg" srcset="/images/packages-stock-640.jpg 640w, /images/packages-stock-960.jpg 960w, /images/packages-stock-1280.jpg 1280w, /images/packages-stock-1470.jpg 1470w"
-        imageAlt="Solar PV equipment boxes stocked in the JFL Solar warehouse" focus="50% 50%" />
+        image="/images/supply-warehouse-1280.jpg" srcset="/images/supply-warehouse-640.jpg 640w, /images/supply-warehouse-960.jpg 960w, /images/supply-warehouse-1280.jpg 1280w, /images/supply-warehouse-1920.jpg 1920w"
+        imageAlt="GoodWe batteries and crated battery packs on pallets in the JFL Solar warehouse in Dasmariñas" focus="45% 40%" />
 
     <x-section labelledby="cat-title">
         <x-section-heading id="cat-title" eyebrow="What we supply" title="Our products" intro="Choose a category to see all its products, prices and datasheets." />

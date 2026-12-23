@@ -23,7 +23,7 @@
         <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach ([
                 ['/services/installation', 'Installation', 'Complete Solar PV System installation, from site survey and design to commissioning and after-sales support.', '/images/services-rooftop-640.jpg'],
-                ['/services/supply', 'Supply', 'Solar panels, inverters, 51.2V batteries, mounting and protection from our warehouse in Dasmariñas, Cavite.', '/images/packages-stock-640.jpg'],
+                ['/services/supply', 'Supply', 'Solar panels, inverters, 51.2V batteries, mounting and protection from our warehouse in Dasmariñas, Cavite.', '/images/supply-warehouse-640.jpg'],
                 ['/services/consultation', 'Consultation', 'Expert advice for homes, businesses and installers: how much solar and battery you really need.', '/images/service-consultation-banner-640.jpg'],
                 ['/services/training-seminars', 'Training & Seminars', 'Learn from the best... learn it the right way! Solar PV training for installers, engineers and students.', '/images/service-training-center-640.jpg'],
                 ['/services/sld-block-diagram', 'SLD & Block Diagram', 'Single Line Diagrams and block diagrams for your Solar PV System plans and permits.', '/images/service-sld-plan-640.jpg'],
