@@ -60,19 +60,19 @@
     <x-section tone="muted" labelledby="good-title">
         <x-section-heading id="good-title" eyebrow="Good to know" title="Payment and warranty" />
         <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Payment</h3><p class="mt-2 text-steel-700">60% down payment, 40% upon completion. Straight payment only; no installment plans.</p></section>
-            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Equipment warranty</h3><p class="mt-2 text-steel-700">GoodWe inverters and batteries: 5 years replacement, or 10 years on both when paired with a GoodWe Lynx battery.</p></section>
-            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Workmanship</h3><p class="mt-2 text-steel-700">1 year workmanship warranty on our installation.</p></section>
-            <section class="{{ $card }}"><h3 class="text-lg font-bold text-steel-950">Net metering</h3><p class="mt-2 text-steel-700">We install the hardware net metering needs. The application with Meralco or your electric cooperative is yours to file.</p></section>
+            <section class="{{ $card }}"><h3 class="flex items-center gap-3 text-lg font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon name="card" class="size-5" /></span>Payment</h3><p class="mt-2 text-steel-700">60% down payment, 40% upon completion. Straight payment only; no installment plans.</p></section>
+            <section class="{{ $card }}"><h3 class="flex items-center gap-3 text-lg font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon name="battery" class="size-5" /></span>Equipment warranty</h3><p class="mt-2 text-steel-700">GoodWe inverters and batteries: 5 years replacement, or 10 years on both when paired with a GoodWe Lynx battery.</p></section>
+            <section class="{{ $card }}"><h3 class="flex items-center gap-3 text-lg font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon name="tools" class="size-5" /></span>Workmanship</h3><p class="mt-2 text-steel-700">1 year workmanship warranty on our installation.</p></section>
+            <section class="{{ $card }}"><h3 class="flex items-center gap-3 text-lg font-bold text-steel-950"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold-500 text-steel-950"><x-icon name="bolt" class="size-5" /></span>Net metering</h3><p class="mt-2 text-steel-700">We install the hardware net metering needs. The application with Meralco or your electric cooperative is yours to file.</p></section>
         </div>
     </x-section>
 
 
     <x-section labelledby="types-title" id="system-types">
         <x-section-heading id="types-title" :eyebrow="\App\Support\PageText::get('services.types.eyebrow')" :title="\App\Support\PageText::get('services.types.title')" :intro="\App\Support\PageText::get('services.types.intro')" />
-        <div class="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-steel-200 lg:grid-cols-3">
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
             @foreach (Services::systemTypes() as $st)
-                <section aria-labelledby="type-{{ $st['key'] }}" class="bg-white p-6 sm:p-8">
+                <section aria-labelledby="type-{{ $st['key'] }}" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6 sm:p-8" style="box-shadow: 0 1px 2px rgb(0 0 0 / .05)">
                     <p class="text-sm font-semibold tracking-wide text-gold-800 uppercase">{{ $st['lead'] }}</p>
                     <h3 id="type-{{ $st['key'] }}" class="mt-1 text-2xl font-extrabold text-steel-950">{{ $st['title'] }}</h3>
                     <p class="mt-3 text-steel-700">{{ $st['body'] }}</p>
