@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banner demo – plastic wrap in a breeze</title>
+<style>body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0}.wrap{max-width:1280px;margin:0 auto;padding:20px}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;color:#94a3b8;font-size:14px}canvas{width:100%;height:auto;display:block;border-radius:12px;background:#000}</style></head>
+<body><div class="wrap"><h1>Banner demo: loose plastic wrap moving in a breeze</h1><p>Demo only. The Supply page banner is not changed.</p><canvas id="c" width="1280" height="538"></canvas></div>
+<script>
+{
+const c=document.getElementById('c'),x=c.getContext('2d'),img=new Image();
+img.onload=()=>{c.width=img.naturalWidth;c.height=img.naturalHeight;requestAnimationFrame(draw)};img.src='/images/supply-truck-1280.jpg';
+// Loose flaps: [x, y, w, h, direction, amplitude px, phase]. 'h' = hangs down, sways sideways (bottom moves most);
+// 'v' = lies across the top, lifts and falls (right end moves most).
+const F=[[686,78,132,70,'v',4,0],[992,288,44,140,'h',5,1.3],[1232,330,38,100,'h',4,2.4],[1026,312,214,40,'v',3,.7]];
+function draw(ms){
+  const t=ms/1000, gust=.55+.45*Math.sin(t*.6);
+  x.drawImage(img,0,0);
+  for(const [fx,fy,fw,fh,dir,a,ph] of F){
+    if(dir==='h'){for(let y=0;y<fh;y+=2){const k=y/fh,dx=gust*a*k*Math.sin(t*2.2+ph+k*2.5);x.drawImage(img,fx,fy+y,fw,2,fx+dx,fy+y,fw,2);}}
+    else{for(let i=0;i<fw;i+=2){const k=i/fw,dy=gust*a*k*Math.sin(t*2.4+ph+k*3);x.drawImage(img,fx+i,fy,2,fh,fx+i,fy+dy,2,fh);}}
+  }
+  requestAnimationFrame(draw);
+}
+}
+</script></body></html>
