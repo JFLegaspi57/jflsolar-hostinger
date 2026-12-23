@@ -389,7 +389,10 @@ class PageController extends Controller
         $banner = $photos->isNotEmpty() ? $photos->random() : null;
 
         // The banner photo links to the post it comes from.
-        return view('pages.blog', ['posts' => $posts, 'banner' => $banner, 'bannerPost' => $banner ? $posts->firstWhere('id', $banner->blog_post_id) : null]);
+        // Signed-in staff see how many times each post was read (never shown to the public).
+        $views = auth('web')->check() ? rescue(fn () => \App\Support\Visitors::blogViews(), [], false) : null;
+
+        return view('pages.blog', ['posts' => $posts, 'banner' => $banner, 'bannerPost' => $banner ? $posts->firstWhere('id', $banner->blog_post_id) : null, 'views' => $views]);
     }
 
     public function blogPost(string $slug): View
@@ -419,6 +422,8 @@ class PageController extends Controller
         return view('pages.blog-post', [
             'post' => $post, 'settings' => PublicContent::settings(), 'member' => $member, 'fullAccess' => $fullAccess,
             'tagalog' => $tagalog, 'tl' => $tl,
+            // Staff only: how many times this post was read (English and Filipino together).
+            'viewStats' => auth('web')->check() ? (rescue(fn () => \App\Support\Visitors::blogViews(), [], false)[$post->slug] ?? ['views' => 0, 'readers' => 0]) : null,
             'reactions' => \App\Support\BlogComments::counts($post), 'myReaction' => \App\Support\BlogComments::memberReaction($post, $member),
             'comments' => \App\Support\BlogComments::visible($post, $member),
             // Every other published post, newest first, listed under Reactions & comments for easy browsing.
