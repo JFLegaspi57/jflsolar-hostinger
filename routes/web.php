@@ -57,6 +57,7 @@ Route::get('/net-metering/tagalog', [PageController::class, 'netMeteringTagalog'
 Route::get('/hybrid-pv-system-guide', [PageController::class, 'hybridGuide']);
 Route::get('/hybrid-pv-system-guide/tagalog', [PageController::class, 'hybridGuideTagalog']);
 Route::get('/grid-tied-pv-system-guide', [PageController::class, 'gridTiedGuide']);
+Route::get('/off-grid-pv-system-guide', [PageController::class, 'offGridGuide']);
 Route::get('/grid-tied-pv-system-guide/tagalog', [PageController::class, 'gridTiedGuideTagalog']);
 Route::get('/brands', [PageController::class, 'brands']);
 Route::get('/brands/{slug}', [PageController::class, 'brand'])->where('slug', \App\Support\BrandArticles::slugPattern());

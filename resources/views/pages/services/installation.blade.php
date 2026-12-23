@@ -77,11 +77,13 @@
                     <h3 id="type-{{ $st['key'] }}" class="mt-1 text-2xl font-extrabold text-steel-950">{{ $st['title'] }}</h3>
                     <p class="mt-3 text-steel-700">{{ $st['body'] }}</p>
                     <p class="mt-4 border-t border-steel-200 pt-4 text-sm text-steel-600"><strong class="text-steel-900">{{ \App\Support\PageText::get('services.types.suits_label') }} </strong>{{ $st['suits'] }}</p>
+                    @php($guide = ['on_grid' => ['/grid-tied-pv-system-guide', 'How a grid-tied Solar PV System works'], 'hybrid' => ['/hybrid-pv-system-guide', 'How a hybrid Solar PV System works'], 'off_grid' => ['/off-grid-pv-system-guide', 'How an off-grid Solar PV System works']][$st['key']] ?? null)
+                    @if ($guide)<a href="{{ $guide[0] }}" class="mt-4 inline-flex min-h-11 items-center font-semibold text-steel-900 underline">{{ $guide[1] }} →</a>@endif
                 </section>
             @endforeach
         </div>
         <p class="mt-6 max-w-3xl text-sm text-steel-600">{{ \App\Support\PageText::get('services.types.note') }}</p>
-        <p class="mt-3 max-w-3xl text-sm text-steel-600">Want to send your extra solar power to the grid? Read our <a href="/net-metering" class="font-semibold text-steel-900 underline">net metering guide</a>, <a href="/hybrid-pv-system-guide" class="font-semibold text-steel-900 underline">how a hybrid Solar PV System works</a> and <a href="/grid-tied-pv-system-guide" class="font-semibold text-steel-900 underline">how a grid-tied Solar PV System works</a>, or see the <a href="/faq" class="font-semibold text-steel-900 underline">frequently asked questions</a>.</p>
+        <p class="mt-3 max-w-3xl text-sm text-steel-600">Want to send your extra solar power to the grid? Read our <a href="/net-metering" class="font-semibold text-steel-900 underline">net metering guide</a>, or see the <a href="/faq" class="font-semibold text-steel-900 underline">frequently asked questions</a>.</p>
     </x-section>
 
     @include('partials.service-cta', ['ctaTitle' => 'Get your Solar PV System installed', 'ctaText' => 'Tell us about your property and your bills, and we will set up a site survey. Try the PV Calculator for a first estimate.'])
