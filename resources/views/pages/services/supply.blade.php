@@ -11,20 +11,34 @@
         imageAlt="Solar PV equipment boxes stocked in the JFL Solar warehouse" focus="50% 50%" />
 
     <x-section labelledby="cat-title">
-        <x-section-heading id="cat-title" eyebrow="What we supply" title="Our products" intro="Tap a product for its price, specs and datasheet, or open a whole category." />
-        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <x-section-heading id="cat-title" eyebrow="What we supply" title="Our products" intro="Choose a category to see all its products, prices and datasheets." />
+        <style>
+            #supply-cards a .sc-img img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+            #supply-cards a:hover .sc-img img, #supply-cards a:focus-visible .sc-img img { transform: scale(1.06); }
+            #supply-cards .svc-more span { display: inline-block; transition: transform .3s ease; }
+            #supply-cards a:hover .svc-more span, #supply-cards a:focus-visible .svc-more span { transform: translateX(6px); }
+            @media (prefers-reduced-motion: reduce) { #supply-cards a .sc-img img, #supply-cards .svc-more span { transition: none; } }
+        </style>
+        <div id="supply-cards" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($categories as $c)
                 @continue(! $byCategory->has($c->id))
-                @php $items = $byCategory->get($c->id); @endphp
-                <section aria-labelledby="sc-{{ $c->slug }}" class="{{ $card }} flex flex-col">
-                    <h3 id="sc-{{ $c->slug }}" class="text-xl font-bold text-steel-950">{{ $c->name }} <span class="text-base font-normal text-steel-600">({{ $items->count() }})</span></h3>
-                    <ul class="mt-3 flex-1 space-y-1.5 text-steel-700">
-                        @foreach ($items as $p)
-                            <li><a href="/products/{{ $p->slug }}" class="underline underline-offset-2 hover:text-steel-950">{{ $p->name }}</a></li>
-                        @endforeach
-                    </ul>
-                    <a href="/products?category={{ $c->slug }}#categories" class="mt-4 inline-flex min-h-11 items-center font-semibold text-steel-900 underline">All {{ $c->name }} →</a>
-                </section>
+                @php
+                    $items = $byCategory->get($c->id);
+                    $pick = $items->first(fn ($p) => $p->isHotSelling()) ?? $items->firstWhere('featured', true) ?? $items->first();
+                    $img = $pick->images->firstWhere('is_cover', true) ?? $pick->images->first();
+                @endphp
+                <a href="/products?category={{ $c->slug }}#categories" class="group flex flex-col overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="box-shadow: 0 1px 2px rgb(0 0 0 / .05)">
+                    <span class="sc-img relative block overflow-hidden bg-white" style="aspect-ratio: 4 / 3">
+                        @if ($img)
+                            <x-media-image :asset="$img" sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw" fit="contain" class="absolute inset-0 bg-white" />
+                        @endif
+                    </span>
+                    <span class="flex flex-1 flex-col border-t border-steel-200 p-5">
+                        <span class="text-xl font-bold text-steel-950">{{ $c->name }}</span>
+                        <span class="mt-1 flex-1 text-sm text-steel-600">{{ $items->count() }} {{ $items->count() === 1 ? 'product' : 'products' }}, such as {{ $pick->name }}</span>
+                        <span class="svc-more mt-4 font-semibold text-steel-900 underline">See all <span aria-hidden="true">→</span></span>
+                    </span>
+                </a>
             @endforeach
         </div>
         @if ($brands)
