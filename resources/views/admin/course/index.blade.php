@@ -11,6 +11,26 @@
         <x-slot:action><a href="{{ Course::PATH }}" target="_blank" rel="noopener" class="{{ $btn }} border border-steel-400 text-steel-900">View course page</a></x-slot:action>
     </x-admin.page-title>
 
+    @php($newPassers = \App\Support\CourseResults::newPassers())
+    @if ($newPassers)
+        <section class="mb-6 rounded-[var(--radius-panel)] border-2 border-gold-500 bg-gold-50 p-5" aria-labelledby="newpass-h">
+            <h2 id="newpass-h" class="text-lg font-bold text-steel-950">🎓 New course passers ({{ count($newPassers) }})</h2>
+            <p class="mt-1 text-sm text-steel-700">They finished every lesson but have no certificate number yet, so they are not on the graduates card. Issue the number to add them to “Congratulations to our online course graduates!”.</p>
+            <ul class="mt-3 space-y-2">
+                @foreach ($newPassers as $p)
+                    <li class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-steel-200 bg-white px-3 py-2">
+                        <span><a href="/admin/members/{{ $p['id'] }}#course-h" class="font-semibold text-steel-950 underline">{{ $p['name'] }}</a>
+                            <span class="text-sm text-steel-600"> · {{ $p['email'] }}@if ($p['finishedAt']) · finished {{ \Illuminate\Support\Carbon::parse($p['finishedAt'])->timezone('Asia/Manila')->format('j M Y') }}@endif @if ($p['grade'] !== null) · grade {{ round($p['grade']) }}%@endif</span></span>
+                        <form method="post" action="/admin/members/{{ $p['id'] }}/certificate">@csrf
+                            <input type="hidden" name="completed_on" value="{{ $p['finishedAt'] ? \Illuminate\Support\Carbon::parse($p['finishedAt'])->timezone('Asia/Manila')->toDateString() : '' }}">
+                            <button type="submit" class="{{ $btn }} bg-steel-900 text-white hover:bg-steel-800">Issue certificate number</button>
+                        </form>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
+
     @include('admin.course.stats')
 
     <section class="{{ $box }}" aria-labelledby="certpay-h">
