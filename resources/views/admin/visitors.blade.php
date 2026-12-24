@@ -8,35 +8,67 @@
         intro="How many people visit the public website. Each browser is counted once per day. Robots, admin pages and signed-in staff are not counted. Times are Philippine time; weeks run Monday to Sunday." />
 
     @php
-        $nowAll = (int) \Illuminate\Support\Facades\DB::table('page_views')->where('created_at', '>=', now()->subMinutes(\App\Support\Members::ONLINE_MINUTES))->distinct()->count('id_hash');
-        $nowMembers = (int) \App\Support\Members::online()->count();
+        $nowList = \App\Support\Visitors::onlineNow();
+        $nowMembers = \App\Support\Members::online();
+        $nowAll = max(count($nowList), $nowMembers->count());
+        $dur = fn ($s) => $s >= 3600 ? intdiv($s, 3600).'h '.intdiv($s % 3600, 60).'m' : ($s >= 60 ? intdiv($s, 60).'m '.($s % 60).'s' : $s.'s');
     @endphp
-    {{-- On the website right now: browsers active in the last 15 minutes; refreshes itself every 20 seconds. --}}
+    {{-- On the website right now (a page opened in the last 15 minutes). Refreshes itself every 20 seconds. --}}
     <section aria-labelledby="now-title" class="{{ $card }} mb-6" style="border-color:#7dd3fc;background:#f0f9ff" data-online-now>
         <h2 id="now-title" class="flex items-center gap-2 text-sm font-semibold tracking-wide text-steel-700 uppercase">
             <span aria-hidden="true" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.25)"></span>
             On the website now
         </h2>
         <div class="mt-3 grid grid-cols-3 gap-4">
-            <div><p class="text-4xl font-extrabold text-steel-950 tabular" data-now="all">{{ $fmt(max($nowAll, $nowMembers)) }}</p><p class="text-sm text-steel-600">total</p></div>
-            <div><p class="text-4xl font-extrabold text-gold-800 tabular" data-now="members">{{ $fmt($nowMembers) }}</p><p class="text-sm text-steel-600">members</p></div>
-            <div><p class="text-4xl font-extrabold text-steel-950 tabular" data-now="guests">{{ $fmt(max(0, $nowAll - $nowMembers)) }}</p><p class="text-sm text-steel-600">non-members</p></div>
+            <div><p class="text-4xl font-extrabold text-steel-950 tabular">{{ $fmt($nowAll) }}</p><p class="text-sm text-steel-600">total</p></div>
+            <div><p class="text-4xl font-extrabold text-gold-800 tabular">{{ $fmt($nowMembers->count()) }}</p><p class="text-sm text-steel-600">members</p></div>
+            <div><p class="text-4xl font-extrabold text-steel-950 tabular">{{ $fmt(max(0, $nowAll - $nowMembers->count())) }}</p><p class="text-sm text-steel-600">non-members</p></div>
         </div>
-        <p class="mt-3 text-xs text-steel-500">People who opened a page in the last {{ \App\Support\Members::ONLINE_MINUTES }} minutes. Updates by itself every 20 seconds. <span data-now="time"></span></p>
+
+        @if ($nowMembers->isNotEmpty())
+            <h3 class="mt-5 text-sm font-bold text-steel-900">Members online</h3>
+            <ul class="mt-1 divide-y divide-steel-200 text-sm">
+                @foreach ($nowMembers as $m)
+                    <li class="flex flex-wrap items-baseline justify-between gap-x-4 py-1.5">
+                        <span class="font-semibold text-steel-950">{{ $m->name }}</span>
+                        <span class="text-steel-600">{{ $m->last_place ?: 'Unknown place' }} · {{ $m->last_path ?: 'signed in' }} · {{ $m->last_seen->diffForHumans(null, true) }} ago</span>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+
+        @if ($nowList)
+            <h3 class="mt-5 text-sm font-bold text-steel-900">Everyone on the site</h3>
+            <div class="mt-1 overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="text-xs tracking-wide text-steel-500 uppercase"><tr><th class="py-1.5 pr-4 font-semibold">From</th><th class="py-1.5 pr-4 font-semibold">Time on site today</th><th class="py-1.5 pr-4 font-semibold">Since</th><th class="py-1.5 pr-4 font-semibold">Pages</th><th class="py-1.5 pr-4 font-semibold">Now on</th></tr></thead>
+                    <tbody class="divide-y divide-steel-200">
+                        @foreach ($nowList as $v)
+                            <tr>
+                                <td class="py-1.5 pr-4 font-semibold text-steel-950">{{ $v['place'] }}</td>
+                                <td class="py-1.5 pr-4 tabular">{{ $dur($v['seconds']) }}</td>
+                                <td class="py-1.5 pr-4 tabular text-steel-600">{{ $v['since'] }}</td>
+                                <td class="py-1.5 pr-4 tabular">{{ $v['pages'] }}</td>
+                                <td class="py-1.5 pr-4 text-steel-700"><span class="break-all">{{ $v['path'] }}</span> <span class="text-steel-500">· {{ $v['last'] }}</span></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+        <p class="mt-3 text-xs text-steel-500">People who opened a page in the last {{ \App\Support\Members::ONLINE_MINUTES }} minutes; places are approximate. Updates by itself every 20 seconds. Last checked {{ now()->timezone('Asia/Manila')->format('g:i:s A') }}.</p>
     </section>
     <script>
     (() => {
-        const box = document.querySelector('[data-online-now]'); if (!box) return;
-        const set = (k, v) => { const e = box.querySelector('[data-now="' + k + '"]'); if (e) e.textContent = v; };
         const tick = async () => {
+            const box = document.querySelector('[data-online-now]'); if (!box || document.hidden) return;
             try {
-                const s = await (await fetch('/stats/visitors', { cache: 'no-store' })).json();
-                const all = Math.max(+s.online || 0, +s.students_online || 0), mem = +s.students_online || 0;
-                set('all', all.toLocaleString()); set('members', mem.toLocaleString()); set('guests', Math.max(0, all - mem).toLocaleString());
-                set('time', 'Last checked ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '.');
+                const html = await (await fetch(location.pathname + location.search, { cache: 'no-store', credentials: 'same-origin' })).text();
+                const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-online-now]');
+                if (fresh) box.innerHTML = fresh.innerHTML;
             } catch (e) {}
         };
-        setInterval(() => { if (!document.hidden) tick(); }, 20000);
+        setInterval(tick, 20000);
     })();
     </script>
 
