@@ -55,7 +55,7 @@
         @endif
         @if (! ($skyDims && $skyDims[0] && $skyDims[1]) && str_starts_with((string) $image, '/courses/banners/'))
             {{-- Uploaded course banner: the clouds are found in the browser (partials/hero-sky, data-src). --}}
-            <canvas data-hero-sky data-src="{{ $image }}" data-pos="{{ $focus }}"
+            <canvas data-hero-sky data-src="{{ $image }}" data-speed="5" data-pos="{{ $focus }}"
                 aria-hidden="true" class="absolute inset-0 h-full w-full" style="opacity: 0; transition: opacity .6s; pointer-events: none"></canvas>
             @include('partials.hero-sky')
         @endif

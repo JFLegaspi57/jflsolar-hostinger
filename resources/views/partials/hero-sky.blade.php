@@ -65,7 +65,10 @@
         };
         a = box(box(box(a, 7), 7), 7);
         const src = new Uint8ClampedArray(d);
-        for (let y = 0; y < SH; y++) for (let x = 0; x < W; x++) { const i = y * W + x, al = Math.min(1, a[i] * 1.15); d[i * 4 + 3] = Math.round(255 * (1 - al)); }
+        // only the open sky above roofs and people moves (nothing has to be made up there); it fades out above them
+        let cut = SH; for (let y = 0; y < SH; y++) { let c = 0; for (let x = 0; x < W; x++) c += core[y * W + x]; if (c < W * .85) { cut = y; break; } }
+        if (cut < H * .12) return null;
+        for (let y = 0; y < SH; y++) { const vr = Math.max(0, Math.min(1, (cut - y) / 60)); for (let x = 0; x < W; x++) { const i = y * W + x, al = Math.min(1, a[i] * 1.15, vr); d[i * 4 + 3] = Math.round(255 * (1 - al)); } }
         fx.putImageData(px, 0, 0);
         // moving layer: the photo's own sky; where something blocks it, filled sideways from the nearest open sky in that row
         const st = mk(W, SH), sx = st.getContext('2d'), out = sx.createImageData(W, SH), o = out.data, near = new Int32Array(W);
@@ -96,7 +99,7 @@
             if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
             const s = Math.max(cw / W, ch / H);
             x.setTransform(s, 0, 0, s, (cw - W * s) * (pos[0] || 0), (ch - H * s) * (isNaN(pos[1]) ? .5 : pos[1]));
-            const off = (ms / 1000 * SPEED) % (2 * W);
+            const off = (ms / 1000 * (+c.dataset.speed || SPEED)) % (2 * W);
             for (let i = -1; i < 2; i++) {
                 const sx = i * 2 * W - off;
                 x.drawImage(sky, sx, 0, W, SH);
