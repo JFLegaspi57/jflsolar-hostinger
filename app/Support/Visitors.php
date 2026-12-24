@@ -313,6 +313,58 @@ final class Visitors
      *
      * @return array{countries: list<array{code: ?string, name: string, visitors: int}>, cities: list<array{city: string, country: string, visitors: int}>}
      */
+    /**
+     * Admin: browsers on the public site right now (a page opened in the last 15 minutes), newest first.
+     * Each: where from (city, country, approximate), time on the site today, pages today, the page they are on.
+     *
+     * @return array<int, array{place: string, since: string, seconds: int, pages: int, path: string, last: string}>
+     */
+    public static function onlineNow(int $limit = 50): array
+    {
+        try {
+            self::ensureTables();
+            $cut = now()->subMinutes(Members::ONLINE_MINUTES);
+            $hashes = DB::table('page_views')->where('created_at', '>=', $cut)
+                ->selectRaw('id_hash, MAX(created_at) AS last')->groupBy('id_hash')->orderByDesc('last')->limit($limit)->pluck('last', 'id_hash');
+            if ($hashes->isEmpty()) {
+                return [];
+            }
+            $today = now()->subHours(12)->toDateString();   // a visit that started before midnight still counts
+            $views = DB::table('page_views')->whereIn('id_hash', $hashes->keys())->where('day', '>=', $today)
+                ->orderBy('created_at')->get(['id_hash', 'path', 'duration_s', 'created_at'])->groupBy('id_hash');
+            $places = DB::table('visitor_days')->whereIn('id_hash', $hashes->keys())->where('day', '>=', $today)
+                ->orderByDesc('day')->get(['id_hash', 'city', 'country_name'])->unique('id_hash')->keyBy('id_hash');
+            $out = [];
+            foreach ($hashes as $h => $last) {
+                $v = $views[$h] ?? collect();
+                $first = $v->first();
+                $lastView = $v->last();
+                $start = \Illuminate\Support\Carbon::parse($first->created_at ?? $last);
+                $seconds = (int) $v->sum('duration_s');
+                // the page they are on now has no time recorded yet: count it up to now
+                if ($lastView && $lastView->duration_s === null) {
+                    $seconds += max(0, now()->getTimestamp() - \Illuminate\Support\Carbon::parse($lastView->created_at)->getTimestamp());
+                }
+                $p = $places[$h] ?? null;
+                $place = trim(implode(', ', array_filter([$p->city ?? null, $p->country_name ?? null])));
+                $out[] = [
+                    'place' => $place !== '' ? $place : 'Unknown',
+                    'since' => $start->timezone('Asia/Manila')->format('g:i A'),
+                    'seconds' => $seconds,
+                    'pages' => $v->count(),
+                    'path' => (string) ($lastView->path ?? ''),
+                    'last' => \Illuminate\Support\Carbon::parse($last)->diffForHumans(null, true).' ago',
+                ];
+            }
+
+            return $out;
+        } catch (\Throwable $e) {
+            report($e);
+
+            return [];
+        }
+    }
+
     public static function places(CarbonImmutable $from, CarbonImmutable $to, int $limit = 15): array
     {
         self::ensureTables();
