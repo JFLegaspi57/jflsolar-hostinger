@@ -49,7 +49,7 @@
             $skyDims = ($skyFg && is_file($skyFg) && is_file($skyStrip)) ? [@getimagesize($skyFg), @getimagesize($skyStrip)] : null;
         @endphp
         @if ($skyDims && $skyDims[0] && $skyDims[1])
-            <canvas data-hero-sky data-sky="/images/{{ $skyBase }}-sky.jpg" data-fg="/images/{{ $skyBase }}-fg.webp" data-w="{{ $skyDims[0][0] }}" data-h="{{ $skyDims[0][1] }}" data-sh="{{ $skyDims[1][1] }}" data-pos="{{ $focus }}"
+            <canvas data-hero-sky data-sky="/images/{{ $skyBase }}-sky.jpg?v={{ @filemtime($skyStrip) }}" data-fg="/images/{{ $skyBase }}-fg.webp?v={{ @filemtime($skyFg) }}" data-w="{{ $skyDims[0][0] }}" data-h="{{ $skyDims[0][1] }}" data-sh="{{ $skyDims[1][1] }}" data-pos="{{ $focus }}"
                 aria-hidden="true" class="absolute inset-0 h-full w-full" style="opacity: 0; transition: opacity .6s; pointer-events: none"></canvas>
             @include('partials.hero-sky')
         @endif
