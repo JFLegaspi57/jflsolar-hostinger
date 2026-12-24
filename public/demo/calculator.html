@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banner demo – drifting clouds (Calculator)</title>
+<style>body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0}.wrap{max-width:1280px;margin:0 auto;padding:20px}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;color:#94a3b8;font-size:14px}
+.btns{display:flex;gap:8px;margin-bottom:12px}button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}button.on{background:#f5a000;color:#111;border-color:#f5a000}
+.box{position:relative;width:100%;aspect-ratio:1280/520;overflow:hidden;border-radius:12px;background:#000}.box img,.box canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style></head><body><div class="wrap">
+<h1>Banner demo: drifting clouds (Calculator)</h1><p>Demo only. The live page is not changed. The sun stays put; the clouds drift slowly. Switch to Original to compare.</p>
+<div class="btns"><button id="b1" class="on">Animated</button><button id="b2">Original (still)</button></div>
+<div class="box"><img src="/images/calculator-crew-1280.jpg" alt=""><canvas id="c"></canvas></div>
+</div><script>
+(() => {
+    const W = 1280, H = 577, SH = 323, SPEED = 12, pos = [.5, .5], c = document.getElementById('c'), x = c.getContext('2d');
+    const sky = new Image(), fg = new Image(); let left = 2;
+    const loop = (ms) => {
+        const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), cw = Math.round(r.width * d), ch = Math.round(r.height * d);
+        if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+        const s = Math.max(cw / W, ch / H); x.setTransform(s, 0, 0, s, (cw - W * s) * pos[0], (ch - H * s) * pos[1]);
+        const off = (ms / 1000 * SPEED) % (2 * W);
+        for (let i = -1; i < 2; i++) { const sx = i * 2 * W - off; x.drawImage(sky, sx, 0, W, SH); x.save(); x.translate(sx + 2 * W, 0); x.scale(-1, 1); x.drawImage(sky, 0, 0, W, SH); x.restore(); }
+        x.drawImage(fg, 0, 0, W, H); requestAnimationFrame(loop);
+    };
+    sky.onload = fg.onload = () => { if (--left === 0) requestAnimationFrame(loop); };
+    sky.src = 'calculator-crew-sky.jpg'; fg.src = 'calculator-crew-fg.webp';
+    const show = (on) => { c.style.visibility = on ? '' : 'hidden'; b1.classList.toggle('on', on); b2.classList.toggle('on', !on); };
+    b1.onclick = () => show(true); b2.onclick = () => show(false);
+})();
+</script></body></html>
