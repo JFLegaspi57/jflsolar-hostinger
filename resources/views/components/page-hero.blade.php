@@ -53,12 +53,6 @@
                 aria-hidden="true" class="absolute inset-0 h-full w-full" style="opacity: 0; transition: opacity .6s; pointer-events: none"></canvas>
             @include('partials.hero-sky')
         @endif
-        @if (! ($skyDims && $skyDims[0] && $skyDims[1]) && str_starts_with((string) $image, '/courses/banners/'))
-            {{-- Uploaded course banner: the clouds are found in the browser (partials/hero-sky, data-src). --}}
-            <canvas data-hero-sky data-src="{{ $image }}" data-pos="{{ $focus }}"
-                aria-hidden="true" class="absolute inset-0 h-full w-full" style="opacity: 0; transition: opacity .6s; pointer-events: none"></canvas>
-            @include('partials.hero-sky')
-        @endif
         @php $animCfg = $skyBase && is_file(public_path('images/'.$skyBase.'-anim.json')) ? '/images/'.$skyBase.'-anim.json' : null; @endphp
         @if ($animCfg)
             {{-- Breeze movement on parts of the photo (e.g. loose plastic wrap); see partials/hero-anim. --}}
