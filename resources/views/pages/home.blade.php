@@ -24,7 +24,8 @@
             <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-steel-950 to-transparent lg:hidden"></div>
             <div aria-hidden="true" class="absolute inset-0 hidden bg-gradient-to-r from-transparent from-55% to-steel-950 lg:block"></div>
             {{-- GoodWe Sustainable Energy Impact Award 2026, standing on the rooftop photo --}}
-            <figure class="hero-award absolute bottom-3 left-3 z-10 flex items-end gap-2 sm:bottom-5 sm:left-5 lg:bottom-10 lg:left-8 lg:gap-3">
+            <figure class="hero-award absolute bottom-3 left-3 z-10 sm:bottom-5 sm:left-5 lg:bottom-10 lg:left-8">
+                <a href="/blog/jfl-solar-sustainable-energy-impact-award" class="flex items-end gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 lg:gap-3" title="Read: JFL Solar receives the Sustainable Energy Impact Award">
                 <picture>
                     <source type="image/webp" srcset="/images/award-goodwe-sei-2026-240.webp 1x, /images/award-goodwe-sei-2026-480.webp 2x">
                     <img src="/images/award-goodwe-sei-2026-240.png" srcset="/images/award-goodwe-sei-2026-480.png 2x" width="133" height="240" loading="eager" decoding="async"
@@ -38,6 +39,7 @@
                         <text x="0" y="56" textLength="200" lengthAdjust="spacingAndGlyphs" font-size="12.5" font-weight="500" fill="#7dd3fc">GoodWe Global Installer Summit</text>
                     </svg>
                 </figcaption>
+                </a>
             </figure>
         </div>
         <x-container class="relative pt-4 pb-14 sm:pb-16 lg:py-28">

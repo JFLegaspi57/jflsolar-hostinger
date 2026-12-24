@@ -13,40 +13,75 @@
         const fg = mk(W, H), fx = fg.getContext('2d');
         fx.drawImage(img, 0, 0, W, H);
         let px; try { px = fx.getImageData(0, 0, W, H); } catch (e) { return null; }
-        const d = px.data, isSky = (i) => {
-            const r = d[i], g = d[i + 1], b = d[i + 2], v = Math.max(r, g, b), s = v ? (v - Math.min(r, g, b)) * 255 / v : 0;
-            return (b - r > 12 && v > 140) || (v > 200 && s < 45);
+        const d = px.data, N = W * H, sky = new Uint8Array(N);
+        for (let i = 0; i < N; i++) {
+            const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], v = Math.max(r, g, b), s = v ? (v - Math.min(r, g, b)) * 255 / v : 0;
+            sky[i] = ((b - r > 12 && v > 140) || (v > 200 && s < 45)) ? 1 : 0;
+        }
+        // the sun and its bright core stay put: very bright pixels (and 40px around them) never count as sky
+        const sun = new Uint8Array(N); let sunN = 0;
+        for (let i = 0; i < N; i++) { const v = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); if (v >= 250) { sun[i] = 1; sunN++; } }
+        if (sunN && sunN < N * .05) {
+            const R = 40, xs = [], ys = [];
+            for (let i = 0; i < N; i++) if (sun[i]) { xs.push(i % W); ys.push((i / W) | 0); }
+            const cx = xs.reduce((p, q) => p + q, 0) / xs.length, cy = ys.reduce((p, q) => p + q, 0) / ys.length;
+            const rad = Math.sqrt(sunN / Math.PI) + R;
+            for (let y = Math.max(0, cy - rad | 0); y < Math.min(H, cy + rad + 1); y++) for (let x = Math.max(0, cx - rad | 0); x < Math.min(W, cx + rad + 1); x++) if ((x - cx) ** 2 + (y - cy) ** 2 < rad * rad) sky[y * W + x] = 0;
+        }
+        // keep only sky joined to the top edge
+        const top = new Uint8Array(N), q = new Int32Array(N); let qh = 0, qt = 0;
+        for (let x = 0; x < W; x++) if (sky[x]) { top[x] = 1; q[qt++] = x; }
+        while (qh < qt) {
+            const i = q[qh++], x = i % W, y = (i / W) | 0;
+            const nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1];
+            for (const j of nb) if (j >= 0 && sky[j] && !top[j]) { top[j] = 1; q[qt++] = j; }
+        }
+        let skyPx = 0, SH = 0;
+        for (let y = 0; y < H; y++) { let c = 0; for (let x = 0; x < W; x++) c += top[y * W + x]; skyPx += c; if (c > W * .03) SH = y + 1; }
+        if (skyPx < N * .06) return null; // hardly any sky: leave the photo still
+        SH = Math.min(SH + 4, Math.round(H * .8));
+        // fill small holes (birds, wires, thin cloud gaps) inside the sky: close = dilate then erode
+        const minmax = (src, r, isMin) => {
+            const t = new Uint8Array(N), o = new Uint8Array(N);
+            for (let y = 0; y < SH; y++) for (let x = 0; x < W; x++) {
+                let m = isMin ? 1 : 0; for (let k = -r; k <= r && (isMin ? m : !m); k++) { const xx = x + k; const v = xx < 0 || xx >= W ? (isMin ? 0 : 0) : src[y * W + xx]; m = isMin ? Math.min(m, v) : Math.max(m, v); }
+                t[y * W + x] = m;
+            }
+            for (let y = 0; y < SH; y++) for (let x = 0; x < W; x++) {
+                let m = isMin ? 1 : 0; for (let k = -r; k <= r && (isMin ? m : !m); k++) { const yy = y + k; const v = yy < 0 ? (isMin ? 1 : 0) : yy >= SH ? 0 : t[yy * W + x]; m = isMin ? Math.min(m, v) : Math.max(m, v); }
+                o[y * W + x] = m;
+            }
+            return o;
         };
-        const depth = new Array(W);
-        for (let xx = 0; xx < W; xx++) {
-            let y = 0, gap = 0, last = 0;
-            for (; y < H * .8; y++) { if (isSky((y * W + xx) * 4)) { last = y + 1; gap = 0; } else if (++gap > 12) break; }
-            depth[xx] = last;
-        }
-        const sorted = depth.slice().sort((p, q) => p - q), pct = (q) => sorted[Math.min(W - 1, Math.floor(q * W))];
-        if (pct(.5) < H * .1) return null; // hardly any sky: leave the photo still
-        const SH = Math.round(Math.min(H * .75, pct(.95) + 10)), full = Math.max(30, Math.round(pct(.02) * .85));
-        let x0 = W, x1 = 0; const p60 = pct(.6);
-        depth.forEach((v, i) => { if (v >= p60) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); } });
-        // keep a margin away from anything standing in the sky, then soften the edge sideways
-        const R = 14, lo = depth.map((_, i) => { let m = 1e9; for (let j = Math.max(0, i - R); j <= Math.min(W - 1, i + R); j++) m = Math.min(m, depth[j]); return m - 14; });
-        const edge = lo.map((_, i) => { let t = 0, n = 0; for (let j = Math.max(0, i - 10); j <= Math.min(W - 1, i + 10); j++) { t += lo[j]; n++; } return Math.min(t / n, lo[i] + 6, SH); });
-        const F = 26;
-        for (let xx = 0; xx < W; xx++) for (let y = 0; y < SH; y++) {
-            const al = Math.max(0, Math.min(1, (y - (edge[xx] - F)) / F));
-            d[(y * W + xx) * 4 + 3] = Math.round(al * 255);
-        }
+        const closed = minmax(minmax(top, 3, false), 3, true);
+        const core = minmax(closed, 12, true); // stay 12px away from roofs, people, vents
+        // soft edge: blur the core (three box passes ~ gaussian 12)
+        let a = new Float32Array(N); for (let i = 0; i < N; i++) a[i] = core[i];
+        const box = (src, r) => {
+            const t = new Float32Array(N), o = new Float32Array(N);
+            for (let y = 0; y < SH; y++) { let s = 0; const row = y * W; for (let x = -r; x < W; x++) { if (x + r < W) s += src[row + x + r]; if (x - r - 1 >= 0) s -= src[row + x - r - 1]; if (x >= 0) t[row + x] = s / (2 * r + 1); } }
+            for (let x = 0; x < W; x++) { let s = 0; for (let y = -r; y < SH; y++) { if (y + r < SH) s += t[(y + r) * W + x]; if (y - r - 1 >= 0) s -= t[(y - r - 1) * W + x]; if (y >= 0) o[y * W + x] = s / (2 * r + 1); } }
+            return o;
+        };
+        a = box(box(box(a, 7), 7), 7);
+        const src = new Uint8ClampedArray(d);
+        for (let y = 0; y < SH; y++) for (let x = 0; x < W; x++) { const i = y * W + x, al = Math.min(1, a[i] * 1.15); d[i * 4 + 3] = Math.round(255 * (1 - al)); }
         fx.putImageData(px, 0, 0);
-        const sky = mk(W, SH), sx = sky.getContext('2d'), bh = Math.max(full, 40);
-        sx.drawImage(img, x0 * img.naturalWidth / W, 0, (x1 - x0 + 1) * img.naturalWidth / W, bh * img.naturalWidth / W, 0, 0, W, SH);
-        let mr = 0, mg = 0, mb = 0, n = 0;
-        for (let y = Math.max(0, full - 10); y < full; y++) for (let xx = x0; xx <= x1; xx += 4) { const i = (y * W + xx) * 4; mr += d[i]; mg += d[i + 1]; mb += d[i + 2]; n++; }
-        if (n) {
-            const col = 'rgba(' + [mr / n, mg / n, mb / n].map(Math.round).join(',');
-            const gr = sx.createLinearGradient(0, SH * .6, 0, SH); gr.addColorStop(0, col + ',0)'); gr.addColorStop(1, col + ',1)');
-            sx.fillStyle = gr; sx.fillRect(0, SH * .6, W, SH * .4);
+        // moving layer: the photo's own sky; where something blocks it, filled sideways from the nearest open sky in that row
+        const st = mk(W, SH), sx = st.getContext('2d'), out = sx.createImageData(W, SH), o = out.data, near = new Int32Array(W);
+        for (let y = 0; y < SH; y++) {
+            let last = -1; for (let x = 0; x < W; x++) { if (core[y * W + x]) last = x; near[x] = last; }
+            let next = -1, any = false;
+            for (let x = W - 1; x >= 0; x--) {
+                if (core[y * W + x]) next = x;
+                const l = near[x], k = l < 0 ? next : next < 0 ? l : (x - l <= next - x ? l : next), t = (y * W + x) * 4;
+                if (k >= 0) { const f = (y * W + k) * 4; o[t] = src[f]; o[t + 1] = src[f + 1]; o[t + 2] = src[f + 2]; any = true; }
+                o[t + 3] = 255;
+            }
+            if (!any && y > 0) o.copyWithin(y * W * 4, (y - 1) * W * 4, y * W * 4);
         }
-        return { W, H, SH, sky, fg };
+        sx.putImageData(out, 0, 0);
+        return { W, H, SH, sky: st, fg };
     };
     const start = (c) => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { c.remove(); return; }
