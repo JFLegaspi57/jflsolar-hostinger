@@ -7,6 +7,39 @@
     <x-admin.page-title title="Visitors"
         intro="How many people visit the public website. Each browser is counted once per day. Robots, admin pages and signed-in staff are not counted. Times are Philippine time; weeks run Monday to Sunday." />
 
+    @php
+        $nowAll = (int) \Illuminate\Support\Facades\DB::table('page_views')->where('created_at', '>=', now()->subMinutes(\App\Support\Members::ONLINE_MINUTES))->distinct()->count('id_hash');
+        $nowMembers = (int) \App\Support\Members::online()->count();
+    @endphp
+    {{-- On the website right now: browsers active in the last 15 minutes; refreshes itself every 20 seconds. --}}
+    <section aria-labelledby="now-title" class="{{ $card }} mb-6" style="border-color:#7dd3fc;background:#f0f9ff" data-online-now>
+        <h2 id="now-title" class="flex items-center gap-2 text-sm font-semibold tracking-wide text-steel-700 uppercase">
+            <span aria-hidden="true" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.25)"></span>
+            On the website now
+        </h2>
+        <div class="mt-3 grid grid-cols-3 gap-4">
+            <div><p class="text-4xl font-extrabold text-steel-950 tabular" data-now="all">{{ $fmt(max($nowAll, $nowMembers)) }}</p><p class="text-sm text-steel-600">total</p></div>
+            <div><p class="text-4xl font-extrabold text-gold-800 tabular" data-now="members">{{ $fmt($nowMembers) }}</p><p class="text-sm text-steel-600">members</p></div>
+            <div><p class="text-4xl font-extrabold text-steel-950 tabular" data-now="guests">{{ $fmt(max(0, $nowAll - $nowMembers)) }}</p><p class="text-sm text-steel-600">non-members</p></div>
+        </div>
+        <p class="mt-3 text-xs text-steel-500">People who opened a page in the last {{ \App\Support\Members::ONLINE_MINUTES }} minutes. Updates by itself every 20 seconds. <span data-now="time"></span></p>
+    </section>
+    <script>
+    (() => {
+        const box = document.querySelector('[data-online-now]'); if (!box) return;
+        const set = (k, v) => { const e = box.querySelector('[data-now="' + k + '"]'); if (e) e.textContent = v; };
+        const tick = async () => {
+            try {
+                const s = await (await fetch('/stats/visitors', { cache: 'no-store' })).json();
+                const all = Math.max(+s.online || 0, +s.students_online || 0), mem = +s.students_online || 0;
+                set('all', all.toLocaleString()); set('members', mem.toLocaleString()); set('guests', Math.max(0, all - mem).toLocaleString());
+                set('time', 'Last checked ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '.');
+            } catch (e) {}
+        };
+        setInterval(() => { if (!document.hidden) tick(); }, 20000);
+    })();
+    </script>
+
     <section aria-label="Visitor totals" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ($periods as $p)
             <div class="{{ $card }}">
