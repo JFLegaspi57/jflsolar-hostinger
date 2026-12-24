@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banner demo – drifting clouds (Online Course)</title>
+<style>body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0}.wrap{max-width:1280px;margin:0 auto;padding:20px}h1{font-size:20px;margin:0 0 6px}h2{font-size:16px;margin:26px 0 8px}p{margin:0 0 14px;color:#94a3b8;font-size:14px}
+.btns{display:flex;gap:8px;margin-bottom:12px}button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}button.on{background:#f5a000;color:#111;border-color:#f5a000}
+.box{position:relative;width:100%;aspect-ratio:1280/520;overflow:hidden;border-radius:12px;background:#000}.box img,.box canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style></head><body><div class="wrap">
+<h1>Banner demo: drifting clouds</h1><p>Demo only. The live pages are not changed. The clouds move slowly; switch to Original to compare.</p>
+<div class="btns"><button id="b1" class="on">Animated</button><button id="b2">Original (still)</button></div>
+<h2>Online Course banner</h2><div class="box"><img src="/courses/banners/course-1280.jpg" alt="" style="object-position:50% 40%"><canvas data-src="/courses/banners/course-1280.jpg" data-pos="50% 40%"></canvas></div>
+</div><script>
+const SPEED = 12;
+const auto = (img) => {
+    const W = Math.min(1280, img.naturalWidth), H = Math.round(img.naturalHeight * W / img.naturalWidth);
+    if (!W || !H) return null;
+    const mk = (w, h) => { const k = document.createElement('canvas'); k.width = w; k.height = h; return k; };
+    const fg = mk(W, H), fx = fg.getContext('2d');
+    fx.drawImage(img, 0, 0, W, H);
+    let px; try { px = fx.getImageData(0, 0, W, H); } catch (e) { return null; }
+    const d = px.data, N = W * H, sky = new Uint8Array(N);
+    for (let i = 0; i < N; i++) {
+        const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], v = Math.max(r, g, b), s = v ? (v - Math.min(r, g, b)) * 255 / v : 0;
+        sky[i] = ((b - r > 12 && v > 140) || (v > 200 && s < 45)) ? 1 : 0;
+    }
+    // the sun and its bright core stay put: very bright pixels (and 40px around them) never count as sky
+    const sun = new Uint8Array(N); let sunN = 0;
+    for (let i = 0; i < N; i++) { const v = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); if (v >= 250) { sun[i] = 1; sunN++; } }
+    if (sunN && sunN < N * .05) {
+        const R = 40, xs = [], ys = [];
+        for (let i = 0; i < N; i++) if (sun[i]) { xs.push(i % W); ys.push((i / W) | 0); }
+        const cx = xs.reduce((p, q) => p + q, 0) / xs.length, cy = ys.reduce((p, q) => p + q, 0) / ys.length;
+        const rad = Math.sqrt(sunN / Math.PI) + R;
+        for (let y = Math.max(0, cy - rad | 0); y < Math.min(H, cy + rad + 1); y++) for (let x = Math.max(0, cx - rad | 0); x < Math.min(W, cx + rad + 1); x++) if ((x - cx) ** 2 + (y - cy) ** 2 < rad * rad) sky[y * W + x] = 0;
+    }
+    // keep only sky joined to the top edge
+    const top = new Uint8Array(N), q = new Int32Array(N); let qh = 0, qt = 0;
+    for (let x = 0; x < W; x++) if (sky[x]) { top[x] = 1; q[qt++] = x; }
+    while (qh < qt) {
+        const i = q[qh++], x = i % W, y = (i / W) | 0;
+        const nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1];
+        for (const j of nb) if (j >= 0 && sky[j] && !top[j]) { top[j] = 1; q[qt++] = j; }
+    }
+    let skyPx = 0, SH = 0;
+    for (let y = 0; y < H; y++) { let c = 0; for (let x = 0; x < W; x++) c += top[y * W + x]; skyPx += c; if (c > W * .03) SH = y + 1; }
+    if (skyPx < N * .06) return null; // hardly any sky: leave the photo still
+    SH = Math.min(SH + 4, Math.round(H * .8));
+    // fill small holes (birds, wires, thin cloud gaps) inside the sky: close = dilate then erode
+    const minmax = (src, r, isMin) => {
+        const t = new Uint8Array(N), o = new Uint8Array(N);
+        for (let y = 0; y < SH; y++) for (let x = 0; x < W; x++) {
+            let m = isMin ? 1 : 0; for (let k = -r; k <= r && (isMin ? m : !m); k++) { const xx = x + k; const v = xx < 0 || xx >= W ? (isMin ? 0 : 0) : src[y * W + xx]; m = isMin ? Math.min(m, v) : Math.max(m, v); }
+            t[y * W + x] = m;
+        }
+        for (let y = 0; y < SH; y++) for (let x = 0; x < W; x++) {
+            let m = isMin ? 1 : 0; for (let k = -r; k <= r && (isMin ? m : !m); k++) { const yy = y + k; const v = yy < 0 ? (isMin ? 1 : 0) : yy >= SH ? 0 : t[yy * W + x]; m = isMin ? Math.min(m, v) : Math.max(m, v); }
+            o[y * W + x] = m;
+        }
+        return o;
+    };
+    const closed = minmax(minmax(top, 3, false), 3, true);
+    const core = minmax(closed, 12, true); // stay 12px away from roofs, people, vents
+    // soft edge: blur the core (three box passes ~ gaussian 12)
+    let a = new Float32Array(N); for (let i = 0; i < N; i++) a[i] = core[i];
+    const box = (src, r) => {
+        const t = new Float32Array(N), o = new Float32Array(N);
+        for (let y = 0; y < SH; y++) { let s = 0; const row = y * W; for (let x = -r; x < W; x++) { if (x + r < W) s += src[row + x + r]; if (x - r - 1 >= 0) s -= src[row + x - r - 1]; if (x >= 0) t[row + x] = s / (2 * r + 1); } }
+        for (let x = 0; x < W; x++) { let s = 0; for (let y = -r; y < SH; y++) { if (y + r < SH) s += t[(y + r) * W + x]; if (y - r - 1 >= 0) s -= t[(y - r - 1) * W + x]; if (y >= 0) o[y * W + x] = s / (2 * r + 1); } }
+        return o;
+    };
+    a = box(box(box(a, 7), 7), 7);
+    const src = new Uint8ClampedArray(d);
+    for (let y = 0; y < SH; y++) for (let x = 0; x < W; x++) { const i = y * W + x, al = Math.min(1, a[i] * 1.15); d[i * 4 + 3] = Math.round(255 * (1 - al)); }
+    fx.putImageData(px, 0, 0);
+    // moving layer: the photo's own sky; where something blocks it, filled sideways from the nearest open sky in that row
+    const st = mk(W, SH), sx = st.getContext('2d'), out = sx.createImageData(W, SH), o = out.data, near = new Int32Array(W);
+    for (let y = 0; y < SH; y++) {
+        let last = -1; for (let x = 0; x < W; x++) { if (core[y * W + x]) last = x; near[x] = last; }
+        let next = -1, any = false;
+        for (let x = W - 1; x >= 0; x--) {
+            if (core[y * W + x]) next = x;
+            const l = near[x], k = l < 0 ? next : next < 0 ? l : (x - l <= next - x ? l : next), t = (y * W + x) * 4;
+            if (k >= 0) { const f = (y * W + k) * 4; o[t] = src[f]; o[t + 1] = src[f + 1]; o[t + 2] = src[f + 2]; any = true; }
+            o[t + 3] = 255;
+        }
+        if (!any && y > 0) o.copyWithin(y * W * 4, (y - 1) * W * 4, y * W * 4);
+    }
+    sx.putImageData(out, 0, 0);
+    return { W, H, SH, sky: st, fg };
+};
+
+document.querySelectorAll('canvas[data-src]').forEach((c) => {
+    const pos = c.dataset.pos.split(' ').map((v) => parseFloat(v) / 100), img = new Image();
+    img.onload = () => {
+        const A = auto(img); if (!A) { c.remove(); return; }
+        const x = c.getContext('2d');
+        const loop = (ms) => {
+            const r = c.getBoundingClientRect(), dp = Math.min(devicePixelRatio || 1, 2), cw = Math.round(r.width * dp), ch = Math.round(r.height * dp);
+            if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+            const s = Math.max(cw / A.W, ch / A.H); x.setTransform(s, 0, 0, s, (cw - A.W * s) * pos[0], (ch - A.H * s) * pos[1]);
+            const off = (ms / 1000 * SPEED) % (2 * A.W);
+            for (let i = -1; i < 2; i++) { const sx = i * 2 * A.W - off; x.drawImage(A.sky, sx, 0, A.W, A.SH); x.save(); x.translate(sx + 2 * A.W, 0); x.scale(-1, 1); x.drawImage(A.sky, 0, 0, A.W, A.SH); x.restore(); }
+            x.drawImage(A.fg, 0, 0, A.W, A.H); requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+    };
+    img.src = c.dataset.src;
+});
+const show = (on) => { document.querySelectorAll('canvas').forEach((c) => c.style.visibility = on ? '' : 'hidden'); b1.classList.toggle('on', on); b2.classList.toggle('on', !on); };
+b1.onclick = () => show(true); b2.onclick = () => show(false);
+</script></body></html>
