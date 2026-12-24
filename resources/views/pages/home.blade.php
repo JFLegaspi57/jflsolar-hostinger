@@ -42,8 +42,9 @@
                 </a>
             </figure>
         </div>
-        <x-container class="relative pt-4 pb-14 sm:pb-16 lg:py-28">
-            <div class="max-w-xl lg:ml-auto lg:max-w-[33rem]">
+        {{-- pointer-events-none on the wide container so the award (trophy and card) underneath it on large screens stays clickable --}}
+        <x-container class="relative pt-4 pb-14 sm:pb-16 lg:py-28" style="pointer-events: none">
+            <div class="max-w-xl lg:ml-auto lg:max-w-[33rem]" style="pointer-events: auto">
                 <p class="mb-5 flex items-center gap-3 text-sm font-semibold tracking-wide text-gold-400 uppercase">
                     <span class="rule-gold" aria-hidden="true"></span>{{ PageText::get('home.hero.eyebrow') }}
                 </p>
