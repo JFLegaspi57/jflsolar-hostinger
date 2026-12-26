@@ -143,8 +143,14 @@
         .new-arrival-poster { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
         .new-arrival-poster img { display: block; width: 100%; height: auto; }
         .new-arrival-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .85rem; border-radius: 999px; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); }
-        .new-arrival-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .75rem; margin-top: 1rem; padding: .7rem 1rem; border-radius: .9rem; background: #1f2a3c; color: #fff; }
-        .new-arrival-price b { font-size: 1.75rem; line-height: 1.1; }
+        .new-arrival-price { display: inline-block; margin-top: 1rem; padding: 1rem 1.35rem 1.05rem; border-radius: 1rem; background: #1f2a3c; color: #fff; box-shadow: 0 12px 28px -14px rgba(31, 42, 60, .55); }
+        .new-arrival-price .na-label { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ffb004; }
+        .new-arrival-price .na-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .3rem; }
+        .new-arrival-price .na-now { font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -.01em; }
+        .new-arrival-price .na-was { display: grid; gap: .35rem; }
+        .new-arrival-price .na-was s { color: #94a3b8; font-weight: 600; font-size: 1rem; line-height: 1; text-align: center; text-decoration-color: #ef4444; text-decoration-thickness: 2px; }
+        .new-arrival-price .na-save { display: block; padding: .2rem .6rem; border-radius: .4rem; background: #ffb004; color: #1f2a3c; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+        .new-arrival-price .na-note { margin-top: .55rem; font-size: .85rem; color: #cbd5e1; }
         /* Comes alive when scrolled into view: picture slides in from the left, text from the right, then the picture floats gently. */
         .new-arrival, .home-sld { overflow-x: clip; } /* the slide-in start positions must not widen the page */
         .new-arrival [data-na-anim] { opacity: 0; transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
@@ -156,14 +162,13 @@
         @keyframes naFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         @keyframes naPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, .45); } 50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); } }
         @media (prefers-reduced-motion: reduce) { .new-arrival [data-na-anim] { opacity: 1; transform: none; transition: none; } .new-arrival.is-in .new-arrival-poster img, .new-arrival.is-in .new-arrival-pill { animation: none; } }
-        .new-arrival-price span { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffb004; }
     </style>
     <section aria-labelledby="new-arrival-title" class="new-arrival" data-new-arrival>
         <x-container class="new-arrival-grid py-12 sm:py-14">
             <div class="new-arrival-text" data-na-anim>
                 <p class="new-arrival-pill">✨ New · Latest model</p>
                 <h2 id="new-arrival-title" class="mt-4 text-3xl font-extrabold text-steel-950">GoodWe 16kW Hybrid Inverter</h2>
-                <p class="mt-2 font-semibold text-steel-600">ES G3 Series · GW16K-ES-G30 · Single phase · 48 V battery</p>
+                <p class="mt-2 font-semibold text-steel-600">ES G3 Series · GW16K-ES-G30 · Single phase · 51.2 V battery</p>
                 <p class="mt-3 max-w-xl text-steel-700">Made for big homes and small businesses: power the whole house from one single-phase hybrid inverter, with room for more solar and more batteries.</p>
                 <ul class="mt-3 text-steel-700" style="display: grid; gap: .15rem">
                     <li>Up to <strong>32 kW of solar</strong> (200% oversizing), 3 MPPTs</li>
@@ -171,7 +176,7 @@
                     <li>Backup switching under 4 ms · up to 10 units in parallel</li>
                     <li><strong>10-year replacement warranty</strong> on both inverter and battery when paired with a GoodWe Lynx A G4</li>
                 </ul>
-                <div class="new-arrival-price"><span>New lower price</span><s style="flex-basis:100%;color:#ef4444;text-decoration-color:#ef4444;text-decoration-thickness:2px;font-weight:700;font-size:1.05rem"><span class="sr-only">Was </span>₱106,000</s><b>₱99,500</b><em class="text-sm not-italic text-steel-300">VAT exclusive</em></div>
+                <div class="new-arrival-price"><p class="na-label">New lower price</p><div class="na-row"><b class="na-now">₱99,500</b><div class="na-was"><s><span class="sr-only">Was </span>₱106,000</s><span class="na-save">Save ₱6,500</span></div></div><p class="na-note">Per piece · VAT exclusive</p></div>
                 <div class="mt-5 flex flex-wrap gap-3">
                     <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" class="{{ \App\Support\Ui::button('primary', 'md') }}">View the 16kW inverter</a>
                     <a href="/products/goodwe-lynx-a-g4-16kwh-battery" class="{{ \App\Support\Ui::button('secondary', 'md') }}">GoodWe Lynx A G4 Battery</a>
@@ -180,7 +185,7 @@
             <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" data-na-anim class="new-arrival-poster overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white shadow-sm">
                 <picture>
                     <source type="image/webp" srcset="/images/new-goodwe-16kw-sq-720.webp?v=2 720w, /images/new-goodwe-16kw-sq-1080.webp?v=2 1080w" sizes="(min-width: 900px) 30rem, 100vw">
-                    <img src="/images/new-goodwe-16kw-sq-1080.jpg?v=2" srcset="/images/new-goodwe-16kw-sq-720.jpg?v=2 720w, /images/new-goodwe-16kw-sq-1080.jpg?v=2 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1080" loading="lazy" decoding="async" alt="GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 48 V battery">
+                    <img src="/images/new-goodwe-16kw-sq-1080.jpg?v=2" srcset="/images/new-goodwe-16kw-sq-720.jpg?v=2 720w, /images/new-goodwe-16kw-sq-1080.jpg?v=2 1080w" sizes="(min-width: 900px) 30rem, 100vw" width="1080" height="1080" loading="lazy" decoding="async" alt="GoodWe 16kW Hybrid Inverter, ES G3 Series GW16K-ES-G30, single phase, 51.2 V battery">
                 </picture>
             </a>
         </x-container>
