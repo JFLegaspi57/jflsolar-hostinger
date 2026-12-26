@@ -47,7 +47,7 @@
                                     <label for="bp-{{ $i }}" class="sr-only">Choose the {{ mb_strtolower($line['label']) }}</label>
                                     <select id="bp-{{ $i }}" name="product[{{ $i }}]" data-product class="mt-1 min-h-11 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-[0.95rem] text-steel-950">
                                         @foreach ($line['options'] as $o)
-                                            <option value="{{ $o->id }}" data-price="{{ (float) $o->price_php }}" data-img="{{ $img($o) }}" data-name="{{ $pname($o) }}" @selected(old('product.'.$i, $first->id) === $o->id)>{{ trim(($o->brand ? $o->brand.' ' : '').$o->name) }} — {{ Pricing::formatPhp($o->price_php) }}{{ $o->availability === 'preorder' ? ' (pre-order)' : '' }}</option>
+                                            <option value="{{ $o->id }}" data-price="{{ (float) $o->price_php }}" data-img="{{ $img($o) }}" data-name="{{ $pname($o) }}" @selected(old('product.'.$i, $first->id) === $o->id)>{{ trim(($o->brand ? $o->brand.' ' : '').$o->name) }} — {{ Pricing::formatPhp($o->price_php) }}{{ $o->availability === 'preorder' ? ' (pre-order)' : ($o->availability === 'on_request' ? ' (ask about availability)' : '') }}</option>
                                         @endforeach
                                     </select>
                                 @else
