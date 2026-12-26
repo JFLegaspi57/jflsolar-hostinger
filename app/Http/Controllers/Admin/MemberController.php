@@ -207,6 +207,17 @@ class MemberController extends Controller
         return redirect('/admin/subscribers')->with('status', 'Welcome email sent to '.$sent.' '.($sent === 1 ? 'member' : 'members').'.'.($left ? ' '.$left.' still waiting: send again.' : ''));
     }
 
+    /** Live sent / waiting counts for every newsletter, polled by the Subscribers page so it never needs a refresh. */
+    public function campaignStatus(): \Illuminate\Http\JsonResponse
+    {
+        $out = [];
+        foreach (array_keys(\App\Support\Campaigns::all()) as $slug) {
+            $out[$slug] = ['sent' => \App\Support\Campaigns::sentCount($slug), 'left' => \App\Support\Campaigns::waitingCount($slug)];
+        }
+
+        return response()->json($out)->header('Cache-Control', 'no-store');
+    }
+
     /** Sends the next batch of a newsletter (resources/newsletters/<slug>) to the subscribers. */
     public function sendCampaign(Request $request, string $slug)
     {

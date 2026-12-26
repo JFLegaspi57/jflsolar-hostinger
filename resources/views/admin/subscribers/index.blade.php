@@ -44,6 +44,27 @@
             @endforeach
         </ul>
         <script>
+        // Live counts: the sent / waiting numbers update by themselves every 10 seconds (no refresh needed),
+        // whether the newsletter goes out from this page, from another device or automatically.
+        (function () {
+            var busy = false;
+            async function poll() {
+                if (busy || document.hidden) return;
+                busy = true;
+                try {
+                    var r = await fetch('/admin/subscribers/newsletter-status', {headers: {'Accept': 'application/json'}, cache: 'no-store'}).then(function (x) { return x.ok ? x.json() : null; });
+                    if (r) document.querySelectorAll('[data-campaign]').forEach(function (li) {
+                        var c = r[li.dataset.campaign]; if (!c) return;
+                        li.querySelector('[data-sent]').textContent = c.sent.toLocaleString();
+                        li.querySelector('[data-left]').textContent = c.left.toLocaleString();
+                        var b = li.querySelector('[data-send-all]'); if (b && !c.left && !b.disabled) b.hidden = true;
+                    });
+                } catch (e) {}
+                busy = false;
+            }
+            setInterval(poll, 10000);
+            document.addEventListener('visibilitychange', poll);
+        })();
         document.querySelectorAll('[data-send-all]').forEach(function (btn) {
             btn.addEventListener('click', async function () {
                 var li = btn.closest('[data-campaign]'), slug = li.dataset.campaign, out = li.querySelector('[data-progress]');
