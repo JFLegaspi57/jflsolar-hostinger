@@ -25,6 +25,7 @@ Route::get('/about', [PageController::class, 'about']);
 Route::get('/about/our-logo', fn () => view('pages.our-logo'));
 Route::get('/job-opening', fn () => view('pages.careers'));
 Route::redirect('/careers', '/job-opening', 301);
+Route::redirect('/ninja', '/blog/silent-ninja-killer-on-your-solar-pv-system', 301);   // short link for Facebook/YouTube posts
 Route::get('/packages', [PageController::class, 'packages']);
 Route::get('/packages/compare', [PageController::class, 'compare']);
 Route::get('/packages/build-your-own', [PageController::class, 'buildYourOwn']);
