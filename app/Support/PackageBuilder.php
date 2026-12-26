@@ -273,6 +273,30 @@ final class PackageBuilder
         return preg_match('/\d+/', (string) $text, $m) ? max(1, Shop::clampQuantity($m[0])) : 1;
     }
 
+    /**
+     * Duo/Trio combos: what the parts cost when bought one by one, at their default choices and quantities
+     * (published products, also those currently unavailable), at the old price where a product's price was
+     * lowered (Product::WAS_PRICES). Shown crossed out above the package price. 0 when a part can't be priced.
+     */
+    public static function partsWasTotal(Package $pkg, bool $oldPrices = true): float
+    {
+        if (empty($pkg->components)) {
+            return 0.0;
+        }
+        $bySlug = PublicContent::snapshot()['products']->keyBy('slug');
+        $sum = 0.0;
+        foreach (array_values($pkg->components) as $c) {
+            $first = collect($c['products'] ?? [])->map(fn ($slug) => $bySlug->get($slug))->filter()->first();
+            if (! $first) {
+                return 0.0;
+            }
+            $unit = (float) (($oldPrices ? \App\Models\Product::WAS_PRICES[$first->slug] ?? null : null) ?? $first->price_php);
+            $sum += $unit * self::defaultQuantity($c['quantity'] ?? null);
+        }
+
+        return $sum;
+    }
+
     /** Price of the parts at their default choices and quantities. */
     public static function defaultTotal(array $lines): float
     {

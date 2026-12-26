@@ -10,6 +10,16 @@
     $build = \App\Support\PackageBuilder::lines($pkg);
     $custom = $build ? [] : \App\Support\PackageCustomizer::lines($pkg);
     $datasheets = \App\Support\PackageDatasheets::for($pkg);
+    // Duo/Trio combos: the parts' separate price crossed out above the package price, with the saving.
+    $shownPrice = $pkg->price($promo);
+    if (str_ends_with((string) $pkg->slug, '-package-combo') && $shownPrice['hasAmount'] && empty($shownPrice['was']) && $pkg->pricing_mode === 'fixed') {
+        $wasTotal = \App\Support\PackageBuilder::partsWasTotal($pkg);
+        if ($wasTotal > (float) $pkg->price_php) {
+            $shownPrice['was'] = Pricing::formatPhp($wasTotal);
+            $shownPrice['save'] = Pricing::formatPhp($wasTotal - (float) $pkg->price_php);
+            $shownPrice['wasLabel'] = $wasTotal > \App\Support\PackageBuilder::partsWasTotal($pkg, false) ? 'Regular price' : 'Main parts total';
+        }
+    }
     $poster = $pkg->posterImage();
     $banner = $pkg->bannerImage();
     // Complete packages and Duo/Trio combos: About, Included, Not included and Installation in boxes in the side column.
@@ -153,7 +163,7 @@
             <div class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
                 {{-- The package price; hidden once the visitor opens Customize This Package (the estimate is shown there). --}}
                 <div data-aside-price>
-                    <x-price-block :price="$pkg->price($promo)" :promo="$promo" :promo-label="$pkg->promo_label" :promo-window="Pricing::promoWindow($pkg->promoStart(), $pkg->promoEnd())" size="lg" />
+                    <x-price-block :price="$shownPrice" :promo="$promo" :promo-label="$pkg->promo_label" :promo-window="Pricing::promoWindow($pkg->promoStart(), $pkg->promoEnd())" size="lg" />
                 </div>
                 @if ($build)
                     {{-- Buyable online: one action only (no inquiry or call buttons). --}}
