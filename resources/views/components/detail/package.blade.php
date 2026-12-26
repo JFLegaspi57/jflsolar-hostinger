@@ -17,6 +17,7 @@
         if ($wasTotal > (float) $pkg->price_php) {
             $shownPrice['was'] = Pricing::formatPhp($wasTotal);
             $shownPrice['save'] = Pricing::formatPhp($wasTotal - (float) $pkg->price_php);
+            $shownPrice['wasLabel'] = $wasTotal > \App\Support\PackageBuilder::partsWasTotal($pkg, false) ? 'Regular price' : 'Main parts total';
         }
     }
     $poster = $pkg->posterImage();

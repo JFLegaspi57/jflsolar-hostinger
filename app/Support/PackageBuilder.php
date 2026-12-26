@@ -278,7 +278,7 @@ final class PackageBuilder
      * (published products, also those currently unavailable), at the old price where a product's price was
      * lowered (Product::WAS_PRICES). Shown crossed out above the package price. 0 when a part can't be priced.
      */
-    public static function partsWasTotal(Package $pkg): float
+    public static function partsWasTotal(Package $pkg, bool $oldPrices = true): float
     {
         if (empty($pkg->components)) {
             return 0.0;
@@ -290,7 +290,7 @@ final class PackageBuilder
             if (! $first) {
                 return 0.0;
             }
-            $unit = (float) (\App\Models\Product::WAS_PRICES[$first->slug] ?? $first->price_php);
+            $unit = (float) (($oldPrices ? \App\Models\Product::WAS_PRICES[$first->slug] ?? null : null) ?? $first->price_php);
             $sum += $unit * self::defaultQuantity($c['quantity'] ?? null);
         }
 
