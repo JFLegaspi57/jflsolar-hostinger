@@ -7,7 +7,8 @@
     $askHref = '/contact?package='.rawurlencode($pkg->slug).'#quote';
     $warranty = $pkg->warranty_terms ?: ($settings->general_warranty ?: 'Warranty terms to be confirmed.');
     $promo = $pkg->promo_state ?? $pkg->promoState();
-    $build = \App\Support\PackageBuilder::lines($pkg);
+    // Quote-only packages (no price shown) are not sold online: no Add to Cart or parts builder, just Ask About This Package.
+    $build = $pkg->pricing_mode === 'quote' ? [] : \App\Support\PackageBuilder::lines($pkg);
     $custom = $build ? [] : \App\Support\PackageCustomizer::lines($pkg);
     $datasheets = \App\Support\PackageDatasheets::for($pkg);
     // Duo/Trio combos: the parts' separate price crossed out above the package price, with the saving.
