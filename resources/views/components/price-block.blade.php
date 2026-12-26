@@ -5,7 +5,7 @@
 @endphp
 <div class="space-y-1.5">
     @if (! empty($price['was']))
-        <p class="font-display text-lg font-bold tabular text-red-600 line-through decoration-red-600 decoration-2" style="text-decoration-color:#dc2626"><span class="sr-only">Was </span>{{ $price['was'] }}</p>
+        <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1"><span class="font-display text-lg font-bold tabular text-red-600 line-through decoration-red-600 decoration-2" style="text-decoration-color:#dc2626"><span class="sr-only">Was </span>{{ $price['was'] }}</span>@if (! empty($price['save']))<span class="rounded-full px-2.5 py-0.5 text-sm font-extrabold tabular text-white uppercase" style="background:#16a34a">Save {{ $price['save'] }}</span>@endif</p>
     @endif
     <p class="font-display font-extrabold tabular {{ $price['hasAmount'] ? 'text-steel-950' : 'text-steel-700' }} {{ $headlineSize }}">{{ $price['headline'] }}</p>
     @if ($price['basis'])
