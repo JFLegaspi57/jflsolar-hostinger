@@ -332,7 +332,7 @@
                     </section>
                 @endif
             @elseif ($build)
-                <x-package-builder :lines="$build" :action="'/packages/'.$pkg->slug.'/basket'" />
+                <x-package-builder :lines="$build" :action="'/packages/'.$pkg->slug.'/basket'" :package-price="$pkg->pricing_mode === 'fixed' && $pkg->price_php ? (float) $pkg->price_php : null" />
             @elseif ($custom)
                 <x-package-customizer :pkg="$pkg" :lines="$custom" />
             @endif

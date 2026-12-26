@@ -1,9 +1,13 @@
 {{-- "Build your package": main parts with their own prices + optional add-ons, live total, Add to Basket. Used on package pages and /packages/build-your-own. --}}
-@props(['lines', 'quoteAction' => null, 'heading' => 'Build your package', 'intro' => 'Each part has its own price. Choose the options you want, change the quantities (set 0 to leave a part out), add any mounting, cables, protection devices or accessories you need, then add everything to your cart.', 'action'])
+@props(['lines', 'packagePrice' => null, 'quoteAction' => null, 'heading' => 'Build your package', 'intro' => 'Each part has its own price. Choose the options you want, change the quantities (set 0 to leave a part out), add any mounting, cables, protection devices or accessories you need, then add everything to your cart.', 'action'])
 @php
     use App\Support\Pricing;
     use App\Support\Ui;
     $buildTotal = \App\Support\PackageBuilder::defaultTotal($lines);
+    // For the live "Your setup" picture: each part's photo and name; which rows are the inverter, panels and battery.
+    $img = function ($o) { $m = $o->images?->firstWhere('is_cover', true) ?? $o->images?->first(); return $m ? $m->url($m->bestWidth(640)) : ''; };
+    $role = fn ($l) => preg_match('/inverter/i', $l) ? 'inv' : (preg_match('/panel/i', $l) ? 'pv' : (preg_match('/^batter(y|ies)$/i', trim($l)) ? 'bat' : ''));
+    $pname = fn ($o) => trim(($o->brand && ! str_starts_with($o->name, $o->brand) ? $o->brand.' ' : '').$o->name);
     $addons = \App\Support\PackageBuilder::addons($lines);
     $addonTotal = collect($addons)->flatMap(fn ($g) => $g['products'])->sum(fn ($p) => (float) $p->price_php * max(0, (int) old('addon.'.$p->id, 0)));
     $maxQty = (int) config('shop.max_quantity', 500);
@@ -11,6 +15,7 @@
     $mount = $panelIdx !== null ? \App\Support\PackageBuilder::mountingProducts($addons) : [];
     $panelQty = $panelIdx !== null ? (int) old('quantity.'.$panelIdx, collect($lines)->firstWhere('index', $panelIdx)['quantity'] ?? 0) : 0;
 @endphp
+@include('partials.live-setup')
 <section id="build" aria-labelledby="build-title" style="scroll-margin-top: 7rem" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-5 sm:p-6">
     <h2 id="build-title" class="text-xl font-bold text-steel-950">{{ $heading }}</h2>
     <p class="mt-1 text-steel-700">{{ $intro }}</p>
@@ -24,7 +29,7 @@
     @if (session('pkg_error'))
         <p role="alert" class="mt-4 rounded-[var(--radius-control)] border border-[#f3c3be] bg-danger-50 p-3 font-semibold text-danger-700">{{ session('pkg_error') }}</p>
     @endif
-    <form id="pkg-build-form" method="post" action="{{ $action }}" class="mt-4" data-pkg-builder>
+    <form id="pkg-build-form" method="post" action="{{ $action }}" class="mt-4" data-pkg-builder data-default-main="{{ $buildTotal }}" data-package-price="{{ $packagePrice }}">
         @csrf
         <div class="overflow-x-auto">
             <table class="w-full text-left text-[0.95rem]">
@@ -35,18 +40,18 @@
                 <tbody class="divide-y divide-steel-200">
                     @foreach ($lines as $line)
                         @php $first = $line['options'][0]; $i = $line['index']; @endphp
-                        <tr data-line>
+                        <tr data-line data-role="{{ $role($line['label']) }}" data-base-slug="{{ $first->id }}" data-base-qty="{{ $line['quantity'] }}">
                             <td class="py-3 pr-4 align-top" style="min-width: 14rem">
                                 <span class="block font-semibold text-steel-950">{{ $line['label'] }}</span>
                                 @if (count($line['options']) > 1)
                                     <label for="bp-{{ $i }}" class="sr-only">Choose the {{ mb_strtolower($line['label']) }}</label>
                                     <select id="bp-{{ $i }}" name="product[{{ $i }}]" data-product class="mt-1 min-h-11 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-[0.95rem] text-steel-950">
                                         @foreach ($line['options'] as $o)
-                                            <option value="{{ $o->id }}" data-price="{{ (float) $o->price_php }}" @selected(old('product.'.$i, $first->id) === $o->id)>{{ trim(($o->brand ? $o->brand.' ' : '').$o->name) }} — {{ Pricing::formatPhp($o->price_php) }}</option>
+                                            <option value="{{ $o->id }}" data-price="{{ (float) $o->price_php }}" data-img="{{ $img($o) }}" data-name="{{ $pname($o) }}" @selected(old('product.'.$i, $first->id) === $o->id)>{{ trim(($o->brand ? $o->brand.' ' : '').$o->name) }} — {{ Pricing::formatPhp($o->price_php) }}</option>
                                         @endforeach
                                     </select>
                                 @else
-                                    <input type="hidden" name="product[{{ $i }}]" value="{{ $first->id }}" data-product data-price="{{ (float) $first->price_php }}">
+                                    <input type="hidden" name="product[{{ $i }}]" value="{{ $first->id }}" data-product data-price="{{ (float) $first->price_php }}" data-img="{{ $img($first) }}" data-name="{{ $pname($first) }}">
                                     <a href="/products/{{ $first->slug }}" class="text-steel-700 underline">{{ trim(($first->brand ? $first->brand.' ' : '').$first->name) }}</a>
                                 @endif
                             </td>
@@ -202,6 +207,26 @@
                 const addonEl = form.querySelector('[data-addon-total]');
                 if (addonEl) addonEl.textContent = peso(extra);
                 form.querySelector('[data-total]').textContent = peso(main + extra);
+                // Package pages: the picture and the price at the upper right follow the chosen parts in real time.
+                if (form.dataset.packagePrice) {
+                    const est = Math.max(0, (+form.dataset.packagePrice) + main - (+form.dataset.defaultMain));
+                    const changed = Math.round(main) !== Math.round(+form.dataset.defaultMain) || [...form.querySelectorAll('[data-line][data-role]')].some((r) => {
+                        const p = r.querySelector('[data-product]');
+                        return r.dataset.role && (p.value !== r.dataset.baseSlug || (+r.querySelector('[data-qty]').value) !== (+r.dataset.baseQty));
+                    });
+                    const head = document.querySelector('[data-aside-price] p.font-extrabold');
+                    if (head) {
+                        if (!head.dataset.orig) head.dataset.orig = head.textContent;
+                        head.textContent = changed ? peso(est) : head.dataset.orig;
+                        const box = head.closest('[data-aside-price]');
+                        box.querySelectorAll('dl, p.uppercase.font-bold').forEach((el) => { if (!el.hasAttribute('data-aside-est')) el.hidden = changed; });
+                        let tag = box.querySelector('[data-aside-est]');
+                        if (!tag) { tag = document.createElement('p'); tag.setAttribute('data-aside-est', ''); tag.className = 'text-sm font-bold tracking-wide uppercase'; tag.style.color = '#b45309'; head.before(tag); }
+                        tag.textContent = 'Your setup price';
+                        tag.hidden = !changed;
+                    }
+                    window.jflLiveSetup && window.jflLiveSetup(form, est, peso);
+                }
                 // Recommended mounting follows the number of panels.
                 const mountBox = form.querySelector('[data-mount]');
                 if (mountBox) {
