@@ -6,7 +6,7 @@
         [
             'id' => 'solar-pv-engineer',
             'title' => 'Solar PV Engineer',
-            'tags' => ['Full-time', 'Field & design', '📍 Dasmariñas, Cavite'],
+            'tags' => ['Full-time', 'Hands-on site engineer', 'Field & design', '📍 Dasmariñas, Cavite'],
             'pay' => '💰 Monthly salary + meal allowance + installation incentives + attractive commissions',
             'do' => ['Make AutoCAD plans: Solar PV System layouts, single-line diagrams and as-built drawings', 'Work hands-on at installations on site, with our installer team', 'Technical support for clients and installers: troubleshooting, inverter and battery settings', 'Site surveys, system sizing and bills of materials', 'Testing and commissioning of new Solar PV Systems'],
             'want' => ['Engineering graduate (Electrical preferred)', 'Good in AutoCAD', 'Hands-on in the field: not afraid of rooftops and tools', 'Valid driver\'s license: motorcycle and 4-wheel, automatic and manual', 'Preferably lives in Cavite', 'Solar PV experience is a plus — we train you', 'Honest, a team player, here for the long term'],
