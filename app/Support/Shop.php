@@ -190,7 +190,8 @@ final class Shop
             && $p->price_php !== null && (float) $p->price_php > 0
             && ! $p->price_is_sample
             && ! $p->is_sample
-            && $p->availability === 'available';
+            // "Available on pre-order" can be reserved: it can be chosen in a package and added to the cart too.
+            && in_array($p->availability, ['available', 'preorder'], true);
     }
 
     /** Products priced per metre (e.g. cable, conduit) are sold in whole metres. */
