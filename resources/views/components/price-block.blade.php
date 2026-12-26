@@ -4,6 +4,9 @@
     $headlineSize = $size === 'lg' ? ($price['hasAmount'] ? 'text-4xl' : 'text-2xl') : ($price['hasAmount'] ? 'text-2xl' : 'text-lg');
 @endphp
 <div class="space-y-1.5">
+    @if (! empty($price['was']))
+        <p class="font-display text-lg font-bold tabular text-red-600 line-through decoration-red-600 decoration-2" style="text-decoration-color:#dc2626"><span class="sr-only">Was </span>{{ $price['was'] }}</p>
+    @endif
     <p class="font-display font-extrabold tabular {{ $price['hasAmount'] ? 'text-steel-950' : 'text-steel-700' }} {{ $headlineSize }}">{{ $price['headline'] }}</p>
     @if ($price['basis'])
         <p class="text-sm text-steel-600">{{ $price['basis'] }}</p>

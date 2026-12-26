@@ -25,6 +25,9 @@ class Product extends Model
     /** Products that show the "✨ Latest" badge (card and product page), by slug: newly added models. */
     public const LATEST = ['goodwe-gw16k-es-g30-hybrid-inverter', 'alpsolarr-livo-16e-16kwh-battery'];
 
+    /** Old prices shown crossed out above the new one (Dec 26, 2026: GoodWe 16kW from ₱106,000 to ₱99,500). */
+    public const WAS_PRICES = ['goodwe-gw16k-es-g30-hybrid-inverter' => 106000];
+
     public function isLatest(): bool
     {
         return in_array($this->slug, self::LATEST, true);
@@ -54,6 +57,11 @@ class Product extends Model
 
     public function price(): array
     {
-        return Pricing::display($this->pricing_mode, $this->price_php, $this->price_basis, $this->price_is_sample);
+        $d = Pricing::display($this->pricing_mode, $this->price_php, $this->price_basis, $this->price_is_sample);
+        // A lowered price keeps the old one on show, crossed out in red (only while it is really lower).
+        $was = self::WAS_PRICES[$this->slug] ?? null;
+        $d['was'] = ($was && $d['hasAmount'] && (float) $this->price_php < $was) ? Pricing::formatPhp($was) : null;
+
+        return $d;
     }
 }

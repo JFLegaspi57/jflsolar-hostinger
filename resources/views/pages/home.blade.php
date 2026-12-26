@@ -171,7 +171,7 @@
                     <li>Backup switching under 4 ms · up to 10 units in parallel</li>
                     <li><strong>10-year replacement warranty</strong> on both inverter and battery when paired with a GoodWe Lynx A G4</li>
                 </ul>
-                <div class="new-arrival-price"><span>Introductory price · limited time</span><b>₱106,000</b><em class="text-sm not-italic text-steel-300">VAT exclusive</em></div>
+                <div class="new-arrival-price"><span>New lower price</span><s style="flex-basis:100%;color:#ef4444;text-decoration-color:#ef4444;text-decoration-thickness:2px;font-weight:700;font-size:1.05rem"><span class="sr-only">Was </span>₱106,000</s><b>₱99,500</b><em class="text-sm not-italic text-steel-300">VAT exclusive</em></div>
                 <div class="mt-5 flex flex-wrap gap-3">
                     <a href="/products/goodwe-gw16k-es-g30-hybrid-inverter" class="{{ \App\Support\Ui::button('primary', 'md') }}">View the 16kW inverter</a>
                     <a href="/products/goodwe-lynx-a-g4-16kwh-battery" class="{{ \App\Support\Ui::button('secondary', 'md') }}">GoodWe Lynx A G4 Battery</a>

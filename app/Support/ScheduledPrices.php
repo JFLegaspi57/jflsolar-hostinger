@@ -16,6 +16,11 @@ use Illuminate\Support\Facades\DB;
 class ScheduledPrices
 {
     private const CHANGES = [
+        // Dec 26, 2026 (owner decision): GoodWe 16kW hybrid inverter lowered to ₱99,500 (old ₱106,000 shown crossed out).
+        'goodwe16-2026-12-26' => [
+            'at' => '2026-12-26T00:00:00Z',
+            'products' => ['goodwe-gw16k-es-g30-hybrid-inverter' => [106000, 99500]],
+        ],
         'goodwe-2027-01-02' => [
             'at' => '2027-01-01T16:00:00Z', // Jan 2, 2027, 00:00 Philippine time
             'products' => [
