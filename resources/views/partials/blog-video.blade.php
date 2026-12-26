@@ -5,5 +5,18 @@
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
     </div>
-    <figcaption style="margin-top: .5rem; text-align: center"><x-paragraphs :text="$video['line']" /></figcaption>
+    @php
+        // Viewers see the video's title only, never its web address.
+        $capLine = trim((string) $video['line']);
+        if (preg_match('~^\[(.+)\]\(\s*https?://[^)\s]+\s*\)$~u', $capLine, $capM)) {
+            $capText = trim($capM[1]); $capPlain = true;
+        } elseif (preg_match('~^<?https?://\S+>?$~u', $capLine)) {
+            $capText = ''; $capPlain = true;
+        } else {
+            $capText = $capLine; $capPlain = false;
+        }
+    @endphp
+    @if ($capText !== '')
+        <figcaption style="margin-top: .5rem; text-align: center">@if ($capPlain)<p class="text-sm text-steel-600">{{ $capText }}</p>@else<x-paragraphs :text="$capText" />@endif</figcaption>
+    @endif
 </figure>
