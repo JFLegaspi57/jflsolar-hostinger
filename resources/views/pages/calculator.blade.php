@@ -181,9 +181,9 @@
                     <div class="grid items-center gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
                         <div>
                             <label for="bill" class="{{ $label }}">Average monthly bill</label>
-                            <div class="calc-bill-num"><span aria-hidden="true">₱</span><input id="bill" name="bill" type="number" inputmode="decimal" min="0" step="any" value="{{ $plain($in['bill']) }}" class="tabular" aria-describedby="bill-hint" data-bill><span class="text-base font-semibold text-steel-600" style="font-size:1rem">/ month</span></div>
-                            <input type="range" min="1000" max="30000" step="500" value="{{ max(1000, min(30000, (int) $in['bill'])) }}" class="calc-range" aria-label="Average monthly bill slider" data-bill-range tabindex="-1">
-                            <div class="flex justify-between text-sm text-steel-600" aria-hidden="true"><span>₱1,000</span><span>₱10,000</span><span>₱20,000</span><span>₱30,000+</span></div>
+                            <div class="calc-bill-num"><span aria-hidden="true">₱</span><input id="bill" name="bill" type="number" inputmode="decimal" min="5000" max="50000" step="any" value="{{ $plain($in['bill']) }}" class="tabular" aria-describedby="bill-hint" data-bill><span class="text-base font-semibold text-steel-600" style="font-size:1rem">/ month</span></div>
+                            <input type="range" min="5000" max="50000" step="500" value="{{ max(5000, min(50000, (int) $in['bill'])) }}" class="calc-range" aria-label="Average monthly bill slider" data-bill-range tabindex="-1">
+                            <div class="flex justify-between text-sm text-steel-600" aria-hidden="true"><span>₱5,000</span><span>₱20,000</span><span>₱35,000</span><span>₱50,000</span></div>
                             <p id="bill-hint" class="{{ $hint }}">The total on your Meralco or electric cooperative bill. Type it, or slide.</p>
                         </div>
                         <div class="rounded-xl border border-steel-300 p-4">

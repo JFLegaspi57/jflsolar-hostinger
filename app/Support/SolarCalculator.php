@@ -158,7 +158,7 @@ final class SolarCalculator
         return [
             'type' => array_key_exists($q['type'] ?? '', self::TYPES) ? $q['type'] : $d['type'],
             'mode' => in_array($q['mode'] ?? '', ['bill', 'appliances'], true) ? $q['mode'] : $d['mode'],
-            'bill' => $num('bill', 0, 5000000),
+            'bill' => $num('bill', 5000, 50000),
             'rate' => $num('rate', 1, 50),
             'day' => (int) round($num('day', 0, 100)),
             'sun' => $num('sun', 2, 7),
