@@ -7,12 +7,29 @@
     use App\Support\Ui;
     $base = PackageCustomizer::basePrice($pkg);
     $extras = PackageCustomizer::extras();
+    // A part's photo (cover image), for the live "Your setup" picture over the package banner/poster.
+    $img = function ($o) { $m = $o->images?->firstWhere('is_cover', true) ?? $o->images?->first(); return $m ? $m->url($m->bestWidth(640)) : ''; };
+    // Main parts shown in that picture: inverter, solar panels, battery (not breakers or cables).
+    $role = fn ($l) => preg_match('/inverter/i', $l) ? 'inv' : (preg_match('/panel/i', $l) ? 'pv' : (preg_match('/^batter(y|ies)$/i', trim($l)) ? 'bat' : ''));
     $label = fn ($o) => trim(($o->brand && $o->brand !== 'Generic' && ! str_starts_with($o->name, $o->brand) ? $o->brand.' ' : '').$o->name);
 @endphp
 {{-- Hidden until the visitor clicks "Customize This Package" (link to #customize); stays open after that. --}}
 <style>
     #customize:not(:target):not(.is-open) { display: none; }
-    body:has(#customize:target) [data-aside-price], body:has(#customize.is-open) [data-aside-price] { display: none; }
+    /* Live "Your setup" picture over the banner/poster while the visitor changes the main parts. */
+    .live-setup { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: radial-gradient(ellipse 70% 70% at 60% 45%, #fff 0%, #f8fafc 60%, #eef1f5 100%); }
+    .live-setup[hidden] { display: none; }
+    .live-setup .ls-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem .9rem; }
+    .live-setup .ls-tag { background: #1f2a3c; color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: .25rem .75rem; }
+    .live-setup .ls-price { background: #ffb800; color: #1f2a3c; font-weight: 800; border-radius: 999px; padding: .25rem .8rem; font-variant-numeric: tabular-nums; }
+    .live-setup .ls-row { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: 4%; padding: 0 5% 6%; }
+    .live-setup .ls-item { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; min-width: 0; }
+    .live-setup img { max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .live-setup .ls-inv { height: 62%; } .live-setup .ls-bat { height: 80%; } .live-setup .ls-pv { height: 100%; }
+    .live-setup .ls-bat img + img { margin-left: -55%; }
+    .live-setup .ls-n { position: absolute; top: .2rem; right: -.4rem; background: #f5a000; color: #fff; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: .1rem .5rem; }
+    .live-setup .ls-cap { text-align: center; font-size: .78rem; font-weight: 600; color: #334155; padding: 0 .5rem .5rem; }
+    @media (min-width: 1024px) { [data-wide-banner] .live-setup .ls-row, [data-wide-banner] .live-setup .ls-head, [data-wide-banner] .live-setup .ls-cap { margin-left: 40%; } }
     body:has(#customize:target) [data-ask-package], body:has(#customize.is-open) [data-ask-package] { margin-top: 0; }
     body:has(#customize:target) [data-components-list], body:has(#customize.is-open) [data-components-list] { display: none; }
     body:has(#customize:target) [data-solar-overview], body:has(#customize.is-open) [data-solar-overview] { display: none; }
@@ -32,7 +49,7 @@
                 <tbody class="divide-y divide-steel-200">
                     @foreach ($lines as $line)
                         @php $first = $line['options'][0]; $i = $line['index']; @endphp
-                        <tr data-line data-base-qty="{{ $line['quantity'] }}" data-base-price="{{ (float) $first->price_php }}">
+                        <tr data-line data-base-qty="{{ $line['quantity'] }}" data-base-price="{{ (float) $first->price_php }}" data-role="{{ $role($line['label']) }}" data-base-slug="{{ $first->slug }}">
                             <td class="py-3 pr-4 align-top" style="min-width: 14rem">
                                 <span class="block font-semibold text-steel-950">{{ $line['label'] }}</span>
                                 <span class="block text-sm text-steel-600">Package has {{ $line['quantity'] }}</span>
@@ -40,11 +57,11 @@
                                     <label for="cp-{{ $i }}" class="sr-only">Choose the {{ mb_strtolower($line['label']) }}</label>
                                     <select id="cp-{{ $i }}" name="p[{{ $i }}]" data-product class="mt-1 min-h-11 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-[0.95rem] text-steel-950">
                                         @foreach ($line['options'] as $o)
-                                            <option value="{{ $o->slug }}" data-price="{{ (float) $o->price_php }}" data-w="{{ PackageBuilder::rating($o, 'W') }}" data-kwh="{{ PackageBuilder::rating($o, 'kWh') }}">{{ $label($o) }} — {{ Pricing::formatPhp($o->price_php) }}</option>
+                                            <option value="{{ $o->slug }}" data-img="{{ $img($o) }}" data-price="{{ (float) $o->price_php }}" data-w="{{ PackageBuilder::rating($o, 'W') }}" data-kwh="{{ PackageBuilder::rating($o, 'kWh') }}">{{ $label($o) }} — {{ Pricing::formatPhp($o->price_php) }}</option>
                                         @endforeach
                                     </select>
                                 @else
-                                    <input type="hidden" name="p[{{ $i }}]" value="{{ $first->slug }}" data-product data-price="{{ (float) $first->price_php }}" data-w="{{ PackageBuilder::rating($first, 'W') }}" data-kwh="{{ PackageBuilder::rating($first, 'kWh') }}">
+                                    <input type="hidden" name="p[{{ $i }}]" value="{{ $first->slug }}" data-product data-img="{{ $img($first) }}" data-price="{{ (float) $first->price_php }}" data-w="{{ PackageBuilder::rating($first, 'W') }}" data-kwh="{{ PackageBuilder::rating($first, 'kWh') }}">
                                     <a href="/products/{{ $first->slug }}" class="text-steel-700 underline">{{ $label($first) }}</a>
                                 @endif
                             </td>
@@ -108,6 +125,45 @@
             const form = document.querySelector('[data-pkg-custom]');
             if (!form) return;
             const peso = (n) => (n < 0 ? '−₱' : '₱') + Math.round(Math.abs(n)).toLocaleString('en-PH');
+            // The banner/poster picture follows the chosen inverter, panels and battery.
+            const livePicture = (total) => {
+                const parts = {};
+                let changed = false;
+                form.querySelectorAll('[data-line][data-role]').forEach((row) => {
+                    const role = row.dataset.role;
+                    if (!role || parts[role]) return;
+                    const pick = row.querySelector('[data-product]');
+                    const opt = pick.tagName === 'SELECT' ? pick.selectedOptions[0] : pick;
+                    const qty = Math.max(0, parseInt(row.querySelector('[data-qty]').value, 10) || 0);
+                    if ((opt.value || pick.value) !== row.dataset.baseSlug || qty !== +row.dataset.baseQty) changed = true;
+                    parts[role] = { img: opt.dataset.img, qty, name: (opt.textContent || '').split(' — ')[0].trim() };
+                });
+                document.querySelectorAll('[data-wide-banner], [data-poster-banner]').forEach((hero) => {
+                    let box = hero.querySelector('.live-setup');
+                    if (!changed) { if (box) box.hidden = true; return; }
+                    if (!box) {
+                        if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
+                        box = document.createElement('div'); box.className = 'live-setup'; box.setAttribute('aria-live', 'polite');
+                        box.innerHTML = '<div class="ls-head"><span class="ls-tag">Your setup</span><span class="ls-price"></span></div><div class="ls-row"></div><p class="ls-cap"></p>';
+                        hero.appendChild(box);
+                    }
+                    box.hidden = false;
+                    box.querySelector('.ls-price').textContent = peso(total);
+                    const row = box.querySelector('.ls-row');
+                    row.replaceChildren();
+                    const caps = [];
+                    [['inv', 1], ['bat', 4], ['pv', 1]].forEach(([role, maxImgs]) => {
+                        const p = parts[role];
+                        if (!p || !p.qty || !p.img) return;
+                        const item = document.createElement('div'); item.className = 'ls-item ls-' + role;
+                        for (let k = 0; k < Math.min(p.qty, maxImgs); k++) { const im = new Image(); im.src = p.img; im.alt = k ? '' : p.name; item.appendChild(im); }
+                        if (p.qty > 1) { const n = document.createElement('span'); n.className = 'ls-n'; n.textContent = '× ' + p.qty; item.appendChild(n); }
+                        row.appendChild(item);
+                        caps.push((p.qty > 1 ? p.qty + ' × ' : '') + p.name);
+                    });
+                    box.querySelector('.ls-cap').textContent = caps.join(' · ');
+                });
+            };
             const update = () => {
                 let changes = 0, watts = 0, kwh = 0, hasW = false, hasKwh = false;
                 form.querySelectorAll('[data-line]').forEach((row) => {
@@ -131,7 +187,19 @@
                     const base = link.getAttribute('href').split('?')[0];
                     link.setAttribute('href', changes !== 0 || form.querySelector('[data-extra]') || [...form.querySelectorAll('[data-line]:not([data-extra])')].some((r) => +r.querySelector('[data-qty]').value !== +r.dataset.baseQty || (r.querySelector('select[data-product]') && r.querySelector('select[data-product]').selectedIndex > 0)) ? base + '?' + params.toString() : base);
                 }
-                form.querySelector('[data-total]').textContent = peso(Math.max(0, (+form.dataset.base) + changes));
+                const total = Math.max(0, (+form.dataset.base) + changes);
+                form.querySelector('[data-total]').textContent = peso(total);
+                // The price at the upper right follows the setup in real time.
+                const head = document.querySelector('[data-aside-price] p.font-extrabold');
+                if (head) {
+                    if (!head.dataset.orig) head.dataset.orig = head.textContent;
+                    head.textContent = changes !== 0 ? peso(total) : head.dataset.orig;
+                    let tag = document.querySelector('[data-aside-est]');
+                    if (!tag) { tag = document.createElement('p'); tag.setAttribute('data-aside-est', ''); tag.className = 'text-sm font-bold tracking-wide uppercase'; tag.style.color = '#b45309'; head.before(tag); }
+                    tag.textContent = changes !== 0 ? 'Your estimated price' : '';
+                    tag.hidden = changes === 0;
+                }
+                livePicture(total);
                 const parts = [];
                 if (hasW) parts.push((Math.round(watts / 10) / 100) + ' kWp of solar panels');
                 if (hasKwh) parts.push((Math.round(kwh * 100) / 100) + ' kWh of batteries');
