@@ -22,10 +22,11 @@
     .live-setup .ls-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem .9rem; }
     .live-setup .ls-tag { background: #1f2a3c; color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: .25rem .75rem; }
     .live-setup .ls-price { background: #ffb800; color: #1f2a3c; font-weight: 800; border-radius: 999px; padding: .25rem .8rem; font-variant-numeric: tabular-nums; }
-    .live-setup .ls-row { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: 4%; padding: 0 5% 6%; }
+    .live-setup .ls-row { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: 2%; padding: 0 3% 2%; }
     .live-setup .ls-item { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; min-width: 0; }
     .live-setup img { max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
-    .live-setup .ls-inv { height: 62%; } .live-setup .ls-bat { height: 80%; } .live-setup .ls-pv { height: 100%; }
+    .live-setup .ls-inv { height: 72%; } .live-setup .ls-bat { height: 92%; } .live-setup .ls-pv { height: 100%; }
+    .live-setup .ls-inv img, .live-setup .ls-bat img { transform: scale(1.35); transform-origin: center bottom; }
     .live-setup .ls-bat img + img { margin-left: -55%; }
     .live-setup .ls-n { position: absolute; top: .2rem; right: -.4rem; background: #f5a000; color: #fff; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: .1rem .5rem; }
     .live-setup .ls-cap { text-align: center; font-size: .78rem; font-weight: 600; color: #334155; padding: 0 .5rem .5rem; }
@@ -61,7 +62,7 @@
                                         @endforeach
                                     </select>
                                 @else
-                                    <input type="hidden" name="p[{{ $i }}]" value="{{ $first->slug }}" data-product data-img="{{ $img($first) }}" data-price="{{ (float) $first->price_php }}" data-w="{{ PackageBuilder::rating($first, 'W') }}" data-kwh="{{ PackageBuilder::rating($first, 'kWh') }}">
+                                    <input type="hidden" name="p[{{ $i }}]" value="{{ $first->slug }}" data-product data-name="{{ $label($first) }}" data-img="{{ $img($first) }}" data-price="{{ (float) $first->price_php }}" data-w="{{ PackageBuilder::rating($first, 'W') }}" data-kwh="{{ PackageBuilder::rating($first, 'kWh') }}">
                                     <a href="/products/{{ $first->slug }}" class="text-steel-700 underline">{{ $label($first) }}</a>
                                 @endif
                             </td>
@@ -136,7 +137,7 @@
                     const opt = pick.tagName === 'SELECT' ? pick.selectedOptions[0] : pick;
                     const qty = Math.max(0, parseInt(row.querySelector('[data-qty]').value, 10) || 0);
                     if ((opt.value || pick.value) !== row.dataset.baseSlug || qty !== +row.dataset.baseQty) changed = true;
-                    parts[role] = { img: opt.dataset.img, qty, name: (opt.textContent || '').split(' — ')[0].trim() };
+                    parts[role] = { img: opt.dataset.img, qty, name: opt.dataset.name || (opt.textContent || '').split(' — ')[0].trim() };
                 });
                 document.querySelectorAll('[data-wide-banner], [data-poster-banner]').forEach((hero) => {
                     let box = hero.querySelector('.live-setup');
