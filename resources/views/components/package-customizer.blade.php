@@ -55,7 +55,7 @@
                             <td class="py-3 pr-4 text-right align-top whitespace-nowrap tabular" data-unit>{{ Pricing::formatPhp($first->price_php) }}</td>
                             <td class="py-3 pr-4 text-right align-top">
                                 <label for="cq-{{ $i }}" class="sr-only">Quantity of {{ mb_strtolower($line['label']) }}</label>
-                                <input id="cq-{{ $i }}" name="q[{{ $i }}]" type="number" inputmode="numeric" min="0" max="99" step="1" value="{{ $line['quantity'] }}" data-qty
+                                <input id="cq-{{ $i }}" name="q[{{ $i }}]" type="number" inputmode="numeric" min="0" max="999" step="1" value="{{ $line['quantity'] }}" data-qty
                                     style="width: 5rem" class="min-h-11 rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-right text-base text-steel-950 tabular">
                                 <button type="button" data-remove class="mt-1 block w-full text-right text-sm font-semibold text-steel-700 underline">Remove<span class="sr-only"> {{ mb_strtolower($line['label']) }}</span></button>
                             </td>
@@ -118,7 +118,7 @@
                     const pick = row.querySelector('[data-product]');
                     const opt = pick.tagName === 'SELECT' ? pick.selectedOptions[0] : pick;
                     const price = parseFloat(opt.dataset.price) || 0;
-                    const qty = Math.max(0, Math.min(99, parseInt(row.querySelector('[data-qty]').value, 10) || 0));
+                    const qty = Math.max(0, Math.min(999, parseInt(row.querySelector('[data-qty]').value, 10) || 0));
                     const change = qty * price - (+row.dataset.baseQty) * (+row.dataset.basePrice);
                     row.querySelector('[data-unit]').textContent = peso(price);
                     row.querySelector('[data-change]').textContent = change > 0 ? '+' + peso(change) : peso(change);
