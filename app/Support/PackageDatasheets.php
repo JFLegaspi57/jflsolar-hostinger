@@ -12,7 +12,7 @@ use App\Models\Package;
  */
 final class PackageDatasheets
 {
-    private const MAIN = '/inverter|panel|batter/i';
+    private const MAIN = '/inverter|solar panel|^batter(y|ies)$/i';  // not battery cables, lugs or breakers
 
     /** @return list<array{label: string, products: list<\App\Models\Product>}> */
     public static function for(Package $pkg): array
@@ -29,11 +29,9 @@ final class PackageDatasheets
                 continue;
             }
             $products = [];
-            foreach ($c['products'] ?? [] as $slug) {
-                $p = $bySlug->get($slug);
-                if (! $p || empty($p->datasheet) || ($p->availability ?? '') === 'unavailable' || isset($seen[$p->id])) {
-                    continue;
-                }
+            // Only the product shown in the Components list (the first one found), not the alternatives (JF, 27 Dec 2026).
+            $p = collect($c['products'] ?? [])->map(fn ($slug) => $bySlug->get($slug))->filter()->first();
+            if ($p && ! empty($p->datasheet) && ! isset($seen[$p->id])) {
                 $seen[$p->id] = true;
                 $products[] = $p;
             }
