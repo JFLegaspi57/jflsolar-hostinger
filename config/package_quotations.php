@@ -79,22 +79,25 @@ return [
         'subtotals' => true,
     ],
     '12kw-hybrid-pv-system' => [
-        'subject' => '12kW Hybrid Solar PV System with 49.5kWh Battery ESS (Complete Package)',
-        'reference' => '12kW GoodWe hybrid inverter · 27 × Jinko 650W (17.55kWp) · 3 × ATE 16.5kWh batteries · supply, installation & commissioning',
+        'subject' => '12kW Hybrid Solar PV System with 48kWh Battery ESS (Full Package)',
+        'reference' => 'GoodWe GW12000-ES-C10 12kW hybrid inverter · 27 × Jinko 650W (17.55kWp) · 3 × GoodWe Lynx A G4 16kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W12',
+        'subtotals' => true,
     ],
     '16kw-hybrid-pv-system' => [
-        'subject' => '16kW Hybrid Solar PV System with 49.5kWh Battery ESS (Complete Package)',
-        'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · 30 × Jinko 650W (19.5kWp) · 3 × ATE 16.5kWh batteries · supply, installation & commissioning',
+        'subject' => '16kW Hybrid Solar PV System with 48kWh Battery ESS (Full Package)',
+        'reference' => 'GoodWe GW16K-ES-G30 16kW hybrid inverter · 32 × Jinko 650W (20.8kWp) · 3 × GoodWe Lynx A G4 16kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W16',
+        'subtotals' => true,
     ],
     '18kw-hybrid-pv-system' => [
-        'subject' => '18kW Hybrid Solar PV System with 66kWh Battery ESS (Complete Package)',
-        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · 40 × Jinko 650W (26kWp) · 4 × ATE 16.5kWh batteries · supply, installation & commissioning',
+        'subject' => '18kW Hybrid Solar PV System with 64kWh Battery ESS (Full Package)',
+        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · 40 × Jinko 650W (26kWp) · 4 × Dyness 16kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W18',
+        'subtotals' => true,
     ],
     // Equipment bundles (supply only, pickup price): the items listed here are the whole quotation.
     // The 6kW DIY Kit (materials only, fixed parts): its BOM comes from the package's Components field.

@@ -27,10 +27,10 @@ return [
         ['kw' => 10, 'slug' => '10kw-hybrid-pv-system-introductory', 'panels' => 16, 'kwp' => 10.4, 'batteries' => 1, 'fee' => 166400], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
         ['kw' => 10, 'slug' => '10kw-hybrid-pv-system', 'panels' => 20, 'kwp' => 13, 'batteries' => 2, 'fee' => 208000], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
         ['kw' => 12, 'slug' => '12kw-hybrid-pv-system-introductory', 'panels' => 20, 'kwp' => 13, 'batteries' => 2, 'fee' => 208000], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
-        ['kw' => 12, 'slug' => '12kw-hybrid-pv-system', 'panels' => 27, 'kwp' => 17.55, 'batteries' => 3],
+        ['kw' => 12, 'slug' => '12kw-hybrid-pv-system', 'panels' => 27, 'kwp' => 17.55, 'batteries' => 3, 'fee' => 280800], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
         ['kw' => 16, 'slug' => '16kw-hybrid-pv-system-introductory', 'panels' => 24, 'kwp' => 15.6, 'batteries' => 2, 'fee' => 249600], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
-        ['kw' => 16, 'slug' => '16kw-hybrid-pv-system', 'panels' => 32, 'kwp' => 20.8, 'batteries' => 3],
+        ['kw' => 16, 'slug' => '16kw-hybrid-pv-system', 'panels' => 32, 'kwp' => 20.8, 'batteries' => 3, 'fee' => 332800], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
         ['kw' => 18, 'slug' => '18kw-hybrid-pv-system-introductory', 'panels' => 30, 'kwp' => 19.5, 'batteries' => 3, 'fee' => 312000], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
-        ['kw' => 18, 'slug' => '18kw-hybrid-pv-system', 'panels' => 40, 'kwp' => 26, 'batteries' => 4],
+        ['kw' => 18, 'slug' => '18kw-hybrid-pv-system', 'panels' => 40, 'kwp' => 26, 'batteries' => 4, 'fee' => 416000], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
     ],
 ];
