@@ -36,6 +36,8 @@
     $banner = $pkg->bannerImage();
     // Complete packages and Duo/Trio combos: About, Included, Not included and Installation in boxes in the side column.
     $boxed = $pkg->hasPosterLayout();
+    // Duo/Trio combos: About, Included, Not included and Installation in the main column, to fill the space under the builder (JF, 27 Dec 2026).
+    if (str_ends_with((string) $pkg->slug, '-package-combo')) { $boxed = false; }
     // With a banner, the product photo (cover) is already shown at the top, so the gallery skips it too.
     $phoneHero = $pkg->phoneImage();
     // The list card poster ("-card" in its file name) is only for the package lists, not the gallery.
