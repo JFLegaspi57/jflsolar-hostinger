@@ -59,7 +59,7 @@
                     <table class="if-table">
                         <thead><tr>
                             <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th>
-                            <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials Only<span class="if-sub" style="color:#cbd5e1">selling price</span></th><th scope="col">Materials Only<span class="if-sub" style="color:#cbd5e1">Unit Price (our cost)</span></th><th scope="col">Materials profit</th><th scope="col">Package price</th>
+                            <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials Only<span class="if-sub" style="color:#cbd5e1">Unit Price (our cost)</span></th><th scope="col">Materials Only<span class="if-sub" style="color:#cbd5e1">selling price</span></th><th scope="col">Materials profit</th><th scope="col">Package price</th>
                         </tr></thead>
                         <tbody>
                             @foreach ($feeGroups[$gKey] as $r)
@@ -69,8 +69,8 @@
                                     <td data-label="Batteries">{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
                                     <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
                                     <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
-                                    <td data-label="Materials Only (selling price)">{{ $r['materials'] !== null ? $php($r['materials']) : '—' }}</td>
                                     <td data-label="Materials Only (Unit Price, our cost)">{{ $r['cost'] !== null ? $php($r['cost']) : '—' }}@if (($r['uncosted'] ?? 0) > 0 && $r['cost'] !== null)<span class="if-sub">{{ $r['uncosted'] }} {{ $r['uncosted'] === 1 ? 'part' : 'parts' }} without a Unit Price</span>@endif</td>
+                                    <td data-label="Materials Only (selling price)">{{ $r['materials'] !== null ? $php($r['materials']) : '—' }}</td>
                                     <td class="if-profit" data-label="Materials profit">@if ($r['profit'] !== null){{ $php($r['profit']) }}<span class="if-sub">{{ $r['materials'] ? round($r['profit'] / $r['materials'] * 100) : 0 }}% of materials</span>@else — @endif</td>
                                     <td data-label="Package price" class="font-semibold">{{ $r['price'] !== null ? $php($r['price']) : '—' }}</td>
                                 </tr>
