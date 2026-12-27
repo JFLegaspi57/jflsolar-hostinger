@@ -67,12 +67,14 @@
                         </tr>
                     @endforeach
                 </tbody>
+                @unless ($noAddons)
                 <tfoot>
                     <tr class="border-t border-steel-900" style="border-top-width: 2px">
                         <th scope="row" colspan="3" class="py-3 pr-4 text-right font-bold text-steel-950">Main parts</th>
                         <td class="py-3 text-right font-bold whitespace-nowrap text-steel-950 tabular" data-main-total>{{ Pricing::formatPhp($buildTotal) }}</td>
                     </tr>
                 </tfoot>
+                @endunless
             </table>
         </div>
 
@@ -163,9 +165,12 @@
             </div>
         @endif
         <dl class="mt-5 space-y-1 rounded-[var(--radius-panel)] bg-steel-50 p-4">
+            {{-- Duo/Trio: the total once only (JF, 27 Dec 2026). --}}
+            @unless ($noAddons)
             <div class="flex justify-between gap-4 text-steel-700"><dt>Main parts</dt><dd class="tabular" data-main-total>{{ Pricing::formatPhp($buildTotal) }}</dd></div>
+            @endunless
             @if ($addons)<div class="flex justify-between gap-4 text-steel-700"><dt>Add-ons</dt><dd class="tabular" data-addon-total>{{ Pricing::formatPhp($addonTotal) }}</dd></div>@endif
-            <div class="flex justify-between gap-4 border-t border-steel-300 text-lg font-extrabold text-steel-950" style="padding-top: .5rem; margin-top: .5rem"><dt>Total</dt><dd class="tabular" data-total>{{ Pricing::formatPhp($buildTotal + $addonTotal) }}</dd></div>
+            <div class="flex justify-between gap-4 {{ $noAddons ? '' : 'border-t border-steel-300' }} text-lg font-extrabold text-steel-950" @unless ($noAddons) style="padding-top: .5rem; margin-top: .5rem" @endunless><dt>Total</dt><dd class="tabular" data-total>{{ Pricing::formatPhp($buildTotal + $addonTotal) }}</dd></div>
         </dl>
         <p class="mt-2 text-sm text-steel-600">Everything is priced at our current pickup prices and added to your cart as separate items. Installation and delivery are not included.</p>
         <div class="mt-4 flex flex-wrap gap-3">
