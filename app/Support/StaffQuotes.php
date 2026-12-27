@@ -286,9 +286,10 @@ final class StaffQuotes
             }
         }
         $costs = (array) (InventorySync::prices()['products'] ?? []);
+        $manual = InventorySync::manualCosts();
         $group = fn (string $l) => self::kitSection($l);
         $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
-        $line = fn ($p, $note, $qty, $metres = false) => ['product_id' => $p->id, 'desc' => $name($p), 'note' => $note, 'qty' => $qty, 'unit' => $metres ? 'm' : ($qty === 1 ? 'pc' : 'pcs'), 'price' => (float) $p->price_php ?: null, 'cost' => $costs[$p->id]['cost'] ?? null, 'free' => false];
+        $line = fn ($p, $note, $qty, $metres = false) => ['product_id' => $p->id, 'desc' => $name($p), 'note' => $note, 'qty' => $qty, 'unit' => $metres ? 'm' : ($qty === 1 ? 'pc' : 'pcs'), 'price' => (float) $p->price_php ?: null, 'cost' => $costs[$p->id]['cost'] ?? ($manual[$p->id] ?? null), 'free' => false];
         // A part sold by the metre (its detail says "metres"), e.g. PV cable or conduit: the unit is "m", not "pcs".
         $isMetres = fn (array $c) => (bool) preg_match('/\bmet(re|er)s?\b/i', (string) ($c['detail'] ?? ''));
         $sections = [];

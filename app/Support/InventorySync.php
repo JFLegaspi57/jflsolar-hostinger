@@ -27,6 +27,9 @@ final class InventorySync
 
     private const PRICES = 'inventory_prices';
 
+    /** Unit Price (our cost) staff entered in the admin for products not in the inventory sheet: product id => cost. */
+    private const MANUAL_COSTS = 'inventory_manual_costs';
+
     /** Website product slug => inventory sheet item names (matched ignoring case and extra spaces). */
     public const MAP = [
         'jinko-solar-620w-bifacial-panel' => ['Jinko 620W Bi-Facial Solar Panel'],
@@ -332,6 +335,30 @@ final class InventorySync
         $r = json_decode((string) self::get(self::PRICES), true);
 
         return is_array($r) ? $r + ['items' => [], 'products' => []] : ['items' => [], 'products' => []];
+    }
+
+    /** @return array<string, float> product id => Unit Price entered in the admin (used when the sheet has none) */
+    public static function manualCosts(): array
+    {
+        static $memo = null;
+        if ($memo === null) {
+            $r = json_decode((string) self::get(self::MANUAL_COSTS), true);
+            $memo = is_array($r) ? array_map('floatval', $r) : [];
+        }
+
+        return $memo;
+    }
+
+    public static function setManualCost(string $productId, ?float $cost): void
+    {
+        $r = json_decode((string) self::get(self::MANUAL_COSTS), true);
+        $r = is_array($r) ? $r : [];
+        if ($cost !== null && $cost > 0) {
+            $r[$productId] = $cost;
+        } else {
+            unset($r[$productId]);
+        }
+        self::put(self::MANUAL_COSTS, json_encode($r));
     }
 
     public static function last(): ?array
