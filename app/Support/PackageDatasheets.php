@@ -31,7 +31,7 @@ final class PackageDatasheets
             $products = [];
             // Only the product shown in the Components list (the first one found), not the alternatives (JF, 27 Dec 2026).
             $p = collect($c['products'] ?? [])->map(fn ($slug) => $bySlug->get($slug))->filter()->first();
-            if ($p && ! empty($p->datasheet) && ! isset($seen[$p->id])) {
+            if ($p && (! empty($p->datasheet) || ! empty($p->manual)) && ! isset($seen[$p->id])) {
                 $seen[$p->id] = true;
                 $products[] = $p;
             }

@@ -195,8 +195,8 @@
                             [data-package-datasheets] .ds-link:hover svg, [data-package-datasheets] .ds-link:focus-visible svg { transform: translateY(2px); }
                             @media (prefers-reduced-motion: reduce) { [data-package-datasheets] .ds-link, [data-package-datasheets] .ds-link svg { transition: none; } }
                         </style>
-                        <h2 id="datasheets-title" class="mb-1 text-lg font-bold text-steel-950">Datasheets</h2>
-                        <p class="mb-3 text-sm text-steel-600">Technical specifications of the main components, from the manufacturers (PDF).</p>
+                        <h2 id="datasheets-title" class="mb-1 text-lg font-bold text-steel-950">Datasheets &amp; manuals</h2>
+                        <p class="mb-3 text-sm text-steel-600">Datasheets and user manuals of the main components, from the manufacturers (PDF).</p>
                         <div class="divide-y divide-steel-200">
                             @foreach ($datasheets as $group)
                                 <div class="py-3">
@@ -204,10 +204,17 @@
                                     <ul class="mt-1">
                                         @foreach ($group['products'] as $p)
                                             <li>
-                                                <a href="{{ $p->datasheet->url(null, $admin) }}" download class="ds-link inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
-                                                    <x-icon name="file" class="size-5 shrink-0 text-gold-800" />
-                                                    <span>{{ trim(($p->brand ? $p->brand.' ' : '').$p->name) }}<span class="sr-only"> datasheet (PDF)</span></span>
-                                                </a>
+                                                <p class="mt-1 text-[0.95rem] font-semibold text-steel-900">{{ trim(($p->brand ? $p->brand.' ' : '').$p->name) }}</p>
+                                                @if ($p->datasheet)
+                                                    <a href="{{ $p->datasheet->url(null, $admin) }}" download class="ds-link inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
+                                                        <x-icon name="file" class="size-5 shrink-0 text-gold-800" /><span>Datasheet<span class="sr-only"> of {{ $p->name }}</span> (PDF)</span>
+                                                    </a>
+                                                @endif
+                                                @if ($p->manual)
+                                                    <a href="{{ $p->manual->url(null, $admin) }}" @if ($p->manual->externalUrl()) target="_blank" rel="noopener" @else download @endif class="ds-link {{ $p->datasheet ? 'ml-4' : '' }} inline-flex min-h-11 items-center gap-2 font-semibold text-steel-900 underline">
+                                                        <x-icon name="file" class="size-5 shrink-0 text-gold-800" /><span>User manual<span class="sr-only"> of {{ $p->name }}</span> (PDF)</span>
+                                                    </a>
+                                                @endif
                                             </li>
                                         @endforeach
                                     </ul>
