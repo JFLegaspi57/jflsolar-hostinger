@@ -129,6 +129,16 @@ class Package extends Model
     /** Public price display, after promotion rules. */
     public function price(?string $promo = null): array
     {
-        return Pricing::display($this->pricing_mode, $this->price_php, $this->price_basis, $this->price_is_sample, $promo ?? $this->promoState());
+        $d = Pricing::display($this->pricing_mode, $this->price_php, $this->price_basis, $this->price_is_sample, $promo ?? $this->promoState());
+        // A lowered package price: the regular price crossed out, the saving, then the discounted price (config/package_was_prices.php).
+        $was = (float) (config('package_was_prices.'.$this->slug) ?? 0);
+        if ($was > 0 && $d['hasAmount'] && empty($d['was']) && (float) $this->price_php > 0 && (float) $this->price_php < $was) {
+            $d['was'] = Pricing::formatPhp($was);
+            $d['save'] = Pricing::formatPhp($was - (float) $this->price_php);
+            $d['wasLabel'] = 'Regular price';
+            $d['nowLabel'] = 'Discounted package price';
+        }
+
+        return $d;
     }
 }

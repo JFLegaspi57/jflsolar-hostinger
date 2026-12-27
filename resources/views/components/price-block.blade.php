@@ -10,7 +10,7 @@
             <div class="flex items-baseline justify-between gap-3"><dt class="text-steel-700">{{ $price['wasLabel'] ?? 'Main parts total' }}</dt><dd class="font-display text-lg font-bold tabular text-red-600 line-through decoration-2" style="text-decoration-color:#dc2626"><span class="sr-only">Was </span>{{ $price['was'] }}</dd></div>
             <div class="flex items-baseline justify-between gap-3"><dt class="text-steel-700">Discount</dt><dd><span class="rounded-full px-2.5 py-0.5 text-sm font-extrabold tabular text-white uppercase" style="background:#16a34a">Save {{ $price['save'] }}</span></dd></div>
         </dl>
-        <p class="pt-1 text-sm font-bold tracking-wide text-steel-700 uppercase">Discounted pickup price</p>
+        <p class="pt-1 text-sm font-bold tracking-wide text-steel-700 uppercase">{{ $price['nowLabel'] ?? 'Discounted pickup price' }}</p>
     @elseif (! empty($price['was']))
         <p class="font-display text-lg font-bold tabular text-red-600 line-through decoration-red-600 decoration-2" style="text-decoration-color:#dc2626"><span class="sr-only">Was </span>{{ $price['was'] }}</p>
     @endif
