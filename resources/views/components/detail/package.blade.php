@@ -25,9 +25,8 @@
     $tenYear = false;
     if (! str_contains((string) $pkg->slug, 'diy-kit') && ! str_contains((string) $pkg->slug, 'introductory')) {
         $first = [];
-        foreach (preg_split('/\R/', (string) $pkg->components) as $line) {
-            $cols = array_map('trim', explode('|', $line));
-            if (count($cols) >= 4) { $first[strtolower($cols[0])] = strtolower(trim(explode(',', $cols[3])[0])); }
+        foreach ((array) $pkg->components as $c) {
+            $first[strtolower(trim((string) ($c['label'] ?? '')))] = strtolower((string) (($c['products'] ?? [])[0] ?? ''));
         }
         $inv = $first['hybrid inverter'] ?? ($first['inverter'] ?? '');
         $bat = $first['battery'] ?? ($first['batteries'] ?? '');
