@@ -218,7 +218,7 @@ class PageController extends Controller
                 (bool) preg_match('/inverter|solar panel|^batter(y|ies)$/', $l) => 'Main Components',
                 (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/', $l) => 'Safety Devices',
                 (bool) preg_match('/railing|l-foot|clamp|splice|mount/', $l) => 'Mounting System (Jinlai)',
-                (bool) preg_match('/cable|wire|mc4|lug/', $l) => 'Cables & Wires',
+                (bool) preg_match('/cable|wire|mc4/', $l) => 'Cables & Wires',
                 default => 'Accessories',
             };
         };
