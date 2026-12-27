@@ -89,6 +89,7 @@ return [
         'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · 24 × Jinko 650W (15.6kWp) · 2 × ATE 16.5kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W16I',
+        'subtotals' => true,
     ],
     '18kw-hybrid-pv-system-introductory' => [
         'subject' => '18kW Hybrid Solar PV System with 33kWh Battery ESS (Introductory Package)',
