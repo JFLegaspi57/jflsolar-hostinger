@@ -4,9 +4,9 @@
 @endphp
 <style>
     /* Fits the screen without sideways scrolling: a compact table on wide screens, one card per package on phones. */
-    .if-wrap { border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; overflow: hidden; }
-    .if-table { width: 100%; border-collapse: collapse; font-size: .9rem; table-layout: auto; }
-    .if-table th, .if-table td { padding: .6rem .55rem; text-align: right; border-bottom: 1px solid var(--color-steel-200); vertical-align: middle; }
+    .if-wrap { border: 1px solid var(--color-steel-200); border-radius: var(--radius-panel); background: #fff; overflow-x: auto; }
+    .if-table { width: 100%; border-collapse: collapse; font-size: clamp(.78rem, .55rem + .45vw, .9rem); table-layout: auto; }
+    .if-table th, .if-table td { padding: .55rem clamp(.3rem, .1rem + .4vw, .55rem); text-align: right; border-bottom: 1px solid var(--color-steel-200); vertical-align: middle; }
     .if-table td { white-space: nowrap; }
     .if-table th:first-child, .if-table td:first-child { text-align: left; }
     .if-table thead th { background: var(--color-steel-950); color: #fff; font-weight: 700; font-size: .8rem; line-height: 1.25; white-space: normal; }
@@ -16,9 +16,9 @@
     .if-table tbody tr:last-child > * { border-bottom: 0; }
     .if-fee { font-weight: 800; color: var(--color-steel-950); background: #fff4d6; }
     .if-profit { font-weight: 800; color: #166534; background: #ecfdf3; }
-    .if-sub { display: block; font-size: .78rem; color: var(--color-steel-600); }
+    .if-sub { display: block; font-size: .78rem; color: var(--color-steel-600); white-space: normal; }
     .if-cq { container: if-cq / inline-size; }
-    @container if-cq (max-width: 899.98px) {
+    @container if-cq (max-width: 1023.98px) {
         .if-wrap { border: 0; background: transparent; overflow: visible; }
         .if-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
         .if-table, .if-table tbody, .if-table tr, .if-table th, .if-table td { display: block; width: 100%; }
@@ -58,7 +58,7 @@
                 <div class="if-cq" style="margin-top: .75rem"><div class="if-wrap">
                     <table class="if-table">
                         <thead><tr>
-                            <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">Dyness 16kWh or ATE 16.5kWh</span></th>
+                            <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">Dyness 16kWh</span></th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th>
                             <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials<span class="if-sub" style="color:#cbd5e1">Unit Price</span></th><th scope="col">Materials<span class="if-sub" style="color:#cbd5e1">Selling Price</span></th><th scope="col">Materials profit</th><th scope="col">Package price</th>
                         </tr></thead>
                         <tbody>
@@ -66,7 +66,7 @@
                                 <tr>
                                     <th scope="row"><a href="/packages/{{ $r['slug'] }}" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System – {{ $gLabel }}</a>@if (! empty($r['note']))<span class="if-sub" style="font-weight:400">{{ $r['note'] }}</span>@endif</th>
                                     <td data-label="Solar panels">{{ $r['panels'] }} ({{ rtrim(rtrim(number_format($r['kwp'], 2), '0'), '.') }}kWp)</td>
-                                    <td data-label="Batteries">{{ $r['batteries'] }} ({{ $r['batteries'] * 16 }} or {{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
+                                    <td data-label="Batteries (Dyness 16kWh)">{{ $r['batteries'] }} ({{ $r['batteries'] * 16 }}kWh)</td><td data-label="Batteries (ATE 16.5kWh)">{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
                                     <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
                                     <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
                                     <td data-label="Materials (Unit Price)">{{ $r['cost'] !== null ? $php($r['cost']) : '—' }}@if (($r['uncosted'] ?? 0) > 0 && $r['cost'] !== null)<span class="if-sub">{{ $r['uncosted'] }} {{ $r['uncosted'] === 1 ? 'part' : 'parts' }} without a Unit Price</span>@endif</td>
