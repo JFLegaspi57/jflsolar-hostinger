@@ -4,5 +4,5 @@
 // with the saving, on the package page and the package cards (and on its poster). Remove a line to stop showing it.
 return [
     '8kw-hybrid-pv-system-introductory' => 446000,    // lowered to ₱430,000 on 27 Dec 2026
-    '10kw-hybrid-pv-system-introductory' => 537000,   // lowered to ₱516,000 on 27 Dec 2026
+    '10kw-hybrid-pv-system-introductory' => 537000,   // lowered to ₱495,000 on 27 Dec 2026
 ];
