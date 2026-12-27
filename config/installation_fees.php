@@ -22,7 +22,7 @@ return [
     'packages' => [
         ['kw' => 6, 'slug' => '6kw-hybrid-pv-system', 'panels' => 14, 'kwp' => 9.1, 'batteries' => 1],
         ['kw' => 6, 'slug' => '6kw-hybrid-pv-system-introductory', 'panels' => 10, 'kwp' => 6.5, 'batteries' => 1],
-        ['kw' => 8, 'slug' => '8kw-hybrid-pv-system-introductory', 'panels' => 12, 'kwp' => 7.8, 'batteries' => 1],
+        ['kw' => 8, 'slug' => '8kw-hybrid-pv-system-introductory', 'panels' => 12, 'kwp' => 7.8, 'batteries' => 1, 'fee' => 132200], // JF set 27 Dec 2026: package ₱430,000
         ['kw' => 8, 'slug' => '8kw-hybrid-pv-system', 'panels' => 16, 'kwp' => 10.4, 'batteries' => 1],
         ['kw' => 10, 'slug' => '10kw-hybrid-pv-system-introductory', 'panels' => 16, 'kwp' => 10.4, 'batteries' => 1],
         ['kw' => 10, 'slug' => '10kw-hybrid-pv-system', 'panels' => 20, 'kwp' => 13, 'batteries' => 2],
