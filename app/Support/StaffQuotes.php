@@ -328,8 +328,9 @@ final class StaffQuotes
         return match (true) {
             (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer switch|\bats\b|push button/i', $label) => 'Safety Devices',
             (bool) preg_match('/inverter|solar panel|batter(y|ies)(?!\s*(cable|lug))/i', $label) => 'Main Components',
-            (bool) preg_match('/railing|l-foot|mid clamp|end clamp|splice|ground lug|mount/i', $label) => 'Mounting System (Jinlai)',
-            (bool) preg_match('/battery lug|mc4|^(?!.*(tray|gland)).*(cable|wire)/i', $label) => 'Cables & Wires',
+            (bool) preg_match('/railing|l-foot|mid clamp|end clamp|splice|mount/i', $label) => 'Mounting System (Jinlai)',
+            // Lugs (ground lugs, battery lugs) are accessories, as on the website quotation (JF, 27 Dec 2026).
+            (bool) preg_match('/mc4|^(?!.*(tray|gland|lug)).*(cable|wire)/i', $label) => 'Cables & Wires',
             default => 'Accessories',
         };
     }
