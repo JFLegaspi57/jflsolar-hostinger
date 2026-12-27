@@ -60,6 +60,7 @@ return [
         'reference' => '6kW GoodWe hybrid inverter · 10 × Jinko 650W (6.5kWp) · 1 × ATE 16.5kWh battery · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W06I',
+        'subtotals' => true,   // show the section subtotals, materials subtotal and installation fee (JF, 27 Dec 2026)
     ],
 
     '8kw-hybrid-pv-system-introductory' => [

@@ -322,7 +322,8 @@ class PageController extends Controller
             'pay' => \App\Support\QuotationPayment::get(),
             'est' => $bundle ? null : \App\Support\SolarEstimate::for($pkg, (float) $price),
             'bundle' => $bundle,
-            'breakdown' => $bundle ? null : $this->quotationBreakdown($pkg->slug, (float) $price, (array) $sums),
+            // Section subtotals, materials subtotal and installation fee: only on packages marked 'subtotals' => true.
+            'breakdown' => ($bundle || empty($q['subtotals'])) ? null : $this->quotationBreakdown($pkg->slug, (float) $price, (array) $sums),
             // "Send to JFL Solar": posts to the inquiry form, which needs its anti-spam token.
             'inquiryToken' => \App\Support\Inquiries::issueToken(),
         ]);
