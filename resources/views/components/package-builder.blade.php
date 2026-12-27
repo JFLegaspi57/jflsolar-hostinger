@@ -49,11 +49,11 @@
                                     <label for="bp-{{ $i }}" class="sr-only">Choose the {{ mb_strtolower($line['label']) }}</label>
                                     <select id="bp-{{ $i }}" name="product[{{ $i }}]" data-product class="mt-1 min-h-11 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-[0.95rem] text-steel-950">
                                         @foreach ($line['options'] as $o)
-                                            <option value="{{ $o->id }}" data-price="{{ (float) $o->price_php }}" data-img="{{ $img($o) }}" data-name="{{ $pname($o) }}" @selected(old('product.'.$i, $first->id) === $o->id)>{{ trim(($o->brand ? $o->brand.' ' : '').$o->name) }} — {{ Pricing::formatPhp($o->price_php) }}{{ $o->availability === 'preorder' ? ' (pre-order)' : ($o->availability === 'on_request' ? ' (ask about availability)' : '') }}</option>
+                                            <option value="{{ $o->id }}" data-price="{{ (float) $o->price_php }}" data-img="{{ $img($o) }}" data-name="{{ $pname($o) }}" data-warranty="{{ $o->warranty_terms }}" @selected(old('product.'.$i, $first->id) === $o->id)>{{ trim(($o->brand ? $o->brand.' ' : '').$o->name) }} — {{ Pricing::formatPhp($o->price_php) }}{{ $o->availability === 'preorder' ? ' (pre-order)' : ($o->availability === 'on_request' ? ' (ask about availability)' : '') }}</option>
                                         @endforeach
                                     </select>
                                 @else
-                                    <input type="hidden" name="product[{{ $i }}]" value="{{ $first->id }}" data-product data-price="{{ (float) $first->price_php }}" data-img="{{ $img($first) }}" data-name="{{ $pname($first) }}">
+                                    <input type="hidden" name="product[{{ $i }}]" value="{{ $first->id }}" data-product data-price="{{ (float) $first->price_php }}" data-img="{{ $img($first) }}" data-name="{{ $pname($first) }}" data-warranty="{{ $first->warranty_terms }}">
                                     <a href="/products/{{ $first->slug }}" class="text-steel-700 underline">{{ trim(($first->brand ? $first->brand.' ' : '').$first->name) }}</a>
                                 @endif
                             </td>
@@ -240,6 +240,24 @@
                                 : gBat ? ['5-Year Replacement Warranty', 'GoodWe battery only'] : null;
                             badge.hidden = !w;
                             if (w) { badge.querySelector('[data-wb-title]').textContent = w[0]; badge.querySelector('[data-wb-sub]').textContent = w[1]; }
+                        }
+                        // The Warranty card follows the chosen parts: the package text for GoodWe + Lynx, otherwise each part's own warranty.
+                        const wb = document.querySelector('[data-warranty-body]');
+                        if (wb) {
+                            if (!wb.dataset.orig) wb.dataset.orig = wb.innerHTML;
+                            if (gInv && lynx) { wb.innerHTML = wb.dataset.orig; }
+                            else {
+                                wb.replaceChildren();
+                                [['inv', 'Hybrid inverter'], ['bat', 'Battery']].forEach(([role, label]) => {
+                                    const r = form.querySelector('[data-line][data-role="' + role + '"]');
+                                    if (!r || !(parseInt(r.querySelector('[data-qty]').value, 10) > 0)) return;
+                                    const p = r.querySelector('[data-product]'), o = p.tagName === 'SELECT' ? p.selectedOptions[0] : p;
+                                    const nm = o.dataset.name || '';
+                                    const terms = /^goodwe/i.test(nm) ? '5 Years Replacement Warranty.' : (o.dataset.warranty || 'Warranty terms confirmed in your quotation.');
+                                    const el = document.createElement('p'), b = document.createElement('strong');
+                                    b.textContent = label + ' (' + nm + '): '; el.append(b, terms); wb.appendChild(el);
+                                });
+                            }
                         }
                     }
                     const changed = Math.round(main) !== Math.round(+form.dataset.defaultMain) || [...form.querySelectorAll('[data-line][data-role]')].some((r) => {
