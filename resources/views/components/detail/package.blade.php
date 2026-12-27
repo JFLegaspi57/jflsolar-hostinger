@@ -453,7 +453,7 @@
                     </section>
                     <section aria-labelledby="warr-title" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm sm:col-span-2">
                         <h2 id="warr-title" class="text-lg font-bold text-steel-950">Warranty</h2>
-                        <div class="mt-2 text-[0.95rem] text-steel-700"><x-paragraphs :text="$warranty" class="space-y-2" /></div>
+                        <div data-warranty-body class="mt-2 space-y-2 text-[0.95rem] text-steel-700"><x-paragraphs :text="$warranty" class="space-y-2" /></div>
                     </section>
                 </div>
             @else
