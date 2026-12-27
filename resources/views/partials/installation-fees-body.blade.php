@@ -58,7 +58,7 @@
                 <div class="if-cq" style="margin-top: .75rem"><div class="if-wrap">
                     <table class="if-table">
                         <thead><tr>
-                            <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th>
+                            <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">Dyness 16kWh or ATE 16.5kWh</span></th>
                             <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials Only<span class="if-sub" style="color:#cbd5e1">Unit Price (our cost)</span></th><th scope="col">Materials Only<span class="if-sub" style="color:#cbd5e1">selling price</span></th><th scope="col">Materials profit</th><th scope="col">Package price</th>
                         </tr></thead>
                         <tbody>
@@ -66,7 +66,7 @@
                                 <tr>
                                     <th scope="row"><a href="/packages/{{ $r['slug'] }}" class="font-semibold text-steel-950 underline">{{ $r['kw'] }}kW Hybrid PV System – {{ $gLabel }}</a>@if (! empty($r['note']))<span class="if-sub" style="font-weight:400">{{ $r['note'] }}</span>@endif</th>
                                     <td data-label="Solar panels">{{ $r['panels'] }} ({{ rtrim(rtrim(number_format($r['kwp'], 2), '0'), '.') }}kWp)</td>
-                                    <td data-label="Batteries">{{ $r['batteries'] }} ({{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
+                                    <td data-label="Batteries">{{ $r['batteries'] }} ({{ $r['batteries'] * 16 }} or {{ rtrim(rtrim(number_format($r['batteries'] * 16.5, 1), '0'), '.') }}kWh)</td>
                                     <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
                                     <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
                                     <td data-label="Materials Only (Unit Price, our cost)">{{ $r['cost'] !== null ? $php($r['cost']) : '—' }}@if (($r['uncosted'] ?? 0) > 0 && $r['cost'] !== null)<span class="if-sub">{{ $r['uncosted'] }} {{ $r['uncosted'] === 1 ? 'part' : 'parts' }} without a Unit Price</span>@endif</td>
