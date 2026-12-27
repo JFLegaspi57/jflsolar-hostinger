@@ -217,6 +217,7 @@ class PageController extends Controller
                 // Main Components: only the inverter, the solar panels and the batteries (not battery cables, lugs or breakers).
                 (bool) preg_match('/inverter|solar panel|^batter(y|ies)$/', $l) => 'Main Components',
                 (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/', $l) => 'Safety Devices',
+                (bool) preg_match('/ground clamp|cable tray|gland/', $l) => 'Accessories',
                 (bool) preg_match('/railing|l-foot|clamp|splice|mount/', $l) => 'Mounting System (Jinlai)',
                 (bool) preg_match('/cable|wire|mc4/', $l) => 'Cables & Wires',
                 default => 'Accessories',
