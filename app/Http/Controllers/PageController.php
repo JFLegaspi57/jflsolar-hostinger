@@ -214,7 +214,8 @@ class PageController extends Controller
             $l = mb_strtolower($label);
 
             return match (true) {
-                (bool) preg_match('/inverter|solar panel|battery$|^battery/', $l) => 'Main Components',
+                // Main Components: only the inverter, the solar panels and the batteries (not battery cables, lugs or breakers).
+                (bool) preg_match('/inverter|solar panel|^batter(y|ies)$/', $l) => 'Main Components',
                 (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/', $l) => 'Safety Devices',
                 (bool) preg_match('/railing|l-foot|clamp|splice|mount/', $l) => 'Mounting System (Jinlai)',
                 (bool) preg_match('/cable|wire|mc4/', $l) => 'Cables & Wires',
