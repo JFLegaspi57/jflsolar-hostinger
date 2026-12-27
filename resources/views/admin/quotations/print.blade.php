@@ -199,7 +199,7 @@
                 <tr class="pre"><td colspan="7" class="r">{{ $sum['lump'] ? 'Package price' : 'Selling price' }} (VAT exclusive):</td><td class="r">{{ $money($sum['subtotal']) }}</td></tr>
                 @if ($sum['discount'])<tr class="disc"><td colspan="7" class="r">Less special discount:</td><td class="r">−{{ $money($sum['discount']) }}</td></tr>@endif
                 <tr class="tot"><td colspan="7" class="r">NET SELLING PRICE (VAT exclusive):</td><td class="r">{{ $money($sum['net']) }}</td></tr>
-                <tr class="mar"><td colspan="7" class="r">Left for labor, overhead &amp; profit{{ $sum['net'] > 0 ? ' ('.number_format($sum['margin'] / $sum['net'] * 100, 1).'% of the net selling price)' : '' }}:</td><td class="r">{{ $money($sum['margin']) }}</td></tr>
+                <tr class="mar"><td colspan="7" class="r">{{ $q->kind === 'supply' ? 'Materials profit' : 'Left for labor, overhead & profit' }}{{ $sum['net'] > 0 ? ' ('.number_format($sum['margin'] / $sum['net'] * 100, 1).'% of the net selling price)' : '' }}:</td><td class="r">{{ $money($sum['margin']) }}</td></tr>
             @else
                 @php $c = $cols - 1; $mainLabel = ($lump ? 'PACKAGE PRICE' : 'TOTAL AMOUNT').' ('.$priceLabel.'VAT exclusive)'; @endphp
                 @if ($sum['discount'] || $sum['vat'])
