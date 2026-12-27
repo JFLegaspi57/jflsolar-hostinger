@@ -374,7 +374,7 @@
                 </section>
             @endif
 
-            @if (! empty($pkg->components) && ! $custom && ! ($build && str_contains((string) $pkg->slug, 'diy-kit')))
+            @if (! empty($pkg->components) && ! $custom && ! ($build && str_contains((string) $pkg->slug, 'diy-kit')) && ! str_ends_with((string) $pkg->slug, '-package-combo'))
                 <section aria-labelledby="components-title" data-components-list>
                     <h2 id="components-title" class="mb-3 text-xl font-bold text-steel-950">Components</h2>
                     <div class="overflow-hidden rounded-[var(--radius-panel)] border border-steel-200">
