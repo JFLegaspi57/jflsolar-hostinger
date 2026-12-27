@@ -34,6 +34,40 @@ class InstallationFees
         return (int) (round($fee / $step) * $step);
     }
 
+    /**
+     * What the materials of a package cost JFL Solar: every part at its inventory Unit Price (the cost staff keep in
+     * the inventory sheet) times the package quantity, with the default choices of the package. Returns
+     * [cost, number of parts without a Unit Price]; cost is null when the package or the inventory is missing.
+     *
+     * @return array{0: ?int, 1: int}
+     */
+    public static function materialsCost(string $slug): array
+    {
+        try {
+            $pkg = \App\Models\Package::where('slug', $slug)->first();
+            if (! $pkg) {
+                return [null, 0];
+            }
+            $sum = 0.0;
+            $missing = 0;
+            foreach (StaffQuotes::packageSections($pkg)['sections'] as $sec) {
+                foreach ($sec['lines'] as $l) {
+                    if (($l['cost'] ?? null) === null) {
+                        $missing++;
+                    } else {
+                        $sum += (float) $l['cost'] * (float) $l['qty'];
+                    }
+                }
+            }
+
+            return [$sum > 0 ? (int) round($sum) : null, $missing];
+        } catch (\Throwable $e) {
+            report($e);
+
+            return [null, 0];
+        }
+    }
+
     /** @return array{rule: array, rows: list<array>, asOf: string, batteryUpgrade: int} */
     public static function data(): array
     {
@@ -43,7 +77,11 @@ class InstallationFees
             $fee = self::fee($p, $rule);
             $price = $prices[$p['slug']] ?? null;
 
-            return $p + ['fee' => $fee, 'price' => $price ? (int) $price : null, 'materials' => $price ? (int) $price - $fee : null, 'per_kwp' => $fee / $p['kwp']];
+            $materials = $price ? (int) $price - $fee : null;
+            [$cost, $uncosted] = self::materialsCost($p['slug']);
+
+            return $p + ['fee' => $fee, 'price' => $price ? (int) $price : null, 'materials' => $materials, 'per_kwp' => $fee / $p['kwp'],
+                'cost' => $cost, 'uncosted' => $uncosted, 'profit' => ($materials !== null && $cost !== null) ? $materials - $cost : null];
         }, config('installation_fees.packages'));
 
         return ['rule' => $rule, 'rows' => $rows, 'asOf' => (string) config('installation_fees.effective'), 'batteryUpgrade' => (int) config('installation_fees.battery_upgrade')];

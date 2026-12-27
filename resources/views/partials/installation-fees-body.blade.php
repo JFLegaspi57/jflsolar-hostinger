@@ -15,6 +15,7 @@
     .if-table tbody tr:nth-child(even) { background: var(--color-steel-50); }
     .if-table tbody tr:last-child > * { border-bottom: 0; }
     .if-fee { font-weight: 800; color: var(--color-steel-950); background: #fff4d6; }
+    .if-profit { font-weight: 800; color: #166534; background: #ecfdf3; }
     .if-sub { display: block; font-size: .78rem; color: var(--color-steel-600); }
     .if-cq { container: if-cq / inline-size; }
     @container if-cq (max-width: 899.98px) {
@@ -58,7 +59,7 @@
                     <table class="if-table">
                         <thead><tr>
                             <th scope="col">Package</th><th scope="col">Solar panels</th><th scope="col">Batteries<span class="if-sub" style="color:#cbd5e1">ATE 16.5kWh</span></th>
-                            <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials</th><th scope="col">Package price</th>
+                            <th scope="col">Installation fee</th><th scope="col">Fee per kWp</th><th scope="col">Materials</th><th scope="col">Materials cost<span class="if-sub" style="color:#cbd5e1">inventory Unit Price</span></th><th scope="col">Materials profit</th><th scope="col">Package price</th>
                         </tr></thead>
                         <tbody>
                             @foreach ($feeGroups[$gKey] as $r)
@@ -69,6 +70,8 @@
                                     <td class="if-fee" data-label="Installation fee">{{ $php($r['fee']) }}</td>
                                     <td data-label="Fee per kWp">{{ $php(round($r['per_kwp'], -2)) }}</td>
                                     <td data-label="Materials">{{ $r['materials'] !== null ? $php($r['materials']) : '—' }}</td>
+                                    <td data-label="Materials cost">{{ $r['cost'] !== null ? $php($r['cost']) : '—' }}@if (($r['uncosted'] ?? 0) > 0 && $r['cost'] !== null)<span class="if-sub">{{ $r['uncosted'] }} {{ $r['uncosted'] === 1 ? 'part' : 'parts' }} without a Unit Price</span>@endif</td>
+                                    <td class="if-profit" data-label="Materials profit">@if ($r['profit'] !== null){{ $php($r['profit']) }}<span class="if-sub">{{ $r['materials'] ? round($r['profit'] / $r['materials'] * 100) : 0 }}% of materials</span>@else — @endif</td>
                                     <td data-label="Package price" class="font-semibold">{{ $r['price'] !== null ? $php($r['price']) : '—' }}</td>
                                 </tr>
                             @endforeach
@@ -77,7 +80,7 @@
                 </div></div>
             </div>
         @endforeach
-        <p class="mt-3 max-w-3xl text-sm text-steel-600">Package price = the website price of the complete package (supply, installation and commissioning, VAT exclusive). Materials = package price minus the installation fee. On itemized quotations, the "Installation, testing and commissioning" line is the fee above.</p>
+        <p class="mt-3 max-w-3xl text-sm text-steel-600">Package price = the website price of the complete package (supply, installation and commissioning, VAT exclusive). Materials = package price minus the installation fee. Materials cost = every part of the package at its inventory Unit Price; Materials profit = Materials minus Materials cost. On itemized quotations, the "Installation, testing and commissioning" line is the fee above.</p>
     </section>
 
     <section aria-labelledby="if-rule">
