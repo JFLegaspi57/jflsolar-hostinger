@@ -65,16 +65,18 @@ return [
     // The other complete packages: their BOM comes from the package's Components field
     // (and the visitor's Customize choices); only the subject, reference and number are set here.
     '8kw-hybrid-pv-system' => [
-        'subject' => '8kW Hybrid Solar PV System with 16.5kWh Battery ESS (Complete Package)',
-        'reference' => '8kW GoodWe hybrid inverter · 16 × Jinko 650W (10.4kWp) · 1 × ATE 16.5kWh battery · supply, installation & commissioning',
+        'subject' => '8kW Hybrid Solar PV System with 16kWh Battery ESS (Full Package)',
+        'reference' => 'GoodWe GW8000-ES-C10 8kW hybrid inverter · 16 × Jinko 650W (10.4kWp) · 1 × GoodWe Lynx A G4 16kWh battery · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W08',
+        'subtotals' => true,
     ],
     '10kw-hybrid-pv-system' => [
-        'subject' => '10kW Hybrid Solar PV System with 33kWh Battery ESS (Complete Package)',
-        'reference' => '10kW GoodWe hybrid inverter · 20 × Jinko 650W (13kWp) · 2 × ATE 16.5kWh batteries · supply, installation & commissioning',
+        'subject' => '10kW Hybrid Solar PV System with 32kWh Battery ESS (Full Package)',
+        'reference' => 'GoodWe GW10000-ES-C10 10kW hybrid inverter · 20 × Jinko 650W (13kWp) · 2 × GoodWe Lynx A G4 16kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W10',
+        'subtotals' => true,
     ],
     '12kw-hybrid-pv-system' => [
         'subject' => '12kW Hybrid Solar PV System with 49.5kWh Battery ESS (Complete Package)',
