@@ -347,7 +347,7 @@
                 @include('partials.package-components', ['pkg' => $pkg])
                 <div hidden><x-package-builder :lines="$build" :action="'/packages/'.$pkg->slug.'/basket'" :package-price="$pkg->pricing_mode === 'fixed' && $pkg->price_php ? (float) $pkg->price_php : null" /></div>
             @elseif ($build)
-                <x-package-builder :lines="$build" :action="'/packages/'.$pkg->slug.'/basket'" :package-price="$pkg->pricing_mode === 'fixed' && $pkg->price_php ? (float) $pkg->price_php : null" />
+                <x-package-builder :lines="$build" :no-addons="str_ends_with((string) $pkg->slug, '-package-combo')" :action="'/packages/'.$pkg->slug.'/basket'" :package-price="$pkg->pricing_mode === 'fixed' && $pkg->price_php ? (float) $pkg->price_php : null" />
             @elseif ($custom)
                 @include('partials.package-components', ['pkg' => $pkg])
                 <x-package-customizer :pkg="$pkg" :lines="$custom" />
