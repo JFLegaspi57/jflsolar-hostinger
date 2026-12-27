@@ -37,7 +37,8 @@
     // Complete packages and Duo/Trio combos: About, Included, Not included and Installation in boxes in the side column.
     $boxed = $pkg->hasPosterLayout();
     // Duo/Trio combos: About, Included, Not included and Installation in the main column, to fill the space under the builder (JF, 27 Dec 2026).
-    if (str_ends_with((string) $pkg->slug, '-package-combo')) { $boxed = false; }
+    $combo = str_ends_with((string) $pkg->slug, '-package-combo');
+    if ($combo) { $boxed = false; }
     // With a banner, the product photo (cover) is already shown at the top, so the gallery skips it too.
     $phoneHero = $pkg->phoneImage();
     // The list card poster ("-card" in its file name) is only for the package lists, not the gallery.
@@ -280,6 +281,21 @@
                         </dl>
                     </section>
                 @endif
+                {{-- Duo/Trio combos: only "Not included", at the bottom of the side column (JF, 27 Dec 2026). --}}
+                @if ($combo)
+                    <section aria-labelledby="excl-title" data-excl-box class="mt-5 rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
+                        <h2 id="excl-title" class="text-lg font-bold text-steel-950">Not included</h2>
+                        @if ($pkg->exclusions ?? [])
+                            <ul class="mt-3 space-y-2">
+                                @foreach ($pkg->exclusions as $x)
+                                    <li class="flex items-start gap-2 text-[0.95rem] text-steel-800"><x-icon name="x" class="mt-1 size-4 text-danger-700" />{{ $x }}</li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <p class="mt-3 text-steel-600">Confirmed in your quotation.</p>
+                        @endif
+                    </section>
+                @endif
         </aside>
         <div class="min-w-0 space-y-10 lg:col-start-1 lg:row-start-1">
             <section aria-labelledby="capacity-title">
@@ -398,7 +414,7 @@
             @endif
 
 
-            @if (! $boxed)
+            @if (! $boxed && ! $combo)
             <div class="grid gap-6 sm:grid-cols-2">
                 @foreach ([['incl', 'Included', $pkg->inclusions ?? [], 'check', 'text-ok-700'], ['excl', 'Not included', $pkg->exclusions ?? [], 'x', 'text-danger-700']] as [$id, $label, $items, $icon, $tone])
                     <section aria-labelledby="{{ $id }}-title" class="rounded-[var(--radius-panel)] border border-steel-200 p-5">
