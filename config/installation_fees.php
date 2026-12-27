@@ -20,7 +20,7 @@ return [
     // Battery upgrade: adding 1 or 2 batteries to a system that is already installed, one fee for the job (not per battery).
     'battery_upgrade' => 25000,
     'packages' => [
-        ['kw' => 6, 'slug' => '6kw-hybrid-pv-system', 'panels' => 14, 'kwp' => 9.1, 'batteries' => 1],
+        ['kw' => 6, 'slug' => '6kw-hybrid-pv-system', 'panels' => 14, 'kwp' => 9.1, 'batteries' => 1, 'fee' => 145600], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
         ['kw' => 6, 'slug' => '6kw-hybrid-pv-system-introductory', 'panels' => 10, 'kwp' => 6.5, 'batteries' => 1, 'fee' => 104000], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
         ['kw' => 8, 'slug' => '8kw-hybrid-pv-system-introductory', 'panels' => 12, 'kwp' => 7.8, 'batteries' => 1, 'fee' => 124800], // ₱16,000 per kWp (JF, 27 Dec 2026); package = Materials Only price + fee
         ['kw' => 8, 'slug' => '8kw-hybrid-pv-system', 'panels' => 16, 'kwp' => 10.4, 'batteries' => 1],
