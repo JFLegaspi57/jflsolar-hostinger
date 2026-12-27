@@ -1,5 +1,5 @@
 {{-- "Build your package": main parts with their own prices + optional add-ons, live total, Add to Basket. Used on package pages and /packages/build-your-own. --}}
-@props(['lines', 'packagePrice' => null, 'quoteAction' => null, 'heading' => 'Build your package', 'intro' => 'Each part has its own price. Choose the options you want, change the quantities (set 0 to leave a part out), add any mounting, cables, protection devices or accessories you need, then add everything to your cart.', 'action'])
+@props(['lines', 'noAddons' => false, 'packagePrice' => null, 'quoteAction' => null, 'heading' => 'Build your package', 'intro' => 'Each part has its own price. Choose the options you want, change the quantities (set 0 to leave a part out), add any mounting, cables, protection devices or accessories you need, then add everything to your cart.', 'action'])
 @php
     use App\Support\Pricing;
     use App\Support\Ui;
@@ -8,7 +8,9 @@
     $img = function ($o) { $m = $o->images?->firstWhere('is_cover', true) ?? $o->images?->first(); return $m ? $m->url($m->bestWidth(640)) : ''; };
     $role = fn ($l) => preg_match('/inverter/i', $l) ? 'inv' : (preg_match('/panel/i', $l) ? 'pv' : (preg_match('/^batter(y|ies)$/i', trim($l)) ? 'bat' : ''));
     $pname = fn ($o) => trim(($o->brand && ! str_starts_with($o->name, $o->brand) ? $o->brand.' ' : '').$o->name);
-    $addons = \App\Support\PackageBuilder::addons($lines);
+    // Duo/Trio combos: main parts only, no add-ons (mounting, cables, devices) (JF, 27 Dec 2026).
+    $addons = $noAddons ? [] : \App\Support\PackageBuilder::addons($lines);
+    if ($noAddons) { $intro = 'Each part has its own price. Choose the options you want and the quantities, then add everything to your cart.'; }
     $addonTotal = collect($addons)->flatMap(fn ($g) => $g['products'])->sum(fn ($p) => (float) $p->price_php * max(0, (int) old('addon.'.$p->id, 0)));
     $maxQty = (int) config('shop.max_quantity', 500);
     $panelIdx = \App\Support\PackageBuilder::panelLine($lines);
