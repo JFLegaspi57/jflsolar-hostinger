@@ -2,17 +2,17 @@
      (rows with data-role="inv|bat|pv", options with data-img/data-name, data-base-slug/data-base-qty = the package's own choice). --}}
 @once
 <style>
-    .live-setup { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: radial-gradient(ellipse 70% 70% at 60% 45%, #fff 0%, #f8fafc 60%, #eef1f5 100%); }
+    .live-setup { position: absolute; inset: 0; z-index: 2; overflow: hidden; display: flex; flex-direction: column; background: radial-gradient(ellipse 70% 70% at 60% 45%, #fff 0%, #f8fafc 60%, #eef1f5 100%); }
     .live-setup[hidden] { display: none; }
     .live-setup .ls-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem .9rem; }
     .live-setup .ls-tag { background: #1f2a3c; color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: .25rem .75rem; }
     .live-setup .ls-price { background: #ffb800; color: #1f2a3c; font-weight: 800; border-radius: 999px; padding: .25rem .8rem; font-variant-numeric: tabular-nums; }
-    .live-setup .ls-row { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: 2%; padding: 0 3% 2%; }
+    .live-setup .ls-row { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: 5%; padding: 4% 3% 2%; }
     .live-setup .ls-item { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; min-width: 0; }
     .live-setup img { max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
-    .live-setup .ls-inv { height: 72%; } .live-setup .ls-bat { height: 92%; } .live-setup .ls-pv { height: 100%; }
+    .live-setup .ls-inv { height: 58%; } .live-setup .ls-bat { height: 72%; gap: 4%; } .live-setup .ls-pv { height: 100%; }
     .live-setup .ls-inv img, .live-setup .ls-bat img { transform: scale(1.35); transform-origin: center bottom; }
-    .live-setup .ls-bat img + img { margin-left: -55%; }
+    /* batteries side by side, not overlapping (JF, 27 Dec 2026) */
     .live-setup .ls-n { position: absolute; top: .2rem; right: -.4rem; background: #f5a000; color: #fff; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: .1rem .5rem; }
     .live-setup .ls-cap { text-align: center; font-size: .78rem; font-weight: 600; color: #334155; padding: 0 .5rem .5rem; }
     @media (min-width: 1024px) { [data-wide-banner] .live-setup .ls-row, [data-wide-banner] .live-setup .ls-head, [data-wide-banner] .live-setup .ls-cap { margin-left: 40%; } }
