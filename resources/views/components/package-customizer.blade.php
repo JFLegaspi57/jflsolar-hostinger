@@ -16,14 +16,15 @@
 @include('partials.live-setup')
 {{-- Hidden until the visitor clicks "Customize This Package" (link to #customize); stays open after that. --}}
 <style>
-    /* Open by default on every complete package: the visitor can change the inverter, panels and battery right away. */
+    /* Closed until "Customize This Package" is clicked; the grouped Components list shows until then (JF, 27 Dec 2026). */
+    #customize:not(:target):not(.is-open) { display: none; }
     body:has(#customize:target) [data-ask-package], body:has(#customize.is-open) [data-ask-package] { margin-top: 0; }
-    body:has(#customize) [data-components-list] { display: none; }
+    body:has(#customize:target) [data-components-list], body:has(#customize.is-open) [data-components-list] { display: none; }
     body:has(#customize:target) [data-solar-overview], body:has(#customize.is-open) [data-solar-overview] { display: none; }
 </style>
 <section id="customize" aria-labelledby="customize-title" data-open-default style="scroll-margin-top: 7rem" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-5 sm:p-6">
     <h2 id="customize-title" class="text-xl font-bold text-steel-950">Customize this package</h2>
-    <p class="mt-1 text-steel-700">Change the quantity of any part, set it to 0 to remove it, or add other parts we have available. You'll see the estimated price of your own setup.</p>
+    <p class="mt-1 text-steel-700">Change the quantity of any part, set it to 0 to remove it, or add other parts we have available. You'll see how the total price changes.</p>
     <form method="get" action="/contact" class="mt-4" data-pkg-custom data-base="{{ $base }}">
         <input type="hidden" name="package" value="{{ $pkg->slug }}">
         <input type="hidden" name="custom" value="1">
@@ -31,7 +32,7 @@
             <table class="w-full text-left text-[0.95rem]">
                 <caption class="sr-only">Parts you can change in {{ $pkg->name }}</caption>
                 <thead class="border-b border-steel-300 text-xs tracking-wide text-steel-600 uppercase">
-                    <tr><th scope="col" class="py-2 pr-4 font-semibold">Part</th><th scope="col" class="py-2 pr-4 text-right font-semibold">Unit price</th><th scope="col" class="py-2 pr-4 text-right font-semibold">Qty</th><th scope="col" class="py-2 text-right font-semibold">Change</th></tr>
+                    <tr><th scope="col" class="py-2 pr-4 font-semibold">Part</th><th scope="col" class="py-2 pr-4 text-right font-semibold">Qty</th></tr>
                 </thead>
                 <tbody class="divide-y divide-steel-200">
                     @foreach ($lines as $line)
@@ -44,7 +45,7 @@
                                     <label for="cp-{{ $i }}" class="sr-only">Choose the {{ mb_strtolower($line['label']) }}</label>
                                     <select id="cp-{{ $i }}" name="p[{{ $i }}]" data-product class="mt-1 min-h-11 w-full rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-[0.95rem] text-steel-950">
                                         @foreach ($line['options'] as $o)
-                                            <option value="{{ $o->slug }}" data-img="{{ $img($o) }}" data-price="{{ (float) $o->price_php }}" data-w="{{ PackageBuilder::rating($o, 'W') }}" data-kwh="{{ PackageBuilder::rating($o, 'kWh') }}">{{ $label($o) }} — {{ Pricing::formatPhp($o->price_php) }}</option>
+                                            <option value="{{ $o->slug }}" data-img="{{ $img($o) }}" data-price="{{ (float) $o->price_php }}" data-w="{{ PackageBuilder::rating($o, 'W') }}" data-kwh="{{ PackageBuilder::rating($o, 'kWh') }}">{{ $label($o) }}</option>
                                         @endforeach
                                     </select>
                                 @else
@@ -52,14 +53,12 @@
                                     <a href="/products/{{ $first->slug }}" class="text-steel-700 underline">{{ $label($first) }}</a>
                                 @endif
                             </td>
-                            <td class="py-3 pr-4 text-right align-top whitespace-nowrap tabular" data-unit>{{ Pricing::formatPhp($first->price_php) }}</td>
                             <td class="py-3 pr-4 text-right align-top">
                                 <label for="cq-{{ $i }}" class="sr-only">Quantity of {{ mb_strtolower($line['label']) }}</label>
                                 <input id="cq-{{ $i }}" name="q[{{ $i }}]" type="number" inputmode="numeric" min="0" max="999" step="1" value="{{ $line['quantity'] }}" data-qty
                                     style="width: 5rem" class="min-h-11 rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-right text-base text-steel-950 tabular">
                                 <button type="button" data-remove class="mt-1 block w-full text-right text-sm font-semibold text-steel-700 underline">Remove<span class="sr-only"> {{ mb_strtolower($line['label']) }}</span></button>
                             </td>
-                            <td class="py-3 text-right align-top font-semibold whitespace-nowrap text-steel-950 tabular" data-change>₱0</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -76,7 +75,7 @@
                             @foreach ($extras as $group => $items)
                                 <optgroup label="{{ $group }}">
                                     @foreach ($items as $o)
-                                        <option value="{{ $o->slug }}" data-price="{{ (float) $o->price_php }}" data-name="{{ $label($o) }}" data-w="{{ PackageBuilder::rating($o, 'W') }}" data-kwh="{{ PackageBuilder::rating($o, 'kWh') }}">{{ $label($o) }} — {{ Pricing::formatPhp($o->price_php) }}</option>
+                                        <option value="{{ $o->slug }}" data-price="{{ (float) $o->price_php }}" data-name="{{ $label($o) }}" data-w="{{ PackageBuilder::rating($o, 'W') }}" data-kwh="{{ PackageBuilder::rating($o, 'kWh') }}">{{ $label($o) }}</option>
                                     @endforeach
                                 </optgroup>
                             @endforeach
@@ -120,8 +119,7 @@
                     const price = parseFloat(opt.dataset.price) || 0;
                     const qty = Math.max(0, Math.min(999, parseInt(row.querySelector('[data-qty]').value, 10) || 0));
                     const change = qty * price - (+row.dataset.baseQty) * (+row.dataset.basePrice);
-                    row.querySelector('[data-unit]').textContent = peso(price);
-                    row.querySelector('[data-change]').textContent = change > 0 ? '+' + peso(change) : peso(change);
+                    // No unit or line prices on the website: only the total changes (JF, 27 Dec 2026).
                     changes += change;
                     if (+opt.dataset.w) { watts += qty * (+opt.dataset.w); hasW = true; }
                     if (+opt.dataset.kwh) { kwh += qty * (+opt.dataset.kwh); hasKwh = true; }
@@ -186,7 +184,6 @@
                         const hid = document.createElement('input'); hid.type = 'hidden'; hid.setAttribute('data-product', ''); hid.value = opt.value;
                         ['price', 'w', 'kwh'].forEach((k) => { hid.dataset[k] = opt.dataset[k] || '0'; });
                         c1.append(name, note, hid);
-                        td('py-3 pr-4 text-right align-top whitespace-nowrap tabular').setAttribute('data-unit', '');
                         const c3 = td('py-3 pr-4 text-right align-top');
                         const q = document.createElement('input');
                         q.type = 'number'; q.min = '0'; q.max = '999'; q.step = '1'; q.value = n; q.name = 'a[' + opt.value + ']';
@@ -194,7 +191,6 @@
                         q.style.width = '5rem'; q.className = 'min-h-11 rounded-[var(--radius-control)] border border-steel-500 bg-white px-2.5 text-right text-base text-steel-950 tabular';
                         const rm2 = document.createElement('button'); rm2.type = 'button'; rm2.setAttribute('data-remove', ''); rm2.className = 'mt-1 block w-full text-right text-sm font-semibold text-steel-700 underline'; rm2.textContent = 'Remove';
                         c3.append(q, rm2);
-                        td('py-3 text-right align-top font-semibold whitespace-nowrap text-steel-950 tabular').setAttribute('data-change', '');
                         form.querySelector('[data-added]').appendChild(row);
                     }
                     sel.value = '';
