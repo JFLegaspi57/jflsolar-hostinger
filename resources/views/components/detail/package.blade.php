@@ -21,6 +21,18 @@
             $shownPrice['wasLabel'] = $wasTotal > \App\Support\PackageBuilder::partsWasTotal($pkg, false) ? 'Regular price' : 'Main parts total';
         }
     }
+    // GoodWe inverter + GoodWe Lynx battery (Full packages): 10 years replacement on both, shown under the price.
+    $tenYear = false;
+    if (! str_contains((string) $pkg->slug, 'diy-kit') && ! str_contains((string) $pkg->slug, 'introductory')) {
+        $first = [];
+        foreach (preg_split('/\R/', (string) $pkg->components) as $line) {
+            $cols = array_map('trim', explode('|', $line));
+            if (count($cols) >= 4) { $first[strtolower($cols[0])] = strtolower(trim(explode(',', $cols[3])[0])); }
+        }
+        $inv = $first['hybrid inverter'] ?? ($first['inverter'] ?? '');
+        $bat = $first['battery'] ?? ($first['batteries'] ?? '');
+        $tenYear = str_starts_with($inv, 'goodwe-') && str_starts_with($bat, 'goodwe-lynx');
+    }
     $poster = $pkg->posterImage();
     $banner = $pkg->bannerImage();
     // Complete packages and Duo/Trio combos: About, Included, Not included and Installation in boxes in the side column.
@@ -165,6 +177,12 @@
                 {{-- The package price; hidden once the visitor opens Customize This Package (the estimate is shown there). --}}
                 <div data-aside-price>
                     <x-price-block :price="$shownPrice" :promo="$promo" :promo-label="$pkg->promo_label" :promo-window="Pricing::promoWindow($pkg->promoStart(), $pkg->promoEnd())" size="lg" />
+                    @if ($tenYear)
+                        <div class="mt-4 rounded-xl px-4 py-3 text-center" style="background:#F5A623;color:#1F2A3D">
+                            <p class="font-display text-lg leading-tight font-extrabold uppercase">10-Year Replacement Warranty</p>
+                            <p class="text-sm font-semibold">GoodWe inverter + GoodWe Lynx battery</p>
+                        </div>
+                    @endif
                 </div>
                 @if ($build)
                     {{-- Buyable online: one action only (no inquiry or call buttons). --}}
