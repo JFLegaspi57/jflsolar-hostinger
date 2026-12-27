@@ -88,7 +88,7 @@ final class PackageCustomizer
             $i = $line['index'];
             $default = $line['options'][0];
             $pick = collect($line['options'])->firstWhere('slug', is_string($p[$i] ?? null) ? $p[$i] : '') ?? $default;
-            $qty = array_key_exists($i, $q) && is_scalar($q[$i]) ? max(0, min(99, (int) $q[$i])) : $line['quantity'];
+            $qty = array_key_exists($i, $q) && is_scalar($q[$i]) ? max(0, min(999, (int) $q[$i])) : $line['quantity'];
             $change = $qty * (float) $pick->price_php - $line['quantity'] * (float) $default->price_php;
             $changed = $changed || $qty !== $line['quantity'] || $pick->id !== $default->id;
             $total += $change;
