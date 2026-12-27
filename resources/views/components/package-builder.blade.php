@@ -31,7 +31,7 @@
     @if (session('pkg_error'))
         <p role="alert" class="mt-4 rounded-[var(--radius-control)] border border-[#f3c3be] bg-danger-50 p-3 font-semibold text-danger-700">{{ session('pkg_error') }}</p>
     @endif
-    <form id="pkg-build-form" method="post" action="{{ $action }}" class="mt-4" data-pkg-builder data-default-main="{{ $buildTotal }}" data-package-price="{{ $packagePrice }}">
+    <form id="pkg-build-form" method="post" action="{{ $action }}" class="mt-4" data-pkg-builder data-default-main="{{ $buildTotal }}" data-package-price="{{ $packagePrice }}" @if ($noAddons) data-combo @endif>
         @csrf
         <div class="overflow-x-auto">
             <table class="w-full text-left text-[0.95rem]">
@@ -211,7 +211,29 @@
                 form.querySelector('[data-total]').textContent = peso(main + extra);
                 // Package pages: the picture and the price at the upper right follow the chosen parts in real time.
                 if (form.dataset.packagePrice) {
-                    const est = Math.max(0, (+form.dataset.packagePrice) + main - (+form.dataset.defaultMain));
+                    let est = Math.max(0, (+form.dataset.packagePrice) + main - (+form.dataset.defaultMain));
+                    // Duo/Trio: the discount only with a GoodWe inverter + GoodWe battery; the warranty badge follows the choice.
+                    if (form.hasAttribute('data-combo')) {
+                        const pick = (role) => {
+                            const r = form.querySelector('[data-line][data-role="' + role + '"]');
+                            if (!r || !(parseInt(r.querySelector('[data-qty]').value, 10) > 0)) return '';
+                            const p = r.querySelector('[data-product]');
+                            return ((p.tagName === 'SELECT' ? p.selectedOptions[0].dataset.name : p.dataset.name) || '').toLowerCase();
+                        };
+                        const inv = pick('inv'), bat = pick('bat');
+                        const gInv = inv.startsWith('goodwe'), gBat = bat.startsWith('goodwe'), lynx = gBat && bat.includes('lynx');
+                        const disc = Math.max(0, (+form.dataset.defaultMain) - (+form.dataset.packagePrice));
+                        est = Math.max(0, main - (gInv && gBat ? disc : 0));
+                        const badge = document.querySelector('[data-warranty-badge]');
+                        if (badge) {
+                            const w = gInv && lynx ? ['10-Year Replacement Warranty', 'GoodWe inverter + GoodWe Lynx battery']
+                                : gInv && gBat ? ['5-Year Replacement Warranty', 'GoodWe inverter + GoodWe battery']
+                                : gInv ? ['5-Year Replacement Warranty', 'GoodWe inverter only']
+                                : gBat ? ['5-Year Replacement Warranty', 'GoodWe battery only'] : null;
+                            badge.hidden = !w;
+                            if (w) { badge.querySelector('[data-wb-title]').textContent = w[0]; badge.querySelector('[data-wb-sub]').textContent = w[1]; }
+                        }
+                    }
                     const changed = Math.round(main) !== Math.round(+form.dataset.defaultMain) || [...form.querySelectorAll('[data-line][data-role]')].some((r) => {
                         const p = r.querySelector('[data-product]');
                         return r.dataset.role && (p.value !== r.dataset.baseSlug || (+r.querySelector('[data-qty]').value) !== (+r.dataset.baseQty));
