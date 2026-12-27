@@ -5,4 +5,5 @@
 return [
     '8kw-hybrid-pv-system-introductory' => 446000,    // lowered to ₱430,000 on 27 Dec 2026
     '10kw-hybrid-pv-system-introductory' => 537000,   // lowered to ₱495,000 on 27 Dec 2026
+    '12kw-hybrid-pv-system-introductory' => 749000,   // lowered to ₱710,000 on 27 Dec 2026
 ];
