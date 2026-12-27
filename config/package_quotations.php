@@ -82,6 +82,7 @@ return [
         'reference' => '12kW GoodWe hybrid inverter · 20 × Jinko 650W (13kWp) · 2 × ATE 16.5kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W12I',
+        'subtotals' => true,
     ],
     '16kw-hybrid-pv-system-introductory' => [
         'subject' => '16kW Hybrid Solar PV System with 33kWh Battery ESS (Introductory Package)',
