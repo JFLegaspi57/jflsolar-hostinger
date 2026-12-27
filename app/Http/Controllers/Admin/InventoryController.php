@@ -94,4 +94,18 @@ class InventoryController extends Controller
 
         return redirect('/admin/inventory')->with('status', $slug === '-' ? '“'.$name.'” will be ignored.' : '“'.$name.'” linked. It takes effect at the next sync.');
     }
+
+    /** Unit Price (our cost) for a product that is not in the inventory sheet; kept in the database, not in the code. */
+    public function manualCost(Request $request): RedirectResponse
+    {
+        $id = (string) $request->input('product_id');
+        $p = Product::query()->whereKey($id)->first();
+        if (! $p) {
+            return redirect('/admin/inventory')->with('status_error', 'Choose a product.');
+        }
+        $cost = $request->filled('cost') ? (float) str_replace([',', '₱', ' '], '', (string) $request->input('cost')) : null;
+        InventorySync::setManualCost($p->id, $cost);
+
+        return redirect('/admin/inventory')->with('status', 'Unit Price saved for '.$p->name.'.');
+    }
 }
