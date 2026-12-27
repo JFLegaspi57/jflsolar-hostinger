@@ -60,6 +60,8 @@
         tr.it td { background: #f3f5f8; border-bottom: 2px solid #fff; }
         tr.sec td { font-weight: 700; padding-top: 6px; height: 21px; }
         tr.tot td { background: #c9d9f0; font-weight: 700; font-size: 12px; padding: 6px; }
+        tr.sub td { font-weight: 700; color: #1f2a3c; border-top: 1px solid #c9d9f0; }
+        tr.mat td { background: #eef3fa; font-weight: 700; font-size: 11.5px; padding: 5px 6px; }
         .note { color: #666; font-size: 8.5px; }
         .basis { margin-top: 8px; font-size: 9.5px; color: #444; }
         .cont { position: absolute; right: 48px; bottom: 24px; color: #777; font-size: 9px; }
@@ -148,6 +150,16 @@
                 @foreach ($items as [$item, $note, $qty, $unit])
                     <tr class="it"><td></td><td><b>{{ $item }}</b>@if ($note) <span class="note">· {{ $note }}</span>@endif</td><td class="c">{{ $qty }}</td><td class="c">{{ $unit }}</td></tr>
                 @endforeach
+                @if (! empty($breakdown))
+                    @if ($section === 'Services')
+                        <tr class="sub"><td colspan="3" class="r">Installation, testing and commissioning:</td><td class="r" style="white-space:nowrap">{{ $money($breakdown['fee']) }}</td></tr>
+                    @elseif (isset($breakdown['sections'][$section]))
+                        <tr class="sub"><td colspan="3" class="r">Subtotal – {{ $section }}:</td><td class="r" style="white-space:nowrap">{{ $money($breakdown['sections'][$section]) }}</td></tr>
+                    @endif
+                    @if ($loop->remaining === 1 && array_key_exists('Services', $sections))
+                        <tr class="mat"><td colspan="3" class="r">MATERIALS SUBTOTAL:</td><td class="r" style="white-space:nowrap">{{ $money($breakdown['materials']) }}</td></tr>
+                    @endif
+                @endif
             @endforeach
             <tr class="tot"><td colspan="3" class="r">@if ($bundle)PICKUP PRICE (equipment only, VAT exclusive):@else {{ $customized ? 'ESTIMATED PRICE, CUSTOMIZED SETUP' : 'PACKAGE PRICE' }} (supply, installation &amp; commissioning, VAT exclusive):@endif</td><td class="r" style="white-space:nowrap">{{ $money($price) }}</td></tr>
             <tr class="pre"><td colspan="3" class="r">VAT inclusive price (with 12% VAT):</td><td class="r" style="white-space:nowrap">{{ $money(round($price * 1.12, 2)) }}</td></tr>

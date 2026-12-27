@@ -223,6 +223,7 @@ class PageController extends Controller
         };
         $name = fn ($p) => trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : ''));
         $sections = ['Main Components' => [], 'Safety Devices' => [], 'Mounting System (Jinlai)' => [], 'Cables & Wires' => [], 'Accessories' => []];
+        $sums = [];   // website price of the parts in each section, to split the materials price between the sections
         foreach (array_values($pkg->components) as $i => $c) {
             $label = (string) ($c['label'] ?? '');
             if (isset($byIndex[$i])) {
@@ -231,6 +232,7 @@ class PageController extends Controller
                     continue;
                 }
                 $sections[$group($label)][] = [$name($l['product']), $label, $l['quantity'], $l['quantity'] === 1 ? 'pc' : 'pcs'];
+                $sums[$group($label)] = ($sums[$group($label)] ?? 0) + (float) $l['product']->price_php * $l['quantity'];
             } else {
                 $qty = trim((string) ($c['quantity'] ?? ''));
                 $isNum = preg_match('/^\d+$/', $qty);
@@ -239,10 +241,42 @@ class PageController extends Controller
         }
         foreach ($choice['added'] as $a) {
             $sections['Added Parts'][] = [$name($a['product']), 'added by the client', $a['quantity'], $a['quantity'] === 1 ? 'pc' : 'pcs'];
+            $sums['Added Parts'] = ($sums['Added Parts'] ?? 0) + (float) $a['product']->price_php * $a['quantity'];
         }
         $sections['Services'] = [['Installation, testing and commissioning', '', 1, 'lot']];
 
-        return [array_filter($sections), $choice['total'], $choice['changed']];
+        return [array_filter($sections), $choice['total'], $choice['changed'], $sums];
+    }
+
+    /**
+     * Price breakdown of an installed package's quotation: the installation fee (Admin → Installation fees), the
+     * materials (price minus the fee), and the materials split between the sections in proportion to the website
+     * price of their parts, so the section subtotals add up exactly to the materials. Null when there is no fee.
+     *
+     * @return array{fee: float, materials: float, sections: array<string, float>}|null
+     */
+    private function quotationBreakdown(string $slug, float $price, array $sums): ?array
+    {
+        $row = collect(config('installation_fees.packages'))->firstWhere('slug', $slug);
+        if (! $row || $price <= 0) {
+            return null;
+        }
+        $fee = (float) \App\Support\InstallationFees::fee($row, config('installation_fees.rule'));
+        $materials = $price - $fee;
+        $sums = array_filter($sums, fn ($v) => $v > 0);
+        $total = array_sum($sums);
+        if ($materials <= 0 || $total <= 0) {
+            return null;
+        }
+        $parts = [];
+        foreach ($sums as $sec => $v) {
+            $parts[$sec] = round($materials * $v / $total);
+        }
+        // Rounding: the largest section takes the difference, so the subtotals add up to the materials exactly.
+        $big = array_search(max($parts), $parts, true);
+        $parts[$big] += $materials - array_sum($parts);
+
+        return ['fee' => $fee, 'materials' => $materials, 'sections' => $parts];
     }
 
     /** Installation fee per package: a page on the website for staff only (everyone else gets 404). */
@@ -276,9 +310,9 @@ class PageController extends Controller
         // An equipment bundle (Duo/Trio) is quoted exactly as listed in the config, at its pickup price.
         // A kit with no items in the config (e.g. the DIY Kit) lists its materials from the package's components,
         // so the quotation follows every change made to the package in the admin.
-        [$sections, $price, $customized] = $bundle
-            ? [$q['sections'] ?: \App\Support\StaffQuotes::bundleMaterials($pkg), (float) $pkg->price_php, false]
-            : $this->quotationItems($pkg, $q, request()->query());
+        [$sections, $price, $customized, $sums] = $bundle
+            ? [$q['sections'] ?: \App\Support\StaffQuotes::bundleMaterials($pkg), (float) $pkg->price_php, false, []]
+            : $this->quotationItems($pkg, $q, request()->query()) + [3 => []];
 
         return view('pages.package-quotation', [
             'pkg' => $pkg, 'q' => $q, 'settings' => PublicContent::settings(),
@@ -288,6 +322,7 @@ class PageController extends Controller
             'pay' => \App\Support\QuotationPayment::get(),
             'est' => $bundle ? null : \App\Support\SolarEstimate::for($pkg, (float) $price),
             'bundle' => $bundle,
+            'breakdown' => $bundle ? null : $this->quotationBreakdown($pkg->slug, (float) $price, (array) $sums),
             // "Send to JFL Solar": posts to the inquiry form, which needs its anti-spam token.
             'inquiryToken' => \App\Support\Inquiries::issueToken(),
         ]);
