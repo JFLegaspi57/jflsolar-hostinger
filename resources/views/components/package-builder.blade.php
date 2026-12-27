@@ -174,7 +174,10 @@
         </dl>
         <p class="mt-2 text-sm text-steel-600">Everything is priced at our current pickup prices and added to your cart as separate items. Installation and delivery are not included.</p>
         <div class="mt-4 flex flex-wrap gap-3">
+            {{-- Duo/Trio: Add to Cart only at the right side (JF, 27 Dec 2026). --}}
+            @unless ($noAddons)
             <button type="submit" class="{{ Ui::button('primary', 'lg', 'w-full sm:w-auto') }}"><x-icon name="cart" class="size-5" /> Add to Cart</button>
+            @endunless
             @if ($quoteAction)
                 {{-- Same choices, sent to Make a Quotation instead of the basket. --}}
                 <button type="submit" formaction="{{ $quoteAction }}" class="{{ Ui::button('dark', 'lg', 'w-full sm:w-auto') }}">{{ \App\Support\Quotations::NAME }}</button>
