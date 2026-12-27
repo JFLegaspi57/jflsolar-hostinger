@@ -11,7 +11,7 @@
 return [
     '6kw-hybrid-pv-system' => [
         'subject' => '6kW Hybrid Solar PV System with 16kWh Battery ESS (Full Package)',
-        'reference' => '6kW GoodWe hybrid inverter · 14 × Jinko 650W (9.1kWp) · 1 × Dyness 16kWh battery · supply, installation & commissioning',
+        'reference' => 'GoodWe GW6000-ES-C10 6kW hybrid inverter · 14 × Jinko 650W (9.1kWp) · 1 × GoodWe Lynx A G4 16kWh battery · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W06',
         'subtotals' => true,   // section subtotals, materials subtotal and installation fee (JF, 27 Dec 2026)
