@@ -37,11 +37,10 @@
                     if (!box) {
                         if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
                         box = document.createElement('div'); box.className = 'live-setup'; box.setAttribute('aria-live', 'polite');
-                        box.innerHTML = '<div class="ls-head"><span class="ls-tag">Your setup</span><span class="ls-price"></span></div><div class="ls-row"></div><p class="ls-cap"></p>';
+                        box.innerHTML = '<div class="ls-row"></div><p class="ls-cap"></p>';  // no "Your setup" tag or price on the picture (JF, 27 Dec 2026)
                         hero.appendChild(box);
                     }
                     box.hidden = false;
-                    box.querySelector('.ls-price').textContent = peso(total);
                     const row = box.querySelector('.ls-row');
                     row.replaceChildren();
                     const caps = [];
