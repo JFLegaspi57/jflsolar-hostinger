@@ -199,7 +199,7 @@ class PageController extends Controller
      *
      * @return array{0: array<string, list<array{0: string, 1: string, 2: int|string, 3: string}>>, 1: float, 2: bool}
      */
-    private function quotationItems($pkg, array $q, array $query): array
+    public static function quotationItems($pkg, array $q, array $query): array
     {
         $lines = \App\Support\PackageCustomizer::lines($pkg);
         if (! $lines) {
@@ -233,7 +233,9 @@ class PageController extends Controller
                 if ($l['quantity'] === 0) {
                     continue;
                 }
-                $sections[$group($label)][] = [$name($l['product']), $label, $l['quantity'], $l['quantity'] === 1 ? 'pc' : 'pcs'];
+                // Cables, wires and conduits sold by the metre: unit "m" (the component's detail says "metres").
+                $unit = preg_match('/\bmet(re|er)s?\b/i', (string) ($c['detail'] ?? '')) ? 'm' : ($l['quantity'] === 1 ? 'pc' : 'pcs');
+                $sections[$group($label)][] = [$name($l['product']), $label, $l['quantity'], $unit];
                 $sums[$group($label)] = ($sums[$group($label)] ?? 0) + (float) $l['product']->price_php * $l['quantity'];
             } else {
                 $qty = trim((string) ($c['quantity'] ?? ''));
@@ -314,7 +316,7 @@ class PageController extends Controller
         // so the quotation follows every change made to the package in the admin.
         [$sections, $price, $customized, $sums] = $bundle
             ? [$q['sections'] ?: \App\Support\StaffQuotes::bundleMaterials($pkg), (float) $pkg->price_php, false, []]
-            : $this->quotationItems($pkg, $q, request()->query()) + [3 => []];
+            : self::quotationItems($pkg, $q, request()->query()) + [3 => []];
 
         return view('pages.package-quotation', [
             'pkg' => $pkg, 'q' => $q, 'settings' => PublicContent::settings(),
