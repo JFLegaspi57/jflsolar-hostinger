@@ -93,7 +93,7 @@ return [
     ],
     '18kw-hybrid-pv-system-introductory' => [
         'subject' => '18kW Hybrid Solar PV System with 48kWh Battery ESS (Introductory Package)',
-        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · 32 × Jinko 650W (20.8kWp) · 3 × Dyness 16kWh batteries · supply, installation & commissioning',
+        'reference' => 'Solis S6-EH1P18K03 18kW hybrid inverter · 30 × Jinko 650W (19.5kWp) · 3 × Dyness 16kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W18I',
         'subtotals' => true,
@@ -121,7 +121,7 @@ return [
     ],
     '16kw-hybrid-pv-system' => [
         'subject' => '16kW Hybrid Solar PV System with 49.5kWh Battery ESS (Complete Package)',
-        'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · 32 × Jinko 650W (20.8kWp) · 3 × ATE 16.5kWh batteries · supply, installation & commissioning',
+        'reference' => 'Solis S6-EH1P16K03 16kW hybrid inverter · 30 × Jinko 650W (19.5kWp) · 3 × ATE 16.5kWh batteries · supply, installation & commissioning',
         'sections' => [],
         'number' => 'W16',
     ],
