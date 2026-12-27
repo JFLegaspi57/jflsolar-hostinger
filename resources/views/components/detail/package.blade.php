@@ -179,10 +179,11 @@
                 {{-- The package price; hidden once the visitor opens Customize This Package (the estimate is shown there). --}}
                 <div data-aside-price>
                     <x-price-block :price="$shownPrice" :promo="$promo" :promo-label="$pkg->promo_label" :promo-window="Pricing::promoWindow($pkg->promoStart(), $pkg->promoEnd())" size="lg" />
-                    @if ($tenYear)
-                        <div class="mt-4 rounded-xl px-4 py-3 text-center" style="background:#F5A623;color:#1F2A3D">
-                            <p class="font-display text-lg leading-tight font-extrabold uppercase">10-Year Replacement Warranty</p>
-                            <p class="text-sm font-semibold">GoodWe inverter + GoodWe Lynx battery</p>
+                    {{-- Duo/Trio: the badge follows the chosen inverter and battery (10 years GoodWe + Lynx, 5 years GoodWe part only, none otherwise) (JF, 27 Dec 2026). --}}
+                    @if ($tenYear || $combo)
+                        <div data-warranty-badge class="mt-4 rounded-xl px-4 py-3 text-center" style="background:#F5A623;color:#1F2A3D" @unless ($tenYear) hidden @endunless>
+                            <p data-wb-title class="font-display text-lg leading-tight font-extrabold uppercase">10-Year Replacement Warranty</p>
+                            <p data-wb-sub class="text-sm font-semibold">GoodWe inverter + GoodWe Lynx battery</p>
                         </div>
                     @endif
                 </div>
@@ -433,6 +434,29 @@
             </div>
             @endif
 
+            {{-- Duo/Trio: About, Installation, Pickup and delivery, and Warranty each in its own card (JF, 27 Dec 2026). --}}
+            @if ($combo)
+                <div class="grid gap-5 sm:grid-cols-2">
+                    @if ($pkg->description)
+                        <section aria-labelledby="about-title" data-about-package class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm sm:col-span-2">
+                            <h2 id="about-title" class="mb-2 text-lg font-bold text-steel-950">About this package</h2>
+                            <x-paragraphs :text="$pkg->description" class="text-[0.95rem] text-steel-700" />
+                        </section>
+                    @endif
+                    <section aria-labelledby="inst-title" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
+                        <h2 id="inst-title" class="text-lg font-bold text-steel-950">Installation</h2>
+                        <p class="mt-2 text-[0.95rem] text-steel-700">{{ $pkg->installation_terms ?: 'Confirmed during quotation.' }}</p>
+                    </section>
+                    <section aria-labelledby="pick-title" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm">
+                        <h2 id="pick-title" class="text-lg font-bold text-steel-950">Pickup and delivery</h2>
+                        <p class="mt-2 text-[0.95rem] text-steel-700">{{ Labels::FULFILLMENT[$pkg->fulfillment] }}@if ($pkg->fulfillment_notes)<span class="mt-1 block text-sm text-steel-600">{{ $pkg->fulfillment_notes }}</span>@endif</p>
+                    </section>
+                    <section aria-labelledby="warr-title" class="rounded-[var(--radius-panel)] border border-steel-300 bg-white p-6 shadow-sm sm:col-span-2">
+                        <h2 id="warr-title" class="text-lg font-bold text-steel-950">Warranty</h2>
+                        <div class="mt-2 text-[0.95rem] text-steel-700"><x-paragraphs :text="$warranty" class="space-y-2" /></div>
+                    </section>
+                </div>
+            @else
             @if ($pkg->description && ! $boxed)
                 <section aria-labelledby="about-title">
                     <h2 id="about-title" class="mb-2 text-xl font-bold text-steel-950">About this package</h2>
@@ -456,6 +480,7 @@
                     <dd class="mt-1 text-steel-700"><x-paragraphs :text="$warranty" class="space-y-2" /></dd>
                 </div>
             </dl>
+            @endif
         </div>
     </x-container>
 </article>
