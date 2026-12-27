@@ -1,5 +1,34 @@
 {{-- The package components grouped like the quotation (no prices; JF, 27 Dec 2026). --}}
-                @php $bom = \App\Http\Controllers\PageController::quotationItems($pkg, ['sections' => []], [])[0]; unset($bom['Services']); $no = 0; @endphp
+                @php
+                    $bom = \App\Http\Controllers\PageController::quotationItems($pkg, ['sections' => []], [])[0]; unset($bom['Services']); $no = 0;
+                    // DIY kits and other parts-builder packages: list the components straight from the package (first product of each line).
+                    if (! array_filter($bom)) {
+                        $all = \App\Support\PublicContent::snapshot()['products']->keyBy('slug');
+                        $grp = function (string $label): string {
+                            $l = mb_strtolower($label);
+                            return match (true) {
+                                (bool) preg_match('/inverter|solar panel|^batter(y|ies)$/', $l) => 'Main Components',
+                                (bool) preg_match('/rsd|rapid|breaker|surge|spd|mcb|mccb|transfer|ats|push button/', $l) => 'Safety Devices',
+                                (bool) preg_match('/ground clamp|cable tray|gland/', $l) => 'Accessories',
+                                (bool) preg_match('/railing|l-foot|clamp|splice|mount/', $l) => 'Mounting System (Jinlai)',
+                                (bool) preg_match('/cable|wire|mc4/', $l) => 'Cables & Wires',
+                                default => 'Accessories',
+                            };
+                        };
+                        $bom = ['Main Components' => [], 'Safety Devices' => [], 'Mounting System (Jinlai)' => [], 'Cables & Wires' => [], 'Accessories' => []];
+                        foreach ((array) $pkg->components as $c) {
+                            $label = (string) ($c['label'] ?? '');
+                            $p = collect($c['products'] ?? [])->map(fn ($slug) => $all->get($slug))->filter()->first();
+                            $qty = trim((string) ($c['quantity'] ?? '1'));
+                            $n = preg_match('/^\d+$/', $qty) ? (int) $qty : 1;
+                            if ($n === 0) { continue; }
+                            $unit = preg_match('/\bmet(re|er)s?\b/i', (string) ($c['detail'] ?? '')) ? 'm' : ($n === 1 ? 'pc' : 'pcs');
+                            $nm = $p ? trim(($p->brand && $p->brand !== 'Generic' && ! str_starts_with($p->name, $p->brand) ? $p->brand.' ' : '').$p->name.($p->model && ! str_contains($p->name, $p->model) ? ' ('.$p->model.')' : '')) : $label;
+                            $bom[$grp($label)][] = [$nm, $p ? $label : (string) ($c['detail'] ?? ''), $n, $unit];
+                        }
+                        $bom = array_filter($bom);
+                    }
+                @endphp
                 <section aria-labelledby="components-title" data-components-list>
                     <h2 id="components-title" class="mb-3 text-xl font-bold text-steel-950">Components</h2>
                     <div class="overflow-x-auto rounded-[var(--radius-panel)] border border-steel-200">
