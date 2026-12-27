@@ -62,6 +62,12 @@
         tr.tot td { background: #c9d9f0; font-weight: 700; font-size: 12px; padding: 6px; }
         tr.sub td { font-weight: 700; color: #1f2a3c; border-top: 1px solid #c9d9f0; }
         tr.mat td { background: #eef3fa; font-weight: 700; font-size: 11.5px; padding: 5px 6px; }
+        /* With the price breakdown (subtotal rows), the rows are a little tighter so the totals, the VAT line and the
+           notes still fit on page 1. */
+        table.compact td { height: 14.5px; }
+        table.compact tr.it td { border-bottom-width: 1px; }
+        table.compact tr.sec td { height: 17px; padding-top: 3px; }
+        table.compact tr.mat td, table.compact tr.tot td { padding: 4px 6px; }
         .note { color: #666; font-size: 8.5px; }
         .basis { margin-top: 8px; font-size: 9.5px; color: #444; }
         .cont { position: absolute; right: 48px; bottom: 24px; color: #777; font-size: 9px; }
@@ -143,7 +149,7 @@
             // the items on the first, the notes and the footer on the second.
             $twoPages = ! $bundle || collect($sections)->sum(fn ($items) => count($items)) > 12;
         @endphp
-        <table data-quotation-items>
+        <table data-quotation-items @if (! empty($breakdown)) class="compact" @endif>
             <tr><th style="width:30px">No.</th><th>Components Description</th><th class="c" style="width:52px">Qty</th><th class="c" style="width:52px">Unit</th></tr>
             @foreach ($sections as $section => $items)
                 <tr class="sec"><td>{{ ++$n }}</td><td colspan="3">{{ $section }}</td></tr>
