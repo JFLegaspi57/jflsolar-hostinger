@@ -29,8 +29,8 @@
             'tags' => ['Full-time', 'Installations & driving', '📍 Dasmariñas, Cavite'],
             'pay' => '💰 Monthly salary + meal allowance + installation incentives',
             'do' => ['Install Solar PV Systems on site with our team: solar panels, mounting rails, inverters, batteries and wiring', 'Drive the company vehicle: deliver materials and bring the team to installation sites', 'Load, unload and take care of our tools and materials', 'Help with maintenance, troubleshooting and after-sales service visits', 'Keep every job site clean and safe'],
-            'want' => ['Must live in Cavite (we do not offer staff housing)', 'Valid driver\'s license (4-wheel)', 'TESDA NC II, or experience in Solar PV installations', 'Not afraid of rooftops, heights and hard work', 'Careful, safe driver who knows the roads around Cavite and Metro Manila', 'Honest, a team player, here for the long term'],
-            'img' => 'hiring-installer-driver', 'v' => 1,
+            'want' => ['Must live in Cavite (we do not offer staff housing)', 'Valid driver\'s license (4-wheel)', 'TESDA NC II, or experience in Solar PV installations', 'Non-smoker', 'Not afraid of rooftops, heights and hard work', 'Careful, safe driver who knows the roads around Cavite and Metro Manila', 'Honest, a team player, here for the long term'],
+            'img' => 'hiring-installer-driver', 'v' => 2,
             'alt' => 'JFL Solar hiring poster: Installer Driver, full-time in Dasmariñas, Cavite',
         ],
     ];
