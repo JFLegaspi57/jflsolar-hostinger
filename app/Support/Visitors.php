@@ -314,6 +314,44 @@ final class Visitors
      * @return array{countries: list<array{code: ?string, name: string, visitors: int}>, cities: list<array{city: string, country: string, visitors: int}>}
      */
     /**
+     * Admin: the most people on the public website at the same time, and when.
+     * History: distinct browsers per 15-minute block of page views (the same 15 minutes as "On the website now"),
+     * recalculated at most once an hour. A live count above the record becomes the new record straight away.
+     *
+     * @return array{n: int, at: ?string}
+     */
+    public static function peakOnline(int $current = 0): array
+    {
+        try {
+            self::ensureTables();
+            $hist = Cache::remember('visitors-peak-hist-v1', 3600, function () {
+                $driver = DB::connection()->getDriverName();
+                $bucket = $driver === 'sqlite'
+                    ? "CAST(strftime('%s', created_at) / 900 AS INTEGER)"
+                    : 'FLOOR(UNIX_TIMESTAMP(created_at) / 900)';
+                $row = DB::table('page_views')->whereNotNull('created_at')
+                    ->selectRaw("$bucket AS b, COUNT(DISTINCT id_hash) AS n, MIN(created_at) AS at")
+                    ->groupBy('b')->orderByDesc('n')->orderBy('b')->first();
+
+                return $row ? ['n' => (int) $row->n, 'at' => (string) $row->at] : ['n' => 0, 'at' => null];
+            });
+            $record = Cache::get('visitors-peak-record-v1', ['n' => 0, 'at' => null]);
+            $best = $hist['n'] >= $record['n'] ? $hist : $record;
+            if ($current > $best['n']) {
+                $best = ['n' => $current, 'at' => now()->toDateTimeString()];
+                Cache::forever('visitors-peak-record-v1', $best);
+            }
+            $at = $best['at'] ? \Illuminate\Support\Carbon::parse($best['at'])->timezone('Asia/Manila')->format('F j, Y \a\t g:i A') : null;
+
+            return ['n' => (int) $best['n'], 'at' => $at];
+        } catch (\Throwable $e) {
+            report($e);
+
+            return ['n' => 0, 'at' => null];
+        }
+    }
+
+    /**
      * Admin: browsers on the public site right now (a page opened in the last 15 minutes), newest first.
      * Each: where from (city, country, approximate), time on the site today, pages today, the page they are on.
      *
