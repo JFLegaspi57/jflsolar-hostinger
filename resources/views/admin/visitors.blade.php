@@ -26,7 +26,7 @@
             <div><p class="text-4xl font-extrabold text-steel-950 tabular">{{ $fmt(max(0, $nowAll - $nowMembers->count())) }}</p><p class="text-sm text-steel-600">non-members</p></div>
         </div>
         @if ($peak['n'] > 0)
-            <p class="mt-3 text-sm text-steel-700"><span class="font-semibold text-steel-900">Record:</span> {{ $fmt($peak['n']) }} on the website at the same time@if ($peak['at']), on {{ $peak['at'] }}@endif.</p>
+            <p class="mt-3 text-sm text-steel-700"><span class="font-semibold text-steel-900">Record:</span> {{ $fmt($peak['n']) }} on the website at the same time{{ $peak['at'] ? ', on '.$peak['at'] : '' }}.</p>
         @endif
 
         @if ($nowMembers->isNotEmpty())
