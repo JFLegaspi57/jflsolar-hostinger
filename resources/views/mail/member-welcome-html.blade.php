@@ -59,7 +59,7 @@
 <h3 style="{{ $h }}">6. About us and careers</h3>
 <ul style="margin-top:0;padding-left:20px;">
 <li><b>About Us</b>: who we are, and the story behind our logo.<br>{!! $link('/about') !!}</li>
-<li><b>NEW: Job Openings</b>: we're hiring a <b>Sales Assistant</b> and a <b>Solar PV Engineer</b> for our team in Dasmariñas, Cavite. Know someone who fits? Send them the link.<br>{!! $link('/job-opening') !!}</li>
+<li><b>NEW: Job Openings</b>: we're hiring a <b>Sales Assistant</b>, a <b>Solar PV Engineer</b> and an <b>Installer Driver</b> for our team in Dasmariñas, Cavite. Know someone who fits? Send them the link.<br>{!! $link('/job-opening') !!}</li>
 </ul>
 
 <div style="margin:24px 0;padding:14px 18px;border:2px solid #ffb004;border-radius:10px;background:#fffaf0;text-align:center;">

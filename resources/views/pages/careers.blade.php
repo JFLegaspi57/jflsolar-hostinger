@@ -1,4 +1,4 @@
-{{-- About Us > Job Opening: current job openings at JFL Solar (Dec 2026: Solar PV Engineer, Sales Assistant). --}}
+{{-- About Us > Job Opening: current job openings at JFL Solar (Dec 2026: Solar PV Engineer, Sales Assistant, Installer Driver). --}}
 @php
     $roof = fn (int $w) => '/images/home-roof2-'.$w.'.jpg';
     $dot = 'mt-2 h-2.5 w-2.5 flex-none rounded-sm bg-gold-500';
@@ -23,11 +23,21 @@
             'img' => 'hiring-sales-assistant', 'v' => 2,
             'alt' => 'JFL Solar hiring poster: Sales Assistant, full-time in Dasmariñas, Cavite',
         ],
+        [
+            'id' => 'installer-driver',
+            'title' => 'Installer Driver',
+            'tags' => ['Full-time', 'Installations & driving', '📍 Dasmariñas, Cavite'],
+            'pay' => '💰 Monthly salary + meal allowance + installation incentives',
+            'do' => ['Install Solar PV Systems on site with our team: solar panels, mounting rails, inverters, batteries and wiring', 'Drive the company vehicle: deliver materials and bring the team to installation sites', 'Load, unload and take care of our tools and materials', 'Help with maintenance, troubleshooting and after-sales service visits', 'Keep every job site clean and safe'],
+            'want' => ['Must live in Cavite (we do not offer staff housing)', 'Valid driver\'s license (4-wheel)', 'TESDA NC II, or experience in Solar PV installations', 'Not afraid of rooftops, heights and hard work', 'Careful, safe driver who knows the roads around Cavite and Metro Manila', 'Honest, a team player, here for the long term'],
+            'img' => 'hiring-installer-driver', 'v' => 1,
+            'alt' => 'JFL Solar hiring poster: Installer Driver, full-time in Dasmariñas, Cavite',
+        ],
     ];
     $mail = fn (string $t) => 'mailto:info@jflsolar.ph?subject='.rawurlencode($t.' – Your Full Name');
 @endphp
-<x-site-layout title="Job Openings – Solar PV Engineer & Sales Assistant" path="/job-opening" :reviews-above-footer="false"
-    description="JFL Solar is hiring in Dasmariñas, Cavite: a hands-on Solar PV Engineer (AutoCAD plans, technical support, installations) and a Sales Assistant. Send your CV to info@jflsolar.ph.">
+<x-site-layout title="Job Openings – Solar PV Engineer, Sales Assistant & Installer Driver" path="/job-opening" :reviews-above-footer="false"
+    description="JFL Solar is hiring in Dasmariñas, Cavite: a hands-on Solar PV Engineer (AutoCAD plans, technical support, installations), a Sales Assistant and an Installer Driver (TESDA NC II or Solar PV experience). Send your CV to info@jflsolar.ph.">
     <x-page-hero eyebrow="Job Openings" title="We're hiring" intro="Join the JFL Solar team in Dasmariñas, Cavite and help families and businesses switch to Solar PV Systems, the right way."
         :image="$roof(1280)" :srcset="collect([640, 960, 1280])->map(fn ($w) => $roof($w).' '.$w.'w')->implode(', ')" imageAlt="Two JFL Solar technicians working on a rooftop Solar PV System" focus="5% 55%" />
 

@@ -78,7 +78,7 @@ Sign in and open the Account menu at the top of the page. From there you can go 
 6. ABOUT US AND CAREERS
 - About Us: who we are, and the story behind our logo.
   {{ $u('/about') }}
-- NEW: Job Openings: we're hiring a Sales Assistant and a Solar PV Engineer for our team in Dasmariñas, Cavite. Know someone who fits? Send them the link.
+- NEW: Job Openings: we're hiring a Sales Assistant, a Solar PV Engineer and an Installer Driver for our team in Dasmariñas, Cavite. Know someone who fits? Send them the link.
   {{ $u('/job-opening') }}
 
 "We offer free comprehensive and unparalleled technical support, from installation, commissioning, and to troubleshooting, for all clients who purchase their supplies from us."
