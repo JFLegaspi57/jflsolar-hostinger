@@ -11,6 +11,7 @@
         $nowList = \App\Support\Visitors::onlineNow();
         $nowMembers = \App\Support\Members::online();
         $nowAll = max(count($nowList), $nowMembers->count());
+        $peak = \App\Support\Visitors::peakOnline($nowAll);
         $dur = fn ($s) => $s >= 3600 ? intdiv($s, 3600).'h '.intdiv($s % 3600, 60).'m' : ($s >= 60 ? intdiv($s, 60).'m '.($s % 60).'s' : $s.'s');
     @endphp
     {{-- On the website right now (a page opened in the last 15 minutes). Refreshes itself every 20 seconds. --}}
@@ -24,6 +25,9 @@
             <div><p class="text-4xl font-extrabold text-gold-800 tabular">{{ $fmt($nowMembers->count()) }}</p><p class="text-sm text-steel-600">members</p></div>
             <div><p class="text-4xl font-extrabold text-steel-950 tabular">{{ $fmt(max(0, $nowAll - $nowMembers->count())) }}</p><p class="text-sm text-steel-600">non-members</p></div>
         </div>
+        @if ($peak['n'] > 0)
+            <p class="mt-3 text-sm text-steel-700"><span class="font-semibold text-steel-900">Record:</span> {{ $fmt($peak['n']) }} on the website at the same time@if ($peak['at']), on {{ $peak['at'] }}@endif.</p>
+        @endif
 
         @if ($nowMembers->isNotEmpty())
             <h3 class="mt-5 text-sm font-bold text-steel-900">Members online</h3>
