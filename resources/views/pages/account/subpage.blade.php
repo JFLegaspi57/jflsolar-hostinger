@@ -5,7 +5,7 @@
 @endphp
 <x-site-layout :title="$heading" :path="$path" :noindex="true" :reviews-above-footer="false">
     <x-container class="py-10 sm:py-14">
-        <div class="mx-auto max-w-3xl">
+        <div class="w-full">
             <a href="/account" class="inline-flex min-h-11 items-center text-sm font-semibold text-steel-700 underline hover:text-steel-950">← Your account</a>
             <p class="mt-2 text-sm font-semibold tracking-wide text-steel-600 uppercase">Your account</p>
             <h1 class="mt-1 text-3xl font-extrabold text-steel-950 sm:text-4xl">{{ $heading }}</h1>
