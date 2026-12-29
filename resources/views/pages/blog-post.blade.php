@@ -276,15 +276,15 @@
                             <li>
                                 <a href="/blog/{{ $dp->slug }}{{ $dpTl ? '/tagalog' : '' }}" class="bp-more-link">
                                     <span class="bp-more-thumb">
-                                        @if ($isStaff && $dp->cover)
-                                            <x-media-image :asset="$dp->cover" sizes="72px" :admin="true" class="h-full w-full" style="object-position: {{ \App\Support\Blog::focus($dp->cover) }}" />
-                                        @elseif (! $isStaff)
+                                        @if ($dp->cover)
+                                            <x-media-image :asset="$dp->cover" sizes="72px" :admin="$isStaff" class="h-full w-full" style="object-position: {{ \App\Support\Blog::focus($dp->cover) }}" />
+                                        @else
                                             <span class="bp-soon-thumb" aria-hidden="true">{{ $tagalog ? 'Malapit na' : 'Coming soon' }}</span>
                                         @endif
                                     </span>
                                     <span class="min-w-0">
                                         <span class="bp-more-title">{{ $dpTl ? (\App\Support\Blog::tagalog($dp)['title'] ?? $dp->title) : $dp->title }}</span>
-                                        <span class="mt-0.5 block text-xs text-steel-600">{{ $tagalog ? 'Nakatakda:' : 'Planned:' }} {{ $tagalog ? \App\Support\Blog::dateTl($dp) : \App\Support\Blog::date($dp) }}</span>
+                                        <span class="mt-0.5 block text-xs text-steel-600">{{ $tagalog ? 'Malapit na:' : 'Coming soon:' }} {{ $tagalog ? \App\Support\Blog::dateTl($dp) : \App\Support\Blog::date($dp) }}</span>
                                     </span>
                                 </a>
                             </li>
