@@ -57,7 +57,21 @@ final class MediaStore
                 return $record($p) && $p->category?->status === 'published';
             })(),
             $m->project_id !== null => $record(\App\Models\Project::query()->find($m->project_id)),
-            $m->blog_post_id !== null => $record(\App\Models\BlogPost::query()->find($m->blog_post_id)),
+            $m->blog_post_id !== null => (function () use ($m, $record, $production) {
+                $post = \App\Models\BlogPost::query()->find($m->blog_post_id);
+                if ($record($post)) {
+                    return true;
+                }
+                // A scheduled post (draft with a planned date) shows only its cover picture in "Upcoming posts"
+                // and on its coming-soon page; every other photo stays private until the post is published.
+                if (! $post || $post->status !== 'draft' || $post->published_at === null || ($production && $post->is_sample) || $m->kind !== 'image') {
+                    return false;
+                }
+                $cover = \App\Models\MediaAsset::query()->where('blog_post_id', $post->id)->where('kind', 'image')
+                    ->orderByDesc('is_cover')->orderBy('sort_order')->orderBy('created_at')->first();
+
+                return $cover !== null && $cover->getKey() === $m->getKey();
+            })(),
             $m->content_block_key !== null => (function () use ($m, $production) {
                 $b = \App\Models\ContentBlock::query()->find($m->content_block_key);
 
