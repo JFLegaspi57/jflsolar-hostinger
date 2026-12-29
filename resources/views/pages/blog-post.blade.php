@@ -30,13 +30,13 @@
     $am = $post->status !== 'published';
     $viewer = $more->map(fn ($m) => ['src' => $m->url($m->bestWidth(1280), $am), 'alt' => $m->alt, 'caption' => (string) $m->caption])->all();
     $offset = 0;
-    // Visitors who are not signed in: a short teaser only (the first paragraph, cut to about 50 words), no photo gallery.
+    // Visitors who are not signed in: a short teaser only (the first paragraph, cut to about 75 words), no photo gallery.
     $fullAccess = $fullAccess ?? true;
     $preview = null;
     if (! $fullAccess) {
         $lines = array_values(array_filter(array_map('trim', preg_split('/\R/', $text)), fn ($l) => $l !== ''));
         $first = collect($lines)->first(fn ($l) => ! str_starts_with($l, '## ') && ! str_starts_with($l, '- ')) ?? '';
-        $preview = \Illuminate\Support\Str::words($first, 50, '…');
+        $preview = \Illuminate\Support\Str::words($first, 75, '…');
         $lockedPhotos = $more->count();
         $more = collect();
         $viewer = [];
