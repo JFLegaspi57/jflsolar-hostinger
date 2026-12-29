@@ -87,8 +87,9 @@
                 .bp-layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
                 .bp-aside { position: static; align-self: stretch; }
                 .bp-video-inline { display: none; }
-                /* "More from the blog" and "Upcoming posts" float along while scrolling the post; they scroll on their own if taller than the screen. */
-                .bp-side-sticky { position: sticky; top: 6rem; max-height: calc(100vh - 7rem); overflow-y: auto; overscroll-behavior: contain; background: #fff; }
+                /* "More from the blog" and "Upcoming posts" float along while scrolling the post (no scroll bar of their own):
+                   when the lists are taller than the screen they scroll with the page until their end shows, then stay put. */
+                .bp-side-sticky { position: sticky; top: 6rem; background: #fff; }
             }
             @media (max-width: 1023.98px) {
                 .bp-video-side { display: none; }
@@ -292,6 +293,14 @@
                 </nav>
             @endif
             </div>
+            <script>
+                (() => {
+                    const el = document.querySelector('.bp-side-sticky');
+                    if (!el) return;
+                    const fit = () => { el.style.top = Math.min(96, window.innerHeight - el.offsetHeight - 16) + 'px'; };
+                    fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+                })();
+            </script>
         </aside>
         </div>
     </x-container>
