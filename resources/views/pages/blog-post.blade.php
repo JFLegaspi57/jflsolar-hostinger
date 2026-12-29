@@ -269,7 +269,7 @@
                 {{-- Upcoming posts: staff see every draft (and can open it); everyone else sees the scheduled ones with their date. --}}
                 @php $isStaff = auth('web')->check(); @endphp
                 <nav class="bp-more mt-6" aria-labelledby="bp-drafts-title">
-                    <h2 id="bp-drafts-title" class="text-lg font-extrabold text-steel-950">{{ $tagalog ? 'Mga darating na post' : 'Upcoming posts' }}@if ($isStaff) <span class="text-xs font-semibold text-steel-500">(staff: all drafts)</span>@endif</h2>
+                    <h2 id="bp-drafts-title" class="text-lg font-extrabold text-steel-950">{{ $tagalog ? 'Mga darating na post' : 'Upcoming posts' }}</h2>
                     <ul class="mt-3 space-y-1">
                         @foreach ($draftPosts as $dp)
                             @php $dpTl = $tagalog && \App\Support\Blog::tagalog($dp); @endphp
