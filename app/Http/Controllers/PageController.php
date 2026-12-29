@@ -450,8 +450,15 @@ class PageController extends Controller
     {
         // Signed-in staff can also open a draft post at its own address (a staff-only preview).
         $post = \App\Support\Blog::find($slug)
-            ?? (auth('web')->check() ? \App\Support\Blog::findUnpublished($slug) : null)
-            ?? abort(404);
+            ?? (auth('web')->check() ? \App\Support\Blog::findUnpublished($slug) : null);
+        if (! $post) {
+            // Visitors who open a scheduled (upcoming) post see a "coming soon" page with its planned date, not the post.
+            $upcoming = \App\Support\Blog::upcoming()->firstWhere('slug', $slug) ?? abort(404);
+            $utl = \App\Support\Blog::tagalog($upcoming);
+            abort_if($tagalog && ! $utl, 404);
+
+            return view('pages.blog-upcoming', ['post' => $upcoming, 'tagalog' => $tagalog, 'tl' => $utl]);
+        }
         $tl = \App\Support\Blog::tagalog($post);
         abort_if($tagalog && ! $tl, 404);
 
@@ -468,8 +475,9 @@ class PageController extends Controller
             'comments' => \App\Support\BlogComments::visible($post, $member),
             // Every other published post, newest first, listed under Reactions & comments for easy browsing.
             'morePosts' => rescue(fn () => \App\Support\Blog::published()->reject(fn ($p) => $p->getKey() === $post->getKey())->values(), collect(), false),
-            // Staff only: the drafts waiting for their planned date, listed under "More from the blog".
-            'draftPosts' => auth('web')->check() ? rescue(fn () => \App\Support\Blog::drafts()->reject(fn ($p) => $p->getKey() === $post->getKey())->values(), collect(), false) : collect(),
+            // Drafts waiting for their planned date, listed under "More from the blog": staff see every draft,
+            // members and visitors only the scheduled ones (opening one shows its planned date, not the post).
+            'draftPosts' => rescue(fn () => (auth('web')->check() ? \App\Support\Blog::drafts() : \App\Support\Blog::upcoming())->reject(fn ($p) => $p->getKey() === $post->getKey())->values(), collect(), false),
         ]);
     }
 

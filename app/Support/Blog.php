@@ -142,6 +142,12 @@ final class Blog
         return self::withImages($posts);
     }
 
+    /** Scheduled drafts (with a planned date, not samples on the live site), the next one first, for the public "Upcoming posts" list. */
+    public static function upcoming(): Collection
+    {
+        return self::drafts()->filter(fn (BlogPost $p) => $p->published_at !== null && ! (Site::isProduction() && $p->is_sample))->values();
+    }
+
     public static function findUnpublished(string $slug): ?BlogPost
     {
         self::ensureTables();
