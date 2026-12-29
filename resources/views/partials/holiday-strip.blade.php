@@ -2,7 +2,7 @@
      Navy and gold, the brand's own colours: an italic serif greeting between two fine gold ornaments. --}}
 @php $season = \App\Support\Holiday::season(); @endphp
 @if ($season)
-    <div class="holiday-strip" data-season="{{ $season }}"><a class="hs-cover" href="{{ $season === 'christmas' ? '/blog/true-meaning-of-christmas' : '/blog/fireworks-on-the-roof' }}" tabindex="-1" aria-hidden="true"></a><span class="hs-inner">
+    <div class="holiday-strip" data-season="{{ $season }}"><a class="hs-cover" href="{{ $season === 'christmas' ? '/blog/true-meaning-of-christmas' : '/blog/the-sniper-from-the-sky' }}" tabindex="-1" aria-hidden="true"></a><span class="hs-inner">
         @if ($season === 'christmas')
             <svg class="hs-art hs-manger" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
 <defs><linearGradient id="hsGoldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".6" stop-color="#d4af37"/><stop offset="1" stop-color="#b8902a"/></linearGradient>
@@ -53,7 +53,7 @@
         @if ($season === 'christmas')
             <a class="hs-link" href="/blog/true-meaning-of-christmas"><span class="hs-main">Maligayang Pasko</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Merry Christmas from the JFL Solar Team</span><span class="sr-only"> — read: the true meaning of Christmas</span></a>
         @else
-            <a class="hs-link" href="/blog/fireworks-on-the-roof"><span class="hs-main">Manigong Bagong Taon</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Happy New Year from the JFL Solar Team</span><span class="sr-only"> — read: the sniper from the sky, fireworks and your Solar PV System</span></a>
+            <a class="hs-link" href="/blog/the-sniper-from-the-sky"><span class="hs-main">Manigong Bagong Taon</span><span class="hs-dot" aria-hidden="true">✦</span><span class="hs-sub">Happy New Year from the JFL Solar Team</span><span class="sr-only"> — read: the sniper from the sky, fireworks and your Solar PV System</span></a>
         @endif
         <span class="hs-orn hs-orn-r" aria-hidden="true"></span>
     </span></div>

@@ -4,17 +4,18 @@
     $title = $tagalog ? ($tl['title'] ?? $post->title) : $post->title;
     $date = $tagalog ? \App\Support\Blog::dateTl($post) : \App\Support\Blog::date($post);
     $path = '/blog/'.$post->slug.($tagalog ? '/tagalog' : '');
+    // A very short teaser: the excerpt cut to about 25 words.
+    $teaser = \Illuminate\Support\Str::words(trim((string) ($tagalog ? ($tl['excerpt'] ?? '') : $post->excerpt)), 25, '…');
 @endphp
 <x-site-layout :title="$title" :path="$path" :noindex="true" :reviews-above-footer="false" :lang="$tagalog ? 'fil' : 'en-PH'">
     <x-container class="py-16 sm:py-24">
         <div class="mx-auto w-full max-w-2xl rounded-[var(--radius-panel)] border border-steel-200 bg-white p-6 text-center sm:p-10">
             <p class="text-sm font-semibold tracking-wide text-gold-800 uppercase">{{ $tagalog ? 'Malapit na' : 'Coming soon' }}</p>
             <h1 class="mt-2 text-2xl font-extrabold text-steel-950 sm:text-3xl">{{ $title }}</h1>
-            <p class="mt-4 text-steel-800">
-                {{ $tagalog ? 'Hindi pa nailalathala ang post na ito. Nakatakda itong ilathala sa' : 'This post is not published yet. It is scheduled to be published on' }}
-                <strong class="text-steel-950">{{ $date }}</strong>.
-            </p>
-            <p class="mt-2 text-steel-700">{{ $tagalog ? 'Balikan ninyo kami sa araw na iyon!' : 'Come back on that day to read it!' }}</p>
+            @if ($teaser !== '')
+                <p class="mt-4 text-lg text-steel-800">{{ $teaser }}</p>
+            @endif
+            <p class="mt-6 inline-block rounded-full bg-gold-50 px-4 py-1.5 font-semibold text-gold-800">{{ $tagalog ? 'Malapit na: ilalathala sa' : 'Coming soon: to be published on' }} {{ $date }}</p>
             <div class="mt-8 flex flex-col justify-center gap-2 sm:flex-row">
                 <a href="/blog" class="{{ Ui::button('primary', 'lg') }}">{{ $tagalog ? 'Basahin ang ibang post' : 'Read other posts' }}</a>
             </div>
