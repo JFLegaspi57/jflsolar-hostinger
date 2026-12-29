@@ -80,14 +80,15 @@
             .bp-more-thumb { flex: 0 0 4.5rem; width: 4.5rem; height: 3.25rem; overflow: hidden; border-radius: .5rem; background: var(--color-steel-100, #eef1f5); }
             .bp-more-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .9rem; font-weight: 700; line-height: 1.3; color: var(--color-steel-950); }
             .bp-more-link:hover .bp-more-title { text-decoration: underline; }
+            .bp-soon-thumb { display: grid; place-items: center; width: 100%; height: 100%; background: var(--color-steel-900); color: var(--color-gold-400); font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; text-align: center; line-height: 1.1; }
             /* Post + comments side by side on wide screens; comments below the post on phones. */
             .bp-layout { display: grid; gap: 2.5rem; }
             @media (min-width: 1024px) {
                 .bp-layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
                 .bp-aside { position: static; align-self: stretch; }
                 .bp-video-inline { display: none; }
-                /* "More from the blog" floats along while scrolling the post; scrolls on its own if taller than the screen. */
-                .bp-more { position: sticky; top: 6rem; max-height: calc(100vh - 7rem); overflow-y: auto; background: #fff; }
+                /* "More from the blog" and "Upcoming posts" float along while scrolling the post; they scroll on their own if taller than the screen. */
+                .bp-side-sticky { position: sticky; top: 6rem; max-height: calc(100vh - 7rem); overflow-y: auto; overscroll-behavior: contain; background: #fff; }
             }
             @media (max-width: 1023.98px) {
                 .bp-video-side { display: none; }
@@ -238,6 +239,7 @@
             @if ($post->status === 'published')
             @include('partials.blog-comments')
             @endif
+            <div class="bp-side-sticky">
             @if (($morePosts ?? collect())->isNotEmpty())
                 <nav class="bp-more" aria-labelledby="bp-more-title">
                     <h2 id="bp-more-title" class="text-lg font-extrabold text-steel-950">{{ $tagalog ? 'Iba pang post sa blog' : 'More from the blog' }}</h2>
@@ -263,17 +265,20 @@
                 </nav>
             @endif
             @if (($draftPosts ?? collect())->isNotEmpty())
-                {{-- Staff only: unpublished drafts, so the team can read them before their planned date. --}}
+                {{-- Upcoming posts: staff see every draft (and can open it); everyone else sees the scheduled ones with their date. --}}
+                @php $isStaff = auth('web')->check(); @endphp
                 <nav class="bp-more mt-6" aria-labelledby="bp-drafts-title">
-                    <h2 id="bp-drafts-title" class="text-lg font-extrabold text-steel-950">{{ $tagalog ? 'Mga darating na post' : 'Upcoming posts' }} <span class="text-xs font-semibold text-steel-500">(staff only)</span></h2>
+                    <h2 id="bp-drafts-title" class="text-lg font-extrabold text-steel-950">{{ $tagalog ? 'Mga darating na post' : 'Upcoming posts' }}@if ($isStaff) <span class="text-xs font-semibold text-steel-500">(staff: all drafts)</span>@endif</h2>
                     <ul class="mt-3 space-y-1">
                         @foreach ($draftPosts as $dp)
                             @php $dpTl = $tagalog && \App\Support\Blog::tagalog($dp); @endphp
                             <li>
                                 <a href="/blog/{{ $dp->slug }}{{ $dpTl ? '/tagalog' : '' }}" class="bp-more-link">
                                     <span class="bp-more-thumb">
-                                        @if ($dp->cover)
+                                        @if ($isStaff && $dp->cover)
                                             <x-media-image :asset="$dp->cover" sizes="72px" :admin="true" class="h-full w-full" style="object-position: {{ \App\Support\Blog::focus($dp->cover) }}" />
+                                        @elseif (! $isStaff)
+                                            <span class="bp-soon-thumb" aria-hidden="true">{{ $tagalog ? 'Malapit na' : 'Coming soon' }}</span>
                                         @endif
                                     </span>
                                     <span class="min-w-0">
@@ -286,6 +291,7 @@
                     </ul>
                 </nav>
             @endif
+            </div>
         </aside>
         </div>
     </x-container>
