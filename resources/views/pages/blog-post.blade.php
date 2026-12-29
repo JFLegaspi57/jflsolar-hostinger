@@ -84,8 +84,10 @@
             .bp-layout { display: grid; gap: 2.5rem; }
             @media (min-width: 1024px) {
                 .bp-layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
-                .bp-aside { position: static; }
+                .bp-aside { position: static; align-self: stretch; }
                 .bp-video-inline { display: none; }
+                /* "More from the blog" floats along while scrolling the post; scrolls on its own if taller than the screen. */
+                .bp-more { position: sticky; top: 6rem; max-height: calc(100vh - 7rem); overflow-y: auto; background: #fff; }
             }
             @media (max-width: 1023.98px) {
                 .bp-video-side { display: none; }
