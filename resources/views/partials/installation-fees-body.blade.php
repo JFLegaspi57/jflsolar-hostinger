@@ -85,16 +85,16 @@
 
     <section aria-labelledby="if-rule">
         <h2 id="if-rule" class="text-xl font-bold text-steel-950">How the fee is worked out</h2>
-        <p class="mt-1 mb-3 text-sm text-steel-600">One rule for every system: a fee per watt of solar panels (kWp), in brackets like a tax table. Each rate applies only to the kWp inside its bracket, so a bigger system always costs more to install, at a lower rate per watt. Package price = materials + fee, rounded to the nearest ₱1,000.</p>
+        <p class="mt-1 mb-3 text-sm text-steel-600">One rule for every system, Introductory and Full packages alike: a flat fee per watt of solar panels (kWp), the same rate for every system size. Package price = materials + fee, rounded to the nearest ₱1,000.</p>
         @php $prev = 0; @endphp
         <div class="if-rule">
             @foreach ($rule['brackets'] as [$upTo, $perWatt])
-                <div><b>₱{{ number_format($perWatt, 2) }} per watt</b><span class="font-semibold text-steel-900">@if ($upTo === null)Above {{ $prev }} kWp @elseif ($prev === 0)First {{ $upTo }} kWp @else{{ $prev }} to {{ $upTo }} kWp @endif</span><p class="mt-1 text-sm text-steel-600">₱{{ number_format($perWatt * 1000) }} per kWp @if ($upTo !== null)(up to {{ $php(($upTo - $prev) * 1000 * $perWatt) }} for this bracket)@else for the rest of the system @endif</p></div>
+                <div><b>₱{{ number_format($perWatt, 2) }} per watt</b><span class="font-semibold text-steel-900">@if ($upTo === null && $prev === 0)Every system size @elseif ($upTo === null)Above {{ $prev }} kWp @elseif ($prev === 0)First {{ $upTo }} kWp @else{{ $prev }} to {{ $upTo }} kWp @endif</span><p class="mt-1 text-sm text-steel-600">₱{{ number_format($perWatt * 1000) }} per kWp @if ($upTo !== null)(up to {{ $php(($upTo - $prev) * 1000 * $perWatt) }} for this bracket)@else for the rest of the system @endif</p></div>
                 @php $prev = $upTo ?? $prev; @endphp
             @endforeach
         </div>
         <p class="mt-3 text-sm text-steel-700">The fee covers site assessment, system design, roof work (railings, L-feet, clamps, string wiring, PV cable runs, rapid shutdown device), enclosures and AC wiring, ATS, battery set-up, testing and commissioning, app set-up and the handover briefing.</p>
-        <p class="mt-2 text-sm text-steel-700">Example, 12kW (17.55kWp): 13 kWp × ₱19,000 + 4.55 kWp × ₱16,500 = ₱322,100. Custom 15kWp system: 13 × ₱19,000 + 2 × ₱16,500 = ₱280,000.</p>
+        <p class="mt-2 text-sm text-steel-700">Example, 12kW Full (17.55 kWp): 17.55 kWp × ₱16,000 = ₱280,800. Custom 15 kWp system: 15 × ₱16,000 = ₱240,000.</p>
     </section>
 
     <section aria-labelledby="if-upgrade" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-5 sm:p-6" style="border-left: 6px solid #ffb004">

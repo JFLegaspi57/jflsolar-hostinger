@@ -2,18 +2,16 @@
 
 // Staff-only Installation fees page (/installation-fees and Admin -> Installation fees):
 // JF's standard installation, testing and commissioning fee per complete hybrid PV system package,
-// effective 5 Dec 2026. One rule for every system: a fee per watt of solar panels (kWp), in brackets
-// like a tax table, so a bigger system always costs more to install but at a lower rate per watt.
+// effective 5 Dec 2026. One rule for every system: ₱16 per watt of solar panels (₱16,000 per kWp),
+// the same rate for every system size (JF, 27 Dec 2026; previously brackets of ₱19 / ₱16.50 / ₱10 per watt).
 // Package price = materials + fee, rounded to the nearest ₱1,000 (set on the website packages).
 // The package price shown next to the fee is read live from the website package.
 return [
     'effective' => '2026-12-05',
     'rule' => [
-        // [up to this many kWp, ₱ per watt]; null = everything above the previous bracket.
+        // [up to this many kWp, ₱ per watt]; null = everything above the previous bracket. One flat rate now.
         'brackets' => [
-            [13, 19.0],
-            [21, 16.5],
-            [null, 10.0],
+            [null, 16.0],
         ],
         'round_to' => 100,
     ],
