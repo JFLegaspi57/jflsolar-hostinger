@@ -92,7 +92,7 @@
             .page:last-child { break-after: auto; }
         }
         @if (! empty($embed))
-            body { background: #fff; } .bar { display: none !important; } .wrap { padding: 8px 0 0; } .page { box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+            body { background: #fff; } .bar { display: none !important; } .wrap { padding: 8px 0 0; } .page { box-shadow: none; border-bottom: 1px solid #e5e7eb; }
         @endif
     </style>
 </head>
@@ -202,7 +202,7 @@
         fit();
     }
     // Fit the 720px-wide page to narrow screens (phones): zoom it down, never up.
-    function fit() { var z = Math.min(1, (document.documentElement.clientWidth - 16) / 720); document.documentElement.style.setProperty('--z', z.toFixed(4)); }
+    function fit() { var w = (document.documentElement.clientWidth - 16) / 720, z = {{ ! empty($embed) ? 'true' : 'false' }} ? w : Math.min(1, w); document.documentElement.style.setProperty('--z', z.toFixed(4)); }
     window.addEventListener('resize', fit);
     var imgs = [].slice.call(src.querySelectorAll('img'));
     Promise.all(imgs.map(function (i) { return i.complete ? 0 : new Promise(function (ok) { i.onload = i.onerror = ok; }); })).then(layout);

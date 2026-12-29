@@ -6,7 +6,7 @@
 @endphp
 <x-site-layout title="Price List" path="/account/price-list" :noindex="true" :reviews-above-footer="false">
     <x-container class="py-10 sm:py-14">
-        <div class="mx-auto max-w-4xl">
+        <div class="w-full">
             <a href="/account" class="inline-flex min-h-11 items-center text-sm font-semibold text-steel-700 underline hover:text-steel-950">← Your account</a>
             <p class="mt-2 text-sm font-semibold tracking-wide text-steel-600 uppercase">Your account</p>
             <h1 class="mt-1 text-3xl font-extrabold text-steel-950 sm:text-4xl">Price List</h1>
@@ -16,7 +16,7 @@
                 <a href="/account/price-list/sheet" target="_blank" rel="noopener" class="{{ Ui::button('secondary') }}">Open full screen</a>
                 <span id="pl-note" class="text-sm text-steel-600">Saves “{{ $file }}”.</span>
             </div>
-            <div class="mt-6 overflow-hidden rounded-[var(--radius-panel)] border border-steel-200 bg-white">
+            <div class="mt-6">
                 <iframe id="pl-frame" src="/account/price-list/sheet" title="JFL Solar price list" class="block w-full" style="height:1100px;border:0" loading="eager"></iframe>
             </div>
         </div>

@@ -44,6 +44,7 @@
         .acct-name > p:first-child { font-size: .75rem; }
         .acct-name > p:last-child { font-size: .9rem; }
         .acct-id { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
+        @media (max-width: 639.98px) { .acct-id { flex-direction: column; align-items: flex-start; gap: .5rem; } .acct-name { padding-bottom: 0; } }
         @media (min-width: 640px) { .acct-id { align-items: flex-start; gap: 1.25rem; } .acct-name { padding-top: 4.4rem; } details[open] + .acct-who .acct-name { padding-top: .5rem; } .acct-page { padding-top: 1.5rem; padding-bottom: 3.5rem; } .acct-avatar { width: 8.5rem; height: 8.5rem; } .acct-who { margin-top: -3.75rem; padding: 0 1.5rem; } }
         details[open] + .acct-who .acct-avatar { box-shadow: none; }
         .acct-photo { position: relative; flex-shrink: 0; }
