@@ -30,13 +30,28 @@
     $am = $post->status !== 'published';
     $viewer = $more->map(fn ($m) => ['src' => $m->url($m->bestWidth(1280), $am), 'alt' => $m->alt, 'caption' => (string) $m->caption])->all();
     $offset = 0;
-    // Visitors who are not signed in: a short teaser only (the first paragraph, cut to about 75 words), no photo gallery.
+    // Visitors who are not signed in: a teaser of about 75 words from the opening paragraphs (headings and lists skipped),
+    // so even a post that opens with a short paragraph shows enough to pull the reader in; no photo gallery.
     $fullAccess = $fullAccess ?? true;
     $preview = null;
     if (! $fullAccess) {
         $lines = array_values(array_filter(array_map('trim', preg_split('/\R/', $text)), fn ($l) => $l !== ''));
-        $first = collect($lines)->first(fn ($l) => ! str_starts_with($l, '## ') && ! str_starts_with($l, '- ')) ?? '';
-        $preview = \Illuminate\Support\Str::words($first, 75, '…');
+        $kept = []; $words = 0;
+        foreach ($lines as $l) {
+            if (str_starts_with($l, '## ') || str_starts_with($l, '- ') || str_starts_with($l, '[')) {
+                continue;
+            }
+            $n = str_word_count(strip_tags($l));
+            if ($words + $n > 75) {
+                $kept[] = \Illuminate\Support\Str::words($l, max(15, 75 - $words), '…');
+                break;
+            }
+            $kept[] = $l; $words += $n;
+            if ($words >= 75) {
+                break;
+            }
+        }
+        $preview = implode("\n", $kept);
         $lockedPhotos = $more->count();
         $more = collect();
         $viewer = [];
@@ -155,13 +170,6 @@
             @if ($post->status !== 'published')
                 <p role="status" class="mt-4 rounded-[var(--radius-control)] border border-gold-500 bg-gold-50 px-4 py-3 text-sm font-semibold text-steel-900">Staff preview: this post is not published yet. Only signed-in staff can see it.</p>
             @endif
-            @unless ($fullAccess)
-                <p class="mt-4 rounded-[var(--radius-control)] border border-steel-200 bg-steel-50 px-4 py-3 text-sm text-steel-800">
-                    {{ $tagalog ? 'Libre para sa mga miyembro ang buong post at mga larawan.' : 'The full post and photos are free for members.' }}
-                    <a href="/signup?next={{ $nextPath }}" class="font-semibold text-steel-900 underline">{{ $tagalog ? 'Mag-sign up nang libre' : 'Sign up free' }}</a>
-                    {{ $tagalog ? 'o' : 'or' }} <a href="/login?next={{ $nextPath }}" class="font-semibold text-steel-900 underline">{{ $tagalog ? 'mag-sign in' : 'sign in' }}</a>.
-                </p>
-            @endunless
             @if ($video)
                 <div class="bp-video-inline">@include('partials.blog-video', ['video' => $video])</div>
             @endif
