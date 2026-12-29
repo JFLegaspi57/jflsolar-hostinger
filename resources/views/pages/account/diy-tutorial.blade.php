@@ -13,7 +13,7 @@
         <p class="mt-6"><a href="/packages/6kw-hybrid-pv-system-materials-only" class="{{ \App\Support\Ui::button('primary', 'lg') }}">Get the materials: 6kW Hybrid PV System – Materials Only</a></p>
     </x-page-hero>
     <x-container class="py-10 sm:py-14">
-        <div class="mx-auto max-w-4xl">
+        <div class="w-full">
             <a href="/account" class="inline-flex min-h-11 items-center text-sm font-semibold text-steel-700 underline hover:text-steel-950">← Your account</a>
 
             <div class="mt-6 grid gap-4 md:grid-cols-2">
