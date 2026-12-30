@@ -29,7 +29,9 @@
     </x-page-hero>
 
     <x-container class="pt-10 pb-24">
-        <nav aria-label="Package type" class="-mx-1 flex flex-wrap gap-2">
+        {{-- All filter buttons on one line (JF, 31 Dec 2026); they wrap only when the screen is too narrow. --}}
+        <div class="-mx-1 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <nav aria-label="Package type" class="flex flex-wrap gap-2">
             @foreach ($filters as $key => $label)
                 @if ($key === 'build')
                     <a href="/packages/build-your-own" class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold-500 bg-gold-50 px-4 text-sm font-semibold text-steel-900 hover:border-steel-900"><x-icon name="tools" class="size-4" /> {{ $label }}</a>
@@ -41,7 +43,8 @@
         </nav>
         @if (in_array($active, ['materials', 'duo', 'trio', 'diy'], true))
             {{-- The three kinds of Materials Only bundle. --}}
-            <nav aria-label="Materials Only bundles" class="-mx-1 mt-3 flex flex-wrap gap-2">
+            <span aria-hidden="true" class="hidden h-7 w-px bg-steel-300 sm:block"></span>
+            <nav aria-label="Materials Only bundles" class="flex flex-wrap gap-2">
                 @foreach (['materials' => 'All Materials Only', 'duo' => 'Duo Package', 'trio' => 'Trio Package', 'diy' => 'DIY Kit'] as $key => $label)
                     <a href="/packages?type={{ $key }}" @if ($active === $key) aria-current="page" @endif
                         style="min-height: 2.5rem; padding-inline: .875rem" class="inline-flex items-center rounded-full border border-gold-500 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:bg-gold-500 aria-[current=page]:text-steel-950">{{ $label }}</a>
@@ -50,13 +53,15 @@
         @endif
         @if (in_array($active, ['complete', 'introductory', 'full'], true))
             {{-- The two kinds of Complete package. --}}
-            <nav aria-label="Complete packages" class="-mx-1 mt-3 flex flex-wrap gap-2">
+            <span aria-hidden="true" class="hidden h-7 w-px bg-steel-300 sm:block"></span>
+            <nav aria-label="Complete packages" class="flex flex-wrap gap-2">
                 @foreach (['complete' => 'All Complete Packages', 'introductory' => 'Introductory Package', 'full' => 'Full Package'] as $key => $label)
                     <a href="/packages?type={{ $key }}" @if ($active === $key) aria-current="page" @endif
                         style="min-height: 2.5rem; padding-inline: .875rem" class="inline-flex items-center rounded-full border border-gold-500 text-sm font-semibold text-steel-800 hover:border-steel-900 aria-[current=page]:bg-gold-500 aria-[current=page]:text-steel-950">{{ $label }}</a>
                 @endforeach
             </nav>
         @endif
+        </div>
         <p class="mt-4 text-sm text-steel-600" role="status">{{ $shown->count() }} {{ $shown->count() === 1 ? 'package' : 'packages' }}</p>
 
         <form id="compare-form" action="/packages/compare" method="get" aria-label="Compare packages"></form>
