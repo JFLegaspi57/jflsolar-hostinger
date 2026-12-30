@@ -28,3 +28,6 @@ Thumbs.db
 /release
 
 /storage/app/price-list.json
+
+# Never publish client quotations or other PDFs from the web root
+/public/*.pdf
