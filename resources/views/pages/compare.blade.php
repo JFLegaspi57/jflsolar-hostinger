@@ -3,7 +3,7 @@
     use App\Support\Ui;
     $askHref = fn ($s) => '/contact?package='.rawurlencode($s->slug).'#quote';
 @endphp
-<x-site-layout title="Compare packages" path="/packages/compare" description="Compare JFL Solar packages side by side." noindex>
+<x-site-layout title="Compare packages" path="/packages/compare" description="Compare JFL Solar packages side by side." noindex :reviews-above-footer="false">
     <x-page-header eyebrow="Packages" title="Compare packages" />
     @if ($shown->count() < 2)
         <x-container class="py-12">

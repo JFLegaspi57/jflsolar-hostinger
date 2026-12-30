@@ -23,7 +23,7 @@ final class Compare
             return new HtmlString('<ul class="list-disc space-y-0.5 pl-4">'.implode('', array_map(fn ($i) => '<li>'.e($i).'</li>', $items)).'</ul>');
         };
 
-        return [
+        $rows = [
             ['label' => 'Offer type', 'render' => fn (Package $p) => new HtmlString('<strong>'.e(Labels::PACKAGE_TYPE[$p->package_type]).'</strong>')],
             ['label' => 'Installation', 'render' => fn (Package $p) => $text($p->installation_terms ?: ($p->package_type === 'installed_system' ? 'Included' : 'Not included'))],
             ['label' => 'System type', 'render' => fn (Package $p) => $text($p->system_type ? Labels::SYSTEM_TYPE[$p->system_type] : '—')],
@@ -44,6 +44,24 @@ final class Compare
             ['label' => 'Not included', 'render' => fn (Package $p) => $list($p->exclusions, 'Confirmed in quotation')],
             ['label' => 'Warranty', 'render' => fn (Package $p) => $text($p->warranty_terms ?: 'Warranty terms to be confirmed')],
         ];
+        // Production Forecast & Financial Analysis (complete packages with a price), as on the package pages (JF, 30 Dec 2026).
+        $e = function (Package $p, \Closure $f) use ($text) {
+            $x = SolarEstimate::for($p);
+
+            return $text($x && $x['price'] > 0 ? $f($x) : '—');
+        };
+        $n = fn ($v, $d = 0) => number_format((float) $v, $d);
+        $at = array_search('Pricing mode and basis', array_column($rows, 'label'), true);
+        array_splice($rows, $at, 0, [
+            ['label' => 'Annual production', 'render' => fn (Package $p) => $e($p, fn ($x) => $n($x['annual_kwh']).' kWh')],
+            ['label' => 'PV array surface', 'render' => fn (Package $p) => $e($p, fn ($x) => $n($x['area'], 2).' m²')],
+            ['label' => 'CO₂ emissions avoided', 'render' => fn (Package $p) => $e($p, fn ($x) => $n($x['co2'] / 1000, 2).' tons/yr')],
+            ['label' => 'Internal Rate of Return', 'render' => fn (Package $p) => $e($p, fn ($x) => $x['irr'] !== null ? $n($x['irr'] * 100, 2).'%' : '—')],
+            ['label' => 'Return On Investment', 'render' => fn (Package $p) => $e($p, fn ($x) => $n($x['payback'], 1).' years')],
+            ['label' => 'Electricity production cost', 'render' => fn (Package $p) => $e($p, fn ($x) => '₱'.$n($x['cost_per_kwh'], 2).' /kWh')],
+        ]);
+
+        return $rows;
     }
 
     /** Mobile: one combined, labelled capacity row instead of three. */
