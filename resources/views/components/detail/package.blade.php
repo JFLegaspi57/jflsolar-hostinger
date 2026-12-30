@@ -360,10 +360,6 @@
                 </section>
             @endif
 
-            @if ($vs = \App\Support\PackageVersus::for($pkg))
-                @include('partials.package-versus', ['vs' => $vs])
-            @endif
-
             {{-- Every package with online parts (Duo, Trio, DIY kits, materials) gets the parts builder: inverter, panels and battery can be changed. --}}
             @if ($build && str_contains((string) $pkg->slug, 'diy-kit'))
                 {{-- DIY kits: the components list only, no part prices or drop-down menus (JF, 27 Dec 2026). The parts form stays hidden so Add to Cart adds the kit as listed. --}}
