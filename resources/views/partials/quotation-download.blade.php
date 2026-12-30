@@ -19,9 +19,6 @@
     @auth
         {{-- Staff only (signed in to the admin): the internal Office Copy, with the inventory Unit Prices. --}}
         <a href="/admin/packages/{{ $pkg->slug }}/office-copy" target="_blank" rel="noopener" onclick="var w = window.open(this.href, 'jflOfficeCopy', 'popup,width=820,height=1000'); if (w) { w.focus(); return false; }" data-office-link class="{{ \App\Support\Ui::button('ghost', 'md', 'mt-2 w-full') }}" style="border:1px dashed #b42318;color:#b42318"><x-icon name="file" class="size-5" /> Office Copy (staff only)</a>
-        @if ($pkg->package_type === 'installed_system')
-            <a href="/admin/packages/{{ $pkg->slug }}/materials-quotation" target="_blank" rel="noopener" onclick="var w = window.open(this.href, 'jflMaterials', 'popup,width=820,height=1000'); if (w) { w.focus(); return false; }" class="{{ \App\Support\Ui::button('ghost', 'md', 'mt-2 w-full') }}" style="border:1px dashed #b42318;color:#b42318"><x-icon name="file" class="size-5" /> Materials Only Quotation (staff only)</a>
-        @endif
     @endauth
 </div>
 <script>

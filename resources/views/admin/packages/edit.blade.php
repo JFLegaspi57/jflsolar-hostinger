@@ -68,6 +68,16 @@
 
     @unless ($isNew)
         <div class="mb-28 space-y-8">
+            @if ($package->package_type === 'installed_system')
+                {{-- Staff quotations for this complete package (moved here from the public package page, JF 30 Dec 2026). --}}
+                <section aria-labelledby="staff-docs-title" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4" data-staff-docs>
+                    <h2 id="staff-docs-title" class="font-semibold text-steel-900">Staff quotations</h2>
+                    <div class="mt-3 flex flex-wrap gap-3">
+                        <a href="/admin/packages/{{ $package->slug }}/materials-quotation" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-md border border-dashed px-4 py-2 text-sm font-semibold" style="border-color:#b42318;color:#b42318"><x-icon name="file" class="size-5" /> Materials Only Quotation<span class="sr-only"> (opens in a new tab)</span></a>
+                        <a href="/admin/packages/{{ $package->slug }}/office-copy" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-md border border-dashed px-4 py-2 text-sm font-semibold" style="border-color:#b42318;color:#b42318"><x-icon name="file" class="size-5" /> Office Copy<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                </section>
+            @endif
             <details class="rounded-[var(--radius-panel)] border border-steel-200 bg-white p-4">
                 <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-steel-900"><span aria-hidden="true">▸</span> Show saved card preview</summary>
                 @php $card = clone $package; $card->promo_state = $promo; @endphp
