@@ -12,6 +12,7 @@
      following text and lists beside it on the right, until the next heading.
      "[photo-left-hover: words]" (or "[photo-hover: words]") also pops the photo up large while the mouse is over it,
      and closes it when the mouse leaves. Other photos open only on click.
+     A line "[/photo]" ends a left-photo row early: what follows runs full width again (e.g. the cons under a photo + pros).
      With :standards="true" (blog posts), names of electrical codes and standards (NEC, PEC, IEC ..., BFP, RA 9514)
      are shown in colour so readers see at a glance what the text is based on; IEC references stand out the most. --}}
 @php
@@ -28,6 +29,8 @@
                 $groups[] = ['type' => 'list', 'items' => []];
             }
             $groups[array_key_last($groups)]['items'][] = $m[1];
+        } elseif (preg_match('/^\[\/photo(-left)?\]$/iu', $line)) {
+            $groups[] = ['type' => 'rowend'];
         } elseif (preg_match('/^\[photo(-left)?(-hover)?:\s*(.{2,80})\]$/iu', $line, $m)) {
             $needle = mb_strtolower(trim($m[3]));
             $asset = collect($photos ?? [])->first(fn ($a) => str_contains(mb_strtolower((string) $a->caption), $needle) || str_contains(mb_strtolower((string) $a->alt), $needle));
@@ -129,14 +132,16 @@
 <div {{ $attributes->merge(['class' => 'space-y-4']) }} style="display: flow-root">
     @php $rowOpen = false; @endphp
     @foreach ($groups as $g)
-        @if ($rowOpen && ($g['type'] === 'h' || ($g['type'] === 'photo' && ($g['left'] ?? false))))
+        @if ($rowOpen && ($g['type'] === 'h' || $g['type'] === 'rowend' || ($g['type'] === 'photo' && ($g['left'] ?? false))))
             {!! '</div></div>' !!}
             @php $rowOpen = false; @endphp
         @endif
         @if ($g['type'] === 'photo' && ($g['left'] ?? false))
             {!! '<div class="ip-row"><div class="ip-row-media">' !!}
         @endif
-        @if ($g['type'] === 'h')
+        @if ($g['type'] === 'rowend')
+            {{-- ends a left-photo row; shows nothing --}}
+        @elseif ($g['type'] === 'h')
             <{{ $heading }} class="text-2xl font-extrabold text-steel-950" style="padding-top: .75rem; clear: both">{{ $g['text'] }}</{{ $heading }}>
         @elseif ($g['type'] === 'list')
             <ul class="space-y-2">
