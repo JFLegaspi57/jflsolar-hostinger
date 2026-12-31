@@ -12,6 +12,7 @@
      following text and lists beside it on the right, until the next heading.
      "[photo-left-hover: words]" (or "[photo-hover: words]") also pops the photo up large while the mouse is over it,
      and closes it when the mouse leaves. Other photos open only on click.
+     A line "[sub: text]" shows the text small and italic, tight under the heading above it (e.g. "This post is based on ...").
      A line "[/photo]" ends a left-photo row early: what follows runs full width again (e.g. the cons under a photo + pros).
      With :standards="true" (blog posts), names of electrical codes and standards (NEC, PEC, IEC ..., BFP, RA 9514)
      are shown in colour so readers see at a glance what the text is based on; IEC references stand out the most. --}}
@@ -34,6 +35,8 @@
                 $groups[] = ['type' => 'list', 'items' => [], 'tone' => $tone];
             }
             $groups[array_key_last($groups)]['items'][] = $m[1];
+        } elseif (preg_match('/^\[sub:\s*(.{2,300})\]$/iu', $line, $m)) {
+            $groups[] = ['type' => 'sub', 'text' => trim($m[1])];
         } elseif (preg_match('/^\[\/photo(-left)?\]$/iu', $line)) {
             $groups[] = ['type' => 'rowend'];
         } elseif (preg_match('/^\[photo(-left)?(-hover)?:\s*(.{2,80})\]$/iu', $line, $m)) {
@@ -144,7 +147,9 @@
         @if ($g['type'] === 'photo' && ($g['left'] ?? false))
             {!! '<div class="ip-row"><div class="ip-row-media">' !!}
         @endif
-        @if ($g['type'] === 'rowend')
+        @if ($g['type'] === 'sub')
+            <p style="margin-top: .25rem !important; font-size: .95rem; font-style: italic; color: #52606d">{{ $inline($g['text']) }}</p>
+        @elseif ($g['type'] === 'rowend')
             {{-- ends a left-photo row; shows nothing --}}
         @elseif ($g['type'] === 'h')
             <{{ $heading }} class="text-2xl font-extrabold text-steel-950" style="padding-top: .75rem; clear: both">{{ $g['text'] }}</{{ $heading }}>
