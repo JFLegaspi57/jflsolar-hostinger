@@ -5,7 +5,7 @@
      tilt = the photo leans in 3D toward the mouse (on by default; see partials/hero-tilt).
      titleClass = smaller title for long titles (blog posts); protect = no right-click saving or dragging of the photo.
      tall = a taller banner that shows more of the photo (blog).
-     split = from tablet width up, the whole photo (16:9, no fading) on the left and the text on the right, side by side (blog posts).
+     split = from tablet width up, the whole photo (16:9, its right edge fading into the text panel) on the left and the text on the right, side by side (blog posts).
      imageHref / imageLabel = the photo links somewhere (e.g. the blog post it comes from); the label shows as a link just below the banner text. --}}
 @if ($imageHref)
     @once
@@ -36,7 +36,8 @@
             @media (min-width: 48rem) {
                 .hero-split { display: grid !important; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; min-height: 0 !important; }
                 .hero-split .hero-media { position: relative !important; inset: auto !important; width: auto !important; height: auto !important; aspect-ratio: 16 / 9; z-index: 0; }
-                .hero-split .hero-fade, .hero-split .hero-media > .bg-gradient-to-t { display: none !important; }
+                .hero-split .hero-media > .bg-gradient-to-t { display: none !important; }
+                .hero-split .hero-fade { display: block !important; background-image: linear-gradient(to right, transparent 55%, var(--color-steel-950)) !important; }
                 .hero-split .hero-content { margin: 0 !important; max-width: none !important; padding: 2rem clamp(1.25rem, 3vw, 3rem) !important; }
                 .hero-split .hero-text { margin: 0 !important; max-width: 34rem !important; }
             }
