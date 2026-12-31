@@ -125,7 +125,15 @@
     @endonce
 @endif
 <div {{ $attributes->merge(['class' => 'space-y-4']) }} style="display: flow-root">
+    @php $rowOpen = false; @endphp
     @foreach ($groups as $g)
+        @if ($rowOpen && ($g['type'] === 'h' || ($g['type'] === 'photo' && ($g['left'] ?? false))))
+            {!! '</div></div>' !!}
+            @php $rowOpen = false; @endphp
+        @endif
+        @if ($g['type'] === 'photo' && ($g['left'] ?? false))
+            {!! '<div class="ip-row"><div class="ip-row-media">' !!}
+        @endif
         @if ($g['type'] === 'h')
             <{{ $heading }} class="text-2xl font-extrabold text-steel-950" style="padding-top: .75rem; clear: both">{{ $g['text'] }}</{{ $heading }}>
         @elseif ($g['type'] === 'list')
@@ -152,7 +160,10 @@
                     .ip-dialog img { max-width: min(96vw, 110rem); max-height: 88vh; width: auto; height: auto; border-radius: .5rem; background: #fff; }
                     .ip-close { position: fixed; top: 1rem; right: 1rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.9rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; font-weight: 700; cursor: pointer; }
                     .ip-close:hover, .ip-close:focus-visible { background: rgb(255 255 255 / .25); }
-                    @media (min-width: 40rem) { .ip-left { float: left; width: 40% !important; margin: .25rem 1.75rem 1rem 0 !important; } }
+                    /* [photo-left: ...]: the photo in a left column (40%), the text that follows it in the right column, until the next heading or left photo. */
+                    .ip-row-text > * + * { margin-top: 1rem; }
+                    .ip-left { margin: .25rem 0 1rem !important; }
+                    @media (min-width: 40rem) { .ip-row { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 1.75rem; align-items: start; } }
                 </style>
             @endonce
             <figure @class(['ip-left' => $g['left'] ?? false]) style="margin: 1.5rem 0; width: 100%">
@@ -178,5 +189,12 @@
             @php [$label, $rest] = $split($g['text']); @endphp
             <p>@if ($label){{ $labelHtml($label) }} @endif{{ $inline($rest) }}</p>
         @endif
+        @if ($g['type'] === 'photo' && ($g['left'] ?? false))
+            {!! '</div><div class="ip-row-text">' !!}
+            @php $rowOpen = true; @endphp
+        @endif
     @endforeach
+    @if ($rowOpen)
+        {!! '</div></div>' !!}
+    @endif
 </div>
