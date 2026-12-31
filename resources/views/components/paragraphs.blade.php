@@ -45,12 +45,47 @@
     };
     // Electrical codes and standards, highlighted in blog posts (:standards="true").
     $stdPattern = '/\b(IEC(?:\s\d{5}(?:-\d+)*)?|NEC|PEC|NFPA|BFP|RA\s9514|National Electrical Code|Philippine Electrical Code|Fire Code of the Philippines|Bureau of Fire Protection)\b/u';
-    $mark = function (string $escaped) use ($standards, $stdPattern): string {
+    // Which reference a standard's name points to (a list item labelled with it gets that id, e.g. "- NEC: NFPA 70 ...").
+    $stdKey = function (string $name): string {
+        if (str_starts_with($name, 'IEC')) {
+            return $name === 'IEC' ? 'iec' : 'iec-'.strtolower(preg_replace('/\s+/', '-', trim(substr($name, 3))));
+        }
+
+        return match (true) {
+            in_array($name, ['NEC', 'NFPA', 'National Electrical Code'], true) => 'nec',
+            in_array($name, ['PEC', 'Philippine Electrical Code'], true) => 'pec',
+            default => 'bfp',
+        };
+    };
+    $refIds = [];
+    if ($standards) {
+        foreach ($groups as $gr) {
+            foreach ($gr['type'] === 'list' ? $gr['items'] : [] as $it) {
+                if (preg_match('/^([^:]{2,40}):\s/u', $it, $lm) && preg_match($stdPattern, $lm[1], $sm)) {
+                    $refIds[$stdKey($sm[1])] ??= true;
+                }
+            }
+        }
+    }
+    $refTarget = function (string $name) use ($stdKey, $refIds): ?string {
+        $k = $stdKey($name);
+        if ($k === 'iec') {
+            $k = collect(array_keys($refIds))->first(fn ($x) => str_starts_with($x, 'iec-'));
+        }
+
+        return $k && isset($refIds[$k]) ? 'ref-'.$k : null;
+    };
+    $mark = function (string $escaped) use ($standards, $stdPattern, $refTarget): string {
         if (! $standards) {
             return $escaped;
         }
 
-        return preg_replace_callback($stdPattern, fn ($m) => '<span class="std-ref'.(str_starts_with($m[1], 'IEC') ? ' std-iec' : '').'">'.$m[1].'</span>', $escaped);
+        return preg_replace_callback($stdPattern, function ($m) use ($refTarget) {
+            $cls = 'std-ref'.(str_starts_with($m[1], 'IEC') ? ' std-iec' : '');
+            $to = $refTarget($m[1]);
+
+            return $to ? '<a href="#'.$to.'" class="'.$cls.'">'.$m[1].'</a>' : '<span class="'.$cls.'">'.$m[1].'</span>';
+        }, $escaped);
     };
     $labelHtml = function (?string $l) use ($standards, $stdPattern): ?\Illuminate\Support\HtmlString {
         if ($l === null) {
@@ -82,18 +117,37 @@
             .std-ref { font-weight: 700; color: #0b4f8a; background: #e6f0fa; border-radius: .3em; padding: 0 .3em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
             .std-ref.std-iec { color: #6b3f00; background: #ffedbf; box-shadow: inset 0 0 0 1px #e9b949; }
             .std-label { display: inline; }
+            a.std-ref { text-decoration: underline dotted; text-underline-offset: .2em; }
+            a.std-ref:hover, a.std-ref:focus-visible { text-decoration-style: solid; }
+            li[id^="ref-"] { scroll-margin-top: 7rem; }
+            li[id^="ref-"]:target { background: #fff8e1; border-radius: .4rem; }
         </style>
     @endonce
 @endif
 <div {{ $attributes->merge(['class' => 'space-y-4']) }} style="display: flow-root">
+    @php $rowOpen = false; @endphp
     @foreach ($groups as $g)
+        @if ($rowOpen && ($g['type'] === 'h' || ($g['type'] === 'photo' && ($g['left'] ?? false))))
+            {!! '</div></div>' !!}
+            @php $rowOpen = false; @endphp
+        @endif
+        @if ($g['type'] === 'photo' && ($g['left'] ?? false))
+            {!! '<div class="ip-row"><div class="ip-row-media">' !!}
+        @endif
         @if ($g['type'] === 'h')
             <{{ $heading }} class="text-2xl font-extrabold text-steel-950" style="padding-top: .75rem; clear: both">{{ $g['text'] }}</{{ $heading }}>
         @elseif ($g['type'] === 'list')
             <ul class="space-y-2">
                 @foreach ($g['items'] as $item)
-                    @php [$label, $rest] = $split($item); @endphp
-                    <li class="flex items-start gap-2.5"><x-icon name="check" class="mt-1 size-4 shrink-0 text-gold-800" /><span>@if ($label){{ $labelHtml($label) }} @endif{{ $inline($rest) }}</span></li>
+                    @php
+                        [$label, $rest] = $split($item);
+                        $liId = null;
+                        if ($standards && $label && preg_match($stdPattern, $label, $sm) && isset($refIds[$k = $stdKey($sm[1])]) && $refIds[$k] === true) {
+                            $liId = 'ref-'.$k;
+                            $refIds[$k] = 'used';
+                        }
+                    @endphp
+                    <li @if ($liId) id="{{ $liId }}" @endif class="flex items-start gap-2.5"><x-icon name="check" class="mt-1 size-4 shrink-0 text-gold-800" /><span>@if ($label){{ $labelHtml($label) }} @endif{{ $inline($rest) }}</span></li>
                 @endforeach
             </ul>
         @elseif ($g['type'] === 'photo')
@@ -106,7 +160,10 @@
                     .ip-dialog img { max-width: min(96vw, 110rem); max-height: 88vh; width: auto; height: auto; border-radius: .5rem; background: #fff; }
                     .ip-close { position: fixed; top: 1rem; right: 1rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.9rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; font-weight: 700; cursor: pointer; }
                     .ip-close:hover, .ip-close:focus-visible { background: rgb(255 255 255 / .25); }
-                    @media (min-width: 40rem) { .ip-left { float: left; width: 40% !important; margin: .25rem 1.75rem 1rem 0 !important; } }
+                    /* [photo-left: ...]: the photo in a left column (40%), the text that follows it in the right column, until the next heading or left photo. */
+                    .ip-row-text > * + * { margin-top: 1rem; }
+                    .ip-left { margin: .25rem 0 1rem !important; }
+                    @media (min-width: 40rem) { .ip-row { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 1.75rem; align-items: start; } }
                 </style>
             @endonce
             <figure @class(['ip-left' => $g['left'] ?? false]) style="margin: 1.5rem 0; width: 100%">
@@ -132,5 +189,12 @@
             @php [$label, $rest] = $split($g['text']); @endphp
             <p>@if ($label){{ $labelHtml($label) }} @endif{{ $inline($rest) }}</p>
         @endif
+        @if ($g['type'] === 'photo' && ($g['left'] ?? false))
+            {!! '</div><div class="ip-row-text">' !!}
+            @php $rowOpen = true; @endphp
+        @endif
     @endforeach
+    @if ($rowOpen)
+        {!! '</div></div>' !!}
+    @endif
 </div>
