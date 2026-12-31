@@ -35,6 +35,8 @@
         <style>
             @media (min-width: 48rem) {
                 .hero-split { display: grid !important; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; min-height: 0 !important; }
+                /* Keep the banner at an ordinary height on wide screens: the photo column stops at 40rem (about 22.5rem tall at 16:9). */
+                @media (min-width: 64rem) { .hero-split { grid-template-columns: minmax(0, min(58%, 40rem)) minmax(0, 1fr); } }
                 .hero-split .hero-media { position: relative !important; inset: auto !important; width: auto !important; height: auto !important; aspect-ratio: 16 / 9; z-index: 0; }
                 .hero-split .hero-media > .bg-gradient-to-t { display: none !important; }
                 .hero-split .hero-fade { display: block !important; background-image: linear-gradient(to right, transparent 55%, var(--color-steel-950)) !important; }
