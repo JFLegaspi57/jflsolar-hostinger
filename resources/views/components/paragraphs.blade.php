@@ -164,7 +164,33 @@
                     .ip-row-text > * + * { margin-top: 1rem; }
                     .ip-left { margin: .25rem 0 1rem !important; }
                     @media (min-width: 40rem) { .ip-row { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 1.75rem; align-items: start; } }
+                    /* Mouse hover: the picture pops up large, and closes when the mouse leaves it. The pop-up ignores the mouse, so the pointer stays on the picture underneath. */
+                    .ip-hover { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 2vh 2vw; background: rgb(15 20 28 / .55); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; }
+                    .ip-hover.is-on { opacity: 1; visibility: visible; transition: opacity .15s ease; }
+                    .ip-hover img { max-width: min(92vw, 100rem); max-height: 90vh; width: auto; height: auto; border-radius: .5rem; background: #fff; box-shadow: 0 20px 60px rgb(0 0 0 / .45); }
                 </style>
+                <script>
+                    (() => {
+                        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+                        let pop, timer;
+                        const hide = () => { clearTimeout(timer); pop && pop.classList.remove('is-on'); };
+                        document.addEventListener('mouseover', (e) => {
+                            const btn = e.target.closest && e.target.closest('.ip-open');
+                            if (!btn || btn.contains(e.relatedTarget)) return;
+                            const src = btn.nextElementSibling && btn.nextElementSibling.querySelector('img');
+                            if (!src) return;
+                            if (!pop) { pop = document.createElement('div'); pop.className = 'ip-hover'; pop.setAttribute('aria-hidden', 'true'); pop.appendChild(document.createElement('img')); document.body.appendChild(pop); }
+                            clearTimeout(timer);
+                            timer = setTimeout(() => { const img = pop.firstChild; img.src = src.currentSrc || src.src; img.alt = ''; pop.classList.add('is-on'); }, 200);
+                        });
+                        document.addEventListener('mouseout', (e) => {
+                            const btn = e.target.closest && e.target.closest('.ip-open');
+                            if (btn && !btn.contains(e.relatedTarget)) hide();
+                        });
+                        document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.ip-open')) hide(); }, true);
+                        addEventListener('scroll', hide, { passive: true });
+                    })();
+                </script>
             @endonce
             <figure @class(['ip-left' => $g['left'] ?? false]) style="margin: 1.5rem 0; width: 100%">
                 <button type="button" class="ip-open" aria-label="Open the picture full size" onclick="this.nextElementSibling.showModal()">
