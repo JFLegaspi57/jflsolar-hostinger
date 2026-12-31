@@ -45,12 +45,47 @@
     };
     // Electrical codes and standards, highlighted in blog posts (:standards="true").
     $stdPattern = '/\b(IEC(?:\s\d{5}(?:-\d+)*)?|NEC|PEC|NFPA|BFP|RA\s9514|National Electrical Code|Philippine Electrical Code|Fire Code of the Philippines|Bureau of Fire Protection)\b/u';
-    $mark = function (string $escaped) use ($standards, $stdPattern): string {
+    // Which reference a standard's name points to (a list item labelled with it gets that id, e.g. "- NEC: NFPA 70 ...").
+    $stdKey = function (string $name): string {
+        if (str_starts_with($name, 'IEC')) {
+            return $name === 'IEC' ? 'iec' : 'iec-'.strtolower(preg_replace('/\s+/', '-', trim(substr($name, 3))));
+        }
+
+        return match (true) {
+            in_array($name, ['NEC', 'NFPA', 'National Electrical Code'], true) => 'nec',
+            in_array($name, ['PEC', 'Philippine Electrical Code'], true) => 'pec',
+            default => 'bfp',
+        };
+    };
+    $refIds = [];
+    if ($standards) {
+        foreach ($groups as $gr) {
+            foreach ($gr['type'] === 'list' ? $gr['items'] : [] as $it) {
+                if (preg_match('/^([^:]{2,40}):\s/u', $it, $lm) && preg_match($stdPattern, $lm[1], $sm)) {
+                    $refIds[$stdKey($sm[1])] ??= true;
+                }
+            }
+        }
+    }
+    $refTarget = function (string $name) use ($stdKey, $refIds): ?string {
+        $k = $stdKey($name);
+        if ($k === 'iec') {
+            $k = collect(array_keys($refIds))->first(fn ($x) => str_starts_with($x, 'iec-'));
+        }
+
+        return $k && isset($refIds[$k]) ? 'ref-'.$k : null;
+    };
+    $mark = function (string $escaped) use ($standards, $stdPattern, $refTarget): string {
         if (! $standards) {
             return $escaped;
         }
 
-        return preg_replace_callback($stdPattern, fn ($m) => '<span class="std-ref'.(str_starts_with($m[1], 'IEC') ? ' std-iec' : '').'">'.$m[1].'</span>', $escaped);
+        return preg_replace_callback($stdPattern, function ($m) use ($refTarget) {
+            $cls = 'std-ref'.(str_starts_with($m[1], 'IEC') ? ' std-iec' : '');
+            $to = $refTarget($m[1]);
+
+            return $to ? '<a href="#'.$to.'" class="'.$cls.'">'.$m[1].'</a>' : '<span class="'.$cls.'">'.$m[1].'</span>';
+        }, $escaped);
     };
     $labelHtml = function (?string $l) use ($standards, $stdPattern): ?\Illuminate\Support\HtmlString {
         if ($l === null) {
@@ -82,6 +117,10 @@
             .std-ref { font-weight: 700; color: #0b4f8a; background: #e6f0fa; border-radius: .3em; padding: 0 .3em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
             .std-ref.std-iec { color: #6b3f00; background: #ffedbf; box-shadow: inset 0 0 0 1px #e9b949; }
             .std-label { display: inline; }
+            a.std-ref { text-decoration: underline dotted; text-underline-offset: .2em; }
+            a.std-ref:hover, a.std-ref:focus-visible { text-decoration-style: solid; }
+            li[id^="ref-"] { scroll-margin-top: 7rem; }
+            li[id^="ref-"]:target { background: #fff8e1; border-radius: .4rem; }
         </style>
     @endonce
 @endif
@@ -92,8 +131,15 @@
         @elseif ($g['type'] === 'list')
             <ul class="space-y-2">
                 @foreach ($g['items'] as $item)
-                    @php [$label, $rest] = $split($item); @endphp
-                    <li class="flex items-start gap-2.5"><x-icon name="check" class="mt-1 size-4 shrink-0 text-gold-800" /><span>@if ($label){{ $labelHtml($label) }} @endif{{ $inline($rest) }}</span></li>
+                    @php
+                        [$label, $rest] = $split($item);
+                        $liId = null;
+                        if ($standards && $label && preg_match($stdPattern, $label, $sm) && isset($refIds[$k = $stdKey($sm[1])]) && $refIds[$k] === true) {
+                            $liId = 'ref-'.$k;
+                            $refIds[$k] = 'used';
+                        }
+                    @endphp
+                    <li @if ($liId) id="{{ $liId }}" @endif class="flex items-start gap-2.5"><x-icon name="check" class="mt-1 size-4 shrink-0 text-gold-800" /><span>@if ($label){{ $labelHtml($label) }} @endif{{ $inline($rest) }}</span></li>
                 @endforeach
             </ul>
         @elseif ($g['type'] === 'photo')
