@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Schema;
  */
 final class Blog
 {
-    private const TABLES_KEY = 'blog-tables-v6'; // v2: author column; v3: reactions and comments; v4: photo framing; v5: date range label; v6: Filipino version
+    private const TABLES_KEY = 'blog-tables-v7'; // v2: author column; v3: reactions and comments; v4: photo framing; v5: date range label; v6: Filipino version; v7: members-only posts
 
     public const AUTHOR = 'JF Legaspi';
 
@@ -66,6 +66,11 @@ final class Blog
             if (! Schema::hasColumn('blog_posts', 'date_label')) {
                 Schema::table('blog_posts', function (Blueprint $t) {
                     $t->string('date_label', 60)->nullable(); // e.g. "10–14 November 2026" for an event over several days
+                });
+            }
+            if (! Schema::hasColumn('blog_posts', 'members_only')) {
+                Schema::table('blog_posts', function (Blueprint $t) {
+                    $t->boolean('members_only')->default(false); // true = visitors see only the opening and a sign-up invitation
                 });
             }
             if (! Schema::hasTable('blog_reactions')) {

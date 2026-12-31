@@ -18,6 +18,7 @@ class BlogPost extends Model
         return [
             'published_at' => 'datetime',
             'featured' => 'boolean',
+            'members_only' => 'boolean',
             'is_sample' => 'boolean',
             'sort_order' => 'integer',
         ];

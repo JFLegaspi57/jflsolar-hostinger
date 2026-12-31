@@ -137,7 +137,7 @@
             .bp-lang:hover { color: var(--color-gold-700, #8a5a00); }
             .bp-caption { margin-top: .5rem; max-width: 40rem; padding: 0 1rem; text-align: center; font-size: .95rem; color: rgb(255 255 255 / .85); }
         </style>
-        <script type="application/ld+json">{!! json_encode(array_filter($jsonLd) + ['isAccessibleForFree' => false], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+        <script type="application/ld+json">{!! json_encode(array_filter($jsonLd) + ($post->members_only ? ['isAccessibleForFree' => false] : []), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     </x-slot:head>
     @if ($post->cover)
         @php
