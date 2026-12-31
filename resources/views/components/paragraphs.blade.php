@@ -57,15 +57,25 @@
             : [null, $s];
     };
     // Electrical codes and standards, highlighted in blog posts (:standards="true").
-    $stdPattern = '/\b(IEC(?:\s\d{5}(?:-\d+)*)?|NEC|PEC|NFPA|BFP|RA\s9514|National Electrical Code|Philippine Electrical Code|Fire Code of the Philippines|Bureau of Fire Protection)\b/u';
+    $stdPattern = '/\b(IEC(?:\s\d{5}(?:-\d+)*)?|NEC|PEC|NFPA(?:\s\d{1,4})?|BFP|RA\s\d{4,5}|UL\s\d{3,4}[A-Z]?|National Electrical Code|Philippine Electrical Code|Fire Code of the Philippines|Bureau of Fire Protection)\b/u';
     // Which reference a standard's name points to (a list item labelled with it gets that id, e.g. "- NEC: NFPA 70 ...").
     $stdKey = function (string $name): string {
         if (str_starts_with($name, 'IEC')) {
             return $name === 'IEC' ? 'iec' : 'iec-'.strtolower(preg_replace('/\s+/', '-', trim(substr($name, 3))));
         }
 
+        if (preg_match('/^NFPA\s(\d+)$/', $name, $nm) && $nm[1] !== '70') {
+            return 'nfpa-'.$nm[1];
+        }
+        if (preg_match('/^RA\s(\d+)$/', $name, $nm) && $nm[1] !== '9514') {
+            return 'ra-'.$nm[1];
+        }
+        if (preg_match('/^UL\s(\w+)$/', $name, $nm)) {
+            return 'ul-'.strtolower($nm[1]);
+        }
+
         return match (true) {
-            in_array($name, ['NEC', 'NFPA', 'National Electrical Code'], true) => 'nec',
+            in_array($name, ['NEC', 'NFPA', 'NFPA 70', 'National Electrical Code'], true) => 'nec',
             in_array($name, ['PEC', 'Philippine Electrical Code'], true) => 'pec',
             default => 'bfp',
         };
