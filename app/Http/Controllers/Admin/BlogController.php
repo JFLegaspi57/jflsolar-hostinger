@@ -82,6 +82,8 @@ class BlogController extends Controller
             'title_tl' => $p->text('title_tl', 'Filipino title', 160) ?: null,
             'excerpt_tl' => $p->text('excerpt_tl', 'Filipino summary', 300) ?: null,
             'body_tl' => $p->text('body_tl', 'Filipino post', 40000) ?: null,
+            // Members only: visitors who are not signed in see the opening and an invitation to sign up.
+            'members_only' => $p->bool('members_only'),
         ];
         // Optional date shown on the post (e.g. to backdate an older story); blank keeps the first-publish date.
         $date = $p->date('published_on', 'Date shown on the post');

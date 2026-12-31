@@ -21,6 +21,7 @@
             <x-admin.textarea :form="$form" name="excerpt" label="Short summary" maxlength="300" rows="2" class="sm:col-span-2" hint="One or two sentences shown on the blog list and in search results." />
             <x-admin.textarea :form="$form" name="body" label="Post" required maxlength="40000" rows="16" class="sm:col-span-2"
                 hint="Each line becomes its own paragraph. Start a line with “## ” for a section heading and “-” for a bullet point. A short label before a colon (“Tip: …”) is shown in bold. For a link, write [link text](https://…)." />
+            <x-admin.checkbox :form="$form" name="members_only" label="Members only (visitors see only the opening and a sign-up invitation)" class="sm:col-span-2" />
         </x-admin.fieldset>
         <x-admin.fieldset legend="Filipino version (optional)">
             <p class="text-sm text-steel-600 sm:col-span-2">Shown at /blog/{{ $post?->slug ?: 'your-slug' }}/tagalog, with a “Basahin sa Filipino” link on the English post. Reactions and comments are shared by both versions. Leave the Filipino post blank to use the ready-made translation, if there is one, or to have no Filipino version.</p>

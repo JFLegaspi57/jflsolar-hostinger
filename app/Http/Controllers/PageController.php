@@ -463,8 +463,8 @@ class PageController extends Controller
         abort_if($tagalog && ! $tl, 404);
 
         $member = \App\Support\Members::current();
-        // Members (and signed-in staff) read the whole post; visitors see the opening and an invitation to sign up.
-        $fullAccess = $member !== null || auth('web')->check();
+        // Posts are public; a post marked members only shows visitors just the opening and an invitation to sign up.
+        $fullAccess = ! $post->members_only || $member !== null || auth('web')->check();
 
         return view('pages.blog-post', [
             'post' => $post, 'settings' => PublicContent::settings(), 'member' => $member, 'fullAccess' => $fullAccess,

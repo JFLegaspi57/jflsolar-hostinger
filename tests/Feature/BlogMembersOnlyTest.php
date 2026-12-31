@@ -21,7 +21,7 @@ class BlogMembersOnlyTest extends TestCase
         PublicContent::flush();
         Blog::ensureTables();
         BlogPost::query()->create(['title' => 'Inside the factory', 'slug' => 'inside-the-factory', 'status' => 'published',
-            'excerpt' => 'A short summary for the blog list.',
+            'excerpt' => 'A short summary for the blog list.', 'members_only' => true,
             'body' => "First paragraph about the visit.\n## The line\nSecond paragraph about the line.\nThird paragraph, members only.\n- A list item for members"]);
     }
 
@@ -36,6 +36,15 @@ class BlogMembersOnlyTest extends TestCase
             ->assertSee('"isAccessibleForFree":false', false);
         // The blog list still shows the excerpt to everyone.
         $this->get('/blog')->assertOk()->assertSee('A short summary for the blog list.');
+    }
+
+    public function test_posts_not_marked_members_only_are_public(): void
+    {
+        BlogPost::query()->create(['title' => 'Open to everyone', 'slug' => 'open-to-everyone', 'status' => 'published',
+            'body' => "First paragraph for everyone.\n## More\nThe rest of the story, also public."]);
+        $this->get('/blog/open-to-everyone')->assertOk()
+            ->assertSee('The rest of the story, also public.')->assertDontSee('Join free to read the rest')
+            ->assertDontSee('"isAccessibleForFree":false', false);
     }
 
     public function test_members_and_staff_read_the_whole_post(): void
