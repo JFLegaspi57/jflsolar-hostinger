@@ -1,4 +1,4 @@
-@props(['text', 'heading' => 'h2', 'videos' => false, 'photos' => null])
+@props(['text', 'heading' => 'h2', 'videos' => false, 'photos' => null, 'admin' => false])
 {{-- Plain-text body → paragraphs. No HTML is rendered.
      Each line is its own paragraph. Lines starting with "*", "-" or "•" become a ticked list.
      A line starting with "## " becomes a section heading (h2; pass heading="h3" when the page already uses h2).
@@ -78,10 +78,10 @@
             @endonce
             <figure style="margin: 1.5rem 0; width: 100%">
                 <button type="button" class="ip-open" aria-label="Open the picture full size" onclick="this.nextElementSibling.showModal()">
-                    <x-media-image :asset="$g['asset']" sizes="(min-width: 1024px) 760px, 100vw" fit="contain" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="height: auto" />
+                    <x-media-image :asset="$g['asset']" :admin="$admin" sizes="(min-width: 1024px) 760px, 100vw" fit="contain" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="height: auto" />
                 </button>
                 <dialog class="ip-dialog" aria-label="{{ $g['asset']->alt }}" onclick="if (event.target === this) this.close()">
-                    <img src="{{ $g['asset']->url($g['asset']->bestWidth(2400)) }}" alt="{{ $g['asset']->alt }}" loading="lazy" />
+                    <img src="{{ $g['asset']->url($g['asset']->bestWidth(2400), $admin) }}" alt="{{ $g['asset']->alt }}" loading="lazy" />
                     <button type="button" class="ip-close" onclick="this.closest('dialog').close()"><span aria-hidden="true">✕</span> Close</button>
                 </dialog>
                 @if ($g['asset']->caption)<figcaption class="mt-2 text-center text-sm text-steel-600">{{ $g['asset']->caption }}</figcaption>@endif
