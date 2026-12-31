@@ -10,6 +10,8 @@
      contains those words, right there in the text (the line is hidden when no photo matches).
      "[photo-left: words]" does the same, but from tablet width up the photo sits on the left (40% wide) with the
      following text and lists beside it on the right, until the next heading.
+     "[photo-left-hover: words]" (or "[photo-hover: words]") also pops the photo up large while the mouse is over it,
+     and closes it when the mouse leaves. Other photos open only on click.
      With :standards="true" (blog posts), names of electrical codes and standards (NEC, PEC, IEC ..., BFP, RA 9514)
      are shown in colour so readers see at a glance what the text is based on; IEC references stand out the most. --}}
 @php
@@ -26,11 +28,11 @@
                 $groups[] = ['type' => 'list', 'items' => []];
             }
             $groups[array_key_last($groups)]['items'][] = $m[1];
-        } elseif (preg_match('/^\[photo(-left)?:\s*(.{2,80})\]$/iu', $line, $m)) {
-            $needle = mb_strtolower(trim($m[2]));
+        } elseif (preg_match('/^\[photo(-left)?(-hover)?:\s*(.{2,80})\]$/iu', $line, $m)) {
+            $needle = mb_strtolower(trim($m[3]));
             $asset = collect($photos ?? [])->first(fn ($a) => str_contains(mb_strtolower((string) $a->caption), $needle) || str_contains(mb_strtolower((string) $a->alt), $needle));
             if ($asset) {
-                $groups[] = ['type' => 'photo', 'asset' => $asset, 'left' => $m[1] !== ''];
+                $groups[] = ['type' => 'photo', 'asset' => $asset, 'left' => $m[1] !== '', 'hover' => $m[2] !== ''];
             }
         } elseif ($videos && ($embed = \App\Support\VideoEmbed::fromLine($line))) {
             $groups[] = ['type' => 'video', 'text' => $line] + $embed;
@@ -164,7 +166,7 @@
                     .ip-row-text > * + * { margin-top: 1rem; }
                     .ip-left { margin: .25rem 0 1rem !important; }
                     @media (min-width: 40rem) { .ip-row { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 1.75rem; align-items: start; } }
-                    /* Mouse hover: the picture pops up large, and closes when the mouse leaves it. The pop-up ignores the mouse, so the pointer stays on the picture underneath. */
+                    /* [photo-left-hover: ...] only: the picture pops up large on mouse hover, and closes when the mouse leaves it. The pop-up ignores the mouse, so the pointer stays on the picture underneath. */
                     .ip-hover { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 2vh 2vw; background: rgb(15 20 28 / .55); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; }
                     .ip-hover.is-on { opacity: 1; visibility: visible; transition: opacity .15s ease; }
                     .ip-hover img { max-width: min(92vw, 100rem); max-height: 90vh; width: auto; height: auto; border-radius: .5rem; background: #fff; box-shadow: 0 20px 60px rgb(0 0 0 / .45); }
@@ -175,7 +177,7 @@
                         let pop, timer;
                         const hide = () => { clearTimeout(timer); pop && pop.classList.remove('is-on'); };
                         document.addEventListener('mouseover', (e) => {
-                            const btn = e.target.closest && e.target.closest('.ip-open');
+                            const btn = e.target.closest && e.target.closest('.ip-zoom');
                             if (!btn || btn.contains(e.relatedTarget)) return;
                             const src = btn.nextElementSibling && btn.nextElementSibling.querySelector('img');
                             if (!src) return;
@@ -184,7 +186,7 @@
                             timer = setTimeout(() => { const img = pop.firstChild; img.src = src.currentSrc || src.src; img.alt = ''; pop.classList.add('is-on'); }, 200);
                         });
                         document.addEventListener('mouseout', (e) => {
-                            const btn = e.target.closest && e.target.closest('.ip-open');
+                            const btn = e.target.closest && e.target.closest('.ip-zoom');
                             if (btn && !btn.contains(e.relatedTarget)) hide();
                         });
                         document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.ip-open')) hide(); }, true);
@@ -193,7 +195,7 @@
                 </script>
             @endonce
             <figure @class(['ip-left' => $g['left'] ?? false]) style="margin: 1.5rem 0; width: 100%">
-                <button type="button" class="ip-open" aria-label="Open the picture full size" onclick="this.nextElementSibling.showModal()">
+                <button type="button" @class(['ip-open', 'ip-zoom' => $g['hover'] ?? false]) aria-label="Open the picture full size" onclick="this.nextElementSibling.showModal()">
                     <x-media-image :asset="$g['asset']" :admin="$admin" sizes="(min-width: 1024px) 760px, 100vw" fit="contain" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="height: auto" />
                 </button>
                 <dialog class="ip-dialog" aria-label="{{ $g['asset']->alt }}" onclick="if (event.target === this) this.close()">
