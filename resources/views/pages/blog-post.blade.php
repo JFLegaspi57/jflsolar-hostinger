@@ -147,7 +147,7 @@
                 : $title;
         @endphp
         <x-page-hero eyebrow="Blog" :title="$heroTitle" :image="$post->cover->url($post->cover->bestWidth(1280), $am)" :srcset="$post->cover->srcset($am)"
-            :image-alt="$post->cover->alt" :focus="$heroFocus" :flip="true" protect tall title-class="text-3xl leading-[1.08] font-extrabold sm:text-4xl" />
+            :image-alt="$post->cover->alt" :focus="$heroFocus" split protect tall title-class="text-3xl leading-[1.08] font-extrabold sm:text-4xl" />
     @else
         <x-page-header eyebrow="Blog" :title="$title" />
     @endif
