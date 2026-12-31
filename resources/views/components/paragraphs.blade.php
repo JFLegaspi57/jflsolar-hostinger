@@ -148,7 +148,7 @@
             {!! '<div class="ip-row"><div class="ip-row-media">' !!}
         @endif
         @if ($g['type'] === 'sub')
-            <p style="margin-top: .25rem !important; font-size: .95rem; font-style: italic; color: #52606d">{{ $inline($g['text']) }}</p>
+            <p style="margin-top: -.6rem !important; line-height: 1.3; font-size: .95rem; font-style: italic; color: #52606d">{{ $inline($g['text']) }}</p>
         @elseif ($g['type'] === 'rowend')
             {{-- ends a left-photo row; shows nothing --}}
         @elseif ($g['type'] === 'h')
