@@ -8,6 +8,8 @@
      (an emoji in front is fine) also shows the video player above the link.
      With :photos (a blog post's photos), a line "[photo: words]" shows the post's photo whose caption or alt text
      contains those words, right there in the text (the line is hidden when no photo matches).
+     "[photo-left: words]" does the same, but from tablet width up the photo sits on the left (40% wide) with the
+     following text and lists beside it on the right, until the next heading.
      With :standards="true" (blog posts), names of electrical codes and standards (NEC, PEC, IEC ..., BFP, RA 9514)
      are shown in colour so readers see at a glance what the text is based on; IEC references stand out the most. --}}
 @php
@@ -24,11 +26,11 @@
                 $groups[] = ['type' => 'list', 'items' => []];
             }
             $groups[array_key_last($groups)]['items'][] = $m[1];
-        } elseif (preg_match('/^\[photo:\s*(.{2,80})\]$/iu', $line, $m)) {
-            $needle = mb_strtolower(trim($m[1]));
+        } elseif (preg_match('/^\[photo(-left)?:\s*(.{2,80})\]$/iu', $line, $m)) {
+            $needle = mb_strtolower(trim($m[2]));
             $asset = collect($photos ?? [])->first(fn ($a) => str_contains(mb_strtolower((string) $a->caption), $needle) || str_contains(mb_strtolower((string) $a->alt), $needle));
             if ($asset) {
-                $groups[] = ['type' => 'photo', 'asset' => $asset];
+                $groups[] = ['type' => 'photo', 'asset' => $asset, 'left' => $m[1] !== ''];
             }
         } elseif ($videos && ($embed = \App\Support\VideoEmbed::fromLine($line))) {
             $groups[] = ['type' => 'video', 'text' => $line] + $embed;
@@ -83,10 +85,10 @@
         </style>
     @endonce
 @endif
-<div {{ $attributes->merge(['class' => 'space-y-4']) }}>
+<div {{ $attributes->merge(['class' => 'space-y-4']) }} style="display: flow-root">
     @foreach ($groups as $g)
         @if ($g['type'] === 'h')
-            <{{ $heading }} class="text-2xl font-extrabold text-steel-950" style="padding-top: .75rem">{{ $g['text'] }}</{{ $heading }}>
+            <{{ $heading }} class="text-2xl font-extrabold text-steel-950" style="padding-top: .75rem; clear: both">{{ $g['text'] }}</{{ $heading }}>
         @elseif ($g['type'] === 'list')
             <ul class="space-y-2">
                 @foreach ($g['items'] as $item)
@@ -104,9 +106,10 @@
                     .ip-dialog img { max-width: min(96vw, 110rem); max-height: 88vh; width: auto; height: auto; border-radius: .5rem; background: #fff; }
                     .ip-close { position: fixed; top: 1rem; right: 1rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.9rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; font-weight: 700; cursor: pointer; }
                     .ip-close:hover, .ip-close:focus-visible { background: rgb(255 255 255 / .25); }
+                    @media (min-width: 40rem) { .ip-left { float: left; width: 40% !important; margin: .25rem 1.75rem 1rem 0 !important; } }
                 </style>
             @endonce
-            <figure style="margin: 1.5rem 0; width: 100%">
+            <figure @class(['ip-left' => $g['left'] ?? false]) style="margin: 1.5rem 0; width: 100%">
                 <button type="button" class="ip-open" aria-label="Open the picture full size" onclick="this.nextElementSibling.showModal()">
                     <x-media-image :asset="$g['asset']" :admin="$admin" sizes="(min-width: 1024px) 760px, 100vw" fit="contain" class="rounded-[var(--radius-panel)] border border-steel-200 bg-white" style="height: auto" />
                 </button>
