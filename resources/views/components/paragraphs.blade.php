@@ -26,7 +26,12 @@
             $groups[] = ['type' => 'h', 'text' => $m[1]];
         } elseif (preg_match('/^[*\-•]\s+(.+)$/u', $line, $m)) {
             if (! $groups || end($groups)['type'] !== 'list') {
-                $groups[] = ['type' => 'list', 'items' => []];
+                // A list right after a "Cons:" / "Mga disbentahe:" line gets red crosses; one after "Pros:" / "Mga bentahe:" green checks.
+                $prev = $groups ? end($groups) : null;
+                $prevText = ($prev && $prev['type'] === 'p') ? mb_strtolower(trim((string) $prev['text'])) : '';
+                $tone = preg_match('/^(cons|disadvantages|mga disbentahe|disbentahe)\s*:?$/u', $prevText) ? 'con'
+                    : (preg_match('/^(pros|advantages|mga bentahe|bentahe)\s*:?$/u', $prevText) ? 'pro' : null);
+                $groups[] = ['type' => 'list', 'items' => [], 'tone' => $tone];
             }
             $groups[array_key_last($groups)]['items'][] = $m[1];
         } elseif (preg_match('/^\[\/photo(-left)?\]$/iu', $line)) {
@@ -154,7 +159,7 @@
                             $refIds[$k] = 'used';
                         }
                     @endphp
-                    <li @if ($liId) id="{{ $liId }}" @endif class="flex items-start gap-2.5"><x-icon name="check" class="mt-1 size-4 shrink-0 text-gold-800" /><span>@if ($label){{ $labelHtml($label) }} @endif{{ $inline($rest) }}</span></li>
+                    <li @if ($liId) id="{{ $liId }}" @endif class="flex items-start gap-2.5">@if (($g['tone'] ?? null) === 'con')<x-icon name="x" class="mt-1 size-4 shrink-0" style="color: #c0392b" />@elseif (($g['tone'] ?? null) === 'pro')<x-icon name="check" class="mt-1 size-4 shrink-0" style="color: #2f8f5b" />@else<x-icon name="check" class="mt-1 size-4 shrink-0 text-gold-800" />@endif<span>@if ($label){{ $labelHtml($label) }} @endif{{ $inline($rest) }}</span></li>
                 @endforeach
             </ul>
         @elseif ($g['type'] === 'photo')
