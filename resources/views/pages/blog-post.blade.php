@@ -174,9 +174,9 @@
                 <div class="bp-video-inline">@include('partials.blog-video', ['video' => $video])</div>
             @endif
             @if ($fullAccess)
-                <x-paragraphs :text="$text" :videos="true" :photos="$post->photos" :admin="$am" class="mt-8 text-lg leading-relaxed text-steel-800" />
+                <x-paragraphs :text="$text" :videos="true" :photos="$post->photos" :admin="$am" :standards="true" class="mt-8 text-lg leading-relaxed text-steel-800" />
             @else
-                <div class="bp-preview"><x-paragraphs :text="$preview" :videos="true" class="mt-8 text-lg leading-relaxed text-steel-800" /></div>
+                <div class="bp-preview"><x-paragraphs :text="$preview" :videos="true" :standards="true" class="mt-8 text-lg leading-relaxed text-steel-800" /></div>
                 @php
                     $lockedPhotos = $lockedPhotos ?? 0;
                     $g = $tagalog ? [
