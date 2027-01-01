@@ -1,29 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Buckny"><title>Buckny</title>
-  <circle cx="32" cy="32" r="32" fill="#e8f2fb"/>
+  <defs><clipPath id="bk-c"><circle cx="32" cy="32" r="32"/></clipPath></defs>
+  <circle cx="32" cy="32" r="32" fill="#FFF3D6"/>
+  <g clip-path="url(#bk-c)">
+    <!-- shirt -->
+    <path d="M7 66c1-12 10-18 25-18s24 6 25 18z" fill="#323E4F"/>
+    <path d="M26 48.6l6 6.4 6-6.4" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="45" cy="57" r="2.4" fill="#FFAF00"/><g stroke="#FFAF00" stroke-width="1" stroke-linecap="round"><line x1="45" y1="52.6" x2="45" y2="53.6"/><line x1="40.6" y1="57" x2="41.6" y2="57"/><line x1="48.4" y1="57" x2="49.4" y2="57"/><line x1="41.9" y1="53.9" x2="42.6" y2="54.6"/><line x1="48.1" y1="53.9" x2="47.4" y2="54.6"/></g>
+    <!-- neck -->
+    <path d="M27.5 41h9v8.5c-3 1.6-6 1.6-9 0z" fill="#DFA27A"/>
+  </g>
   <!-- ears -->
-  <ellipse cx="13.5" cy="36" rx="4.2" ry="5.2" fill="#f6c9a8" stroke="#3b2a1e" stroke-width="1.4"/>
-  <ellipse cx="50.5" cy="36" rx="4.2" ry="5.2" fill="#f6c9a8" stroke="#3b2a1e" stroke-width="1.4"/>
+  <ellipse cx="18" cy="33" rx="3.2" ry="4.2" fill="#EDB68F"/>
+  <ellipse cx="46" cy="33" rx="3.2" ry="4.2" fill="#EDB68F"/>
   <!-- face -->
-  <path d="M15 33c0-11 7.6-17 17-17s17 6 17 17c0 10.5-7.4 18.5-17 18.5S15 43.5 15 33z" fill="#fbd7bb" stroke="#3b2a1e" stroke-width="1.6"/>
-  <!-- hair: spiky blond -->
-  <path d="M12.5 33c-1.5-7 0-12.5 4-16.5l-1.5-5 5.5 2.2 2-6 4.2 4.6 4.3-6.3 3.6 6.6 5.2-4.5 1 6.3 6.2-1.4-2.4 5.6c4 4 5.4 9 4 14.4-2-3.6-4.6-6.2-8.4-7.6l.6 4.6-4.6-3.6-2 4.2-3-4.6-3.6 4.6-1.6-4.8-4.4 3.8.4-4.6c-4.3 1.6-7.5 4.5-10.5 8z" fill="#ffd23f" stroke="#3b2a1e" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M24 13.5l2.8 3.4M33.8 11.6l.8 4.4M42.5 13.4l-1.4 4" stroke="#e8a900" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M18.5 29c0-8 6-12.5 13.5-12.5S45.5 21 45.5 29v3.5c0 8.5-6 14-13.5 14s-13.5-5.5-13.5-14z" fill="#F4C7A1"/>
+  <!-- hair under the helmet -->
+  <path d="M18.6 31c-.4-2.6 0-4.6 1-6h24.8c1 1.4 1.4 3.4 1 6-.6-1.8-1.6-3-2.8-3.6-1.4.8-3.4 1.1-5.4.8l-1.6-1.6-1.8 1.8c-2 .2-4 0-5.6-.8l-1.6 1.2c-1.8.2-3.6 0-5-.9-1.5.8-2.5 1.8-3 3.1z" fill="#2B2118"/>
+  <!-- hard hat -->
+  <path d="M16.5 26C16.5 15 23.2 9 32 9s15.5 6 15.5 17z" fill="#FFAF00"/>
+  <path d="M28.6 9.4c.8-.3 2.2-.4 3.4-.4s2.6.1 3.4.4V24h-6.8z" fill="#FFC84A"/>
+  <path d="M21.5 14.5c-2 2.6-3 5.8-3.2 9.5" fill="none" stroke="#FFD77A" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="12.5" y="24.2" width="39" height="4.6" rx="2.3" fill="#E89A00"/>
+  <!-- sun emblem on the hat -->
+  <g transform="translate(32 17.6)">
+    <circle r="2.6" fill="#FFFFFF"/>
+    <g stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round">
+      <line y1="-4.1" y2="-5.3"/><line y1="4.1" y2="5.3"/><line x1="-4.1" x2="-5.3"/><line x1="4.1" x2="5.3"/>
+      <line x1="-2.9" y1="-2.9" x2="-3.7" y2="-3.7"/><line x1="2.9" y1="-2.9" x2="3.7" y2="-3.7"/><line x1="-2.9" y1="2.9" x2="-3.7" y2="3.7"/><line x1="2.9" y1="2.9" x2="3.7" y2="3.7"/>
+    </g>
+  </g>
   <!-- brows -->
-  <path d="M21.5 30.2c2-1.6 4.6-1.8 6.6-.6M36 29.6c2-1.2 4.6-1 6.6.6" fill="none" stroke="#b07a1a" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22.6 30.4c1.6-1 3.6-1.1 5.2-.3M36.2 30.1c1.6-.8 3.6-.7 5.2.3" fill="none" stroke="#2B2118" stroke-width="1.5" stroke-linecap="round"/>
   <!-- eyes -->
-  <ellipse cx="25.2" cy="35" rx="2.5" ry="3.1" fill="#1f2937"/>
-  <ellipse cx="38.8" cy="35" rx="2.5" ry="3.1" fill="#1f2937"/>
-  <circle cx="26.1" cy="33.8" r=".9" fill="#fff"/>
-  <circle cx="39.7" cy="33.8" r=".9" fill="#fff"/>
+  <ellipse cx="25.6" cy="34.4" rx="2.2" ry="2.8" fill="#1F2937"/>
+  <ellipse cx="38.4" cy="34.4" rx="2.2" ry="2.8" fill="#1F2937"/>
+  <circle cx="26.4" cy="33.3" r=".85" fill="#FFFFFF"/>
+  <circle cx="39.2" cy="33.3" r=".85" fill="#FFFFFF"/>
   <!-- cheeks -->
-  <ellipse cx="20" cy="41" rx="2.6" ry="1.6" fill="#f59ab0" opacity=".75"/>
-  <ellipse cx="44" cy="41" rx="2.6" ry="1.6" fill="#f59ab0" opacity=".75"/>
+  <ellipse cx="21.6" cy="39.3" rx="2.4" ry="1.4" fill="#F29A8B" opacity=".7"/>
+  <ellipse cx="42.4" cy="39.3" rx="2.4" ry="1.4" fill="#F29A8B" opacity=".7"/>
   <!-- smile -->
-  <path d="M25 41.5c1.6 5.2 12.4 5.2 14 0z" fill="#9b2c2c" stroke="#3b2a1e" stroke-width="1.3" stroke-linejoin="round"/>
-  <path d="M27.2 44.6c2.6 1.9 7 1.9 9.6 0-1.4-1.3-3-1.9-4.8-1.9s-3.4.6-4.8 1.9z" fill="#f28b9b"/>
-  <path d="M26 41.7h12" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-  <!-- little sun badge (JFL Solar) -->
-  <circle cx="49.5" cy="51.5" r="8" fill="#fff"/>
-  <g stroke="#f5b400" stroke-width="1.5" stroke-linecap="round"><line x1="49.5" y1="45.3" x2="49.5" y2="46.9" transform="rotate(0 49.5 51.5)"/><line x1="49.5" y1="45.3" x2="49.5" y2="46.9" transform="rotate(45 49.5 51.5)"/><line x1="49.5" y1="45.3" x2="49.5" y2="46.9" transform="rotate(90 49.5 51.5)"/><line x1="49.5" y1="45.3" x2="49.5" y2="46.9" transform="rotate(135 49.5 51.5)"/><line x1="49.5" y1="45.3" x2="49.5" y2="46.9" transform="rotate(180 49.5 51.5)"/><line x1="49.5" y1="45.3" x2="49.5" y2="46.9" transform="rotate(225 49.5 51.5)"/><line x1="49.5" y1="45.3" x2="49.5" y2="46.9" transform="rotate(270 49.5 51.5)"/><line x1="49.5" y1="45.3" x2="49.5" y2="46.9" transform="rotate(315 49.5 51.5)"/></g>
-  <circle cx="49.5" cy="51.5" r="3.4" fill="#f5b400"/>
+  <path d="M27 39.6c1.5 4.6 8.5 4.6 10 0-3.2.9-6.8.9-10 0z" fill="#8E2B2B"/>
+  <path d="M27.6 39.9c2.9.7 5.9.7 8.8 0" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/>
+  <!-- headset -->
+  <circle cx="18" cy="33.5" r="3.5" fill="#323E4F"/>
+  <circle cx="18" cy="33.5" r="1.4" fill="#4D5B6F"/>
+  <path d="M18.6 37c.8 4.4 3.4 6.6 7.4 6.8" fill="none" stroke="#323E4F" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="26.6" cy="43.8" r="1.7" fill="#FFAF00"/>
 </svg>
