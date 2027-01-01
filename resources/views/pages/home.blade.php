@@ -132,7 +132,6 @@
         </x-container>
     </section>
     @include('partials.hero-tilt')
-    @include('partials.job-opening-strip')
 
     {{-- New arrival: GoodWe 16kW hybrid inverter (ES G3), just before What's Hot. Phones: text, then the whole square product picture.
          900px and wider: picture left, text right (the mirror of What's Hot). The picture is never cropped. --}}
