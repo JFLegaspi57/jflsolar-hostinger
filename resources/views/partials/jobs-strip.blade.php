@@ -1,7 +1,7 @@
 {{-- Job openings strip above the header, shown whenever there is no holiday greeting (see App\Support\Holiday). Navy and gold, like the holiday strip. --}}
 @if (! \App\Support\Holiday::season())
     <div class="jobs-strip"><a class="js-link" href="/job-opening">
-        <span class="js-main">We're hiring!</span><span class="js-dot" aria-hidden="true">✦</span><span class="js-sub">Solar PV Engineer · Sales Assistant · Installer Driver</span><span class="js-dot" aria-hidden="true">✦</span><span class="js-cta">🚭 Non-smokers only · See job openings →</span>
+        <span class="js-main">We're hiring!</span><span class="js-dot" aria-hidden="true">✦</span><span class="js-sub">Solar PV Engineer · Sales Assistant · Installer Driver</span><span class="js-dot" aria-hidden="true">✦</span><span class="js-cta">See job openings →</span>
     </a></div>
     <style>
         .jobs-strip { background: #172033; border-bottom: 1px solid rgb(212 175 55 / .45); text-align: center; }
