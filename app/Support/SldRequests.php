@@ -27,14 +27,17 @@ final class SldRequests
 
     public const LAUNCH_SLOTS = 100;
 
+    /** Launch-offer plan sets JF made outside the online form (they use up slots too). */
+    public const LAUNCH_USED_OFFLINE = 2;
+
     public static function launchUsed(): int
     {
         try {
             self::ensureTable();
 
-            return DB::table(self::TABLE)->where('plan_type', 'standard')->where('status', '!=', 'cancelled')->count();
+            return self::LAUNCH_USED_OFFLINE + DB::table(self::TABLE)->where('plan_type', 'standard')->where('status', '!=', 'cancelled')->count();
         } catch (\Throwable) {
-            return 0;
+            return self::LAUNCH_USED_OFFLINE;
         }
     }
 
