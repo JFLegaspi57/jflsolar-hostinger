@@ -1,5 +1,4 @@
-{{-- Holiday touches (see App\Support\Holiday): light snow over the dark page
-     banners. All decorative (aria-hidden, no clicks); "reduce motion" users get them still,
+{{-- Holiday touches (see App\Support\Holiday): (snow removed Jan 1, 2027). All decorative (aria-hidden, no clicks); "reduce motion" users get them still,
      without the snow. --}}
 @php $season = \App\Support\Holiday::season(); @endphp
 @if ($season)
@@ -25,30 +24,6 @@
     <script>
     (function () {
         var season = @js($season);
-        // Snow over the dark page banners (home and inner pages), only for visitors who allow motion.
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        document.querySelectorAll('section[aria-labelledby="hero-title"], section[aria-labelledby="page-hero-title"]').forEach(function (sec) {
-            var c = document.createElement('canvas'); c.className = 'holiday-snow'; c.setAttribute('aria-hidden', 'true');
-            sec.appendChild(c);
-            var ctx = c.getContext('2d'), flakes = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), running = false, raf = 0;
-            function size() { w = sec.clientWidth; h = sec.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-            function make(top) { return { x: Math.random() * w, y: top ? -5 : Math.random() * h, r: 1 + Math.random() * 2.2, s: .3 + Math.random() * .8, d: Math.random() * 6.28, o: .45 + Math.random() * .45 }; }
-            size(); var n = Math.round(Math.min(70, w / 14)); for (var i = 0; i < n; i++) flakes.push(make(false));
-            function tick() {
-                ctx.clearRect(0, 0, w, h);
-                for (var i = 0; i < flakes.length; i++) {
-                    var f = flakes[i]; f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .35;
-                    if (f.y > h + 5) flakes[i] = f = make(true);
-                    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')'; ctx.fill();
-                }
-                raf = requestAnimationFrame(tick);
-            }
-            new IntersectionObserver(function (es) {
-                var vis = es[0].isIntersecting;
-                if (vis && !running) { running = true; tick(); } else if (!vis && running) { running = false; cancelAnimationFrame(raf); }
-            }).observe(sec);
-            window.addEventListener('resize', size);
-        });
     })();
     </script>
 @endif
