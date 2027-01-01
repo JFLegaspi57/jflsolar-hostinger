@@ -29,11 +29,12 @@
             'tags' => ['Full-time', 'Installations & driving', '📍 Dasmariñas, Cavite'],
             'pay' => '💰 Monthly salary + meal allowance + installation incentives',
             'do' => ['Install Solar PV Systems on site with our team: solar panels, mounting rails, inverters, batteries and wiring', 'Drive the company vehicle: deliver materials and bring the team to installation sites', 'Load, unload and take care of our tools and materials', 'Help with maintenance, troubleshooting and after-sales service visits', 'Keep every job site clean and safe'],
-            'want' => ['Must live in Cavite (we do not offer staff housing)', 'Valid driver\'s license (4-wheel)', 'TESDA NC II, or experience in Solar PV installations', 'Non-smoker', 'Not afraid of rooftops, heights and hard work', 'Careful, safe driver who knows the roads around Cavite and Metro Manila', 'Honest, a team player, here for the long term'],
+            'want' => ['Must live in Cavite (we do not offer staff housing)', 'Valid driver\'s license (4-wheel)', 'TESDA NC II, or experience in Solar PV installations', 'Not afraid of rooftops, heights and hard work', 'Careful, safe driver who knows the roads around Cavite and Metro Manila', 'Honest, a team player, here for the long term'],
             'img' => 'hiring-installer-driver', 'v' => 2,
             'alt' => 'JFL Solar hiring poster: Installer Driver, full-time in Dasmariñas, Cavite',
         ],
     ];
+    $strict = 'Strictly NON-SMOKER and NO VAPING';
     $mail = fn (string $t) => 'mailto:info@jflsolar.ph?subject='.rawurlencode($t.' – Your Full Name');
 @endphp
 <x-site-layout title="Job Openings – Solar PV Engineer, Sales Assistant & Installer Driver" path="/job-opening" :reviews-above-footer="false"
@@ -74,6 +75,7 @@
                             </div>
                             <div class="rounded-2xl border border-steel-200 bg-white p-6 shadow-sm">
                                 <h3 class="text-lg font-bold tracking-wide text-gold-800 uppercase">What we're looking for</h3>
+                                <p class="mt-4 flex items-center gap-3 rounded-xl px-4 py-3 font-extrabold" style="border: 2px solid #c0392b; background: #fdecea; color: #b03020"><span class="text-2xl leading-none" aria-hidden="true">🚭</span><span>{{ $strict }}</span></p>
                                 <ul class="mt-4 space-y-3 text-steel-800">
                                     @foreach ($j['want'] as $t)
                                         <li class="flex gap-3"><span class="{{ $dot }}" aria-hidden="true"></span><span>{{ $t }}</span></li>
