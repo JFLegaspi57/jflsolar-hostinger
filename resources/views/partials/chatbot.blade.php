@@ -87,13 +87,13 @@
         @media print { #jfl-chat { display: none !important; } }
     </style>
     <button type="button" id="jfl-chat-btn" aria-expanded="false" aria-controls="jfl-chat-panel">
-        <img src="/images/buckny.jpg?v=4" alt="" width="40" height="40" class="jc-face">
+        <img src="/images/buckny.jpg?v=5" alt="" width="40" height="40" class="jc-face">
         <span class="jc-label">Ask Buckny</span>
     </button>
     <span class="jc-say" aria-hidden="true">Hello, I’m Buckny. How may I help you today?</span>
     <section id="jfl-chat-panel" role="dialog" aria-label="Buckny, the JFL Solar chat assistant" hidden>
         <div class="jc-head">
-            <img src="/images/buckny.jpg?v=4" alt="" width="40" height="40" class="jc-face jc-face-head" title="Click me to say hello">
+            <img src="/images/buckny.jpg?v=5" alt="" width="40" height="40" class="jc-face jc-face-head" title="Click me to say hello">
             <p style="margin-right: auto"><span data-chat-title>Buckny</span><small data-chat-sub>Happy to serve!</small></p>
             <span class="jc-say jc-say-head" aria-hidden="true">Hello, I’m Buckny. How may I help you today?</span>
             <div>
