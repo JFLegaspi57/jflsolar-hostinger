@@ -1,4 +1,4 @@
-{{-- "Job openings" link line (home page under the banner, top of the member account page).
+{{-- "Job openings" link line (top of every page, above the main menu, via partials.jobs-strip).
      To stop showing it when the job is filled, set Site::JOB_OPENING_STRIP to false. --}}
 @if (\App\Support\Site::JOB_OPENING_STRIP)
     <a href="/job-opening" class="job-strip group block border-y border-gold-500/60 bg-steel-950 text-white no-underline hover:bg-steel-900 {{ $class ?? '' }}">
