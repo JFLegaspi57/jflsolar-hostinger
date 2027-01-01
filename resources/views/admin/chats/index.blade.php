@@ -3,8 +3,8 @@
     $tab = 'inline-flex min-h-11 items-center gap-1.5 rounded-full border border-steel-300 px-4 text-sm font-semibold text-steel-800 aria-[current=page]:border-steel-900 aria-[current=page]:bg-steel-900 aria-[current=page]:text-white';
     $langs = ['en' => 'English', 'fil' => 'Filipino'];
 @endphp
-<x-admin.layout title="Buckny chats">
-    <x-admin.page-title title="Buckny chats" :intro="'What visitors ask Buckny, and his answers. Newest first; chats are deleted after '.ChatLog::KEEP_DAYS.' days. Today: '.$today.' '.($today === 1 ? 'chat' : 'chats').'.'" />
+<x-admin.layout title="Sonne chats">
+    <x-admin.page-title title="Sonne chats" :intro="'What visitors ask Sonne, and his answers. Newest first; chats are deleted after '.ChatLog::KEEP_DAYS.' days. Today: '.$today.' '.($today === 1 ? 'chat' : 'chats').'.'" />
 
     <div class="mb-4 flex flex-wrap items-center gap-2">
         <nav aria-label="Filter chats" class="flex flex-wrap gap-2">
@@ -26,7 +26,7 @@
     @endif
 
     @if ($chats->isEmpty())
-        <p class="rounded-[var(--radius-panel)] border border-dashed border-steel-300 bg-white p-8 text-center text-steel-700">{{ $search !== '' ? 'No chats with “'.$search.'”.' : 'No chats yet. They appear here as soon as a visitor asks Buckny something.' }}</p>
+        <p class="rounded-[var(--radius-panel)] border border-dashed border-steel-300 bg-white p-8 text-center text-steel-700">{{ $search !== '' ? 'No chats with “'.$search.'”.' : 'No chats yet. They appear here as soon as a visitor asks Sonne something.' }}</p>
     @else
         <ul class="divide-y divide-steel-200 rounded-[var(--radius-panel)] border border-steel-200 bg-white">
             @foreach ($chats as $c)

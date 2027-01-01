@@ -33,7 +33,7 @@ class ChatbotTest extends TestCase
         $this->postJson('/chat', ['messages' => [['role' => 'user', 'content' => 'Hi']]])->assertNotFound();
 
         $this->on();
-        $this->get('/')->assertOk()->assertSee('id="jfl-chat"', false)->assertSee('Ask Buckny');
+        $this->get('/')->assertOk()->assertSee('id="jfl-chat"', false)->assertSee('Ask Sonne');
         $this->get('/privacy')->assertSee('id="chat"', false)->assertSee('Claude by Anthropic');
     }
 
@@ -104,7 +104,7 @@ class ChatbotTest extends TestCase
             ->assertJsonPath('callback', false)->assertJson(fn ($j) => $j->where('reply', fn ($r) => str_contains($r, 'call us at'))->etc());
     }
 
-    public function test_buckny_reads_service_payment_and_guide_pages_and_seminars(): void
+    public function test_sonne_reads_service_payment_and_guide_pages_and_seminars(): void
     {
         $system = Chatbot::systemPrompt();
 

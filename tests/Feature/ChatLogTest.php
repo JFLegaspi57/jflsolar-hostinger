@@ -62,7 +62,7 @@ class ChatLogTest extends TestCase
             ->assertSee('<strong>₱6,300</strong>', false);
         $this->getJson('/admin/chats/new-count')->assertJson(['count' => 0]);
         $this->get('/admin/chats')->assertDontSee('Mark all as read');
-        $this->get('/admin')->assertSee('View Buckny chats');
+        $this->get('/admin')->assertSee('View Sonne chats');
 
         $this->post('/admin/chats/'.$row->id.'/delete')->assertRedirect('/admin/chats');
         $this->assertSame(0, ChatLog::query()->count());
@@ -88,7 +88,7 @@ class ChatLogTest extends TestCase
     {
         Http::fakeSequence('api.anthropic.com/*')
             ->push(['content' => [['type' => 'text', 'text' => 'Hello! How can I help?']], 'stop_reason' => 'end_turn'])
-            ->push(['content' => [['type' => 'text', 'text' => 'Buckny again here.']], 'stop_reason' => 'end_turn']);
+            ->push(['content' => [['type' => 'text', 'text' => 'Sonne again here.']], 'stop_reason' => 'end_turn']);
         $cid = '5b2a9c1e-1111-4222-8333-944455556666';
         $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi']]])->assertOk()->assertJson(['count' => 2]);
         $row = ChatLog::query()->first();
@@ -101,10 +101,10 @@ class ChatLogTest extends TestCase
         $this->get('/admin/chats/'.$row->id)->assertSee('Take over this chat');
         $this->post('/admin/chats/'.$row->id.'/takeover')->assertRedirect('/admin/chats/'.$row->id.'#reply');
         $this->post('/admin/chats/'.$row->id.'/reply', ['text' => 'Hi, JF here. What system are you planning?'])->assertRedirect();
-        $this->get('/admin/chats/'.$row->id)->assertSee('Hand back to Buckny')->assertSee('JF · JFL Solar');
+        $this->get('/admin/chats/'.$row->id)->assertSee('Hand back to Sonne')->assertSee('JF · JFL Solar');
         $this->get('/admin/chats')->assertSee('Live');
 
-        // The visitor's chat picks up the note and the reply; their messages go to staff, not to Buckny.
+        // The visitor's chat picks up the note and the reply; their messages go to staff, not to Sonne.
         $this->getJson('/chat/poll?cid='.$cid.'&since=2')->assertJson(['live' => true, 'agent' => 'JF', 'count' => 4, 'messages' => [
             ['i' => 2, 'role' => 'note', 'content' => 'JF from JFL Solar joined the chat.'],
             ['i' => 3, 'role' => 'agent', 'name' => 'JF', 'content' => 'Hi, JF here. What system are you planning?'],
@@ -115,26 +115,26 @@ class ChatLogTest extends TestCase
         Http::assertSentCount(1);
         $this->getJson('/admin/chats/'.$row->id.'/poll?since=4')->assertJson(['live' => true, 'count' => 6, 'messages' => [['role' => 'user', 'content' => 'A 10kW hybrid'], ['role' => 'user', 'content' => 'With 2 batteries']]]);
 
-        // Handing back: Buckny answers again and the whole conversation stays in one record.
+        // Handing back: Sonne answers again and the whole conversation stays in one record.
         $this->post('/admin/chats/'.$row->id.'/release')->assertRedirect();
-        $this->getJson('/chat/poll?cid='.$cid.'&since=6')->assertJson(['live' => false, 'messages' => [['role' => 'note', 'content' => 'JF left the chat. Buckny is back to help you.']]]);
+        $this->getJson('/chat/poll?cid='.$cid.'&since=6')->assertJson(['live' => false, 'messages' => [['role' => 'note', 'content' => 'JF left the chat. Sonne is back to help you.']]]);
         $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi'], ['role' => 'assistant', 'content' => 'Hello!'], ['role' => 'user', 'content' => 'Thanks, and the price?']]])
-            ->assertOk()->assertJson(['reply' => 'Buckny again here.', 'count' => 9]);
+            ->assertOk()->assertJson(['reply' => 'Sonne again here.', 'count' => 9]);
         $roles = array_column(ChatLog::messages(ChatLog::query()->first()), 'role');
         $this->assertSame(['user', 'assistant', 'note', 'agent', 'user', 'user', 'note', 'user', 'assistant'], $roles);
     }
 
     public function test_a_takeover_lapses_when_staff_stop_replying(): void
     {
-        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => 'Buckny here.']], 'stop_reason' => 'end_turn'])]);
+        Http::fake(['api.anthropic.com/*' => Http::response(['content' => [['type' => 'text', 'text' => 'Sonne here.']], 'stop_reason' => 'end_turn'])]);
         $cid = '6b2a9c1e-1111-4222-8333-944455556666';
         $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi']]])->assertOk();
         $row = ChatLog::query()->first();
         ChatLog::takeOver($row, 'JF');
         ChatLog::query()->update(['agent_at' => now()->subMinutes(ChatLog::LIVE_MINUTES + 1)]);
 
-        $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi'], ['role' => 'assistant', 'content' => 'Buckny here.'], ['role' => 'user', 'content' => 'Hello?']]])
-            ->assertOk()->assertJson(['reply' => 'Buckny here.']);
+        $this->postJson('/chat', ['cid' => $cid, 'messages' => [['role' => 'user', 'content' => 'Hi'], ['role' => 'assistant', 'content' => 'Sonne here.'], ['role' => 'user', 'content' => 'Hello?']]])
+            ->assertOk()->assertJson(['reply' => 'Sonne here.']);
         $this->assertNull(ChatLog::query()->first()->agent);
     }
 
@@ -154,7 +154,7 @@ class ChatLogTest extends TestCase
         $first = ChatLog::query()->where('cid', '7b2a9c1e-1111-4222-8333-944455556666')->first();
 
         $this->get('/admin/chats')->assertSee('/admin/chats/'.$first->id.'/delete', false)->assertSee('Delete permanently');
-        $this->get('/admin/chats/'.$first->id)->assertSee('data-chat-window', false)->assertSee('Buckny is answering this chat');
+        $this->get('/admin/chats/'.$first->id)->assertSee('data-chat-window', false)->assertSee('Sonne is answering this chat');
         // Deleting from the list returns to the same list page; outside addresses are ignored.
         $this->post('/admin/chats/'.$first->id.'/delete', ['back' => '/admin/chats?view=all&page=1'])->assertRedirect('/admin/chats?view=all&page=1');
         $this->assertSame(1, ChatLog::query()->count());

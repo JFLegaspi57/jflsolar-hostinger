@@ -1,7 +1,7 @@
 @php
     use Illuminate\Support\Carbon;
     $at = fn ($t) => Carbon::parse($t)->timezone('Asia/Manila')->format('j F Y, g:i A');
-    // Buckny writes light Markdown: show links and bold, everything else as plain text.
+    // Sonne writes light Markdown: show links and bold, everything else as plain text.
     $md = function (string $text): string {
         $html = e($text);
         $html = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $html);
@@ -9,8 +9,8 @@
         return preg_replace_callback('/\[([^\]]+)\]\(((?:\/|https?:\/\/)[^)\s]*)\)/', fn ($m) => '<a href="'.$m[2].'" target="_blank" rel="noopener" class="underline">'.$m[1].'</a>', $html);
     };
 @endphp
-<x-admin.layout title="Buckny chat">
-    <x-admin.page-title title="Buckny chat" back="/admin/chats" back-label="All chats"
+<x-admin.layout title="Sonne chat">
+    <x-admin.page-title title="Sonne chat" back="/admin/chats" back-label="All chats"
         :intro="'Started '.$at($chat->created_at).' · last message '.$at($chat->last_at)" />
 
     <div class="grid gap-6 lg:grid-cols-[1fr_18rem]">
@@ -20,14 +20,14 @@
                 <div class="min-w-0">
                     @if ($live)
                         <p class="font-bold"><span aria-hidden="true" style="display:inline-block;width:.6rem;height:.6rem;border-radius:999px;background:#86efac;margin-right:.4rem"></span>Live chat · you are {{ $chat->agent }} from JFL Solar</p>
-                        <p class="text-xs" style="opacity:.9">Buckny is paused. If no one replies for {{ \App\Support\ChatLog::LIVE_MINUTES }} minutes, Buckny takes over again.</p>
+                        <p class="text-xs" style="opacity:.9">Sonne is paused. If no one replies for {{ \App\Support\ChatLog::LIVE_MINUTES }} minutes, Sonne takes over again.</p>
                     @else
-                        <p class="font-bold">Buckny is answering this chat</p>
+                        <p class="font-bold">Sonne is answering this chat</p>
                         <p class="text-xs" style="opacity:.9">Take it over to chat with the visitor yourself. They see “{{ \App\Support\ChatLog::agentName((string) auth()->user()->name) }} from JFL Solar joined the chat.”</p>
                     @endif
                 </div>
                 @if ($live)
-                    <form method="post" action="/admin/chats/{{ $chat->id }}/release">@csrf<button type="submit" class="{{ \App\Support\Ui::button('secondary', 'sm') }}">Hand back to Buckny</button></form>
+                    <form method="post" action="/admin/chats/{{ $chat->id }}/release">@csrf<button type="submit" class="{{ \App\Support\Ui::button('secondary', 'sm') }}">Hand back to Sonne</button></form>
                 @else
                     <form method="post" action="/admin/chats/{{ $chat->id }}/takeover">@csrf<button type="submit" class="{{ \App\Support\Ui::button('primary', 'sm') }}">Take over this chat</button></form>
                 @endif
@@ -75,7 +75,7 @@
             if (!log || !window.fetch) return;
             var count = {{ count($messages) }}, live = {{ $live ? 'true' : 'false' }}, busy = false;
             log.scrollTop = log.scrollHeight;
-            var label = { user: 'Visitor', assistant: 'Buckny' };
+            var label = { user: 'Visitor', assistant: 'Sonne' };
             function add(m) {
                 if (m.role === 'note') { var p = document.createElement('p'); p.className = 'text-center text-sm text-steel-600'; p.textContent = m.content; log.appendChild(p); return; }
                 var mine = m.role === 'user', d = document.createElement('div'), h = document.createElement('p'), t = document.createElement('p');

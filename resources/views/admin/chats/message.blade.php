@@ -12,7 +12,7 @@
     </div>
 @else
     <div class="mr-auto rounded-[var(--radius-panel)] border border-steel-200 bg-steel-50 px-4 py-3 text-steel-900" style="max-width: 85%; width: fit-content">
-        <p class="text-xs font-semibold text-steel-600">Buckny</p>
+        <p class="text-xs font-semibold text-steel-600">Sonne</p>
         <p class="whitespace-pre-line break-words">{!! $md($m['content']) !!}</p>
     </div>
 @endif

@@ -6,7 +6,7 @@
         <p role="status" class="mb-4 rounded-[var(--radius-control)] border border-[#b7e2c6] bg-ok-50 px-3 py-2 text-sm font-semibold text-ok-700">{{ session('status') }}</p>
     @endif
     @unless (\App\Support\Chatbot::available())
-        <p class="mb-4 rounded-[var(--radius-control)] border border-steel-200 bg-white px-3 py-2 text-sm text-steel-700">Comments are checked with a word list for now. Once the Anthropic API key is added (the same one that switches on the Buckny chat), Claude reads each comment instead, which catches far more.</p>
+        <p class="mb-4 rounded-[var(--radius-control)] border border-steel-200 bg-white px-3 py-2 text-sm text-steel-700">Comments are checked with a word list for now. Once the Anthropic API key is added (the same one that switches on the Sonne chat), Claude reads each comment instead, which catches far more.</p>
     @endunless
     <nav aria-label="Filter comments" class="mb-4 flex flex-wrap gap-2">
         <a href="/admin/blog/comments" @if ($view === 'review') aria-current="page" @endif class="{{ $tab }}">Waiting for review <span class="tabular">({{ $waiting }})</span></a>

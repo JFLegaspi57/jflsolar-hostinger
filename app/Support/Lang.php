@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 /**
  * English / Filipino choice from the flags in the header (cookie "lang", one year).
  * Pages with a Filipino version (FAQ, the three guides, translated blog posts and projects) open in
- * Filipino when it is chosen; every other page stays in English. Buckny replies in the
+ * Filipino when it is chosen; every other page stays in English. Sonne replies in the
  * chosen language.
  */
 final class Lang
