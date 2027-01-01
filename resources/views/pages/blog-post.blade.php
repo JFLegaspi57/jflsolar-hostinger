@@ -147,7 +147,7 @@
                 : $title;
         @endphp
         <x-page-hero eyebrow="Blog" :title="$heroTitle" :image="$post->cover->url($post->cover->bestWidth(1280), $am)" :srcset="$post->cover->srcset($am)"
-            :image-alt="$post->cover->alt" :focus="$heroFocus" :wide="(int) $post->cover->width >= 2 * max(1, (int) $post->cover->height)" split :card="str_starts_with((string) $post->cover->caption, 'Cover title card')" protect tall title-class="text-3xl leading-[1.08] font-extrabold sm:text-4xl" />
+            :image-alt="$post->cover->alt" :focus="$heroFocus" :wide="(int) $post->cover->width >= 2 * max(1, (int) $post->cover->height)" split protect tall title-class="text-3xl leading-[1.08] font-extrabold sm:text-4xl" />
     @else
         <x-page-header eyebrow="Blog" :title="$title" />
     @endif
@@ -282,8 +282,8 @@
                             <li>
                                 <a href="/blog/{{ $dp->slug }}{{ $dpTl ? '/tagalog' : '' }}" class="bp-more-link">
                                     <span class="bp-more-thumb">
-                                        @if ($dp->cover)
-                                            <x-media-image :asset="$dp->cover" sizes="72px" :admin="$isStaff" class="h-full w-full" style="object-position: {{ \App\Support\Blog::focus($dp->cover) }}" />
+                                        @if ($dp->thumb)
+                                            <x-media-image :asset="$dp->thumb" sizes="72px" :admin="$isStaff" class="h-full w-full" style="object-position: {{ \App\Support\Blog::focus($dp->thumb) }}" />
                                         @else
                                             <span class="bp-soon-thumb" aria-hidden="true">{{ $tagalog ? 'Malapit na' : 'Coming soon' }}</span>
                                         @endif
