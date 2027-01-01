@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Log;
  * Reactions and comments on blog posts, for signed-in members.
  * Only positive comments are published automatically (owner's choice); every other
  * comment is kept for staff review in Admin → Blog → Comments, never silently deleted.
- * With an Anthropic API key (the same one the Buckny chat uses), Claude judges whether a
+ * With an Anthropic API key (the same one the Sonne chat uses), Claude judges whether a
  * comment is positive; without it, a conservative English/Tagalog word check is used.
  */
 final class BlogComments

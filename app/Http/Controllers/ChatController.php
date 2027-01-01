@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\RateLimiter;
 /**
  * POST /chat — the website chat assistant (JSON in, JSON out).
  *
- * Live chat: staff can take a chat over in Admin → Buckny chats. While they do, the visitor's
- * messages are saved for staff instead of going to Buckny, and the chat picks up staff replies
+ * Live chat: staff can take a chat over in Admin → Sonne chats. While they do, the visitor's
+ * messages are saved for staff instead of going to Sonne, and the chat picks up staff replies
  * by asking GET /chat/poll every few seconds (Hostinger has no websockets).
  */
 class ChatController extends Controller
@@ -30,7 +30,7 @@ class ChatController extends Controller
             return $this->toStaff($request, $row, is_array($last) && ($last['role'] ?? '') === 'user' ? $last['content'] ?? null : null);
         }
         if ($row && $row->agent) {
-            ChatLog::release($row); // the takeover lapsed: Buckny answers again
+            ChatLog::release($row); // the takeover lapsed: Sonne answers again
         }
 
         [$messages, $error] = Chatbot::clean($request->input('messages'));
@@ -91,7 +91,7 @@ class ChatController extends Controller
         ])->header('Cache-Control', 'no-store');
     }
 
-    /** POST /chat/react — the visitor put a reaction emoji on (or took it off) a Buckny or staff message. */
+    /** POST /chat/react — the visitor put a reaction emoji on (or took it off) a Sonne or staff message. */
     public function react(Request $request): JsonResponse
     {
         abort_unless(Chatbot::available(), 404);

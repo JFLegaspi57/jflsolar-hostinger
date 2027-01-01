@@ -12,7 +12,7 @@ class ChatbotDeliveryTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_buckny_knows_delivery_rules_and_town_rates(): void
+    public function test_sonne_knows_delivery_rules_and_town_rates(): void
     {
         $this->seed();
         PublicContent::flush();

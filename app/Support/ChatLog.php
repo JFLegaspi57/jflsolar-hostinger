@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Buckny's conversations with visitors, for staff to review in Admin → Buckny chats.
+ * Sonne's conversations with visitors, for staff to review in Admin → Sonne chats.
  *
  * One row per chat (the browser sends a random chat id; "Start a new chat" makes a new one).
  * The whole transcript is saved after each answer. No IP address is stored: visitors are
@@ -19,10 +19,10 @@ final class ChatLog
 {
     public const KEEP_DAYS = 90;
 
-    /** A staff member's takeover lapses after this many minutes without a staff reply, and Buckny answers again. */
+    /** A staff member's takeover lapses after this many minutes without a staff reply, and Sonne answers again. */
     public const LIVE_MINUTES = 15;
 
-    /** Reactions a visitor can put on a Buckny or staff message (saved as a note staff can see). */
+    /** Reactions a visitor can put on a Sonne or staff message (saved as a note staff can see). */
     public const REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
     private const TABLE = 'chat_conversations';
@@ -100,7 +100,7 @@ final class ChatLog
     }
 
     /**
-     * Save the chat so far plus Buckny's latest answer. Never breaks the chat itself.
+     * Save the chat so far plus Sonne's latest answer. Never breaks the chat itself.
      *
      * @param  list<array{role: string, content: string}>  $messages
      */
@@ -164,13 +164,13 @@ final class ChatLog
         return mb_substr($first !== '' ? $first : 'JFL Solar', 0, 40);
     }
 
-    /** Live chat: the visitor's message while staff are chatting (no Buckny answer). */
+    /** Live chat: the visitor's message while staff are chatting (no Sonne answer). */
     public static function addVisitorMessage(object $row, string $text): int
     {
         return self::add($row, ['role' => 'user', 'content' => $text], true);
     }
 
-    /** The visitor reacted to (or took back a reaction on) one of Buckny's or staff's messages. */
+    /** The visitor reacted to (or took back a reaction on) one of Sonne's or staff's messages. */
     public static function addReaction(object $row, string $emoji, string $quote): int
     {
         $quote = trim((string) preg_replace('/\s+/u', ' ', mb_scrub($quote, 'UTF-8')));
@@ -190,11 +190,11 @@ final class ChatLog
         self::add($row, ['role' => 'agent', 'name' => $agent, 'content' => $text], false, ['agent' => $agent, 'agent_at' => now()]);
     }
 
-    /** Hand the chat back to Buckny (by staff, or automatically when the takeover has lapsed). */
+    /** Hand the chat back to Sonne (by staff, or automatically when the takeover has lapsed). */
     public static function release(object $row): void
     {
         $who = $row->agent ? $row->agent.' left the chat. ' : '';
-        self::add($row, ['role' => 'note', 'content' => $who.'Buckny is back to help you.'], false, ['agent' => null, 'agent_at' => null]);
+        self::add($row, ['role' => 'note', 'content' => $who.'Sonne is back to help you.'], false, ['agent' => null, 'agent_at' => null]);
     }
 
     /**

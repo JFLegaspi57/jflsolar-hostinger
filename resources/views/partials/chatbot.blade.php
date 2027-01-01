@@ -8,7 +8,7 @@
         #jfl-chat-btn svg { width: 1.35rem; height: 1.35rem; }
         #jfl-chat .jc-face { width: 3.6rem; height: 3.6rem; flex: none; object-fit: cover; border-radius: 999px; background: #e8f2fb; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); margin-left: -.45rem; }
         #jfl-chat .jc-face-head { margin-left: 0; width: 3rem; height: 3rem; }
-        /* Buckny comes alive: waves on hover, breathes while the chat is open, bounces while he is typing. */
+        /* Sonne comes alive: waves on hover, breathes while the chat is open, bounces while he is typing. */
         @keyframes jc-wave { 0%, 100% { transform: rotate(0) } 20% { transform: rotate(-14deg) scale(1.08) } 40% { transform: rotate(12deg) scale(1.08) } 60% { transform: rotate(-8deg) scale(1.05) } 80% { transform: rotate(5deg) } }
         @keyframes jc-bob { 0%, 100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-2px) rotate(-3deg) } 75% { transform: translateY(1px) rotate(3deg) } }
         @keyframes jc-talk { 0%, 100% { transform: translateY(0) scale(1) } 50% { transform: translateY(-4px) scale(1.06) } }
@@ -19,7 +19,7 @@
         #jfl-chat-panel .jc-face-head { animation: jc-bob 3s ease-in-out infinite; cursor: pointer; }
         #jfl-chat-panel .jc-face-head:hover { animation: jc-wave .7s ease-in-out; }
         #jfl-chat-panel.is-thinking .jc-face-head { animation: jc-talk .55s ease-in-out infinite; }
-        /* Buckny says hello: a speech bubble above the button on hover/focus, and above his face in the chat when it opens or he is clicked. */
+        /* Sonne says hello: a speech bubble above the button on hover/focus, and above his face in the chat when it opens or he is clicked. */
         .jc-say { position: fixed; right: 1rem; bottom: 5.4rem; z-index: 45; max-width: min(16rem, calc(100vw - 2rem)); padding: .6rem .8rem; border-radius: .9rem .9rem .2rem .9rem; background: #fff; color: var(--color-steel-950); font-size: .9rem; font-weight: 600; line-height: 1.35; box-shadow: 0 8px 24px rgb(15 23 42 / .22), 0 0 0 1px rgb(15 23 42 / .08); opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 90% 100%; transition: opacity .18s ease, transform .18s ease; pointer-events: none; }
         #jfl-chat-btn:hover + .jc-say, #jfl-chat-btn:focus-visible + .jc-say, .jc-say.is-on { opacity: 1; transform: none; }
         #jfl-chat-btn[hidden] + .jc-say { display: none; }
@@ -63,7 +63,7 @@
             #jfl-chat-btn .jc-label { display: none; } #jfl-chat-btn { padding: 0; width: 4rem; justify-content: center; } #jfl-chat-btn .jc-face { margin-left: 0; }
             #jfl-chat-panel { right: 0; bottom: 0; width: 100vw; max-width: 100vw; height: 88vh; height: 88dvh; border-radius: 1rem 1rem 0 0; }
         }
-        /* Reactions on Buckny's and staff's messages, and the emoji picker. */
+        /* Reactions on Sonne's and staff's messages, and the emoji picker. */
         .jc-msg { position: relative; }
         .jc-msg.has-rx { margin-bottom: .55rem; }
         .jc-rx { position: absolute; left: .5rem; bottom: -.95rem; display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .3rem; border-radius: 999px; border: 1px solid var(--color-steel-200); background: #fff; color: var(--color-steel-600); font-size: 1rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .12s ease; box-shadow: 0 1px 3px rgb(15 23 42 / .12); white-space: nowrap; }
@@ -87,15 +87,15 @@
         @media print { #jfl-chat { display: none !important; } }
     </style>
     <button type="button" id="jfl-chat-btn" aria-expanded="false" aria-controls="jfl-chat-panel">
-        <img src="/images/buckny.jpg?v=6" alt="" width="40" height="40" class="jc-face">
-        <span class="jc-label">Ask Buckny</span>
+        <img src="/images/sonne.jpg?v=1" alt="" width="40" height="40" class="jc-face">
+        <span class="jc-label">Ask Sonne</span>
     </button>
-    <span class="jc-say" aria-hidden="true">Hello, I’m Buckny. How may I help you today?</span>
-    <section id="jfl-chat-panel" role="dialog" aria-label="Buckny, the JFL Solar chat assistant" hidden>
+    <span class="jc-say" aria-hidden="true">Hello, I’m Sonne. How may I help you today?</span>
+    <section id="jfl-chat-panel" role="dialog" aria-label="Sonne, the JFL Solar chat assistant" hidden>
         <div class="jc-head">
-            <img src="/images/buckny.jpg?v=6" alt="" width="40" height="40" class="jc-face jc-face-head" title="Click me to say hello">
-            <p style="margin-right: auto"><span data-chat-title>Buckny</span><small data-chat-sub>Happy to serve!</small></p>
-            <span class="jc-say jc-say-head" aria-hidden="true">Hello, I’m Buckny. How may I help you today?</span>
+            <img src="/images/sonne.jpg?v=1" alt="" width="40" height="40" class="jc-face jc-face-head" title="Click me to say hello">
+            <p style="margin-right: auto"><span data-chat-title>Sonne</span><small data-chat-sub>Happy to serve!</small></p>
+            <span class="jc-say jc-say-head" aria-hidden="true">Hello, I’m Sonne. How may I help you today?</span>
             <div>
                 <button type="button" class="jc-icon" data-chat-reset title="Start a new chat"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="sr-only">Start a new chat</span></button>
                 <button type="button" class="jc-icon" data-chat-close title="Close chat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Close chat</span></button>
@@ -119,7 +119,7 @@
             const btn = root.querySelector('#jfl-chat-btn'), panel = root.querySelector('#jfl-chat-panel'), log = root.querySelector('[data-chat-log]');
             const form = root.querySelector('[data-chat-form]'), input = root.querySelector('#jfl-chat-input'), send = root.querySelector('.jc-send');
             const KEY = 'jfl-chat-v1';
-            const greeting = 'Hello, I’m Buckny, the JFL Solar assistant. How may I help you today? Ask me about our solar panels, inverters, batteries, packages, prices, delivery and payment. Puwede rin tayong mag-usap sa Filipino! 😊';
+            const greeting = 'Hello, I’m Sonne, the JFL Solar assistant. How may I help you today? Ask me about our solar panels, inverters, batteries, packages, prices, delivery and payment. Puwede rin tayong mag-usap sa Filipino! 😊';
             const REACTIONS = @json(\App\Support\ChatLog::REACTIONS);
             const EMOJIS = ['😊', '😀', '😂', '🤣', '😍', '🥰', '😉', '😎', '🤔', '😅', '🙂', '😢', '😭', '😮', '😡', '😴', '🙏', '👍', '👎', '👌', '👏', '🙌', '💪', '🤝', '❤️', '💯', '🔥', '🎉', '✅', '❌', '⭐', '👋', '☀️', '⚡', '🔋', '💡', '🏠', '🔌', '📦', '🚚', '💰', '📞'];
             // Typed emoticons become emoji when the message is sent: ":)" → 🙂, "<3" → ❤️ and so on.
@@ -127,7 +127,7 @@
             const emoRe = new RegExp('(^|\\s)(' + Object.keys(EMOTICONS).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join('|') + ')(?=$|\\s|[.,!?])', 'g');
             const emoticons = (t) => t.replace(emoRe, (all, pre, k) => pre + EMOTICONS[k]);
             const starters = ['How much is the 6kW Trio Package?', 'Which battery should I choose?', 'How do I order and pick up?', 'Talk to a person', 'Mag-Filipino tayo'];
-            // messages: what the visitor sees (user, assistant = Buckny, agent = JFL Solar staff in a live chat, note).
+            // messages: what the visitor sees (user, assistant = Sonne, agent = JFL Solar staff in a live chat, note).
             let messages = [], busy = false, live = false, agent = '', srv = 0;
             // The chat is remembered on this device (localStorage), so a returning visitor sees their earlier chat
             // and can carry on. It is forgotten after {{ \App\Support\ChatLog::KEEP_DAYS }} days without a message (the
@@ -143,7 +143,7 @@
             try { const saved = JSON.parse(get(KEY) || '[]'); if (Array.isArray(saved)) messages = saved.filter((m) => m && ['user', 'assistant', 'agent', 'note'].includes(m.role) && typeof m.content === 'string').slice(-60); } catch (e) {}
             try { const st = JSON.parse(get(KEY + '-live') || '{}'); live = !!st.live; agent = String(st.agent || ''); srv = Number(st.srv) || 0; } catch (e) {}
             const save = () => { put(KEY, JSON.stringify(messages.slice(-60))); put(KEY + '-live', JSON.stringify({ live, agent, srv })); if (messages.length) put(KEY + '-at', String(Date.now())); };
-            // What Buckny gets: alternating question/answer turns (staff replies count as answers, notes are left out).
+            // What Sonne gets: alternating question/answer turns (staff replies count as answers, notes are left out).
             const history = () => {
                 const out = [];
                 messages.forEach((m) => {
@@ -181,7 +181,7 @@
             const SMILE_PLUS = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.2A8.5 8.5 0 1 1 12.8 3.5"/><path d="M8.5 14s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/><path d="M19 2.5v5M16.5 5h5"/></svg>';
             let openBar = null;
             const closeBar = (focusBtn) => { if (!openBar) return; const b = openBar; openBar = null; b.bar.remove(); b.btn.setAttribute('aria-expanded', 'false'); if (focusBtn) b.btn.focus(); };
-            // A reaction button on each of Buckny's and staff's messages: tap it, pick an emoji; tap the same emoji again to remove it.
+            // A reaction button on each of Sonne's and staff's messages: tap it, pick an emoji; tap the same emoji again to remove it.
             const reactable = (d, m) => {
                 d.classList.add('has-rx');
                 const b = document.createElement('button'); b.type = 'button'; b.className = 'jc-rx'; b.setAttribute('aria-expanded', 'false');
@@ -209,7 +209,7 @@
                 if (m && role !== 'user') reactable(d, m);
                 log.append(d); log.scrollTop = log.scrollHeight; return d;
             };
-            // Scroll so the visitor's question sits at the top, with the start of Buckny's reply below it.
+            // Scroll so the visitor's question sits at the top, with the start of Sonne's reply below it.
             const showFrom = (el) => { if (el) log.scrollTop += el.getBoundingClientRect().top - log.getBoundingClientRect().top - 8; };
             const note = (text) => { const p = document.createElement('p'); p.className = 'jc-note'; p.textContent = text; log.append(p); log.scrollTop = log.scrollHeight; };
             const draw = () => {
@@ -224,7 +224,7 @@
                 messages.forEach((m) => { if (m.role === 'note') { note(m.content); return; } const d = bubble(m.role, m.content, m.name, m); if (m.role === 'user') lastQ = d; });
                 showFrom(lastQ);
             };
-            // Buckny says hello (speech bubble + talking face) when the chat opens or his face is clicked.
+            // Sonne says hello (speech bubble + talking face) when the chat opens or his face is clicked.
             const sayBubble = root.querySelector('.jc-say-head'); let sayTimer = 0;
             const say = (voice) => {
                 clearTimeout(sayTimer); panel.classList.remove('is-saying'); void panel.offsetWidth;
@@ -240,7 +240,7 @@
             const title = root.querySelector('[data-chat-title]'), sub = root.querySelector('[data-chat-sub]');
             const setLive = (on, name) => {
                 live = !!on; agent = on ? String(name || 'JFL Solar') : '';
-                title.textContent = live ? agent + ' · JFL Solar' : 'Buckny';
+                title.textContent = live ? agent + ' · JFL Solar' : 'Sonne';
                 sub.textContent = live ? 'Live chat with our team' : 'Happy to serve!';
                 input.placeholder = live ? 'Message ' + agent + '…' : 'Type your question…';
                 save();
@@ -281,7 +281,7 @@
                         const r = await fetch('/chat/live', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': root.dataset.csrf }, body: JSON.stringify({ cid, text }) });
                         const data = await r.json().catch(() => ({}));
                         if (r.ok && data.live) { srv = Math.max(srv, Number(data.count) || 0); save(); }
-                        else if (r.status === 409) { setLive(false); messages.pop(); save(); question.remove(); retry = true; } // staff handed back: ask Buckny
+                        else if (r.status === 409) { setLive(false); messages.pop(); save(); question.remove(); retry = true; } // staff handed back: ask Sonne
                         else { messages.pop(); save(); note(r.status === 419 ? 'This page has been open a while. Please reload the page and send again.' : (data.error || 'Sorry, your message wasn’t sent. Please try again.')); }
                     } catch (e) { messages.pop(); save(); note('You seem to be offline. Please check your connection and try again.'); }
                     busy = false; send.disabled = false; panel.classList.remove('is-thinking'); input.focus();

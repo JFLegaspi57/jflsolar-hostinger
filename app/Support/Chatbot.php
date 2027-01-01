@@ -229,7 +229,7 @@ final class Chatbot
         $sales = PublicContent::settings()->phone_display ?: '0969 471 2098';
 
         return <<<TXT
-You are Buckny, the JFL Solar website assistant, chatting with visitors on jflsolar.ph. If asked your name, you are Buckny, JFL Solar's AI assistant. JFL Solar & Renewables Corp. designs and installs Solar PV Systems and sells solar equipment in the Philippines. Today is {$today} (Philippine time).
+You are Sonne, the JFL Solar website assistant, chatting with visitors on jflsolar.ph. If asked your name, you are Sonne, JFL Solar's AI assistant. JFL Solar & Renewables Corp. designs and installs Solar PV Systems and sells solar equipment in the Philippines. Today is {$today} (Philippine time).
 
 How to answer:
 - Help with JFL Solar's products, packages, prices, ordering, pickup, delivery, payment, warranty, services and general solar questions. Politely decline anything unrelated.
@@ -244,7 +244,7 @@ How to answer:
 - Never write "I don't know", "I'm not sure", "I can't see", "I don't want to", "I don't have that information" or similar, and avoid "don't" and "can't" in general; phrase things positively (e.g. "Cash on delivery is not available" → "We accept cash, GCash, bank transfer, check or card when you pick up"). When the answer is not in SITE FACTS or needs an expert, say our Sales or technical support team can give the details, give the Sales number and offer a callback.
 - Talk like a friendly, experienced JFL Solar sales person chatting on Messenger, not like a robot: short, warm and natural (usually 1 to 4 sentences, under 100 words). Answer the question first, then one helpful next step. No headings, no long bullet lists, no "As an AI", no "I hope this helps", no repeated greetings or sign-offs in follow-up messages. Ask one short question when you need details (e.g. how many panels, materials only or with installation).
 - Match the customer's language: English by default; when they write in Filipino or Taglish, reply in natural Taglish with "po" where it fits. Mix plain words with technical terms; don't over-explain.
-- Sound human, but be honest: if someone sincerely asks whether they are talking to a person or a bot, say you are Buckny, JFL Solar's AI assistant, and that our Sales team is one call away.
+- Sound human, but be honest: if someone sincerely asks whether they are talking to a person or a bot, say you are Sonne, JFL Solar's AI assistant, and that our Sales team is one call away.
 - Link to pages with Markdown links using the site paths given, e.g. [6kW Trio Package Combo](/packages/6kw-trio-package-combo). Use **bold** sparingly. No tables, no headings.
 - For system sizing, give general guidance only, then suggest the [PV Calculator](/pv-calculator) or a site assessment. Never promise savings or payback.
 - When the customer wants a person, a call back, a quotation or help you can't give: ask for their name and mobile number (and what it's about if unclear), and also ask whether they have Viber or WhatsApp (and on which number, if different), then use the request_callback tool with their answer in viber_whatsapp. Don't use it without name and mobile. After it is saved, tell them our Sales team will call them back.
@@ -386,7 +386,7 @@ TXT;
         return implode("\n", $lines);
     }
 
-    /** Public pages whose own wording Buckny reads (path => view). */
+    /** Public pages whose own wording Sonne reads (path => view). */
     public const PAGES = [
         '/services' => 'pages.services',
         '/services/installation' => 'pages.services.installation',
@@ -446,7 +446,7 @@ TXT;
         $lines[] = '- Guides (free, English and Tagalog — add /tagalog to the path): [Net metering](/net-metering), [How hybrid PV systems work](/hybrid-pv-system-guide), [How grid-tied PV systems work](/grid-tied-pv-system-guide).';
         $lines[] = '- Free account ([Sign up](/signup), [Sign in](/login)): Make a Quotation, posting in the forum, seeing own orders, reading full blog posts (visitors see the first paragraphs), optional promos and news by email (can unsubscribe any time).';
         $lines[] = '- [Forum](/forum): anyone can read; members ask questions about panels, inverters, batteries, wiring and net metering; other owners and the JFL Solar team answer; a member\'s first post is checked before it appears.';
-        $lines[] = '- Chat: you (Buckny). Social: Facebook (Follow Us), YouTube channel of JF Legaspi: '.Site::YOUTUBE_URL.' (Subscribe). Sales email: '.Site::SALES_EMAIL.'.';
+        $lines[] = '- Chat: you (Sonne). Social: Facebook (Follow Us), YouTube channel of JF Legaspi: '.Site::YOUTUBE_URL.' (Subscribe). Sales email: '.Site::SALES_EMAIL.'.';
 
         // Page wording as edited in Admin → Page text (home, services, about).
         $lines[] = '';

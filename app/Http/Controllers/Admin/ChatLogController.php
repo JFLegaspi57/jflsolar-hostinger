@@ -8,7 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Admin → Buckny chats: read the chat assistant's conversations with visitors, and take a chat over to answer live. */
+/** Admin → Sonne chats: read the chat assistant's conversations with visitors, and take a chat over to answer live. */
 class ChatLogController extends Controller
 {
     public function index(Request $request): View
@@ -94,7 +94,7 @@ class ChatLogController extends Controller
         ])->header('Cache-Control', 'no-store');
     }
 
-    /** "Take over this chat": Buckny stops answering and the visitor chats with this staff member. */
+    /** "Take over this chat": Sonne stops answering and the visitor chats with this staff member. */
     public function takeOver(Request $request, int $id): RedirectResponse|\Illuminate\Http\JsonResponse
     {
         $chat = ChatLog::query()->where('id', $id)->first();
@@ -103,7 +103,7 @@ class ChatLogController extends Controller
             ChatLog::takeOver($chat, ChatLog::agentName((string) $request->user()->name));
         }
 
-        return $this->back($request, $id, 'You are now chatting live. Buckny won’t answer until you hand the chat back.');
+        return $this->back($request, $id, 'You are now chatting live. Sonne won’t answer until you hand the chat back.');
     }
 
     public function reply(Request $request, int $id): RedirectResponse|\Illuminate\Http\JsonResponse
@@ -120,7 +120,7 @@ class ChatLogController extends Controller
         return $this->back($request, $id, 'Reply sent.');
     }
 
-    /** "Hand back to Buckny". */
+    /** "Hand back to Sonne". */
     public function release(Request $request, int $id): RedirectResponse|\Illuminate\Http\JsonResponse
     {
         $chat = ChatLog::query()->where('id', $id)->first();
@@ -129,7 +129,7 @@ class ChatLogController extends Controller
             ChatLog::release($chat);
         }
 
-        return $this->back($request, $id, 'Chat handed back to Buckny.');
+        return $this->back($request, $id, 'Chat handed back to Sonne.');
     }
 
     private function back(Request $request, int $id, string $status): RedirectResponse|\Illuminate\Http\JsonResponse

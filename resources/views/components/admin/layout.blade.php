@@ -8,7 +8,7 @@
         ['/admin/quotations', 'Quotations', false],
         ['/admin/plan-requests', 'Plan requests', false],
         ['/admin/installation-fees', 'Installation fees', false],
-        ['/admin/chats', 'Buckny chats', false],
+        ['/admin/chats', 'Sonne chats', false],
         ['/admin/orders', 'Orders', false],
         ['/admin/forum', 'Forum', false],
         ['/admin/members', 'Members', false],
@@ -125,9 +125,9 @@
             </div>
         </main>
     </div>
-    {{-- New Buckny chats: checks every 30 seconds, updates the menu badge and pops up a note when a new chat comes in. --}}
+    {{-- New Sonne chats: checks every 30 seconds, updates the menu badge and pops up a note when a new chat comes in. --}}
     <div id="chat-pop" role="status" aria-live="polite" hidden style="position: fixed; right: 1rem; bottom: 1rem; z-index: 60; max-width: min(24rem, calc(100vw - 2rem)); padding: .9rem 1rem; border-radius: .9rem; background: var(--color-steel-950); color: #fff; box-shadow: 0 12px 32px rgb(0 0 0 / .3)">
-        <p style="margin: 0; font-weight: 700">💬 <span data-chat-pop-title>New Buckny chat</span></p>
+        <p style="margin: 0; font-weight: 700">💬 <span data-chat-pop-title>New Sonne chat</span></p>
         <p data-chat-pop-text style="margin: .3rem 0 0; color: var(--color-steel-200); font-size: .9rem"></p>
         <p style="margin: .6rem 0 0; display: flex; gap: .75rem"><a data-chat-pop-link href="/admin/chats" style="font-weight: 700; color: var(--color-gold-400); text-decoration: underline">Open chat</a><button type="button" data-chat-pop-close style="color: var(--color-steel-300); text-decoration: underline; background: none; border: 0; cursor: pointer">Dismiss</button></p>
     </div>
@@ -145,7 +145,7 @@
                         document.querySelectorAll('[data-new-chats]').forEach(function (b) { b.hidden = !d.count; b.firstChild.nodeValue = d.count; });
                         setTitle(d.count);
                         if (d.count > last && d.latest) {
-                            pop.querySelector('[data-chat-pop-title]').textContent = (d.count - last > 1 ? (d.count - last) + ' new Buckny chats' : 'New Buckny chat') + (d.latest.callback ? ' · asked for a callback' : '');
+                            pop.querySelector('[data-chat-pop-title]').textContent = (d.count - last > 1 ? (d.count - last) + ' new Sonne chats' : 'New Sonne chat') + (d.latest.callback ? ' · asked for a callback' : '');
                             pop.querySelector('[data-chat-pop-text]').textContent = d.latest.text ? '“' + d.latest.text + '”' : '';
                             pop.querySelector('[data-chat-pop-link]').href = '/admin/chats/' + d.latest.id;
                             pop.hidden = false;

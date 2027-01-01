@@ -67,7 +67,7 @@ Sign in and open the Account menu at the top of the page. From there you can go 
 5. COMMUNITY AND HELP
 - Forum: ask questions, share your setup and help other members.
   {{ $u('/forum') }}
-- Buckny, our chat assistant: tap the chat button at the bottom right of any page for quick answers.
+- Sonne, our chat assistant: tap the chat button at the bottom right of any page for quick answers.
 - Technical Support: how to reach our technical team, and our support hours.
   {{ $u('/technical-support') }}
 - Projects: photos and details of the residential, commercial and industrial Solar PV Systems we have worked on.

@@ -50,7 +50,7 @@
 <h3 style="{{ $h }}">5. Community and help</h3>
 <ul style="margin-top:0;padding-left:20px;">
 <li><b>Forum</b>: ask questions, share your setup and help other members.<br>{!! $link('/forum') !!}</li>
-<li><b>Buckny, our chat assistant</b>: tap the chat button at the bottom right of any page for quick answers.</li>
+<li><b>Sonne, our chat assistant</b>: tap the chat button at the bottom right of any page for quick answers.</li>
 <li><b>Technical Support</b>: how to reach our technical team, and our support hours.<br>{!! $link('/technical-support') !!}</li>
 <li><b>Projects</b>: photos and details of the residential, commercial and industrial Solar PV Systems we have worked on.<br>{!! $link('/projects') !!}</li>
 <li><b>Contact us</b>: send an inquiry, or call or text our Sales team at <b>{{ $phone }}</b>.<br>{!! $link('/contact') !!}</li>
