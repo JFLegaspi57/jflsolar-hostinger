@@ -1,6 +1,6 @@
 @php
     $rows = $posts->map(fn ($p) => [
-        'id' => $p->id, 'name' => $p->title, 'status' => $p->status, 'isSample' => $p->is_sample, 'featured' => false,
+        'id' => $p->id, 'name' => $p->title, 'preview' => $p->status !== 'archived' ? '/blog/'.$p->slug : null, 'status' => $p->status, 'isSample' => $p->is_sample, 'featured' => false,
         'subtitle' => implode(' · ', array_filter([$p->published_at ? 'Published '.\App\Support\Blog::date($p) : 'Not yet published', ($photos[$p->id] ?? 0).' image(s)', $p->published_at ? number_format($views[$p->slug]['views'] ?? 0).' view(s)' : null])),
     ])->all();
 @endphp

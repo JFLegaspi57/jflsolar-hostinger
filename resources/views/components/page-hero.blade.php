@@ -1,4 +1,4 @@
-@props(['eyebrow' => null, 'title', 'intro' => null, 'image', 'srcset' => null, 'imageAlt' => '', 'focus' => '35% 60%', 'flip' => false, 'tilt' => true, 'titleClass' => null, 'protect' => false, 'tall' => false, 'imageHref' => null, 'imageLabel' => null, 'split' => false, 'wide' => false])
+@props(['eyebrow' => null, 'title', 'intro' => null, 'image', 'srcset' => null, 'imageAlt' => '', 'focus' => '35% 60%', 'flip' => false, 'tilt' => true, 'titleClass' => null, 'protect' => false, 'tall' => false, 'imageHref' => null, 'imageLabel' => null, 'split' => false, 'wide' => false, 'card' => false])
 {{-- Photo banner for inner pages, same design as the home page hero:
      mobile/tablet = photo band above the text; desktop = photo fading into the slate panel.
      flip = photo on the right and text on the left (desktop only).
@@ -7,6 +7,7 @@
      tall = a taller banner that shows more of the photo (blog).
      wide = with split, for a very wide cover picture (about 3:1): photo 60%, text 40%, the banner kept at its ordinary height.
      split = from tablet width up, the whole photo (16:9, its right edge fading into the text panel) on the left and the text on the right, side by side (blog posts).
+     card = with split, a designed title-card cover (16:10): photo 60%, text 40%, the whole picture shown with no fade over it (JF).
      imageHref / imageLabel = the photo links somewhere (e.g. the blog post it comes from); the label shows as a link just below the banner text. --}}
 @if ($imageHref)
     @once
@@ -58,10 +59,24 @@
         </style>
     @endonce
 @endif
+@if ($split && $card)
+    @once
+        <style>
+            .hero-card .hero-media { height: auto !important; aspect-ratio: 16 / 10; }
+            .hero-card .hero-media img { object-fit: contain !important; }
+            @media (min-width: 48rem) {
+                .hero-split.hero-card { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) !important; }
+                .hero-split.hero-card .hero-media { aspect-ratio: 16 / 10 !important; }
+                .hero-split.hero-card .hero-media img { object-fit: contain !important; object-position: 50% 50% !important; }
+                .hero-split.hero-card .hero-fade { display: none !important; }
+            }
+        </style>
+    @endonce
+@endif
 @if ($flip)
     <style>@media (width >= 64rem) { .hero-flip .hero-media { left: auto; right: 0 } .hero-flip .hero-fade { background-image: linear-gradient(to left, transparent 55%, var(--color-steel-950)) } .hero-flip .hero-text { margin-left: 0 } }</style>
 @endif
-<section aria-labelledby="page-hero-title" class="on-dark relative isolate overflow-hidden bg-steel-950 text-white {{ $flip ? 'hero-flip' : '' }} {{ $tilt ? 'hero-tilt' : '' }} {{ $tall ? 'hero-tall' : '' }} {{ $imageHref ? 'hero-linked' : '' }} {{ $split ? 'hero-split' : '' }} {{ $split && $wide ? 'hero-wide' : '' }}" @if ($tilt) data-hero-tilt @endif>
+<section aria-labelledby="page-hero-title" class="on-dark relative isolate overflow-hidden bg-steel-950 text-white {{ $flip ? 'hero-flip' : '' }} {{ $tilt ? 'hero-tilt' : '' }} {{ $tall ? 'hero-tall' : '' }} {{ $imageHref ? 'hero-linked' : '' }} {{ $split ? 'hero-split' : '' }} {{ $split && $wide ? 'hero-wide' : '' }} {{ $split && $card ? 'hero-card' : '' }}" @if ($tilt) data-hero-tilt @endif>
     <div class="hero-media relative h-56 sm:h-80 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-20 lg:h-auto lg:w-[62%]">
         @php $webpSrcset = \App\Support\Ui::webpSrcset($srcset ?: $image.' 1280w'); @endphp
         <picture>
