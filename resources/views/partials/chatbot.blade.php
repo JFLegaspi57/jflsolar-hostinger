@@ -2,12 +2,12 @@
 @php $chatPhone = \App\Support\PublicContent::settings()->phone_display; @endphp
 <div id="jfl-chat" data-csrf="{{ csrf_token() }}" hidden>
     <style>
-        #jfl-chat-btn { position: fixed; right: 1rem; bottom: 1rem; z-index: 45; display: inline-flex; align-items: center; gap: .5rem; min-height: 3.25rem; padding: 0 1.1rem 0 .95rem; border-radius: 999px; border: 0; background: var(--color-steel-900); color: #fff; font-weight: 700; font-size: .95rem; box-shadow: 0 8px 24px rgb(0 0 0 / .22); cursor: pointer; }
+        #jfl-chat-btn { position: fixed; right: 1rem; bottom: 1rem; z-index: 45; display: inline-flex; align-items: center; gap: .5rem; min-height: 4rem; padding: .2rem 1.2rem .2rem .9rem; border-radius: 999px; border: 0; background: var(--color-steel-900); color: #fff; font-weight: 700; font-size: .95rem; box-shadow: 0 8px 24px rgb(0 0 0 / .22); cursor: pointer; }
         #jfl-chat-btn:hover { background: var(--color-steel-800); }
         #jfl-chat-btn:focus-visible, #jfl-chat button:focus-visible, #jfl-chat textarea:focus-visible, #jfl-chat a:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
         #jfl-chat-btn svg { width: 1.35rem; height: 1.35rem; }
-        #jfl-chat .jc-face { width: 2.4rem; height: 2.4rem; flex: none; object-fit: cover; border-radius: 999px; background: #e8f2fb; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); margin-left: -.45rem; }
-        #jfl-chat .jc-face-head { margin-left: 0; width: 2rem; height: 2rem; }
+        #jfl-chat .jc-face { width: 3.6rem; height: 3.6rem; flex: none; object-fit: cover; border-radius: 999px; background: #e8f2fb; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); margin-left: -.45rem; }
+        #jfl-chat .jc-face-head { margin-left: 0; width: 3rem; height: 3rem; }
         /* Buckny comes alive: waves on hover, breathes while the chat is open, bounces while he is typing. */
         @keyframes jc-wave { 0%, 100% { transform: rotate(0) } 20% { transform: rotate(-14deg) scale(1.08) } 40% { transform: rotate(12deg) scale(1.08) } 60% { transform: rotate(-8deg) scale(1.05) } 80% { transform: rotate(5deg) } }
         @keyframes jc-bob { 0%, 100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-2px) rotate(-3deg) } 75% { transform: translateY(1px) rotate(3deg) } }
@@ -87,13 +87,13 @@
         @media print { #jfl-chat { display: none !important; } }
     </style>
     <button type="button" id="jfl-chat-btn" aria-expanded="false" aria-controls="jfl-chat-panel">
-        <img src="/images/buckny.jpg?v=5" alt="" width="40" height="40" class="jc-face">
+        <img src="/images/buckny.jpg?v=6" alt="" width="40" height="40" class="jc-face">
         <span class="jc-label">Ask Buckny</span>
     </button>
     <span class="jc-say" aria-hidden="true">Hello, I’m Buckny. How may I help you today?</span>
     <section id="jfl-chat-panel" role="dialog" aria-label="Buckny, the JFL Solar chat assistant" hidden>
         <div class="jc-head">
-            <img src="/images/buckny.jpg?v=5" alt="" width="40" height="40" class="jc-face jc-face-head" title="Click me to say hello">
+            <img src="/images/buckny.jpg?v=6" alt="" width="40" height="40" class="jc-face jc-face-head" title="Click me to say hello">
             <p style="margin-right: auto"><span data-chat-title>Buckny</span><small data-chat-sub>Happy to serve!</small></p>
             <span class="jc-say jc-say-head" aria-hidden="true">Hello, I’m Buckny. How may I help you today?</span>
             <div>
