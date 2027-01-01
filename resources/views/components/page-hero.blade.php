@@ -63,9 +63,42 @@
         <style>
             /* Desktop: blog banners are the same height as the PV Calculator page banner (460px), the photo filling it (JF, Jan 2027). */
             @media (min-width: 64rem) { section.hero-split .hero-media, section.hero-split.hero-wide .hero-media { aspect-ratio: auto !important; height: 28.75rem !important; } }
+            /* Whole picture always visible (JF, Jan 2027): the photo is never cropped; the space beside or above it is filled with
+               the photo's own edge colours (sampled by the script below), so the 65% picture area still looks full. No blur. */
+            section.hero-split .hero-media img { object-fit: contain !important; object-position: 50% 50% !important; }
+            section.hero-split .hero-media { background-color: var(--color-steel-950); background-repeat: no-repeat; }
             /* Smooth fade from the photo into the dark text side (JF, Jan 2027). */
             @media (min-width: 48rem) { section.hero-split .hero-fade { background-image: linear-gradient(to right, transparent 0%, transparent 62%, color-mix(in srgb, var(--color-steel-950) 8%, transparent) 70%, color-mix(in srgb, var(--color-steel-950) 30%, transparent) 80%, color-mix(in srgb, var(--color-steel-950) 65%, transparent) 90%, color-mix(in srgb, var(--color-steel-950) 90%, transparent) 96%, var(--color-steel-950) 100%) !important; } }
         </style>
+        <script>
+            // Fill the space around a whole (uncropped) banner photo with its own edge colours: left/right halves get a
+            // top-to-bottom gradient of the photo's left and right edges, top/bottom bands of its top and bottom edges.
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('section.hero-split .hero-media').forEach((box) => {
+                    const img = box.querySelector('img');
+                    if (!img) return;
+                    const paint = () => {
+                        try {
+                            const w = 48, h = 48, c = document.createElement('canvas'); c.width = w; c.height = h;
+                            const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+                            const px = (a, b) => { const d = x.getImageData(a, b, 2, 2).data; let r = 0, g = 0, bl = 0; for (let i = 0; i < 16; i += 4) { r += d[i]; g += d[i + 1]; bl += d[i + 2]; } return `rgb(${r >> 2},${g >> 2},${bl >> 2})`; };
+                            const col = (a) => [0, 8, 16, 24, 32, 40, 46].map((b) => px(a, b)).join(',');
+                            const row = (b) => [0, 8, 16, 24, 32, 40, 46].map((a) => px(a, b)).join(',');
+                            const ir = img.naturalWidth / img.naturalHeight, br = box.clientWidth / Math.max(1, box.clientHeight);
+                            if (ir < br) {
+                                box.style.backgroundImage = `linear-gradient(to bottom, ${col(0)}), linear-gradient(to bottom, ${col(46)})`;
+                                box.style.backgroundSize = '50% 100%, 50% 100%'; box.style.backgroundPosition = 'left top, right top';
+                            } else {
+                                box.style.backgroundImage = `linear-gradient(to right, ${row(0)}), linear-gradient(to right, ${row(46)})`;
+                                box.style.backgroundSize = '100% 50%, 100% 50%'; box.style.backgroundPosition = 'left top, left bottom';
+                            }
+                        } catch (e) {}
+                    };
+                    if (img.complete && img.naturalWidth) paint(); else img.addEventListener('load', paint, { once: true });
+                    window.addEventListener('resize', () => { if (img.naturalWidth) paint(); });
+                });
+            });
+        </script>
     @endonce
 @endif
 @if ($flip)
