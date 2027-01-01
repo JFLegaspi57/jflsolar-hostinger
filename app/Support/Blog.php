@@ -166,8 +166,11 @@ final class Blog
         $images = $posts->isEmpty() ? collect() : MediaAsset::query()->whereIn('blog_post_id', $posts->pluck('id'))->where('kind', 'image')
             ->orderBy('sort_order')->orderBy('created_at')->get()->groupBy('blog_post_id');
         foreach ($posts as $p) {
-            $p->photos = $images->get($p->id, collect());
+            // "Cover title card" pictures are list thumbnails only (upcoming posts): never in the post or its banner.
+            [$cards, $photos] = $images->get($p->id, collect())->partition(fn ($m) => str_starts_with((string) $m->caption, 'Cover title card'));
+            $p->photos = $photos->values();
             $p->cover = $p->photos->firstWhere('is_cover', true) ?? $p->photos->first();
+            $p->thumb = $cards->first() ?? $p->cover;
         }
 
         return $posts;
