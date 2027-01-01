@@ -166,6 +166,7 @@
                     <a href="/lang/fil?back={{ $enPath }}" class="bp-lang" hreflang="fil" lang="fil"><span aria-hidden="true">🌐</span> Basahin sa Filipino</a>
                 @endif
             </div>
+            @include('partials.blog-share', ['shareUrl' => url($pagePath), 'shareTitle' => $title])
             @if ($post->is_sample && ! Site::isProduction())<div class="mt-3"><x-sample-badge label="Sample post" /></div>@endif
             @if ($post->status !== 'published')
                 <p role="status" class="mt-4 rounded-[var(--radius-control)] border border-gold-500 bg-gold-50 px-4 py-3 text-sm font-semibold text-steel-900">Staff preview: this post is not published yet. Only signed-in staff can see it.</p>
@@ -231,7 +232,10 @@
                     @endforeach
                 </ul>
             @endif
-            <div class="mt-12 flex flex-col gap-2 border-t border-steel-200 sm:flex-row" style="padding-top: 1.5rem">
+            <div class="mt-12 border-t border-steel-200" style="padding-top: 1.5rem">
+                @include('partials.blog-share', ['shareUrl' => url($pagePath), 'shareTitle' => $title])
+            </div>
+            <div class="mt-6 flex flex-col gap-2 sm:flex-row">
                 <a href="/blog" class="{{ Ui::button('secondary', 'lg') }}"><span aria-hidden="true">←</span> {{ $tagalog ? 'Lahat ng post' : 'All posts' }}</a>
             </div>
         </article>
