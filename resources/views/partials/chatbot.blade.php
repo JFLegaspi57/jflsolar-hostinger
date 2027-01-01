@@ -20,10 +20,10 @@
         #jfl-chat-panel .jc-face-head:hover { animation: jc-wave .7s ease-in-out; }
         #jfl-chat-panel.is-thinking .jc-face-head { animation: jc-talk .55s ease-in-out infinite; }
         /* Buckny says hello: a speech bubble above the button on hover/focus, and above his face in the chat when it opens or he is clicked. */
-        .jc-say { position: fixed; right: 1rem; bottom: 4.6rem; z-index: 45; max-width: min(16rem, calc(100vw - 2rem)); padding: .6rem .8rem; border-radius: .9rem .9rem .2rem .9rem; background: #fff; color: var(--color-steel-950); font-size: .9rem; font-weight: 600; line-height: 1.35; box-shadow: 0 8px 24px rgb(15 23 42 / .22), 0 0 0 1px rgb(15 23 42 / .08); opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 90% 100%; transition: opacity .18s ease, transform .18s ease; pointer-events: none; }
+        .jc-say { position: fixed; right: 1rem; bottom: 5.4rem; z-index: 45; max-width: min(16rem, calc(100vw - 2rem)); padding: .6rem .8rem; border-radius: .9rem .9rem .2rem .9rem; background: #fff; color: var(--color-steel-950); font-size: .9rem; font-weight: 600; line-height: 1.35; box-shadow: 0 8px 24px rgb(15 23 42 / .22), 0 0 0 1px rgb(15 23 42 / .08); opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 90% 100%; transition: opacity .18s ease, transform .18s ease; pointer-events: none; }
         #jfl-chat-btn:hover + .jc-say, #jfl-chat-btn:focus-visible + .jc-say, .jc-say.is-on { opacity: 1; transform: none; }
         #jfl-chat-btn[hidden] + .jc-say { display: none; }
-        body:has([data-compare-sticky]:not(.hidden)) #jfl-chat-btn + .jc-say { bottom: 8.35rem; }
+        body:has([data-compare-sticky]:not(.hidden)) #jfl-chat-btn + .jc-say { bottom: 9.15rem; }
         #jfl-chat-btn:hover .jc-face, #jfl-chat-btn:focus-visible .jc-face { animation: jc-wave .7s ease-in-out, jc-talk .32s ease-in-out .7s 5; }
         .jc-head { position: relative; }
         .jc-say-head { position: absolute; left: .6rem; top: calc(100% + .4rem); right: auto; bottom: auto; z-index: 3; border-radius: .2rem .9rem .9rem .9rem; transform-origin: 10% 0; }
@@ -60,7 +60,7 @@
         .jc-foot { padding: 0 .75rem .55rem; background: #fff; font-size: .72rem; color: var(--color-steel-600); }
         .jc-foot a { color: inherit; text-decoration: underline; }
         @media (max-width: 479.98px) {
-            #jfl-chat-btn .jc-label { display: none; } #jfl-chat-btn { padding: 0; width: 3.25rem; justify-content: center; }
+            #jfl-chat-btn .jc-label { display: none; } #jfl-chat-btn { padding: 0; width: 4rem; justify-content: center; } #jfl-chat-btn .jc-face { margin-left: 0; }
             #jfl-chat-panel { right: 0; bottom: 0; width: 100vw; max-width: 100vw; height: 88vh; height: 88dvh; border-radius: 1rem 1rem 0 0; }
         }
         /* Reactions on Buckny's and staff's messages, and the emoji picker. */
@@ -226,24 +226,7 @@
             };
             // Buckny says hello (speech bubble + talking face) when the chat opens or his face is clicked.
             const sayBubble = root.querySelector('.jc-say-head'); let sayTimer = 0;
-            // His voice: the browser's own speech engine (no sound file to download). Browsers only allow it after a click,
-            // so he speaks the first time the chat is opened in a visit and whenever his face is clicked.
-            const HELLO = 'Hello, I’m Buckny. How may I help you today?';
-            const speak = () => {
-                try {
-                    const synth = window.speechSynthesis; if (!synth) return;
-                    synth.cancel();
-                    const u = new SpeechSynthesisUtterance(HELLO.replace('’', "'"));
-                    const voices = synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang));
-                    const pick = ['Google US English', 'Samantha', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Guy', 'Karen', 'Daniel'];
-                    u.voice = pick.map((n) => voices.find((v) => v.name.includes(n))).find(Boolean) || voices.find((v) => /en[-_]US/i.test(v.lang)) || voices[0] || null;
-                    u.lang = u.voice ? u.voice.lang : 'en-US'; u.pitch = 1.35; u.rate = 1.02; u.volume = 1;
-                    synth.speak(u);
-                } catch (e) {}
-            };
-            if (window.speechSynthesis) { window.speechSynthesis.getVoices(); window.speechSynthesis.addEventListener?.('voiceschanged', () => window.speechSynthesis.getVoices()); }
             const say = (voice) => {
-                if (voice) speak();
                 clearTimeout(sayTimer); panel.classList.remove('is-saying'); void panel.offsetWidth;
                 panel.classList.add('is-saying'); sayBubble.classList.add('is-on');
                 sayTimer = setTimeout(() => { panel.classList.remove('is-saying'); sayBubble.classList.remove('is-on'); }, 2600);
@@ -251,7 +234,7 @@
             root.querySelector('.jc-face-head').addEventListener('click', () => say(true));
             const open = (yes) => {
                 panel.hidden = !yes; btn.hidden = yes; btn.setAttribute('aria-expanded', String(yes)); btn.classList.remove('has-new');
-                if (yes) { draw(); setTimeout(() => input.focus(), 30); let first = true; try { first = !sessionStorage.getItem(KEY + '-hello'); sessionStorage.setItem(KEY + '-hello', '1'); } catch (e) {} say(first); } else { btn.focus(); try { window.speechSynthesis?.cancel(); } catch (e) {} }
+                if (yes) { draw(); setTimeout(() => input.focus(), 30); let first = true; try { first = !sessionStorage.getItem(KEY + '-hello'); sessionStorage.setItem(KEY + '-hello', '1'); } catch (e) {} say(first); } else { btn.focus(); }
             };
             // Live chat with JFL Solar staff: header and placeholder show who is answering.
             const title = root.querySelector('[data-chat-title]'), sub = root.querySelector('[data-chat-sub]');
