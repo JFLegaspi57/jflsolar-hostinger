@@ -58,6 +58,14 @@
         </style>
     @endonce
 @endif
+@if ($split)
+    @once
+        <style>
+            /* Desktop: blog banners are the same height as the PV Calculator page banner (460px), the photo filling it (JF, Jan 2027). */
+            @media (min-width: 64rem) { section.hero-split .hero-media, section.hero-split.hero-wide .hero-media { aspect-ratio: auto !important; height: 28.75rem !important; } }
+        </style>
+    @endonce
+@endif
 @if ($flip)
     <style>@media (width >= 64rem) { .hero-flip .hero-media { left: auto; right: 0 } .hero-flip .hero-fade { background-image: linear-gradient(to left, transparent 55%, var(--color-steel-950)) } .hero-flip .hero-text { margin-left: 0 } }</style>
 @endif
