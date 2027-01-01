@@ -1,5 +1,5 @@
 {{-- Holiday touches (see App\Support\Holiday): light snow over the dark page
-     banners, and a Santa hat on Buckny. All decorative (aria-hidden, no clicks); "reduce motion" users get them still,
+     banners. All decorative (aria-hidden, no clicks); "reduce motion" users get them still,
      without the snow. --}}
 @php $season = \App\Support\Holiday::season(); @endphp
 @if ($season)
@@ -25,14 +25,6 @@
     <script>
     (function () {
         var season = @js($season);
-        // Santa hat on Buckny's chat button.
-        var btn = document.getElementById('jfl-chat-btn');
-        if (btn && !btn.querySelector('.santa-hat')) {
-            var hat = document.createElement('span');
-            hat.className = 'santa-hat'; hat.setAttribute('aria-hidden', 'true');
-            hat.innerHTML = '<svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sh-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c81e3a"/><stop offset="1" stop-color="#8f1028"/></linearGradient></defs><path d="M8 40 C14 18 30 4 48 8 C40 14 44 26 50 34 Z" fill="url(#sh-r)"/><path d="M48 8 C56 12 60 22 58 30" fill="none" stroke="url(#sh-r)" stroke-width="6" stroke-linecap="round"/><circle cx="58" cy="32" r="5.5" fill="#f8f5ee"/><rect x="4" y="36" width="50" height="12" rx="6" fill="#f8f5ee"/><rect x="4" y="36" width="50" height="4" rx="2" fill="#fff" opacity=".8"/></svg>';
-            btn.appendChild(hat);
-        }
         // Snow over the dark page banners (home and inner pages), only for visitors who allow motion.
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         document.querySelectorAll('section[aria-labelledby="hero-title"], section[aria-labelledby="page-hero-title"]').forEach(function (sec) {
