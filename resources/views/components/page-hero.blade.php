@@ -63,6 +63,8 @@
         <style>
             /* Desktop: blog banners are the same height as the PV Calculator page banner (460px), the photo filling it (JF, Jan 2027). */
             @media (min-width: 64rem) { section.hero-split .hero-media, section.hero-split.hero-wide .hero-media { aspect-ratio: auto !important; height: 28.75rem !important; } }
+            /* Smooth fade from the photo into the dark text side (JF, Jan 2027). */
+            @media (min-width: 48rem) { section.hero-split .hero-fade { background-image: linear-gradient(to right, transparent 0%, transparent 62%, color-mix(in srgb, var(--color-steel-950) 8%, transparent) 70%, color-mix(in srgb, var(--color-steel-950) 30%, transparent) 80%, color-mix(in srgb, var(--color-steel-950) 65%, transparent) 90%, color-mix(in srgb, var(--color-steel-950) 90%, transparent) 96%, var(--color-steel-950) 100%) !important; } }
         </style>
     @endonce
 @endif
