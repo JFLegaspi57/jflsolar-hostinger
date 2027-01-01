@@ -47,6 +47,10 @@
                                 @endforeach
                             </div>
                         @endif
+                        @if (! empty($r['preview']))
+                            {{-- Full-page preview (blog): staff see drafts in full at the post's own address. --}}
+                            <a href="{{ $r['preview'] }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-steel-300 bg-white px-3 text-sm font-semibold text-steel-900 hover:border-steel-900"><span aria-hidden="true">👁</span>Preview full page<span class="sr-only"> {{ $r['name'] }} (opens in a new tab)</span></a>
+                        @endif
                         <a href="{{ $editHref($r['id']) }}" class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-steel-900 px-4 text-sm font-semibold text-white hover:bg-steel-800">Edit<span class="sr-only"> {{ $r['name'] }}</span></a>
                     </div>
                 </div>
