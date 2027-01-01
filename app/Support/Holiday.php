@@ -6,7 +6,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * Holiday look of the public website, switched on and off by date (Philippine time):
- * 1–25 December = Christmas, 26 December – 4 January = New Year, otherwise none.
+ * 1–25 December = Christmas, 26–31 December = New Year, otherwise none (JF took the New Year look down on Jan 1, 2027).
  */
 class Holiday
 {
@@ -18,7 +18,7 @@ class Holiday
 
         return match (true) {
             $m === 12 && $d <= 25 => 'christmas',
-            ($m === 12 && $d >= 26) || ($m === 1 && $d <= 4) => 'newyear',
+            $m === 12 && $d >= 26 => 'newyear',
             default => null,
         };
     }
