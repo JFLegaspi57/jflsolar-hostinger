@@ -84,6 +84,29 @@
             <p class="mt-3 text-sm text-steel-700">Your certificate is being prepared.</p>
         @endif
 
+        @if (! $staff)
+            {{-- Certificate Q&A, members only (JF, Jan 2027): shown only in the member's own account, never on public pages. --}}
+            <div class="mt-4 border-t border-gold-300 pt-3">
+                <h3 class="text-base font-bold text-steel-900">Questions about your certificate</h3>
+                <div class="mt-2 space-y-2 text-sm text-steel-800">
+                    <details class="rounded-[var(--radius-control)] bg-white px-3 py-2"><summary class="cursor-pointer font-semibold">Who can get the certificate?</summary><p class="mt-2">Everyone who passes all 25 lessons of the online course. Your Certificate of Completion has its own certificate number (CTN), shown above.</p></details>
+                    <details class="rounded-[var(--radius-control)] bg-white px-3 py-2"><summary class="cursor-pointer font-semibold">How do I download my certificate?</summary>
+                        <ol class="mt-2 list-decimal space-y-1 pl-5">
+                            <li>Log in at jflsolar.ph and open My account.</li>
+                            <li>Scroll down to this Online course section. You see a preview of your certificate.</li>
+                            <li>Pay {{ $fee }} by scanning the GCash QR code here with your GCash app.</li>
+                            <li>Type the GCash reference number exactly as it appears on your receipt, then tap Send.</li>
+                            <li>Once we confirm your payment, a "Download your certificate" button appears and you can save it as a PDF.</li>
+                        </ol>
+                    </details>
+                    <details class="rounded-[var(--radius-control)] bg-white px-3 py-2"><summary class="cursor-pointer font-semibold">How much is the certificate?</summary><p class="mt-2">{{ $fee }}, paid via GCash using the QR code in this section.</p></details>
+                    <details class="rounded-[var(--radius-control)] bg-white px-3 py-2"><summary class="cursor-pointer font-semibold">Can I see my certificate before I pay?</summary><p class="mt-2">Yes. A preview marked "PREVIEW" is shown here. The full certificate unlocks once your payment is confirmed.</p></details>
+                    <details class="rounded-[var(--radius-control)] bg-white px-3 py-2"><summary class="cursor-pointer font-semibold">I paid. When can I download it?</summary><p class="mt-2">As soon as we confirm your GCash payment, the "Download your certificate" button appears here. Make sure you sent the correct reference number.</p></details>
+                    <details class="rounded-[var(--radius-control)] bg-white px-3 py-2"><summary class="cursor-pointer font-semibold">What if my reference number is not accepted?</summary><p class="mt-2">Check that you typed it exactly as it appears on your GCash receipt and send it again. If you can no longer send one, call our Sales team at 0969 471 2098 with your GCash receipt.</p></details>
+                </div>
+            </div>
+        @endif
+
         @if (! $staff && $cert->wrong_popup)
             @include('partials.course-certificate-warning', ['cert' => $cert])
         @endif
