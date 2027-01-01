@@ -92,6 +92,7 @@
     <a href="#main" class="sr-only z-50 rounded bg-gold-500 px-4 py-3 font-semibold text-steel-950 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to main content</a>
     @include('partials.preview-ribbon')
     @include('partials.holiday-strip')
+    @include('partials.jobs-strip')
     @include('partials.site-header')
     <main id="main" class="flex-1">
         {{ $slot }}
