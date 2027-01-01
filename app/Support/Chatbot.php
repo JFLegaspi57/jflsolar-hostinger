@@ -220,7 +220,7 @@ final class Chatbot
     public static function systemPrompt(): string
     {
         // Always valid UTF-8, so the request to Anthropic can be encoded.
-        return Cache::remember('chatbot-system-v18', 300, fn () => mb_scrub(self::rules()."\n\n".self::knowledge(), 'UTF-8'));
+        return Cache::remember('chatbot-system-v19', 300, fn () => mb_scrub(self::rules()."\n\n".self::knowledge(), 'UTF-8'));
     }
 
     private static function rules(): string
@@ -443,6 +443,7 @@ TXT;
         $lines[] = '- [Products](/products): search by brand, model or category. [Our Brands](/brands): every brand we carry.';
         $lines[] = '- [Delivery Rates](/delivery-rates), [Payment Methods](/payment-methods), [FAQ](/faq) (Tagalog: /faq/tagalog), [Contact](/contact#quote) (inquiry form), [Projects](/projects), [Blog](/blog), [Forum](/forum).';
         $lines[] = '- Online course "'.\App\Support\Course::TITLE.'" by JF Legaspi: for members, found in the member\'s account page after signing in (it is not in the public menus). Mention it only when a visitor asks about courses, training or learning Solar PV design; lessons are in English and Tagalog. Never list lesson titles or reveal lesson content.';
+        $lines[] = '- Online course Certificate of Completion (answer when a member asks how to get or download their certificate): members who pass all lessons get a certificate with its own certificate number (CTN). How to download it: 1) sign in at jflsolar.ph and open My account; 2) scroll to the Online course section, where a preview of the certificate is shown; 3) pay the certificate fee of PHP '.number_format(\App\Support\CourseCertificates::FEE_PHP).' by scanning the GCash QR code shown there with the GCash app; 4) type the GCash reference number exactly as it appears on the receipt and tap Send; 5) once JFL Solar confirms the payment, a "Download your certificate" button appears and the certificate can be saved as a PDF. If the certificate is not there yet, it is still being prepared. If a reference number was rejected or they can no longer send one, they should call our Sales team with their GCash receipt.';
         $lines[] = '- Guides (free, English and Tagalog — add /tagalog to the path): [Net metering](/net-metering), [How hybrid PV systems work](/hybrid-pv-system-guide), [How grid-tied PV systems work](/grid-tied-pv-system-guide).';
         $lines[] = '- Free account ([Sign up](/signup), [Sign in](/login)): Make a Quotation, posting in the forum, seeing own orders, reading full blog posts (visitors see the first paragraphs), optional promos and news by email (can unsubscribe any time).';
         $lines[] = '- [Forum](/forum): anyone can read; members ask questions about panels, inverters, batteries, wiring and net metering; other owners and the JFL Solar team answer; a member\'s first post is checked before it appears.';
